@@ -20,9 +20,7 @@ jobs:
           unzip -q "$zip" -d client-src
           wrapper=$(find client-src -name gradlew | head -n 1)
           test -n "$wrapper" || { echo "No gradlew inside the zip"; exit 1; }
-          dir=$(dirname "$wrapper")
-          echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
-
+          echo "PROJECT_DIR=$(dirname "$wrapper")" >> "$GITHUB_ENV"
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
