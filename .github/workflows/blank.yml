@@ -1,0 +1,78 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Unzip the client
+        run: |
+          echo "Zip files in repo:"
+          find . -name '*.zip' -not -path './.git/*'
+          zip=$(find . -name '*.zip' -not -path './.git/*' | head -n 1)
+          test -n "$zip" || { echo "No zip found in the repo"; exit 1; }
+          ls -l "$zip"
+          mkdir -p client-src
+          unzip -q "$zip" -d client-src
+          wrapper=$(find client-src -name gradlew | head -n 1)
+          if [ -z "$wrapper" ]; then
+            echo "No gradlew inside the zip. Top of its contents:"
+            find client-src -maxdepth 3 | head -40
+            exit 1
+          fi
+          dir=$(dirname "$wrapper")
+          echo "Project folder: $dir"
+          echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
+
+      - name: Checkout Baritone (26.3 branch)
+        uses: actions/checkout@v4
+        with:
+          repository: cabaletta/baritone
+          ref: "26.3"
+          path: baritone-src
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: "25"
+          distribution: "zulu"
+
+      - name: Build Baritone
+        working-directory: baritone-src
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Copy Baritone API jar into libs
+        run: |
+          mkdir -p "$PROJECT_DIR/libs"
+          jar=$(find baritone-src -name 'baritone-api-fabric-*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
+          echo "Using $jar"
+          test -n "$jar"
+          cp "$jar" "$PROJECT_DIR/libs/"
+
+      - name: Build client
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Upload client jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aoba-client
+          path: |
+            ${{ env.PROJECT_DIR }}/build/libs/*.jar
+            !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
+
+      - name: Upload Baritone jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baritone
+          path: ${{ env.PROJECT_DIR }}/libs/baritone-api-fabric-*.jar
