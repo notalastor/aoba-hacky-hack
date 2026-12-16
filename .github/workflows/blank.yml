@@ -23,13 +23,6 @@ jobs:
           dir=$(dirname "$wrapper")
           echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
 
-      - name: Add the Baritone API jar
-        run: |
-          jar=$(find . -name 'baritone-api-fabric-*.jar' -not -path './client-src/*' -not -path './.git/*' | head -n 1)
-          test -n "$jar" || { echo "Put baritone-api-fabric-*.jar somewhere in the repo (for example a libs folder)"; exit 1; }
-          echo "Using $jar"
-          mkdir -p "$PROJECT_DIR/libs"
-          cp "$jar" "$PROJECT_DIR/libs/"
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
