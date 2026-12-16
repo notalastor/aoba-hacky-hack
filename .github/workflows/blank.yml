@@ -31,6 +31,27 @@ jobs:
           distribution: "zulu"
           cache: gradle
 
+      - name: Checkout Baritone (26.3 branch)
+        uses: actions/checkout@v4
+        with:
+          repository: cabaletta/baritone
+          ref: "26.3"
+          path: baritone-src
+
+      - name: Build Baritone API
+        working-directory: baritone-src
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Copy Baritone API jar into the client
+        run: |
+          jar=$(find baritone-src -name 'baritone-api-fabric-*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
+          test -n "$jar" || { echo "Baritone API jar was not produced"; exit 1; }
+          echo "Using $jar"
+          mkdir -p "$PROJECT_DIR/libs"
+          cp "$jar" "$PROJECT_DIR/libs/"
+
       - name: Build client
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
