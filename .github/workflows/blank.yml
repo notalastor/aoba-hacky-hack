@@ -13,49 +13,30 @@ jobs:
 
       - name: Unzip the client
         run: |
-          echo "Zip files in repo:"
-          find . -name '*.zip' -not -path './.git/*'
           zip=$(find . -name '*.zip' -not -path './.git/*' | head -n 1)
           test -n "$zip" || { echo "No zip found in the repo"; exit 1; }
-          ls -l "$zip"
+          echo "Using $zip"
           mkdir -p client-src
           unzip -q "$zip" -d client-src
           wrapper=$(find client-src -name gradlew | head -n 1)
-          if [ -z "$wrapper" ]; then
-            echo "No gradlew inside the zip. Top of its contents:"
-            find client-src -maxdepth 3 | head -40
-            exit 1
-          fi
+          test -n "$wrapper" || { echo "No gradlew inside the zip"; exit 1; }
           dir=$(dirname "$wrapper")
-          echo "Project folder: $dir"
           echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
 
-      - name: Checkout Baritone (26.3 branch)
-        uses: actions/checkout@v4
-        with:
-          repository: cabaletta/baritone
-          ref: "26.3"
-          path: baritone-src
+      - name: Add the Baritone API jar
+        run: |
+          jar=$(find . -name 'baritone-api-fabric-*.jar' -not -path './client-src/*' -not -path './.git/*' | head -n 1)
+          test -n "$jar" || { echo "Put baritone-api-fabric-*.jar somewhere in the repo (for example a libs folder)"; exit 1; }
+          echo "Using $jar"
+          mkdir -p "$PROJECT_DIR/libs"
+          cp "$jar" "$PROJECT_DIR/libs/"
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           java-version: "25"
           distribution: "zulu"
-
-      - name: Build Baritone
-        working-directory: baritone-src
-        run: |
-          chmod +x gradlew
-          ./gradlew build --stacktrace
-
-      - name: Copy Baritone API jar into libs
-        run: |
-          mkdir -p "$PROJECT_DIR/libs"
-          jar=$(find baritone-src -name 'baritone-api-fabric-*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
-          echo "Using $jar"
-          test -n "$jar"
-          cp "$jar" "$PROJECT_DIR/libs/"
+          cache: gradle
 
       - name: Build client
         working-directory: ${{ env.PROJECT_DIR }}
@@ -70,9 +51,3 @@ jobs:
           path: |
             ${{ env.PROJECT_DIR }}/build/libs/*.jar
             !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
-
-      - name: Upload Baritone jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: Baritone
-          path: ${{ env.PROJECT_DIR }}/libs/baritone-api-fabric-*.jar
