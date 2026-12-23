@@ -1,0 +1,600 @@
+package net.aoba.module.modules.combat;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.aoba.Aoba;
+import net.aoba.event.events.KeyDownEvent;
+import net.aoba.event.events.TickEvent;
+import net.aoba.event.listeners.KeyDownListener;
+import net.aoba.event.listeners.TickListener;
+import net.aoba.module.AntiCheat;
+import net.aoba.module.Category;
+import net.aoba.module.Module;
+import net.aoba.settings.types.BooleanSetting;
+import net.aoba.settings.types.FloatSetting;
+import net.aoba.settings.types.KeybindSetting;
+import net.aoba.utils.FindItemResult;
+import net.aoba.utils.input.Keybind;
+import net.aoba.utils.player.InteractionUtils;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The strike sequence follows the open-source Meteor "Elytra Mace" addon by
+ * devrim-5710 (CC0): take the elytra off a little before arriving, hit the
+ * moment the target is in reach, put it back on.
+ *
+ * Press the start key while looking at someone and the module chains elytra
+ * mace smashes on them: rocket up above the target, dive, swap the elytra for a
+ * chestplate (a smash needs you to not be gliding), hit, swap back, repeat.
+ *
+ * The aiming is silent. Each tick your real rotation is set to the aim angle so
+ * the glide physics and the packets follow it, then your camera is put back,
+ * so you can look around freely.
+ */
+public class AutoElytraMace extends Module implements TickListener, KeyDownListener {
+	private final FloatSetting speed = FloatSetting.builder().id("autoelytramace_speed").displayName("Speed")
+			.description("1 is slow and smooth. 10 is as fast as the game allows: instant turning and rockets every other tick.")
+			.defaultValue(10f).minValue(1f).maxValue(10f).step(1f).build();
+
+	private final FloatSetting climbHeight = FloatSetting.builder().id("autoelytramace_height")
+			.displayName("Climb Height").description("How many blocks above the target to climb before each dive.")
+			.defaultValue(14f).minValue(6f).maxValue(40f).step(1f).build();
+
+	private final FloatSetting lockRange = FloatSetting.builder().id("autoelytramace_range").displayName("Lock Range")
+			.description("The lock is dropped if the target gets further away than this.").defaultValue(96f)
+			.minValue(16f).maxValue(256f).step(1f).build();
+
+	private final FloatSetting aimCone = FloatSetting.builder().id("autoelytramace_cone").displayName("Look Cone")
+			.description("How close to your crosshair a player must be for the start key to lock onto them, in degrees.")
+			.defaultValue(10f).minValue(1f).maxValue(45f).step(1f).build();
+
+	private final FloatSetting swapDelay = FloatSetting.builder().id("autoelytramace_swap_delay")
+			.displayName("Swap Delay")
+			.description("Ticks between swapping to the chestplate and swinging. 1 is fastest. Raise it if hits do not smash on your server.")
+			.defaultValue(1f).minValue(1f).maxValue(4f).step(1f).build();
+
+	private final BooleanSetting waitCooldown = BooleanSetting.builder().id("autoelytramace_cooldown")
+			.displayName("Wait For Cooldown")
+			.description("Only dive in once the mace will be recharged, so every hit does full damage.")
+			.defaultValue(true).build();
+
+	private final BooleanSetting targetFriends = BooleanSetting.builder().id("autoelytramace_friends")
+			.displayName("Target Friends").description("Allow locking onto friends.").defaultValue(false).build();
+
+	private final BooleanSetting autoStun = BooleanSetting.builder().id("autoelytramace_stun")
+			.displayName("Auto Stun")
+			.description("If the target is blocking with a shield, hit it with an axe from your hotbar first to disable the shield, then smash.")
+			.defaultValue(true).build();
+
+	private final BooleanSetting spearDTap = BooleanSetting.builder().id("autoelytramace_spear_dtap")
+			.displayName("Spear D-Tap")
+			.description("Hold a hotbar spear charge while diving, then switch to the mace and smash the moment the spear lands, to try to pop two totems. Locks the climb height to at least "
+					+ "20 blocks.")
+			.defaultValue(false).build();
+
+	private final BooleanSetting saveRockets = BooleanSetting.builder().id("autoelytramace_save_rockets")
+			.displayName("Save Rockets")
+			.description("Wait for the current rocket boost to run out before using the next one.")
+			.defaultValue(true).build();
+
+	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
+			.displayName("Start Key")
+			.description("Look at a player and press to start chaining smashes on them. Press again to release.")
+			.defaultValue(Keybind.from(InputConstants.KEY_G)).build();
+
+	private final KeybindSetting stopKey = KeybindSetting.builder().id("autoelytramace_stop")
+			.displayName("Stop Key").description("Press to turn the module off right away, even mid-chain.")
+			.defaultValue(Keybind.from(InputConstants.KEY_END)).build();
+
+	private enum Phase {
+		CLIMB, DIVE, STRIKE
+	}
+
+	private static final double MIN_DROP = 3.0;
+	// Mace bonus is 4/block for the first 3, 2/block for the next 5, then 1/block. Past ~24 blocks of
+	// height the extra damage per block is small, but speed for the spear charge keeps building.
+	private static final double DTAP_MIN_HEIGHT = 20.0;
+
+	private LivingEntity target;
+	private Phase phase = Phase.CLIMB;
+	private int rocketWait, openWait, swapWait, strikeTicks;
+	private boolean stunned;
+	private double peakY;
+	private boolean holdingSpear, spearHit, usedSpear, jumpHeld;
+	private double lastDist;
+
+	// Silent aim: the camera is saved and put back around every tick.
+	private boolean borrowed;
+	private float camYaw, camPitch;
+	private float aimYaw, aimPitch;
+
+	public AutoElytraMace() {
+		super("AutoElytraMace");
+		setCategory(Category.of("Combat"));
+		setDescription(
+				"Look at a player and press the start key to chain elytra mace smashes on them, without moving your camera. Needs a mace and fireworks in your hotbar, an elytra, and one free inventory slot (or a chestplate in your hotbar).");
+		addSetting(speed);
+		addSetting(climbHeight);
+		addSetting(lockRange);
+		addSetting(aimCone);
+		addSetting(swapDelay);
+		addSetting(waitCooldown);
+		addSetting(targetFriends);
+		addSetting(autoStun);
+		addSetting(spearDTap);
+		addSetting(saveRockets);
+		addSetting(startKey);
+		addSetting(stopKey);
+
+		setDetectable(AntiCheat.NoCheatPlus, AntiCheat.Vulcan, AntiCheat.AdvancedAntiCheat, AntiCheat.Verus,
+				AntiCheat.Grim, AntiCheat.Matrix, AntiCheat.Negativity, AntiCheat.Karhu, AntiCheat.Buzz);
+	}
+
+	@Override
+	public void onEnable() {
+		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(KeyDownListener.class, this);
+		target = null;
+		sendChatMessage("AutoElytraMace ready. Look at a player and press the start key.");
+	}
+
+	@Override
+	public void onDisable() {
+		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(KeyDownListener.class, this);
+		restoreCamera();
+		if (MC.options != null)
+		{
+			MC.options.keyUse.setDown(false);
+			MC.options.keyJump.setDown(false);
+		}
+		jumpHeld = false;
+		holdingSpear = false;
+		usedSpear = false;
+		target = null;
+	}
+
+	@Override
+	public void onToggle() {
+	}
+
+	@Override
+	public void onKeyDown(KeyDownEvent event) {
+		if (MC.player == null || MC.gui.screen() != null || event.GetKey() == InputConstants.UNKNOWN.getValue())
+			return;
+		if (event.GetKey() == stopKey.getValue().getKeyCode()) {
+			sendChatMessage("AutoElytraMace stopped.");
+			state.setValue(false);
+		} else if (event.GetKey() == startKey.getValue().getKeyCode()) {
+			if (target != null) {
+				sendChatMessage("Released " + target.getName().getString());
+				target = null;
+				return;
+			}
+			LivingEntity found = pickTarget();
+			if (found == null) {
+				sendChatMessage("Nobody in your crosshair.");
+				return;
+			}
+			target = found;
+			phase = Phase.CLIMB;
+			rocketWait = 0;
+			swapWait = 0;
+			peakY = MC.player.getY();
+			aimYaw = MC.player.getYRot();
+			aimPitch = MC.player.getXRot();
+			sendChatMessage("Locked on " + found.getName().getString());
+		}
+	}
+
+	/** The player closest to where you are looking, within the look cone. */
+	private LivingEntity pickTarget() {
+		Vec3 eye = MC.player.getEyePosition();
+		Vec3 look = MC.player.getLookAngle();
+		double bestAngle = aimCone.getValue();
+		LivingEntity best = null;
+		for (AbstractClientPlayer other : MC.level.players()) {
+			if (other == MC.player || other.isSpectator())
+				continue;
+			if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(other))
+				continue;
+			Vec3 to = other.getBoundingBox().getCenter().subtract(eye);
+			if (to.length() > lockRange.getValue() || to.length() < 0.5)
+				continue;
+			double angle = Math.toDegrees(Math.acos(Mth.clamp(look.dot(to.normalize()), -1.0, 1.0)));
+			if (angle < bestAngle) {
+				bestAngle = angle;
+				best = other;
+			}
+		}
+		return best;
+	}
+
+	@Override
+	public void onTick(TickEvent.Pre event) {
+		restoreCamera();
+		if (jumpHeld) {
+			jumpHeld = false;
+			MC.options.keyJump.setDown(false); // the jump input lasts one tick
+		}
+		if (target == null && (holdingSpear || usedSpear) && MC.player != null)
+			releaseSpear();
+		if (MC.player == null || MC.level == null || target == null)
+			return;
+		runLogic();
+		if (target != null && state.getValue()) {
+			// Put the aim angle in as the real rotation for this tick only.
+			camYaw = MC.player.getYRot();
+			camPitch = MC.player.getXRot();
+			borrowed = true;
+			MC.player.setYRot(aimYaw);
+			MC.player.setXRot(aimPitch);
+		}
+	}
+
+	@Override
+	public void onTick(TickEvent.Post event) {
+		restoreCamera();
+	}
+
+	private void restoreCamera() {
+		if (!borrowed)
+			return;
+		borrowed = false;
+		if (MC.player == null)
+			return;
+		MC.player.setYRot(camYaw);
+		MC.player.setXRot(camPitch);
+		MC.player.yRotO = camYaw;
+		MC.player.xRotO = camPitch;
+	}
+
+	private void runLogic() {
+		if (target.isRemoved() || !target.isAlive()) {
+			sendChatMessage("Target is down. Press the start key on the next one.");
+			target = null;
+			return;
+		}
+		if (target.distanceTo(MC.player) > lockRange.getValue()) {
+			sendChatMessage("Lost the target.");
+			target = null;
+			return;
+		}
+
+		FindItemResult mace = findInHotbar(Items.MACE);
+		FindItemResult rocket = findInHotbar(Items.FIREWORK_ROCKET);
+		if (mace.slot() < 0) {
+			stop("No mace in your hotbar.");
+			return;
+		}
+		if (rocket.slot() < 0) {
+			stop("No fireworks in your hotbar.");
+			return;
+		}
+		if (!holdingSpear && MC.player.getInventory().getSelectedSlot() != mace.slot())
+			swap(mace.slot(), false);
+
+		if (holdingSpear && target.hurtTime >= 7)
+			spearHit = true; // the spear landed on the target
+		rocketWait--;
+		openWait--;
+		float turn = speed.getValue() * 36f;
+		int rocketGap = Math.round(22 - 2 * speed.getValue());
+		boolean elytraOn = MC.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA);
+		double y = MC.player.getY();
+
+		// Let an armor swap reach the server before doing anything that depends on it.
+		if (--swapWait > 0) {
+			steer(aimPoint(), turn);
+			return;
+		}
+
+		switch (phase) {
+		case CLIMB -> {
+			if (!elytraOn) {
+				// Back from a strike: put the elytra on again.
+				if (!equipElytra()) {
+					stop("No elytra on you or in your inventory.");
+					return;
+				}
+				swapWait = 1;
+				return;
+			}
+			ItemStack chest = MC.player.getItemBySlot(EquipmentSlot.CHEST);
+			if (chest.getMaxDamage() - chest.getDamageValue() <= 10) {
+				stop("Elytra nearly broken.");
+				return;
+			}
+			if (!MC.player.isFallFlying()) {
+				reopenElytra();
+				return;
+			}
+			peakY = Math.max(peakY, y);
+			double top = target.getY() + effectiveHeight();
+			steer(new Vec3(target.getX(), top + 4, target.getZ()), turn);
+			if (y >= top) {
+				// Only dive in when the mace will be recharged by the time we arrive.
+				if (!waitCooldown.getValue() || MC.player.getAttackStrengthScale(10) >= 0.95f)
+					phase = Phase.DIVE;
+				else if (rocketWait <= 0 && (y < top + 1 || MC.player.getDeltaMovement().length() < 0.8)) {
+					useRocket(rocket); // circle above the target until the mace is ready
+					rocketWait = rocketDelay(rocket, rocketGap);
+				}
+			} else if (rocketWait <= 0) {
+				useRocket(rocket);
+				rocketWait = rocketDelay(rocket, rocketGap);
+			}
+		}
+		case DIVE -> {
+			if (!elytraOn) {
+				phase = Phase.CLIMB;
+				return;
+			}
+			if (!MC.player.isFallFlying()) {
+				reopenElytra();
+				return;
+			}
+			peakY = Math.max(peakY, y);
+			steer(aimPoint(), turn);
+			int ahead = Math.round(swapDelay.getValue()) + 1;
+			double dist = MC.player.position().distanceTo(target.position());
+			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
+			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
+			int spearSlot = spearDTap.getValue() ? findSpear() : -1;
+			if (spearSlot >= 0 && coming) {
+				// Start holding the spear's charge a bit out, it needs a moment to wind up. Hysteresis
+				// so a target that runs off does not make it flip-flop.
+				if (dist <= 24.0 || holdingSpear)
+					chargeSpear(spearSlot);
+				if (holdingSpear && dist > 34.0)
+					releaseSpear();
+			}
+			lastDist = dist;
+			if (trigger) {
+				if (!coming) {
+					enterClimb(y); // too little height for a smash, go back up
+				} else if (removeElytra()) {
+					// The client only clears its gliding flag when the server confirms, which takes
+					// a round trip, so clear it ourselves right away.
+					MC.player.stopFallFlying(); // the spear charge keeps being held through the fall
+					phase = Phase.STRIKE;
+					strikeTicks = 0;
+					stunned = false;
+					swapWait = Math.round(swapDelay.getValue());
+				} else {
+					stop("Free one inventory slot, or put a chestplate in your hotbar.");
+				}
+			} else if (dist > 8 && rocketWait <= 0 && !holdingSpear) {
+				// (A rocket swaps your held item, which would cancel the spear charge.)
+				useRocket(rocket); // keep up with a fleeing target
+				rocketWait = rocketDelay(rocket, rocketGap);
+			}
+		}
+		case STRIKE -> {
+			strikeTicks++;
+			steer(aimPoint(), turn);
+			double dist = MC.player.position().distanceTo(target.position());
+			boolean dtap = holdingSpear;
+			if (dtap) {
+				// Keep the spear charged until it lands, then swap to the mace and smash this same tick.
+				int sp = findSpear();
+				if (!spearHit && sp >= 0 && strikeTicks <= 16 && !MC.player.onGround()) {
+					chargeSpear(sp);
+					return;
+				}
+				finishSpear();
+			}
+			if (dtap && spearHit || inReach(0) || dist <= 4.3) {
+				int axe = findAxe();
+				if (!dtap && autoStun.getValue() && !stunned && axe >= 0 && target.isBlocking()) {
+					// Disable the shield first. The mace is selected again on the next tick.
+					swap(axe, false);
+					InteractionUtils.attack(target);
+					stunned = true;
+					return;
+				}
+				// The spear/axe swap reset the mace's recharge, so skip that check then.
+				boolean cooled = dtap || stunned || !waitCooldown.getValue()
+						|| MC.player.getAttackStrengthScale(0) >= 0.9f;
+				if (cooled)
+					InteractionUtils.attack(target);
+				enterClimb(y);
+			} else if (strikeTicks > swapDelay.getValue() + 6) {
+				enterClimb(y); // missed it, go again
+			}
+		}
+		}
+	}
+
+	private double effectiveHeight() {
+		double h = climbHeight.getValue();
+		return spearDTap.getValue() ? Math.max(h, DTAP_MIN_HEIGHT) : h;
+	}
+
+	/** Ticks to wait before the next rocket. */
+	private int rocketDelay(FindItemResult rocket, int gap) {
+		if (!saveRockets.getValue())
+			return gap;
+		var fw = MC.player.getInventory().getItem(rocket.slot()).get(DataComponents.FIREWORKS);
+		int flight = fw == null ? 1 : fw.flightDuration();
+		// A rocket boosts for 10 * flight + up to 11 ticks.
+		return Math.max(gap, 10 * flight + 11);
+	}
+
+	/** Select the spear and keep its charge held. */
+	private void chargeSpear(int slot) {
+		holdingSpear = true;
+		if (MC.player.getInventory().getSelectedSlot() != slot)
+			swap(slot, false);
+		// Vanilla lets go of a held item every tick while the use key is up, which looked like
+		// right-click spam. Keep the key held, and only start the use once.
+		MC.options.keyUse.setDown(true);
+		if (!MC.player.isUsingItem() && !usedSpear) {
+			MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
+			usedSpear = true;
+		}
+	}
+
+	/** Let go of the charge and take the mace back in hand (same tick as the attack that follows). */
+	private void finishSpear() {
+		releaseSpear();
+		int m = findInHotbar(Items.MACE).slot();
+		if (m >= 0)
+			swap(m, false);
+	}
+
+	private int findSpear() {
+		for (int i = 0; i < 9; i++) {
+			ItemStack stack = MC.player.getInventory().getItem(i);
+			if (!stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_spear"))
+				return i;
+		}
+		return -1;
+	}
+
+	private void releaseSpear() {
+		MC.options.keyUse.setDown(false);
+		if (holdingSpear && MC.player != null && MC.player.isUsingItem())
+			MC.gameMode.releaseUsingItem(MC.player);
+		holdingSpear = false;
+		usedSpear = false;
+	}
+
+	private void enterClimb(double y) {
+		releaseSpear();
+		spearHit = false;
+		phase = Phase.CLIMB;
+		peakY = y;
+		rocketWait = 0;
+		stunned = false;
+	}
+
+	private int findAxe() {
+		for (int i = 0; i < 9; i++) {
+			ItemStack stack = MC.player.getInventory().getItem(i);
+			if (!stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_axe"))
+				return i;
+		}
+		return -1;
+	}
+
+	/**
+	 * Will the target be inside the server's hit range this many ticks from now?
+	 * Uses the same box test the server does, with a safety margin.
+	 */
+	private boolean inReach(int ticksAhead) {
+		Vec3 playerVel = MC.player.getDeltaMovement();
+		Vec3 targetVel = new Vec3(target.getX() - target.xo, target.getY() - target.yo, target.getZ() - target.zo);
+		Vec3 eye = MC.player.getEyePosition().add(playerVel.scale(ticksAhead));
+		AABB box = target.getBoundingBox().move(targetVel.scale(ticksAhead)).inflate(0.5);
+		double range = MC.player.entityInteractionRange();
+		return box.distanceToSqr(eye) <= range * range;
+	}
+
+	private void click(int slot, int button, ContainerInput type) {
+		MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, slot, button, type, MC.player);
+	}
+
+	/**
+	 * Takes the elytra off. A chestplate in the hotbar is swapped in; otherwise the
+	 * elytra goes into a free inventory slot. Menu slot 6 is the chest armor slot.
+	 */
+	private boolean removeElytra() {
+		for (int i = 0; i < 9; i++) {
+			if (isChestplate(MC.player.getInventory().getItem(i))) {
+				click(6, i, ContainerInput.SWAP);
+				return true;
+			}
+		}
+		for (int i = 9; i <= 35; i++) {
+			if (MC.player.getInventory().getItem(i).isEmpty()) {
+				click(6, 0, ContainerInput.PICKUP);
+				click(i, 0, ContainerInput.PICKUP);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Puts an elytra from the hotbar or inventory back on. */
+	private boolean equipElytra() {
+		for (int i = 0; i < 9; i++) {
+			if (MC.player.getInventory().getItem(i).is(Items.ELYTRA)) {
+				click(6, i, ContainerInput.SWAP);
+				return true;
+			}
+		}
+		for (int i = 9; i <= 35; i++) {
+			if (MC.player.getInventory().getItem(i).is(Items.ELYTRA)) {
+				click(i, 0, ContainerInput.PICKUP);
+				click(6, 0, ContainerInput.PICKUP);
+				if (!MC.player.inventoryMenu.getCarried().isEmpty())
+					click(i, 0, ContainerInput.PICKUP);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean isChestplate(ItemStack stack) {
+		return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_chestplate");
+	}
+
+	private void reopenElytra() {
+		if (MC.player.onGround()) {
+			// An ordinary jump through the game's own jump input.
+			MC.options.keyJump.setDown(true);
+			jumpHeld = true;
+		} else if (openWait <= 0 && MC.player.getDeltaMovement().y <= 0) {
+			// Airborne and past the top of the jump: open the elytra like a player would.
+			MC.player.tryToStartFallFlying();
+			MC.player.connection.send(new ServerboundPlayerCommandPacket(MC.player,
+					ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
+			openWait = 2;
+		}
+	}
+
+	/** Where the target will be shortly, so fast fleeing targets are still hit. */
+	private Vec3 aimPoint() {
+		Vec3 center = target.getBoundingBox().getCenter();
+		Vec3 velocity = new Vec3(target.getX() - target.xo, target.getY() - target.yo, target.getZ() - target.zo);
+		double speedNow = Math.max(0.5, MC.player.getDeltaMovement().length());
+		double lead = Math.min(8, MC.player.position().distanceTo(target.position()) / speedNow);
+		return center.add(velocity.scale(lead));
+	}
+
+	/** Turns the silent aim toward a point. Your camera is not touched. */
+	private void steer(Vec3 point, float maxTurn) {
+		Vec3 eye = MC.player.getEyePosition();
+		double dx = point.x - eye.x, dy = point.y - eye.y, dz = point.z - eye.z;
+		float wantYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+		float wantPitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+		aimYaw += Math.max(-maxTurn, Math.min(maxTurn, Mth.wrapDegrees(wantYaw - aimYaw)));
+		aimPitch = Mth.clamp(aimPitch + Math.max(-maxTurn, Math.min(maxTurn, wantPitch - aimPitch)), -90f, 90f);
+	}
+
+	private void useRocket(FindItemResult rocket) {
+		if (!swap(rocket.slot(), true))
+			return;
+		MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
+		swapBack();
+	}
+
+	private void stop(String reason) {
+		sendChatMessage("AutoElytraMace: " + reason);
+		releaseSpear();
+		state.setValue(false);
+	}
+}
