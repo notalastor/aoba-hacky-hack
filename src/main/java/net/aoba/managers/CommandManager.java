@@ -62,7 +62,6 @@ public class CommandManager {
 	public final CmdTracer tracer = new CmdTracer();
 	public final CmdXRay xray = new CmdXRay();
 	public final CmdHistory history = new CmdHistory();
-	public final CmdDiscord discord = new CmdDiscord();
 
 	public CommandManager(List<IAddon> addons) {
 		SettingManager.registerSetting(PREFIX);
@@ -139,7 +138,7 @@ public class CommandManager {
 	public static void sendChatMessage(String message) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gui != null) {
-			mc.gui.hud.getChat().addClientSystemMessage(Component.nullToEmpty(ChatFormatting.DARK_PURPLE + "[" + ChatFormatting.LIGHT_PURPLE + "Aoba"
+			mc.gui.hud.getChat().addClientSystemMessage(Component.nullToEmpty(ChatFormatting.DARK_PURPLE + "[" + ChatFormatting.LIGHT_PURPLE + "Client"
 					+ ChatFormatting.DARK_PURPLE + "] " + ChatFormatting.RESET + message));
 		}
 	}

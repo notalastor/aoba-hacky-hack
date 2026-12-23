@@ -34,6 +34,7 @@ public class RPCManager {
     private static Thread thread;
 
     public void startRpc() {
+        if (true) return; // rich presence disabled: it advertised another project
         if (!started) {
             started = true;
             DiscordEventHandlers handlers = new DiscordEventHandlers();
@@ -54,10 +55,8 @@ public class RPCManager {
                     presence.smallImageKey = "https://minotar.net/helm/" + MC.getUser().getName() + "/100.png";
 
 
-                    presence.button_label_1 = "Download";
-                    presence.button_url_1 = "https://github.com/coltonk9043/Aoba-MC-Hacked-Client";
 
-                    presence.largeImageKey = "https://i.imgur.com/D64DjG2.png";
+                    presence.largeImageKey = "";
 
                     rpc.Discord_UpdatePresence(presence);
                     try {
