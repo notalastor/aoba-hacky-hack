@@ -1,0 +1,6 @@
+- id: mcp-mewcp
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: mewcp
+    transport: streamable-http
+    url: https://gateway.mewcp.com/personal/mcp
