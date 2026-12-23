@@ -41,6 +41,7 @@ public class ModuleComponent extends Component {
 	private static final Map<Module, CloseableWindow> openSettingsWindows = new HashMap<>();
 
 	private final StringComponent nameComponent;
+	private final StringComponent statusComponent = new StringComponent("OFF");
 	private final RectangleComponent toggleRectangleComponent;
 	private final PolygonComponent gearComponent;
 	private final Consumer<Boolean> stateListener = this::moduleStateChanged;
@@ -88,6 +89,8 @@ public class ModuleComponent extends Component {
 		GridComponent grid = new GridComponent();
 		grid.addColumnDefinition(new GridDefinition(1f, RelativeUnit.Relative));
 		grid.addColumnDefinition(new GridDefinition(RelativeUnit.Auto));
+		grid.addColumnDefinition(new GridDefinition(RelativeUnit.Auto));
+		grid.setProperty(GridComponent.HorizontalSpacingProperty, 8f);
 		grid.setProperty(UIElement.MarginProperty, null);
 		
 		nameComponent = new StringComponent();
@@ -96,6 +99,9 @@ public class ModuleComponent extends Component {
 		nameComponent.setOnClicked(this::onModuleTextClicked);
 
 		grid.addChild(nameComponent);
+		statusComponent.setProperty(UIElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+		statusComponent.setProperty(UIElement.IsHitTestVisibleProperty, false);
+		grid.addChild(statusComponent);
 		gearComponent = new PolygonComponent(PolygonBank.GEAR);
 		gearComponent.setProperty(UIElement.WidthProperty, 16f);
 		gearComponent.setProperty(UIElement.HeightProperty, 16f);
@@ -259,6 +265,7 @@ public class ModuleComponent extends Component {
 		Module module = getProperty(ModuleComponent.ModuleProperty);
 
 		if(module == null) {
+			statusComponent.setProperty(StringComponent.TextProperty, "");
 			nameComponent.setProperty(ForegroundProperty, Shader.solid(Colors.White));
 			toggleRectangleComponent.unbindProperty(UIElement.BackgroundProperty);
 			toggleRectangleComponent.setProperty(UIElement.BackgroundProperty, DEFAULT_SHADER);
@@ -271,6 +278,9 @@ public class ModuleComponent extends Component {
 			nameComponent.setProperty(ForegroundProperty, Shader.solid(Colors.White));
 		}
 
+		boolean on = module.state.getValue();
+		statusComponent.setProperty(StringComponent.TextProperty, on ? "ACTIVE" : "OFF");
+		statusComponent.setProperty(ForegroundProperty, Shader.solid(on ? new net.aoba.gui.colors.Color(255, 45, 117) : new net.aoba.gui.colors.Color(122, 74, 80)));
 		// Set state rectangle color based on module state.
 		if(module.state.getValue()) {
 			toggleRectangleComponent.unbindProperty(UIElement.BackgroundProperty);

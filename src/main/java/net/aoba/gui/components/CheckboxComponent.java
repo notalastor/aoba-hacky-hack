@@ -17,17 +17,19 @@ import net.aoba.gui.types.GridDefinition;
 import net.aoba.gui.types.VerticalAlignment;
 import net.aoba.gui.types.GridDefinition.RelativeUnit;
 import net.aoba.rendering.shaders.Shader;
+import net.aoba.gui.types.TextAlign;
 import net.aoba.utils.input.CursorStyle;
 import net.aoba.utils.types.MouseAction;
 import net.aoba.utils.types.MouseButton;
 
 public class CheckboxComponent extends Component {
-	private static final Shader COLOR_ON = Shader.gradient(new Color(2, 212, 2), new Color(0, 154, 0, 200), 90);
-	private static final Shader COLOR_OFF = Shader.gradient(new Color(189, 0, 0),new Color(154, 0, 0, 200), 90);		
+	private static final Shader COLOR_ON = Shader.gradient(new Color(255, 45, 117), new Color(160, 12, 62, 220), 90);
+	private static final Shader COLOR_OFF = Shader.gradient(new Color(58, 13, 20), new Color(36, 10, 15, 220), 90);		
 
 	private Consumer<Boolean> onChanged;
 	private final StringComponent headerComponent;
 	private final RectangleComponent checkRectangle;
+	private final StringComponent stateText = new StringComponent("OFF");
 
 	public static final UIProperty<String> HeaderProperty  = new UIProperty<>("Header", "", false, true, CheckboxComponent::onHeaderChanged);
 	public static final UIProperty<Boolean> IsCheckedProperty = new UIProperty<>("IsChecked", false, false, false, CheckboxComponent::onIsCheckedChanged);
@@ -35,6 +37,7 @@ public class CheckboxComponent extends Component {
 	private static void onIsCheckedChanged(UIElement sender, Boolean oldValue, Boolean newValue) {
 		if(sender instanceof CheckboxComponent checkbox) {
 			checkbox.checkRectangle.setProperty(BackgroundProperty, newValue ? COLOR_ON : COLOR_OFF);
+			checkbox.stateText.setProperty(StringComponent.TextProperty, newValue ? "ON" : "OFF");
 			
 			if(checkbox.onChanged != null)
 				checkbox.onChanged.accept(newValue);
@@ -58,7 +61,11 @@ public class CheckboxComponent extends Component {
 		checkRectangle.bindProperty(BorderProperty, GuiManager.componentBorderColor);
 		checkRectangle.setProperty(CornerRadiusProperty, 3f);
 		checkRectangle.setProperty(UIElement.CursorProperty, CursorStyle.Click);
-		checkRectangle.setProperty(UIElement.WidthProperty, 20f);
+		checkRectangle.setProperty(UIElement.WidthProperty, 40f);
+		stateText.setProperty(StringComponent.TextAlignmentProperty, TextAlign.Center);
+		stateText.setProperty(UIElement.IsHitTestVisibleProperty, false);
+		stateText.setProperty(UIElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+		checkRectangle.setContent(stateText);
 		checkRectangle.setProperty(UIElement.HeightProperty, 20f);
 		checkRectangle.setProperty(UIElement.VerticalAlignmentProperty, VerticalAlignment.Center);
 		grid.addChild(checkRectangle);

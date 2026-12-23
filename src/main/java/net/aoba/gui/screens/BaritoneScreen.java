@@ -26,11 +26,11 @@ import net.minecraft.world.entity.player.Player;
 public class BaritoneScreen extends Screen {
 	private static final String PREFIX = "#";
 	private static final String[] TABS = { "Travel", "Mine", "Actions", "Options" };
-	private static final Shader ACCENT = Shader.solid(new Color(127, 119, 221));
-	private static final Shader CARD = Shader.solid(new Color(68, 68, 65, 220));
-	private static final Shader OFF = Shader.solid(new Color(136, 135, 128));
-	private static final Shader KNOB = Shader.solid(new Color(241, 239, 232));
-	private static final Shader STOP = Shader.solid(new Color(163, 45, 45));
+	private static final Shader ACCENT = Shader.solid(new Color(255, 45, 117));
+	private static final Shader CARD = Shader.solid(new Color(36, 10, 15, 235));
+	private static final Shader OFF = Shader.solid(new Color(122, 74, 80));
+	private static final Shader KNOB = Shader.solid(new Color(244, 233, 220));
+	private static final Shader STOP = Shader.solid(new Color(193, 18, 31));
 	private static final float W = 340, H = 214, SIDE = 84;
 	private static final int ENTER = 257, NUMPAD_ENTER = 335, BACKSPACE = 259, TAB = 258;
 

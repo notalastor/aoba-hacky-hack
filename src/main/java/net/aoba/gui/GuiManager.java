@@ -120,75 +120,75 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	// Global HUD Settings
 	public static BooleanSetting enableCustomTitle = BooleanSetting.builder().id("enable_custom_title")
-			.displayName("Enable Custom Title Screen").defaultValue(true).build();
+			.displayName("Enable Custom Title Screen").defaultValue(false).build();
 
 	public static BooleanSetting enableTooltips = BooleanSetting.builder().id("enable_tooltips")
 			.displayName("Enable Tooltips").defaultValue(true).build();
 
 	public static ShaderSetting foregroundColor = ShaderSetting.builder().id("ui_foreground_color")
 			.displayName("UI Foreground Color").description("Color of the foreground.")
-			.defaultValue(Shader.solid(Colors.White)).build();
+			.defaultValue(Shader.solid(new Color(244, 233, 220))).build();
 
 	public static ShaderSetting foregroundHeaderColor = ShaderSetting.builder().id("ui_header_foreground_color")
 			.displayName("UI Header Foreground Color").description("Color of the header foreground.")
-			.defaultValue(Shader.solid(new Color(210, 80, 255))).build();
+			.defaultValue(Shader.solid(new Color(230, 180, 34))).build();
 
 	public static ShaderSetting foregroundAccentColor = ShaderSetting.builder().id("ui_accent_foreground_color")
 			.displayName("UI Accent Foreground Color").description("Color of the accented foreground.")
-			.defaultValue(Shader.solid(Colors.Gray)).build();
+			.defaultValue(Shader.solid(new Color(185, 138, 138))).build();
 
 	public static ShaderSetting windowBorderColor = ShaderSetting.builder().id("ui_window_border_color")
 			.displayName("UI Border Color").description("Color of the borders.")
-			.defaultValue(Shader.solid(new Color(0, 0, 0))).build();
+			.defaultValue(Shader.solid(new Color(230, 180, 34))).build();
 
 	public static ShaderSetting panelBorderColor = ShaderSetting.builder().id("ui_panel_border_color")
 			.displayName("UI Panel Border Color").description("Accent color of the background.")
-			.defaultValue(Shader.solid(new Color(100, 100, 100, 100))).build();
+			.defaultValue(Shader.solid(new Color(90, 21, 32, 200))).build();
 
 	public static ShaderSetting componentBackgroundColor = ShaderSetting.builder().id("ui_component_background_color")
 			.displayName("UI Component Background Color").description("Background colors of components (i.e TextBox).")
-			.defaultValue(Shader.solid(new Color(20, 20, 20, 95))).build();
+			.defaultValue(Shader.solid(new Color(36, 10, 15, 210))).build();
 	
 	public static ShaderSetting componentHoveredBackgroundColor = ShaderSetting.builder().id("ui_component_hover_background_color")
 			.displayName("UI Component Hovered Background Color").description("Background colors of components (i.e TextBox) when hovered.")
-			.defaultValue(Shader.solid(new Color(50, 50, 50, 150))).build();
+			.defaultValue(Shader.solid(new Color(70, 14, 24, 235))).build();
 	
 	public static ShaderSetting componentBorderColor = ShaderSetting.builder().id("ui_component_border_color")
 			.displayName("UI Component Border Color").description("Background colors of components (i.e TextBox).")
-			.defaultValue(Shader.solid(new Color(115, 115, 115, 200))).build();
+			.defaultValue(Shader.solid(new Color(150, 30, 48, 230))).build();
 	
 	public static ShaderSetting windowBackgroundColor = ShaderSetting.builder().id("ui_window_background_color")
 			.displayName("UI Background Color").description("Color of the background.")
-			.defaultValue(Shader.blur(new Color(55, 55, 55, 255), 60f, 5f)).build();
+			.defaultValue(Shader.blur(new Color(18, 5, 8, 245), 60f, 5f)).build();
 
 	public static ShaderSetting panelBackgroundColor = ShaderSetting.builder().id("ui_panel_background_color")
 			.displayName("UI Panel Background Color").description("Accent color of the background.")
-			.defaultValue(Shader.solid(new Color(90, 90, 90, 60))).build();
+			.defaultValue(Shader.solid(new Color(58, 13, 20, 150))).build();
 
 	public static ShaderSetting buttonBackgroundColor = ShaderSetting.builder().id("ui_button_background_color")
 			.displayName("UI Button Background Color").description("Background color of buttons.")
-			.defaultValue(Shader.gradient(new Color(180, 50, 220), new Color(100, 20, 160), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(193, 18, 31), new Color(112, 8, 22), 90f)).build();
 
 	public static ShaderSetting buttonHoverBackgroundColor = ShaderSetting.builder()
 			.id("ui_button_hover_background_color").displayName("UI Button Hover Background Color")
 			.description("Background color of buttons when hovered.")
-			.defaultValue(Shader.gradient(new Color(210, 80, 255), new Color(130, 40, 190), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(228, 36, 60), new Color(140, 14, 30), 90f)).build();
 	
 	public static ShaderSetting buttonPressedBackgroundColor = ShaderSetting.builder()
 			.id("ui_button_pressed_background_color").displayName("UI Button Pressed Background Color")
 			.description("Background color of buttons when pressed.")
-			.defaultValue(Shader.gradient(new Color(150, 20, 195), new Color(70, 0, 130), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(255, 45, 117), new Color(160, 12, 62), 90f)).build();
 
 	public static ShaderSetting buttonBorderColor = ShaderSetting.builder().id("ui_button_border_color")
 			.displayName("UI Button Border Color").description("Border color of buttons.")
-			.defaultValue(Shader.gradient(new Color(220, 100, 255), new Color(140, 50, 200), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(230, 180, 34), new Color(150, 100, 18), 90f)).build();
 
 	public static FloatSetting roundingRadius = FloatSetting.builder().id("hud_rounding_radius")
-			.displayName("Corner Rounding").description("The radius of the rounding on hud.").defaultValue(12f)
+			.displayName("Corner Rounding").description("The radius of the rounding on hud.").defaultValue(6f)
 			.minValue(0f).maxValue(20f).step(1f).build();
 
 	public static FloatSetting lineThickness = FloatSetting.builder().id("ui_line_thickness")
-			.displayName("Line Thickness").description("The thickness of borders and outlines.").defaultValue(0.5f)
+			.displayName("Line Thickness").description("The thickness of borders and outlines.").defaultValue(1f)
 			.minValue(0.5f).maxValue(4f).step(0.5f).build();
 
 	public static FontSetting fontSetting = FontSetting.builder().id("aoba_font").displayName("Font")

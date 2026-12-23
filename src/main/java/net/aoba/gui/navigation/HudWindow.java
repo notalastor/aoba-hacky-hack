@@ -18,8 +18,8 @@ import net.aoba.rendering.Renderer2D;
 import net.aoba.rendering.shaders.Shader;
 
 public class HudWindow extends Window {
-	private static final Shader hoverColor = Shader.solid(new Color(255, 0, 0));
-	private static final Shader dragColor = Shader.solid(new Color(255, 0, 0, 165));
+	private static final Shader hoverColor = Shader.solid(new Color(255, 45, 117));
+	private static final Shader dragColor = Shader.solid(new Color(255, 45, 117, 165));
 	
 	public BooleanSetting activated;
 

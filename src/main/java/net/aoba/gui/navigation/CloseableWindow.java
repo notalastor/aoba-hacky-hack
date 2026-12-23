@@ -18,7 +18,7 @@ import net.aoba.utils.types.MouseButton;
 
 public class CloseableWindow extends Window {
 	private Runnable onClose;
-	private static Shader closeButtonShader = Shader.solid(new Color(255, 0, 0, 255));
+	private static Shader closeButtonShader = Shader.solid(new Color(193, 18, 31, 255));
 
 	public CloseableWindow(String ID, float x, float y) {
 		super(ID, x, y);

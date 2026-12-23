@@ -29,7 +29,7 @@ public class ModuleSelectorHud extends HudWindow {
 
 	private static final float ROW_HEIGHT = 30.0f;
 	private static final Shader DISABLED_MODULE_SHADER = Shader.solid(Colors.White);
-	private static final Shader ENABLED_MODULE_SHADER = Shader.solid(Colors.Green);
+	private static final Shader ENABLED_MODULE_SHADER = Shader.solid(new net.aoba.gui.colors.Color(255, 45, 117));
 	
 	private final KeyMapping keybindUp;
 	private final KeyMapping keybindDown;
