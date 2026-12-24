@@ -30,9 +30,6 @@ public class ElytraTarget extends Module implements SubtickListener, TickListene
 	private int swapBackDelayTick = 0;
 	private int useDelayTick = -1;
 	private int previousSlot = -1;
-	
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("elytratarget_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(true).build();
 
 	private final FloatSetting interval = FloatSetting.builder().id("elytratarget_interval").displayName("Fireworks Interval")
 			.description("How often to use fireworks").defaultValue(10.0f).minValue(1.0f)
@@ -92,12 +89,10 @@ public class ElytraTarget extends Module implements SubtickListener, TickListene
 			.description("Corrects movement to match spoofed rotation by using the server yaw for velocity.")
 			.defaultValue(false).build();
 
-
 	public ElytraTarget() {
 		super("ElytraTarget");
 		setCategory(Category.of("Combat"));
 		setDescription("Locks your crosshair towards a desired player or entity and uses fireworks to fly towards them.");
-		addSetting(targetFriends);
 		addSetting(interval);
 		addSetting(frequency);
 		addSetting(radius);
@@ -156,9 +151,6 @@ public class ElytraTarget extends Module implements SubtickListener, TickListene
 
 			for (AbstractClientPlayer entity : MC.level.players()) {
 				if (entity == MC.player)
-					continue;
-
-				if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(entity))
 					continue;
 
 				double entityDistanceToPlayer = entity.getPosition(partialTick).distanceToSqr(playerPos);

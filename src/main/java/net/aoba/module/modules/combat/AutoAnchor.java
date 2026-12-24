@@ -113,9 +113,6 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 	private final BooleanSetting targetPlayers = BooleanSetting.builder().id("autoanchor_target_players")
 			.displayName("Target Players").description("Target Players.").defaultValue(true).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("autoanchor_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(true).build();
-
 	private final EnumSetting<RotationMode> rotationMode = EnumSetting.<RotationMode>builder()
 			.id("autoanchor_rotation_mode").displayName("Rotation Mode")
 			.description("Controls how the player's view rotates.").defaultValue(RotationMode.NONE).build();
@@ -191,7 +188,6 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		addSetting(targetPriority);
 		addSetting(targetAnimals);
 		addSetting(targetPlayers);
-		addSetting(targetFriends);
 
 		addSetting(rotationMode);
 		addSetting(useRaycast);
@@ -241,10 +237,9 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			if (MC.player.distanceToSqr(living) > rangeSq)
 				continue;
 
-			// Conditionally skip players or friends.
+			// Conditionally skip players.
 			if (living instanceof Player playerEntity) {
-				if (!targetPlayers.getValue()
-						|| (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(playerEntity))) {
+				if (!targetPlayers.getValue()) {
 					continue;
 				}
 			} else {

@@ -48,9 +48,6 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 			.description("Entity types that TriggerBot will target.")
 			.defaultValue(Set.of(EntityTypes.PLAYER)).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("triggerbot_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(false).build();
-
 	private final BooleanSetting ignoreDead = BooleanSetting.builder().id("triggerbot_ignore_dead")
 			.displayName("Ignore Dead").description("Skip entities that are dead or dying.").defaultValue(true).build();
 
@@ -87,7 +84,6 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 		addSetting(triggerOnClick);
 		addSetting(radius);
 		addSetting(targetEntities);
-		addSetting(targetFriends);
 		addSetting(ignoreDead);
 		addSetting(ignoreInvisible);
 		addSetting(ignoreSleeping);
@@ -154,8 +150,6 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 			if (!targetEntities.getValue().contains(ent.getType()))
 				return;
 			if (ent instanceof Player player) {
-				if (!targetFriends.getValue() && EntityUtils.isFriend(player))
-					return;
 				if (ignoreNPCs.getValue() && EntityUtils.isNPC(player))
 					return;
 			}

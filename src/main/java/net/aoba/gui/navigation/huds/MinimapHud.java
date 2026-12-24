@@ -244,14 +244,13 @@ public class MinimapHud extends HudWindow {
 			float[] p = project(player.getX() - px, player.getZ() - pz, scale, cos, sin);
 			float limit = limit(p[0], p[1], radius, round);
 			float hx = cx + p[0] * limit, hy = cy + p[1] * limit;
-			boolean friend = Aoba.getInstance().friendsList.contains(player);
 			Identifier skin = player.getSkin().body().texturePath();
 			renderer.drawSprite(skin, 8 / 64f, 8 / 64f, 16 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
 			renderer.drawSprite(skin, 40 / 64f, 8 / 64f, 48 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
-			drawLook(renderer, hx, hy, Math.toRadians(player.getYHeadRot()) + angle, 11, friend ? GOLD : PINK);
+			drawLook(renderer, hx, hy, Math.toRadians(player.getYHeadRot()) + angle, 11, PINK);
 			int dy = (int) (player.getY() - MC.player.getY());
 			String name = player.getName().getString() + (Math.abs(dy) > 3 ? (dy > 0 ? " +" : " ") + dy : "");
-			renderer.drawStringWithScale(name, hx - font.width(name) * 0.75f, hy + 12, friend ? GOLD : BONE, 1.5f, font);
+			renderer.drawStringWithScale(name, hx - font.width(name) * 0.75f, hy + 12, BONE, 1.5f, font);
 		}
 	}
 

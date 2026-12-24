@@ -70,9 +70,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			.description("Only dive in once the mace will be recharged, so every hit does full damage.")
 			.defaultValue(true).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("autoelytramace_friends")
-			.displayName("Target Friends").description("Allow locking onto friends.").defaultValue(false).build();
-
 	private final BooleanSetting autoStun = BooleanSetting.builder().id("autoelytramace_stun")
 			.displayName("Auto Stun")
 			.description("If the target is blocking with a shield, hit it with an axe from your hotbar first to disable the shield, then smash.")
@@ -133,7 +130,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		addSetting(aimCone);
 		addSetting(swapDelay);
 		addSetting(waitCooldown);
-		addSetting(targetFriends);
 		addSetting(autoStun);
 		addSetting(spearDTap);
 		addSetting(saveRockets);
@@ -209,8 +205,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		LivingEntity best = null;
 		for (AbstractClientPlayer other : MC.level.players()) {
 			if (other == MC.player || other.isSpectator())
-				continue;
-			if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(other))
 				continue;
 			Vec3 to = other.getBoundingBox().getCenter().subtract(eye);
 			if (to.length() > lockRange.getValue() || to.length() < 0.5)

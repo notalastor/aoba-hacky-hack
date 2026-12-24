@@ -144,8 +144,4 @@ public class EntityUtils {
 			return true;
 		return false;
 	}
-
-	public static boolean isFriend(Player player) {
-		return Aoba.getInstance().friendsList.contains(player);
-	}
 }

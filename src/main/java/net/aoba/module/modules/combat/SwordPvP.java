@@ -113,10 +113,6 @@ public class SwordPvP extends Module implements TickListener {
 			.displayName("Jump Reset Delay").description("Ticks to wait after the hit before jumping.")
 			.defaultValue(0f).minValue(0f).maxValue(4f).step(1f).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("swordpvp_friends")
-			.displayName("Target Friends").description("Allow aiming at and hitting friends.").defaultValue(false)
-			.build();
-
 	private final BooleanSetting report = BooleanSetting.builder().id("swordpvp_report").displayName("Trade Report")
 			.description("Show how many hits you dealt, took and traded when you turn the module off.")
 			.defaultValue(true).build();
@@ -147,7 +143,6 @@ public class SwordPvP extends Module implements TickListener {
 		addSetting(tapTicks);
 		addSetting(jumpReset);
 		addSetting(jumpResetDelay);
-		addSetting(targetFriends);
 		addSetting(report);
 	}
 
@@ -214,8 +209,6 @@ public class SwordPvP extends Module implements TickListener {
 		for (AbstractClientPlayer other : MC.level.players()) {
 			if (other == MC.player || other.isSpectator())
 				continue;
-			if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(other))
-				continue;
 			if (other.distanceTo(MC.player) <= range.getValue() + 3.0f)
 				return true;
 		}
@@ -261,8 +254,6 @@ public class SwordPvP extends Module implements TickListener {
 		float maxRange = range.getValue() + 3.0f;
 		for (AbstractClientPlayer other : MC.level.players()) {
 			if (other == MC.player || other.isSpectator() || !other.isAlive())
-				continue;
-			if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(other))
 				continue;
 			Vec3 to = aimPoint(other).subtract(eye);
 			double len = to.length();

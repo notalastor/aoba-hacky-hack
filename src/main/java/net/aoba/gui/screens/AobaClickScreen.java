@@ -21,7 +21,6 @@ import net.aoba.module.Module;
 import net.aoba.rendering.Renderer2D;
 import net.aoba.rendering.shaders.Shader;
 import net.aoba.settings.Setting;
-import net.aoba.settings.friends.Friend;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.ColorSetting;
 import net.aoba.settings.types.EnumSetting;
@@ -36,7 +35,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -54,7 +52,7 @@ public class AobaClickScreen extends Screen {
 			LINE = 0xFF48131F, TRACK = 0xFF3A0D14, CRIMSON = 0xFFC1121F, PINK = 0xFFFF2D75, GOLD = 0xFFE6B422,
 			BONE = 0xFFF4E9DC, FADED = 0xFF9A7B76;
 
-	private static final String HUD = "HUD", FRIENDS = "Friends", SETTINGS = "Settings";
+	private static final String HUD = "HUD", SETTINGS = "Settings";
 
 	/** Remembered between openings. */
 	private static String page;
@@ -116,7 +114,7 @@ public class AobaClickScreen extends Screen {
 
 	private static List<String> pages() {
 		List<String> pages = categories();
-		pages.addAll(List.of(HUD, FRIENDS, SETTINGS));
+		pages.addAll(List.of(HUD, SETTINGS));
 		return pages;
 	}
 
@@ -386,8 +384,6 @@ public class AobaClickScreen extends Screen {
 			drawModules(x, offset);
 		else if (page.equals(HUD))
 			drawHud(x, offset);
-		else if (page.equals(FRIENDS))
-			drawFriends(x, offset);
 		else
 			drawClientSettings(x, offset, w);
 		unclip();
@@ -480,38 +476,6 @@ public class AobaClickScreen extends Screen {
 			}, null);
 		}
 		contentHeight = 28 + ((huds.size() + 2) / 3) * 44;
-	}
-
-	private void drawFriends(float x, float top) {
-		var friends = Aoba.getInstance().friendsList;
-		Map<java.util.UUID, String> names = new java.util.LinkedHashMap<>();
-		for (Friend friend : friends.getFriends())
-			names.put(friend.getUUID(), friend.getUsername());
-		if (minecraft.getConnection() != null)
-			for (PlayerInfo info : minecraft.getConnection().getOnlinePlayers())
-				if (!info.getProfile().id().equals(minecraft.player.getUUID()))
-					names.put(info.getProfile().id(), info.getProfile().name());
-
-		float y = top;
-		if (names.isEmpty())
-			text("No other players online and no friends added yet.", x, y + 6, FADED, 1f);
-		for (var entry : names.entrySet()) {
-			boolean friend = friends.contains(entry.getKey());
-			box(x, y, 3 * CARD_W + 2 * GAP, 28, 8, friend ? alpha(GOLD, 0.6f) : LINE);
-			box(x + 1, y + 1, 3 * CARD_W + 2 * GAP - 2, 26, 7, CARD);
-			text(entry.getValue(), x + 12, y + 9, friend ? GOLD : BONE, 1.15f);
-			button("friend." + entry.getKey(), friend ? "Remove" : "Add friend", x + 3 * CARD_W + 2 * GAP - 92, y + 4,
-					84, () -> {
-						if (friend)
-							friends.removeFriend(entry.getKey());
-						else
-							friends.addFriend(entry.getValue(), entry.getKey());
-						friends.save();
-						(friend ? GuiSfx.OFF : GuiSfx.ON).play();
-					});
-			y += 34;
-		}
-		contentHeight = y - top + 6;
 	}
 
 	private void drawClientSettings(float x, float top, float w) {

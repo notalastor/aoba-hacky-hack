@@ -43,9 +43,6 @@ public class BowAimbot extends Module implements SubtickListener {
 			.description("Entity types that BowAimbot will target.")
 			.defaultValue(Set.of(EntityTypes.PLAYER)).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("bowaimbot_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(false).build();
-
 	private final EnumSetting<TargetPriority> targetPriority = EnumSetting.<TargetPriority>builder()
 			.id("bowaimbot_target_priority").displayName("Target Priority")
 			.description("The priority used to pick which target to aim towards.")
@@ -120,7 +117,6 @@ public class BowAimbot extends Module implements SubtickListener {
 		addSetting(targetPriority);
 		addSetting(bodyPart);
 		addSetting(targetEntities);
-		addSetting(targetFriends);
 		addSetting(ignoreDead);
 		addSetting(ignoreInvisible);
 		addSetting(ignoreSleeping);
@@ -266,8 +262,6 @@ public class BowAimbot extends Module implements SubtickListener {
 			return false;
 
 		if (entity instanceof Player player) {
-			if (!targetFriends.getValue() && EntityUtils.isFriend(player))
-				return false;
 			if (ignoreNPCs.getValue() && EntityUtils.isNPC(player))
 				return false;
 		}

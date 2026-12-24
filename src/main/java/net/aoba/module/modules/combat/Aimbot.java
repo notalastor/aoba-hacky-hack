@@ -60,9 +60,6 @@ public class Aimbot extends Module implements SubtickListener, Render3DListener 
 			.description("Entity types that Aimbot will target.")
 			.defaultValue(Set.of(EntityTypes.PLAYER)).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("aimbot_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(false).build();
-
 	private final BooleanSetting ignoreDead = BooleanSetting.builder().id("aimbot_ignore_dead")
 			.displayName("Ignore Dead").description("Skip entities that are dead or dying.").defaultValue(true).build();
 
@@ -130,7 +127,6 @@ public class Aimbot extends Module implements SubtickListener, Render3DListener 
 		addSetting(targetPriority);
 		addSetting(bodyPart);
 		addSetting(targetEntities);
-		addSetting(targetFriends);
 		addSetting(ignoreDead);
 		addSetting(ignoreInvisible);
 		addSetting(ignoreSleeping);
@@ -254,10 +250,8 @@ public class Aimbot extends Module implements SubtickListener, Render3DListener 
 		if (ignoreSleeping.getValue() && entity.isSleeping())
 			return false;
 
-		// Attempt to skips NPC and friends.
+		// Attempt to skip NPCs.
 		if (entity instanceof Player player) {
-			if (!targetFriends.getValue() && EntityUtils.isFriend(player))
-				return false;
 			if (ignoreNPCs.getValue() && EntityUtils.isNPC(player))
 				return false;
 		}
