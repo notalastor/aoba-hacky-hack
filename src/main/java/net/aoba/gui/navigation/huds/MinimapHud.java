@@ -233,8 +233,8 @@ public class MinimapHud extends HudWindow {
 			float x = cx + p[0], y = cy + p[1];
 			if (mob != null) {
 				double facing = Math.toRadians(mob.getYHeadRot()) + angle;
-				if (module.mobHeads.getValue() && MobHeads.draw(renderer, mob, x, y, 14, far ? FADED : MAP)) {
-					drawLook(renderer, x, y, facing, 9, color);
+				if (module.mobHeads.getValue() && MobHeads.draw(renderer, mob, x, y, 17, far ? FADED : MAP)) {
+					drawLook(renderer, x, y, facing, 11, color);
 					continue;
 				}
 				drawLook(renderer, x, y, facing, dot + 2, color);

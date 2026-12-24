@@ -53,6 +53,8 @@ public class WaypointScreen extends Screen {
 	private float intro;
 	private long lastFrame = System.nanoTime();
 	private int mouseX, mouseY;
+	/** Shrinks the window on screens too small for it. */
+	private float fit = 1;
 
 	private WaypointScreen(WorldMap module) {
 		super(Component.nullToEmpty("Waypoints"));
@@ -101,9 +103,9 @@ public class WaypointScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+	public void extractRenderState(final GuiGraphicsExtractor graphics, final int rawX, final int rawY,
 			final float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics, rawX, rawY, a);
 		MapData data = module.getData();
 		if (data == null)
 			return;
@@ -111,6 +113,9 @@ public class WaypointScreen extends Screen {
 		renderer.beginFrame(graphics, minecraft.getDeltaTracker());
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		hits.clear();
+		float needed = 40 + ROWS * ROW + 58 + 12;
+		fit = Math.min(1f, Math.min(height / needed, width / (PANEL + 12f)));
+		int mouseX = (int) (rawX / fit), mouseY = (int) (rawY / fit);
 		this.mouseX = mouseX;
 		this.mouseY = mouseY;
 
@@ -121,8 +126,10 @@ public class WaypointScreen extends Screen {
 		intro = module.animations.getValue() ? intro + (1f - intro) * (1f - (float) Math.exp(-14f * dt)) : 1f;
 
 		float h = 40 + ROWS * ROW + 58;
-		float x = (width - PANEL) / 2f, y = (height - h) / 2f + (1 - intro) * 30;
+		float x = (width / fit - PANEL) / 2f, y = (height / fit - h) / 2f + (1 - intro) * 30;
 		renderer.drawBox(0, 0, width, height, DIM);
+		graphics.pose().pushMatrix();
+		graphics.pose().scale(fit, fit);
 		renderer.drawRoundedBox(x - 2, y - 2, PANEL + 4, h + 4, 8, GOLD);
 		renderer.drawRoundedBox(x, y, PANEL, h, 7, BACK);
 		String title = namingSet ? "New set" : editing == null ? "Waypoints" : creating ? "New waypoint" : "Edit waypoint";
@@ -135,6 +142,7 @@ public class WaypointScreen extends Screen {
 			drawList(renderer, font, data, x, y + 34, h);
 		else
 			drawEditor(renderer, font, data, x, y + 34, h);
+		graphics.pose().popMatrix();
 	}
 
 	private void drawList(Renderer2D renderer, Font font, MapData data, float x, float y, float h) {
@@ -261,8 +269,8 @@ public class WaypointScreen extends Screen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (event.button() == 0) {
 			for (Hit hit : hits) {
-				if (event.x() >= hit.x && event.x() <= hit.x + hit.w && event.y() >= hit.y
-						&& event.y() <= hit.y + hit.h) {
+				double px = event.x() / fit, py = event.y() / fit;
+				if (px >= hit.x && px <= hit.x + hit.w && py >= hit.y && py <= hit.y + hit.h) {
 					MapSfx.CLICK.play();
 					hit.action.run();
 					return true;
