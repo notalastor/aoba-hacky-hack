@@ -1,5 +1,7 @@
 package net.aoba.map;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -14,20 +16,39 @@ import com.mojang.logging.LogUtils;
 
 /** Explored tiles and waypoints for one world and dimension. Main thread only. */
 public class MapData {
-	/** Samples per chunk side (one sample covers 2x2 blocks). */
-	public static final int RES = 8;
+	/** Blocks per chunk side. */
+	public static final int RES = 16;
 	public static final byte UNKNOWN = 0, NEW = 1, OLD = 2;
+	private static final int MAGIC = 0x414D4150, VERSION = 2;
 
 	public static class Tile {
+		/** 0xRRGGBB per block, 0 where nothing was found. */
 		public final int[] colors = new int[RES * RES];
+		public final short[] heights = new short[RES * RES];
 		public byte trail = UNKNOWN;
 	}
 
-	public record Waypoint(String name, int x, int z) {
+	public static class Waypoint {
+		public String name;
+		public int x, y, z, color;
+		public boolean visible = true, death;
+
+		public Waypoint(String name, int x, int y, int z, int color) {
+			this.name = name;
+			this.x = x;
+			this.y = y;
+			this.z = z;
+			this.color = color;
+		}
 	}
 
 	public final Map<Long, Tile> tiles = new HashMap<>();
+	/** Underground view around the player. Never saved. */
+	public final Map<Long, Tile> caveTiles = new HashMap<>();
 	public final List<Waypoint> waypoints = new ArrayList<>();
+	/** Bumped on every change so the renderer knows when to repaint. */
+	public int revision;
+	private final Map<Long, Integer> regionRevisions = new HashMap<>();
 	private final Path file;
 
 	public MapData(Path file) {
@@ -35,23 +56,52 @@ public class MapData {
 		load();
 	}
 
-	public static long key(int cx, int cz) {
-		return (cx & 0xFFFFFFFFL) | ((long) cz << 32);
+	public static long key(int x, int z) {
+		return (x & 0xFFFFFFFFL) | ((long) z << 32);
+	}
+
+	/** Marks a chunk as changed. */
+	public void touch(int cx, int cz) {
+		revision++;
+		regionRevisions.put(key(cx >> 5, cz >> 5), revision);
+		// Shading of the chunk below depends on this one's last row.
+		regionRevisions.put(key(cx >> 5, (cz + 1) >> 5), revision);
+	}
+
+	/** Regions are 32x32 chunks. */
+	public Map<Long, Integer> regions() {
+		return regionRevisions;
 	}
 
 	private void load() {
 		if (!Files.exists(file))
 			return;
-		try (DataInputStream in = new DataInputStream(Files.newInputStream(file))) {
-			for (int i = in.readInt(); i > 0; i--)
-				waypoints.add(new Waypoint(in.readUTF(), in.readInt(), in.readInt()));
+		try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))) {
+			int first = in.readInt();
+			if (first != MAGIC) {
+				// Version 1 started with the waypoint count. Keep those, rescan the terrain.
+				for (int i = first; i > 0; i--)
+					waypoints.add(new Waypoint(in.readUTF(), in.readInt(), 64, in.readInt(), 0xE6B422));
+				return;
+			}
+			if (in.readInt() != VERSION)
+				return;
+			for (int i = in.readInt(); i > 0; i--) {
+				Waypoint w = new Waypoint(in.readUTF(), in.readInt(), in.readInt(), in.readInt(), in.readInt());
+				w.visible = in.readBoolean();
+				w.death = in.readBoolean();
+				waypoints.add(w);
+			}
 			for (int i = in.readInt(); i > 0; i--) {
 				long k = in.readLong();
 				Tile t = new Tile();
 				t.trail = in.readByte();
-				for (int c = 0; c < t.colors.length; c++)
+				for (int c = 0; c < t.colors.length; c++) {
 					t.colors[c] = in.readInt();
+					t.heights[c] = in.readShort();
+				}
 				tiles.put(k, t);
+				touch((int) k, (int) (k >> 32));
 			}
 		} catch (IOException e) {
 			LogUtils.getLogger().error("Could not load map " + file, e);
@@ -61,19 +111,29 @@ public class MapData {
 	public void save() {
 		try {
 			Files.createDirectories(file.getParent());
-			try (DataOutputStream out = new DataOutputStream(Files.newOutputStream(file))) {
+			try (DataOutputStream out = new DataOutputStream(
+					new BufferedOutputStream(Files.newOutputStream(file)))) {
+				out.writeInt(MAGIC);
+				out.writeInt(VERSION);
 				out.writeInt(waypoints.size());
 				for (Waypoint w : waypoints) {
-					out.writeUTF(w.name());
-					out.writeInt(w.x());
-					out.writeInt(w.z());
+					out.writeUTF(w.name);
+					out.writeInt(w.x);
+					out.writeInt(w.y);
+					out.writeInt(w.z);
+					out.writeInt(w.color);
+					out.writeBoolean(w.visible);
+					out.writeBoolean(w.death);
 				}
 				out.writeInt(tiles.size());
 				for (Map.Entry<Long, Tile> e : tiles.entrySet()) {
+					Tile t = e.getValue();
 					out.writeLong(e.getKey());
-					out.writeByte(e.getValue().trail);
-					for (int c : e.getValue().colors)
-						out.writeInt(c);
+					out.writeByte(t.trail);
+					for (int c = 0; c < t.colors.length; c++) {
+						out.writeInt(t.colors[c]);
+						out.writeShort(t.heights[c]);
+					}
 				}
 			}
 		} catch (IOException e) {

@@ -207,6 +207,7 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 	public PingHud pingHud;
 	public SpeedHud speedHud;
 	public InputHud inputHud;
+	public MinimapHud minimapHud;
 
 	public GuiManager() {
 		clickGuiTabControl = new TabComponent();
@@ -256,9 +257,10 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		pingHud = new PingHud(0, 0);
 		speedHud = new SpeedHud(0, 0);
 		inputHud = new InputHud(0,0);
+		minimapHud = new MinimapHud(10, 10);
 
 		ArrayList<HudWindow> huds = Lists.newArrayList(moduleSelector, armorHud, radarHud, timeHud, dayHud,
-				moduleArrayListHud, watermarkHud, coordsHud, netherCoordsHud, fpsHud, pingHud, speedHud, inputHud, new MinimapHud(0, 0));
+				moduleArrayListHud, watermarkHud, coordsHud, netherCoordsHud, fpsHud, pingHud, speedHud, inputHud, minimapHud);
 		hudPane.addWindow(new UIOptionsWindow());
 		hudPane.addWindow(new ToggleHudsTab(huds));
 		Map<String, Category> categories = Category.getAllCategories();

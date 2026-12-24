@@ -120,6 +120,16 @@ public class Renderer2D extends AbstractRenderer {
 	}
 
 	/**
+	 * Draws textured triangles (x,y and u,v pairs, three vertices per triangle).
+	 */
+	public void drawTexturedTriangles(Identifier texture, float[] verts, float[] uvs, Shader shader) {
+		if (shader == null)
+			return;
+		submitElement(new Matrix3x2f(drawContext.pose()), verts, uvs, verts.length / 2,
+				drawContext.scissorStack.peek(), shader, texture);
+	}
+
+	/**
 	 * Draws a sub-region of an atlas texture as a quad.
 	 */
 	public void drawSprite(Identifier atlas, float u0, float v0, float u1, float v1, float x, float y, float width,

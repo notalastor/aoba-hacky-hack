@@ -1,81 +1,76 @@
 package net.aoba.map;
 
-import java.util.HashMap;
+import static net.aoba.AobaClient.MC;
+
 import java.util.Map;
 
-import net.aoba.gui.colors.Color;
-import net.aoba.rendering.Renderer2D;
-import net.aoba.rendering.shaders.Shader;
+import com.mojang.blaze3d.platform.NativeImage;
 
-/** Shared drawing code for the minimap and the world map. */
-public final class MapRenderer {
-	private static final Map<Integer, Shader> CACHE = new HashMap<>();
-	private static final Shader NEW_CHUNK = Shader.solid(new Color(255, 60, 60, 90));
-	private static final Shader OLD_CHUNK = Shader.solid(new Color(60, 255, 120, 70));
-	private static final Shader WAYPOINT = Shader.solid(new Color(255, 200, 40));
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
 
-	private static Shader shader(int rgb) {
-		return CACHE.computeIfAbsent(rgb,
-				c -> Shader.solid(new Color((c >> 16) & 255, (c >> 8) & 255, c & 255)));
+/** A square GPU texture holding a north-up area of the map, one pixel per block. */
+public final class MapRenderer implements AutoCloseable {
+	/** Colour of unexplored land. */
+	private static final int VOID = 0xFF120508;
+	private static int nextId;
+
+	public final int size;
+	public final Identifier id;
+	private final DynamicTexture texture;
+	/** World block at pixel (0, 0). */
+	public int originX, originZ;
+
+	public MapRenderer(int size) {
+		this.size = size;
+		String name = "aoba_map_" + nextId++;
+		id = Identifier.fromNamespaceAndPath("aoba", "dynamic/" + name);
+		texture = new DynamicTexture(() -> name, size, size, true);
+		MC.getTextureManager().register(id, texture);
 	}
 
-	/**
-	 * Draws the area centred on (centerX, centerZ) into the given rectangle.
-	 * scale is screen units per block.
-	 */
-	public static void draw(Renderer2D renderer, MapData data, float x, float y, float w, float h, double centerX,
-			double centerZ, float scale, boolean trails) {
-		float chunk = 16 * scale;
-		// Merge samples when zoomed out so the draw count stays bounded.
-		int step = chunk >= 24 ? 1 : chunk >= 12 ? 2 : chunk >= 6 ? 4 : 8;
-		float cell = chunk / MapData.RES * step;
-
-		int minCx = (int) Math.floor((centerX - w / 2 / scale) / 16);
-		int maxCx = (int) Math.floor((centerX + w / 2 / scale) / 16);
-		int minCz = (int) Math.floor((centerZ - h / 2 / scale) / 16);
-		int maxCz = (int) Math.floor((centerZ + h / 2 / scale) / 16);
-
-		for (int cx = minCx; cx <= maxCx; cx++) {
-			for (int cz = minCz; cz <= maxCz; cz++) {
-				MapData.Tile tile = data.tiles.get(MapData.key(cx, cz));
-				if (tile == null)
-					continue;
-				float left = (float) (x + w / 2 + (cx * 16 - centerX) * scale);
-				float top = (float) (y + h / 2 + (cz * 16 - centerZ) * scale);
-
-				for (int row = 0; row < MapData.RES; row += step) {
-					int start = 0;
-					for (int col = step; col <= MapData.RES; col += step) {
-						int previous = tile.colors[row * MapData.RES + start];
-						if (col < MapData.RES && tile.colors[row * MapData.RES + col] == previous)
-							continue;
-						fill(renderer, left + start / step * cell, top + row / step * cell,
-								(col - start) / step * cell, cell, x, y, w, h, shader(previous));
-						start = col;
+	public void compose(Map<Long, MapData.Tile> tiles, int originX, int originZ, boolean trails, boolean grid) {
+		this.originX = originX;
+		this.originZ = originZ;
+		NativeImage image = texture.getPixels();
+		int endX = originX + size, endZ = originZ + size;
+		for (int cz = originZ >> 4; cz <= (endZ - 1) >> 4; cz++) {
+			for (int cx = originX >> 4; cx <= (endX - 1) >> 4; cx++) {
+				MapData.Tile tile = tiles.get(MapData.key(cx, cz));
+				MapData.Tile north = tiles.get(MapData.key(cx, cz - 1));
+				int x0 = Math.max(originX, cx << 4), x1 = Math.min(endX, (cx << 4) + 16);
+				int z0 = Math.max(originZ, cz << 4), z1 = Math.min(endZ, (cz << 4) + 16);
+				for (int z = z0; z < z1; z++) {
+					for (int x = x0; x < x1; x++) {
+						int argb = VOID;
+						if (tile != null) {
+							int lx = x & 15, lz = z & 15, i = lz * 16 + lx;
+							int rgb = tile.colors[i];
+							if (rgb != 0) {
+								int above = lz > 0 ? tile.heights[i - 16]
+										: north != null ? north.heights[240 + lx] : tile.heights[i];
+								// Slopes facing north are lit, falling ones are shaded.
+								int slope = tile.heights[i] - above;
+								float shade = slope > 0 ? Math.min(1.25f, 1.08f + slope * 0.04f)
+										: slope < 0 ? Math.max(0.62f, 0.84f + slope * 0.04f) : 0.96f;
+								rgb = MapScanner.scale(rgb, shade);
+							}
+							if (trails && tile.trail != MapData.UNKNOWN)
+								rgb = MapScanner.mix(rgb, tile.trail == MapData.NEW ? 0xFF2D75 : 0x3CC878, 0.3f);
+							argb = 0xFF000000 | rgb;
+						}
+						if (grid && ((x & 15) == 0 || (z & 15) == 0))
+							argb = 0xFF000000 | MapScanner.mix(argb, 0xE6B422, 0.35f);
+						image.setPixel(x - originX, z - originZ, argb);
 					}
 				}
-
-				if (trails && tile.trail != MapData.UNKNOWN)
-					fill(renderer, left, top, chunk, chunk, x, y, w, h,
-							tile.trail == MapData.NEW ? NEW_CHUNK : OLD_CHUNK);
 			}
 		}
-
-		for (MapData.Waypoint point : data.waypoints) {
-			float px = (float) (x + w / 2 + (point.x() - centerX) * scale);
-			float py = (float) (y + h / 2 + (point.z() - centerZ) * scale);
-			// Off-map waypoints stick to the edge.
-			px = Math.max(x + 3, Math.min(x + w - 3, px));
-			py = Math.max(y + 3, Math.min(y + h - 3, py));
-			renderer.drawBox(px - 3, py - 3, 6, 6, WAYPOINT);
-		}
+		texture.upload();
 	}
 
-	private static void fill(Renderer2D renderer, float rx, float ry, float rw, float rh, float x, float y, float w,
-			float h, Shader shader) {
-		float x1 = Math.max(rx, x), y1 = Math.max(ry, y);
-		float x2 = Math.min(rx + rw, x + w), y2 = Math.min(ry + rh, y + h);
-		if (x2 > x1 && y2 > y1)
-			renderer.drawBox(x1, y1, x2 - x1, y2 - y1, shader);
+	@Override
+	public void close() {
+		MC.getTextureManager().release(id);
 	}
 }
