@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -267,7 +268,7 @@ public class WaypointScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
+		if (event.button() == MouseButton.LEFT) {
 			for (Hit hit : hits) {
 				double px = event.x() / fit, py = event.y() / fit;
 				if (px >= hit.x && px <= hit.x + hit.w && py >= hit.y && py <= hit.y + hit.h) {

@@ -231,14 +231,10 @@ public class MinimapHud extends HudWindow {
 			if (far)
 				color = LOW;
 			float x = cx + p[0], y = cy + p[1];
-			if (mob != null) {
-				double facing = Math.toRadians(mob.getYHeadRot()) + angle;
-				if (module.mobHeads.getValue() && MobHeads.draw(renderer, mob, x, y, 17, far ? FADED : MAP)) {
-					drawLook(renderer, x, y, facing, 11, color);
-					continue;
-				}
-				drawLook(renderer, x, y, facing, dot + 2, color);
-			}
+			// Every head is the same size, the same as a player's.
+			if (mob != null && module.mobHeads.getValue()
+					&& MobHeads.draw(renderer, mob, x, y, 16, far ? FADED : MAP))
+				continue;
 			renderer.drawEllipse(x, y, dot, color);
 		}
 
@@ -259,7 +255,7 @@ public class MinimapHud extends HudWindow {
 		}
 	}
 
-	/** A small arrowhead just outside an icon, pointing where its owner looks. */
+	/** A small arrowhead just outside a player's head, pointing where they look. */
 	private static void drawLook(Renderer2D renderer, float x, float y, double facing, float reach, Shader shader) {
 		// Same convention as yaw: 0 points down the screen.
 		float fx = -(float) Math.sin(facing), fy = (float) Math.cos(facing);

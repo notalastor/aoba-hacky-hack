@@ -9,6 +9,7 @@ import java.util.Set;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -336,7 +337,7 @@ public class WorldMapScreen extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-		if (event.button() != 0)
+		if (event.button() != MouseButton.LEFT)
 			return false;
 		long now = System.nanoTime();
 		double seconds = Math.max(0.004, Math.min(0.1, (now - lastDrag) / 1_000_000_000.0));
@@ -379,11 +380,11 @@ public class WorldMapScreen extends Screen {
 		if (data == null)
 			return super.mouseClicked(event, doubleClick);
 		velocityX = velocityZ = 0;
-		if (event.button() == 1) {
+		if (event.button() == MouseButton.RIGHT) {
 			openMenu(data, event.x(), event.y());
 			return true;
 		}
-		if (event.button() == 0) {
+		if (event.button() == MouseButton.LEFT) {
 			if (!menu.isEmpty()) {
 				int index = (int) Math.floor((event.y() - menuY - 3) / 16);
 				Item item = event.x() >= menuX && event.x() <= menuX + 92 && index >= 0 && index < menu.size()

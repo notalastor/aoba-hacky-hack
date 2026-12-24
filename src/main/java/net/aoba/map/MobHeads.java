@@ -3,6 +3,7 @@ package net.aoba.map;
 import static net.aoba.AobaClient.MC;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +23,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** Flat face icons cut from each mob's own model and texture. */
 public final class MobHeads {
-	/** Front faces, back to front. Positions are centred and fit in -0.5..0.5. */
+	/** Front faces, back to front. Positions are centred and fill -0.5..0.5 both ways. */
 	private record Icon(Identifier texture, float[] verts, float[] uvs) {
 	}
 
@@ -91,34 +92,61 @@ public final class MobHeads {
 		collect(head, 0, 0, 0, faces);
 		if (faces.isEmpty())
 			return null;
-		faces.sort(Comparator.comparingDouble((Face f) -> f.depth).reversed());
-
+		// The first cube is the skull itself. Every icon is cropped to it and stretched to the same
+		// square, so horns, ears and hats don't make one mob's face smaller than another's.
+		Face skull = faces.get(0);
 		float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
-		for (Face face : faces) {
-			for (int i = 0; i < 8; i += 2) {
-				minX = Math.min(minX, face.xy[i]);
-				maxX = Math.max(maxX, face.xy[i]);
-				minY = Math.min(minY, face.xy[i + 1]);
-				maxY = Math.max(maxY, face.xy[i + 1]);
-			}
+		for (int i = 0; i < 8; i += 2) {
+			minX = Math.min(minX, skull.xy[i]);
+			maxX = Math.max(maxX, skull.xy[i]);
+			minY = Math.min(minY, skull.xy[i + 1]);
+			maxY = Math.max(maxY, skull.xy[i + 1]);
 		}
-		float span = Math.max(maxX - minX, maxY - minY);
-		if (span <= 0)
+		if (maxX <= minX || maxY <= minY)
 			return null;
+		faces.sort(Comparator.comparingDouble((Face f) -> f.depth).reversed());
 
 		int[] order = { 0, 1, 2, 0, 2, 3 };
 		float[] verts = new float[faces.size() * 12], uvs = new float[faces.size() * 12];
 		int at = 0;
 		for (Face face : faces) {
+			Face cut = crop(face, minX, minY, maxX, maxY);
+			if (cut == null)
+				continue;
 			for (int corner : order) {
-				verts[at] = (face.xy[corner * 2] - (minX + maxX) / 2) / span;
-				verts[at + 1] = (face.xy[corner * 2 + 1] - (minY + maxY) / 2) / span;
-				uvs[at] = face.uv[corner * 2];
-				uvs[at + 1] = face.uv[corner * 2 + 1];
+				verts[at] = (cut.xy[corner * 2] - (minX + maxX) / 2) / (maxX - minX);
+				verts[at + 1] = (cut.xy[corner * 2 + 1] - (minY + maxY) / 2) / (maxY - minY);
+				uvs[at] = cut.uv[corner * 2];
+				uvs[at + 1] = cut.uv[corner * 2 + 1];
 				at += 2;
 			}
 		}
-		return new Icon(texture, verts, uvs);
+		return new Icon(texture, Arrays.copyOf(verts, at), Arrays.copyOf(uvs, at));
+	}
+
+	/** Cuts a face down to the rectangle, moving its texture coordinates with it. Null if none is left. */
+	private static Face crop(Face face, float minX, float minY, float maxX, float maxY) {
+		float[] xy = face.xy, uv = face.uv;
+		float ax = xy[2] - xy[0], ay = xy[3] - xy[1], bx = xy[6] - xy[0], by = xy[7] - xy[1];
+		float a2 = ax * ax + ay * ay, b2 = bx * bx + by * by;
+		if (a2 <= 0 || b2 <= 0)
+			return null;
+		float[] outXy = new float[8], outUv = new float[8];
+		float left = Float.MAX_VALUE, right = -Float.MAX_VALUE, top = Float.MAX_VALUE, bottom = -Float.MAX_VALUE;
+		for (int i = 0; i < 8; i += 2) {
+			float x = Math.max(minX, Math.min(maxX, xy[i])), y = Math.max(minY, Math.min(maxY, xy[i + 1]));
+			float a = ((x - xy[0]) * ax + (y - xy[1]) * ay) / a2;
+			float b = ((x - xy[0]) * bx + (y - xy[1]) * by) / b2;
+			outXy[i] = x;
+			outXy[i + 1] = y;
+			outUv[i] = uv[0] + a * (uv[2] - uv[0]) + b * (uv[6] - uv[0]);
+			outUv[i + 1] = uv[1] + a * (uv[3] - uv[1]) + b * (uv[7] - uv[1]);
+			left = Math.min(left, x);
+			right = Math.max(right, x);
+			top = Math.min(top, y);
+			bottom = Math.max(bottom, y);
+		}
+		return right - left > 1e-4f && bottom - top > 1e-4f ? new Face(face.depth, outXy, outUv) : null;
 	}
 
 	private static ModelPart find(ModelPart part, String name) {

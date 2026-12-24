@@ -9,6 +9,7 @@ import java.util.Random;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.GuiSfx;
@@ -710,14 +711,14 @@ public class AobaClickScreen extends Screen {
 			float x = mouseX, y = mouseY;
 			if (x >= hit.x && x < hit.x + hit.w && y >= hit.y && y < hit.y + hit.h) {
 				// Right-click a card to switch it without aiming at the toggle.
-				if (event.button() == 1 && hit.id.startsWith("card.") && !hit.id.startsWith("card.hud.")) {
+				if (event.button() == MouseButton.RIGHT && hit.id.startsWith("card.") && !hit.id.startsWith("card.hud.")) {
 					String name = hit.id.substring(5);
 					Module module = Aoba.getInstance().moduleManager.getModuleByName(name);
 					if (module != null) {
 						module.toggle();
 						(module.state.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
 					}
-				} else if (event.button() == 0) {
+				} else if (event.button() == MouseButton.LEFT) {
 					hit.action.run();
 				}
 				return true;
