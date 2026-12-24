@@ -1,31 +1,31 @@
-[22:21:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE constants left=1 right=3
-[22:21:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:21:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=0 guiScale=4
-[22:21:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
-[22:21:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
-[22:21:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
-[22:22:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=0 guiScale=4
-[22:22:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=0 guiScale=4
-[22:22:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=0 guiScale=4
-[22:22:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:22:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
-[22:22:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
-[22:22:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:22:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 846.0,25.0 87.0x37.0
-[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 933.0,25.0 75.0x37.0
-[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 1008.0,25.0 66.0x37.0
-[22:22:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
-[22:22:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:22:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=2 guiScale=4
-[22:22:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
-[22:22:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big closed classic -> screen=none page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:22:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE lectern tab -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
-[22:23:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Started. Press R again to stop. You can switch to other windows; it keeps running.
-[22:23:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
-[22:23:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t0 ConfirmScreen BREAK rolls=0
-[22:23:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
-[22:23:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Found it after 6 rerolls. Buying to lock it...
-[22:23:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Done: bought the book after 6 rerolls; the villager is locked.
-[22:23:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE end IDLE rolls=6
-[22:23:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 40 minecraft:emerald; 1 minecraft:diamond_axe; 0 minecraft:air; 0 minecraft:air; 0 minecraft:air; 0 minecraft:air; 1 minecraft:enchanted_book; 1 minecraft:enchanted_book; 1 minecraft:enchanted_book; 
+[22:27:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE constants left=1 right=3
+[22:27:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:27:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=0 guiScale=4
+[22:27:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:27:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
+[22:27:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:27:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=0 guiScale=4
+[22:27:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=0 guiScale=4
+[22:27:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=0 guiScale=4
+[22:27:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:27:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:27:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:27:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:27:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:27:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 846.0,25.0 87.0x37.0
+[22:27:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 933.0,25.0 75.0x37.0
+[22:27:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 1008.0,25.0 66.0x37.0
+[22:27:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
+[22:27:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:27:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=2 guiScale=4
+[22:27:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
+[22:27:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big closed classic -> screen=none page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:27:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE lectern tab -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
+[22:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Started. Press R again to stop. You can switch to other windows; it keeps running.
+[22:28:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[22:28:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t0 ConfirmScreen BREAK rolls=0
+[22:28:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[22:28:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Found it after 6 rerolls. Buying to lock it...
+[22:28:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Done: bought one book after 6 rerolls; the villager is locked.
+[22:28:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE end IDLE rolls=6
+[22:28:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 56 minecraft:emerald; 1 minecraft:diamond_axe; 2 minecraft:book; 1 minecraft:enchanted_book; 
