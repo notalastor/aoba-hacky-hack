@@ -373,10 +373,19 @@ public class Renderer2D extends AbstractRenderer {
 			// Start the text on a whole screen pixel, otherwise every letter is smeared.
 			Matrix3x2f pose = new Matrix3x2f(drawContext.pose());
 			float pixels = MC.getWindow().getGuiScale();
+			boolean pixelFont = font == MC.font;
+			if (pixelFont) {
+				// Each dot of the pixel font must cover a whole number of screen pixels.
+				float size = (float) Math.hypot(pose.m00, pose.m01) * pixels;
+				if (size > 0)
+					pose.scale(Math.max(1, Math.round(size)) / size);
+			}
 			pose.m20 = Math.round(pose.m20 * pixels) / pixels;
 			pose.m21 = Math.round(pose.m21 * pixels) / pixels;
 			ScreenRectangle scissor = drawContext.scissorStack.peek();
-			GpuSampler textSampler = RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR);
+			// Smoothing would smear the pixel font.
+			GpuSampler textSampler = RenderSystem.getSamplerCache()
+					.getRepeat(pixelFont ? FilterMode.NEAREST : FilterMode.LINEAR);
 			Font.PreparedText prepared = font.prepareText(text, 0, 0, 0xFFFFFFFF, false, 0);
 			prepared.visit(new Font.GlyphVisitor() {
 				@Override

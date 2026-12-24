@@ -41,7 +41,8 @@ import net.minecraft.resources.Identifier;
 public class FontManager {
 	private static final String BUILTIN_FONT_PATH = "/assets/aoba/fonts/";
 	private static final String[] BUILTIN_FONT_IDS = { "lato_regular", "helvetica" };
-	public static final String DEFAULT_FONT = "lato_regular";
+	/** The game's own pixel font. */
+	public static final String DEFAULT_FONT = "minecraft";
 
 	public static final int WEIGHT_THIN = 100;
 	public static final int WEIGHT_EXTRA_LIGHT = 200;
@@ -76,6 +77,7 @@ public class FontManager {
 	}
 
 	public void Initialize() {
+		fonts.put(DEFAULT_FONT, new GameFont());
 		loadBuiltinFonts();
 		loadUserFonts();
 
