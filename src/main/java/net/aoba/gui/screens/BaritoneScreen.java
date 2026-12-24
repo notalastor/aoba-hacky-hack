@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -227,7 +228,7 @@ public class BaritoneScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
+		if (event.button() == MouseButton.LEFT) {
 			for (Hit hit : hits) {
 				if (event.x() >= hit.x && event.x() <= hit.x + hit.w && event.y() >= hit.y
 						&& event.y() <= hit.y + hit.h) {
