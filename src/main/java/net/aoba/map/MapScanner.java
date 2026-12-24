@@ -34,7 +34,8 @@ public final class MapScanner {
 				for (int y = top; y >= lowest; y--) {
 					BlockState state = chunk.getBlockState(pos.set(x, y, z));
 					if (!open) {
-						open = state.isAir();
+						// Liquid counts as open, so the map keeps working while swimming in lava or water.
+						open = state.isAir() || !state.getFluidState().isEmpty();
 						continue;
 					}
 					if (state.isAir() || state.getMapColor(level, pos).col == 0)
