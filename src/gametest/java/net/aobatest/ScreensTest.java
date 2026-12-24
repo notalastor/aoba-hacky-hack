@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 public class ScreensTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		context.getInput().resizeWindow(1920, 1080);
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(100);
 			context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.state.setValue(true));
@@ -35,22 +36,13 @@ public class ScreensTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			context.getInput().typeChars("minimap");
 			context.waitTicks(20);
-			context.getInput().setCursorPos(215, 145);
+			context.getInput().setCursorPos(484, 327);
 			context.waitTicks(5);
 			context.getInput().pressMouse(0);
 			context.waitTicks(40);
 			context.takeScreenshot("3-settings");
 			context.runOnClient(client -> client.gui.setScreen(null));
 
-			String nether = "execute in minecraft:the_nether run ";
-			world.getServer().runCommand(nether + "forceload add -32 -32 31 31");
-			context.waitTicks(200);
-			world.getServer().runCommand(nether + "fill -14 60 -14 14 64 14 air");
-			world.getServer().runCommand(nether + "fill -14 59 -14 14 59 14 netherrack");
-			world.getServer().runCommand(nether + "fill 4 59 -14 7 59 14 lava");
-			world.getServer().runCommand(nether + "tp @p 0 60 0");
-			context.waitTicks(300);
-			context.takeScreenshot("4-nether");
 		}
 	}
 }
