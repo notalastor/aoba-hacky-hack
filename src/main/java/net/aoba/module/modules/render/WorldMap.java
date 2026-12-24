@@ -95,8 +95,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 
 	/** Toggled by the enlarge key. */
 	public boolean enlarged;
-	/** True while the underground view is showing. */
-	public boolean inCave;
+	/** The height layer on screen: the surface, or a slice around the player. */
+	public int layer = MapData.SURFACE;
 
 	/** The newest waypoint, for the ping effect. */
 	public MapData.Waypoint pinged;
@@ -105,7 +105,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	private MapData data;
 	private String dataKey;
 	private final Set<Long> scanned = new HashSet<>();
-	private int ticks, cursor, caveY;
+	private int ticks, cursor, settle;
 	private boolean wasDead;
 
 	public WorldMap() {
@@ -218,14 +218,14 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		}
 		wasDead = dead;
 
-		updateCaveState(map);
+		updateLayer();
 
 		// Keep the area around the player fresh: the own chunk often, the rest in turns.
 		int cx = MC.player.getBlockX() >> 4, cz = MC.player.getBlockZ() >> 4;
 		if (ticks % 4 == 0)
 			scan(map, cx, cz);
-		int radius = inCave ? 3 : 6, side = radius * 2 + 1;
-		for (int i = 0; i < 3; i++) {
+		int radius = 6, side = radius * 2 + 1;
+		for (int i = 0; i < (inCave() ? 6 : 3); i++) {
 			cursor = (cursor + 1) % (side * side);
 			scan(map, cx - radius + cursor % side, cz - radius + cursor / side);
 		}
@@ -233,17 +233,26 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			map.save();
 	}
 
-	private void updateCaveState(MapData map) {
+	public boolean inCave() {
+		return layer != MapData.SURFACE;
+	}
+
+	private void updateLayer() {
 		BlockPos pos = MC.player.blockPosition();
-		boolean below = MC.level.dimensionType().hasCeiling()
-				|| MC.level.getBrightness(LightLayer.SKY, pos.above()) == 0
-						&& MC.level.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) > pos.getY() + 3;
-		boolean cave = caveMode.getValue() && below;
-		if (cave != inCave || cave && Math.abs(pos.getY() - caveY) > 4) {
-			inCave = cave;
-			caveY = pos.getY();
-			map.caveTiles.clear();
-			map.revision++;
+		boolean below;
+		if (MC.level.dimensionType().hasCeiling()) {
+			below = pos.getY() < 127; // Above the Nether roof the surface view is right.
+		} else {
+			int cover = MC.level.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) - pos.getY();
+			below = cover > 5 && MC.level.getBrightness(LightLayer.SKY, pos.above()) < 10;
+		}
+		int wanted = caveMode.getValue() && below ? Math.floorDiv(pos.getY(), MapData.LAYER_HEIGHT)
+				: MapData.SURFACE;
+		if (wanted == layer) {
+			settle = 0;
+		} else if (++settle > 8) { // Ignore jumps and doorways.
+			layer = wanted;
+			settle = 0;
 		}
 	}
 
@@ -251,16 +260,10 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		if (!MC.level.hasChunk(cx, cz))
 			return;
 		LevelChunk chunk = MC.level.getChunk(cx, cz);
-		long key = MapData.key(cx, cz);
-		if (inCave) {
-			MapData.Tile tile = map.caveTiles.computeIfAbsent(key, k -> new MapData.Tile());
-			if (MapScanner.paint(MC.level, chunk, tile, caveY))
-				map.revision++;
-		} else {
-			MapData.Tile tile = map.tiles.computeIfAbsent(key, k -> new MapData.Tile());
-			if (MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
-				map.touch(cx, cz);
-		}
+		MapData.Tile tile = map.tiles(layer).computeIfAbsent(MapData.key(cx, cz), k -> new MapData.Tile());
+		int caveY = inCave() ? MC.player.getBlockY() : Integer.MIN_VALUE;
+		if (MapScanner.paint(MC.level, chunk, tile, caveY))
+			map.touch(layer, cx, cz);
 	}
 
 	@Override
@@ -345,12 +348,12 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
 		long key = MapData.key(cx, cz);
 		MapData.Tile tile = map.tiles.computeIfAbsent(key, k -> new MapData.Tile());
-		if (MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
-			map.touch(cx, cz);
+		if (!MC.level.dimensionType().hasCeiling() && MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
+			map.touch(MapData.SURFACE, cx, cz);
 		// A trail verdict is only trustworthy the first time a chunk is seen.
 		if (scanned.add(key) && tile.trail == MapData.UNKNOWN && hasFlowedLiquid(chunk)) {
 			tile.trail = MapData.OLD;
-			map.touch(cx, cz);
+			map.touch(MapData.SURFACE, cx, cz);
 		}
 	}
 
@@ -363,8 +366,9 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
 		MapData.Tile tile = map.tiles.get(MapData.key(cx, cz));
 		// Pick up block changes made while loaded.
-		if (tile != null && MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
-			map.touch(cx, cz);
+		if (tile != null && !MC.level.dimensionType().hasCeiling()
+				&& MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
+			map.touch(MapData.SURFACE, cx, cz);
 	}
 
 	/** Liquid that had already flowed when the chunk arrived means it is old. */
@@ -407,7 +411,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 				Direction.UP }) {
 			if (MC.level.getBlockState(pos.relative(dir)).getFluidState().isSource()) {
 				tile.trail = MapData.NEW;
-				map.touch(cx, cz);
+				map.touch(MapData.SURFACE, cx, cz);
 				return;
 			}
 		}

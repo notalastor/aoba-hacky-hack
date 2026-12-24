@@ -29,7 +29,9 @@ public final class MapRenderer implements AutoCloseable {
 		MC.getTextureManager().register(id, texture);
 	}
 
-	public void compose(Map<Long, MapData.Tile> tiles, int originX, int originZ, boolean trails, boolean grid) {
+	/** Chunk trails are only recorded on the surface tiles. */
+	public void compose(Map<Long, MapData.Tile> tiles, Map<Long, MapData.Tile> surface, int originX, int originZ,
+			boolean trails, boolean grid) {
 		this.originX = originX;
 		this.originZ = originZ;
 		NativeImage image = texture.getPixels();
@@ -38,6 +40,8 @@ public final class MapRenderer implements AutoCloseable {
 			for (int cx = originX >> 4; cx <= (endX - 1) >> 4; cx++) {
 				MapData.Tile tile = tiles.get(MapData.key(cx, cz));
 				MapData.Tile north = tiles.get(MapData.key(cx, cz - 1));
+				MapData.Tile ground = surface.get(MapData.key(cx, cz));
+				byte trail = trails && ground != null ? ground.trail : MapData.UNKNOWN;
 				int x0 = Math.max(originX, cx << 4), x1 = Math.min(endX, (cx << 4) + 16);
 				int z0 = Math.max(originZ, cz << 4), z1 = Math.min(endZ, (cz << 4) + 16);
 				for (int z = z0; z < z1; z++) {
@@ -55,8 +59,8 @@ public final class MapRenderer implements AutoCloseable {
 										: slope < 0 ? Math.max(0.62f, 0.84f + slope * 0.04f) : 0.96f;
 								rgb = MapScanner.scale(rgb, shade);
 							}
-							if (trails && tile.trail != MapData.UNKNOWN)
-								rgb = MapScanner.mix(rgb, tile.trail == MapData.NEW ? 0xFF2D75 : 0x3CC878, 0.3f);
+							if (trail != MapData.UNKNOWN)
+								rgb = MapScanner.mix(rgb, trail == MapData.NEW ? 0xFF2D75 : 0x3CC878, 0.3f);
 							argb = 0xFF000000 | rgb;
 						}
 						if (grid && ((x & 15) == 0 || (z & 15) == 0))

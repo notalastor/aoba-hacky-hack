@@ -67,6 +67,7 @@ public class WorldMapScreen extends Screen {
 	/** Screen point that stays fixed while zooming. */
 	private double zoomX, zoomY;
 	private float menuX, menuY, menuOpen, intro;
+	private int layer;
 	private boolean dragging, recentering, trails, grid, zoomedAtCursor;
 	private long lastFrame = System.nanoTime(), lastDrag;
 
@@ -98,9 +99,10 @@ public class WorldMapScreen extends Screen {
 		intro = animate ? intro + (1f - intro) * (1f - (float) Math.exp(-10f * dt)) : 1f;
 		menuOpen = animate ? menuOpen + (1f - menuOpen) * (1f - (float) Math.exp(-18f * dt)) : 1f;
 
-		if (data != shown || trails != module.trails.getValue() || grid != module.grid.getValue()) {
+		if (data != shown || layer != module.layer || trails != module.trails.getValue() || grid != module.grid.getValue()) {
 			release();
 			shown = data;
+			layer = module.layer;
 			trails = module.trails.getValue();
 			grid = module.grid.getValue();
 		}
@@ -184,14 +186,14 @@ public class WorldMapScreen extends Screen {
 		for (int rz = z0; rz <= z1; rz++) {
 			for (int rx = x0; rx <= x1; rx++) {
 				long key = MapData.key(rx, rz);
-				Integer revision = data.regions().get(key);
+				Integer revision = data.regions(layer).get(key);
 				if (revision == null)
 					continue;
 				Region region = regions.get(key);
 				if ((region == null || region.revision != revision) && budget > 0) {
 					budget--;
 					MapRenderer texture = region == null ? new MapRenderer(REGION) : region.texture;
-					texture.compose(data.tiles, rx * REGION, rz * REGION, trails, grid);
+					texture.compose(data.tiles(layer), data.tiles, rx * REGION, rz * REGION, trails, grid);
 					region = new Region(texture, revision);
 					regions.put(key, region);
 				}
@@ -205,10 +207,12 @@ public class WorldMapScreen extends Screen {
 	private void drawBars(Renderer2D renderer, Font font, MapData data, int mouseX, int mouseY) {
 		float slide = (1 - intro) * -26;
 		int bx = blockX(mouseX), bz = blockZ(mouseY);
-		MapData.Tile tile = data.tiles.get(MapData.key(bx >> 4, bz >> 4));
+		MapData.Tile tile = data.tiles(layer).get(MapData.key(bx >> 4, bz >> 4));
 		String info = bx + ", " + (tile == null ? "?" : tile.heights[(bz & 15) * 16 + (bx & 15)]) + ", " + bz;
 		renderer.drawBox(0, slide, width, 22, BAR);
 		renderer.drawBox(0, slide + 22, width, 1, GOLD);
+		if (module.inCave())
+			info += "   Cave view";
 		renderer.drawStringWithScale(info, 8, slide + 7, GOLD, 1f, font);
 
 		float x = width - 6;
@@ -278,7 +282,7 @@ public class WorldMapScreen extends Screen {
 			}));
 		} else {
 			int bx = blockX(mouseX), bz = blockZ(mouseY);
-			MapData.Tile tile = data.tiles.get(MapData.key(bx >> 4, bz >> 4));
+			MapData.Tile tile = data.tiles(layer).get(MapData.key(bx >> 4, bz >> 4));
 			int by = tile == null ? minecraft.player.getBlockY() : tile.heights[(bz & 15) * 16 + (bx & 15)] + 1;
 			menu.add(new Item("Go here", () -> go(bx, null, bz)));
 			menu.add(new Item("New waypoint",

@@ -19,7 +19,10 @@ public class MapData {
 	/** Blocks per chunk side. */
 	public static final int RES = 16;
 	public static final byte UNKNOWN = 0, NEW = 1, OLD = 2;
-	private static final int MAGIC = 0x414D4150, VERSION = 3;
+	private static final int MAGIC = 0x414D4150, VERSION = 4;
+	/** Layer number of the surface; other layers are slices of height underground. */
+	public static final int SURFACE = Integer.MIN_VALUE;
+	public static final int LAYER_HEIGHT = 12;
 	public static final String DEFAULT_SET = "Default";
 
 	public static class Tile {
@@ -45,15 +48,15 @@ public class MapData {
 	}
 
 	public final Map<Long, Tile> tiles = new HashMap<>();
-	/** Underground view around the player. Never saved. */
-	public final Map<Long, Tile> caveTiles = new HashMap<>();
+	/** Underground tiles, by layer. */
+	private final Map<Integer, Map<Long, Tile>> layers = new HashMap<>();
 	public final List<Waypoint> waypoints = new ArrayList<>();
 	/** Waypoint sets; only the current one is shown. Never empty. */
 	public final List<String> sets = new ArrayList<>(List.of(DEFAULT_SET));
 	public String currentSet = DEFAULT_SET;
 	/** Bumped on every change so the renderer knows when to repaint. */
 	public int revision;
-	private final Map<Long, Integer> regionRevisions = new HashMap<>();
+	private final Map<Integer, Map<Long, Integer>> regionRevisions = new HashMap<>();
 	private final Path file;
 
 	public MapData(Path file) {
@@ -94,17 +97,22 @@ public class MapData {
 		save();
 	}
 
+	public Map<Long, Tile> tiles(int layer) {
+		return layer == SURFACE ? tiles : layers.computeIfAbsent(layer, k -> new HashMap<>());
+	}
+
 	/** Marks a chunk as changed. */
-	public void touch(int cx, int cz) {
+	public void touch(int layer, int cx, int cz) {
 		revision++;
-		regionRevisions.put(key(cx >> 5, cz >> 5), revision);
+		Map<Long, Integer> regions = regions(layer);
+		regions.put(key(cx >> 5, cz >> 5), revision);
 		// Shading of the chunk below depends on this one's last row.
-		regionRevisions.put(key(cx >> 5, (cz + 1) >> 5), revision);
+		regions.put(key(cx >> 5, (cz + 1) >> 5), revision);
 	}
 
 	/** Regions are 32x32 chunks. */
-	public Map<Long, Integer> regions() {
-		return regionRevisions;
+	public Map<Long, Integer> regions(int layer) {
+		return regionRevisions.computeIfAbsent(layer, k -> new HashMap<>());
 	}
 
 	private void load() {
@@ -135,17 +143,10 @@ public class MapData {
 					w.set = in.readUTF();
 				waypoints.add(w);
 			}
-			for (int i = in.readInt(); i > 0; i--) {
-				long k = in.readLong();
-				Tile t = new Tile();
-				t.trail = in.readByte();
-				for (int c = 0; c < t.colors.length; c++) {
-					t.colors[c] = in.readInt();
-					t.heights[c] = in.readShort();
-				}
-				tiles.put(k, t);
-				touch((int) k, (int) (k >> 32));
-			}
+			readTiles(in, SURFACE);
+			if (version >= 4)
+				for (int i = in.readInt(); i > 0; i--)
+					readTiles(in, in.readInt());
 		} catch (IOException e) {
 			LogUtils.getLogger().error("Could not load map " + file, e);
 		}
@@ -173,19 +174,43 @@ public class MapData {
 					out.writeBoolean(w.death);
 					out.writeUTF(w.set);
 				}
-				out.writeInt(tiles.size());
-				for (Map.Entry<Long, Tile> e : tiles.entrySet()) {
-					Tile t = e.getValue();
-					out.writeLong(e.getKey());
-					out.writeByte(t.trail);
-					for (int c = 0; c < t.colors.length; c++) {
-						out.writeInt(t.colors[c]);
-						out.writeShort(t.heights[c]);
-					}
+				writeTiles(out, tiles);
+				out.writeInt(layers.size());
+				for (Map.Entry<Integer, Map<Long, Tile>> layer : layers.entrySet()) {
+					out.writeInt(layer.getKey());
+					writeTiles(out, layer.getValue());
 				}
 			}
 		} catch (IOException e) {
 			LogUtils.getLogger().error("Could not save map " + file, e);
+		}
+	}
+
+	private void readTiles(DataInputStream in, int layer) throws IOException {
+		Map<Long, Tile> into = tiles(layer);
+		for (int i = in.readInt(); i > 0; i--) {
+			long k = in.readLong();
+			Tile t = new Tile();
+			t.trail = in.readByte();
+			for (int c = 0; c < t.colors.length; c++) {
+				t.colors[c] = in.readInt();
+				t.heights[c] = in.readShort();
+			}
+			into.put(k, t);
+			touch(layer, (int) k, (int) (k >> 32));
+		}
+	}
+
+	private static void writeTiles(DataOutputStream out, Map<Long, Tile> tiles) throws IOException {
+		out.writeInt(tiles.size());
+		for (Map.Entry<Long, Tile> e : tiles.entrySet()) {
+			Tile t = e.getValue();
+			out.writeLong(e.getKey());
+			out.writeByte(t.trail);
+			for (int c = 0; c < t.colors.length; c++) {
+				out.writeInt(t.colors[c]);
+				out.writeShort(t.heights[c]);
+			}
 		}
 	}
 }

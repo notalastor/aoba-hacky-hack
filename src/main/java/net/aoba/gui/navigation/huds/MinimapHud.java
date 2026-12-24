@@ -145,8 +145,8 @@ public class MinimapHud extends HudWindow {
 	private void compose(WorldMap module, MapData data, double px, double pz) {
 		if (texture == null)
 			texture = new MapRenderer(TEXTURE);
-		boolean cave = module.inCave;
-		String flags = "" + cave + module.trails.getValue() + module.grid.getValue();
+		boolean cave = module.inCave();
+		String flags = "" + module.layer + module.trails.getValue() + module.grid.getValue();
 		int x = (int) Math.floor(px), z = (int) Math.floor(pz);
 		boolean moved = Math.abs(x - composedX) > 8 || Math.abs(z - composedZ) > 8;
 		boolean changed = data != composedData || !flags.equals(composedFlags);
@@ -160,8 +160,8 @@ public class MinimapHud extends HudWindow {
 		composedX = x;
 		composedZ = z;
 		composedAt = System.currentTimeMillis();
-		texture.compose(cave ? data.caveTiles : data.tiles, x - TEXTURE / 2, z - TEXTURE / 2,
-				module.trails.getValue() && !cave, module.grid.getValue());
+		texture.compose(data.tiles(module.layer), data.tiles, x - TEXTURE / 2, z - TEXTURE / 2,
+				module.trails.getValue(), module.grid.getValue());
 	}
 
 	private static float[][] outline(float cx, float cy, float r, boolean round) {
@@ -317,12 +317,11 @@ public class MinimapHud extends HudWindow {
 		if (module.info.getValue())
 			lines.add(title(MC.player.getDirection().getName()) + "  Light "
 					+ MC.level.getMaxLocalRawBrightness(MC.player.blockPosition())
-					+ (module.inCave ? "  Cave" : ""));
+					+ (module.inCave() ? "  Cave" : ""));
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		for (String line : lines) {
 			float w = font.width(line) * 2f;
-			renderer.drawRoundedBox(cx - w / 2 - 6, y, w + 12, 22, 4, VOID);
-			renderer.drawStringWithScale(line, cx - w / 2, y + 3, BONE, 2f, font);
+			renderer.drawShadowString(line, cx - w / 2, y + 3, BONE, VOID, 2f, font);
 			y += 24;
 		}
 	}

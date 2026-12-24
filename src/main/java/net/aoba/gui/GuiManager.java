@@ -45,6 +45,7 @@ import net.aoba.gui.components.StackPanelComponent;
 import net.aoba.gui.components.StringComponent;
 import net.aoba.gui.navigation.HudWindow;
 import net.aoba.gui.navigation.huds.MinimapHud;
+import net.aoba.gui.screens.AobaClickScreen;
 import net.aoba.gui.navigation.Page;
 import net.aoba.gui.navigation.Popup;
 import net.aoba.gui.navigation.Window;
@@ -124,6 +125,13 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	public static BooleanSetting enableTooltips = BooleanSetting.builder().id("enable_tooltips")
 			.displayName("Enable Tooltips").defaultValue(true).build();
+
+	public static BooleanSetting guiSounds = BooleanSetting.builder().id("gui_sounds")
+			.displayName("Menu Sounds").description("Sounds in the client menu.").defaultValue(true).build();
+
+	public static BooleanSetting guiAnimations = BooleanSetting.builder().id("gui_animations")
+			.displayName("Menu Effects").description("Animations and embers in the client menu.").defaultValue(true)
+			.build();
 
 	public static ShaderSetting foregroundColor = ShaderSetting.builder().id("ui_foreground_color")
 			.displayName("UI Foreground Color").description("Color of the foreground.")
@@ -208,6 +216,8 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 	public SpeedHud speedHud;
 	public InputHud inputHud;
 	public MinimapHud minimapHud;
+	/** Every HUD element that can be switched on. */
+	public final List<HudWindow> huds = new ArrayList<>();
 
 	public GuiManager() {
 		clickGuiTabControl = new TabComponent();
@@ -230,6 +240,8 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		SettingManager.registerGlobalSetting(fontSetting);
 
 		SettingManager.registerSetting(clickGuiButton);
+		SettingManager.registerGlobalSetting(guiSounds);
+		SettingManager.registerGlobalSetting(guiAnimations);
 		Aoba.getInstance().eventManager.AddListener(KeyDownListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(Render2DListener.class, this);
@@ -263,6 +275,7 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 				moduleArrayListHud, watermarkHud, coordsHud, netherCoordsHud, fpsHud, pingHud, speedHud, inputHud, minimapHud);
 		hudPane.addWindow(new UIOptionsWindow());
 		hudPane.addWindow(new ToggleHudsTab(huds));
+		this.huds.addAll(huds);
 		Map<String, Category> categories = Category.getAllCategories();
 		float xOffset = 50;
 
@@ -422,9 +435,23 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 	public void onKeyDown(KeyDownEvent event) {
 		Keybind clickguiKeybind = clickGuiButton.getValue();
 		if (clickguiKeybind.getKeyCode() == event.GetKey() && MC.gui.screen() == null && !isKeyboardInputActive) {
-			setClickGuiOpen(!clickGuiOpen);
-			toggleMouse();
+			if (clickGuiOpen) {
+				setClickGuiOpen(false);
+				toggleMouse();
+			} else {
+				GuiSfx.OPEN.play();
+				MC.gui.setScreen(new AobaClickScreen());
+			}
 		}
+	}
+
+	/** The older window layout, still used for the tools and for moving the HUD. */
+	public void openClassicGui(int tab) {
+		MC.gui.setScreen(null);
+		clickGuiTabControl.setProperty(TabComponent.SelectedIndexProperty, tab);
+		setClickGuiOpen(true);
+		if (MC.mouseHandler.isMouseGrabbed())
+			MC.mouseHandler.releaseMouse();
 	}
 
 	public void setHudActive(HudWindow hud, boolean state) {

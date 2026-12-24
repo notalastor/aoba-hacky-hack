@@ -336,6 +336,12 @@ public class Renderer2D extends AbstractRenderer {
 		drawStringWithScale(text, x, y, shader, 2.0f, font);
 	}
 
+	/** Text with a soft drop shadow, readable over the world without a box behind it. */
+	public void drawShadowString(String text, float x, float y, Shader shader, Shader shadow, float scale, Font font) {
+		drawStringWithScale(text, x + scale, y + scale, shadow, scale, font);
+		drawStringWithScale(text, x, y, shader, scale, font);
+	}
+
 	/**
 	 * Draws a string at the given position using a font size in points.
 	 *
@@ -364,7 +370,11 @@ public class Renderer2D extends AbstractRenderer {
 				drawContext.pose().scale(scale, scale);
 			}
 
-			Matrix3x2fc pose = new Matrix3x2f(drawContext.pose());
+			// Start the text on a whole screen pixel, otherwise every letter is smeared.
+			Matrix3x2f pose = new Matrix3x2f(drawContext.pose());
+			float pixels = MC.getWindow().getGuiScale();
+			pose.m20 = Math.round(pose.m20 * pixels) / pixels;
+			pose.m21 = Math.round(pose.m21 * pixels) / pixels;
 			ScreenRectangle scissor = drawContext.scissorStack.peek();
 			GpuSampler textSampler = RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR);
 			Font.PreparedText prepared = font.prepareText(text, 0, 0, 0xFFFFFFFF, false, 0);
