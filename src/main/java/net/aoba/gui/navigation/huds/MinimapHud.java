@@ -333,10 +333,12 @@ public class MinimapHud extends HudWindow {
 					+ MC.level.getMaxLocalRawBrightness(MC.player.blockPosition())
 					+ (module.inCave() ? "  Cave" : ""));
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
+		// One step under the game's own text size, so it follows the GUI Scale option.
+		float scale = Math.max(2, MC.getWindow().getGuiScale() - 1);
 		for (String line : lines) {
-			float w = font.width(line) * 2f;
-			renderer.drawShadowString(line, cx - w / 2, y + 3, BONE, VOID, 2f, font);
-			y += 24;
+			float w = font.width(line) * scale;
+			renderer.drawShadowString(line, cx - w / 2, y + 3, BONE, VOID, scale, font);
+			y += 10 * scale + 3;
 		}
 	}
 
