@@ -61,9 +61,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			.displayName("Place Radius").description("Radius, in blocks, that you can place/attack a crystal.")
 			.defaultValue(5f).minValue(1f).maxValue(15f).step(1f).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("autocrystal_target_friends")
-			.displayName("Target Friends").description("Target friends.").defaultValue(false).build();
-
 	private final RangeSetting attackDelay = RangeSetting.builder().id("autocrystal_attack_delay")
 			.displayName("Attack Delay").description("Random delay in milliseconds between attacks (min, max).")
 			.defaultValue(new Range(400f, 600f)).minValue(0f).maxValue(2000f).step(50f).build();
@@ -166,7 +163,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		addSetting(ignoreWalls);
 		addSetting(radius);
 		addSetting(placeRadius);
-		addSetting(targetFriends);
 		addSetting(attackDelay);
 		addSetting(autoSwitch);
 		addSetting(placeDelay);
@@ -282,8 +278,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 		for (Player player : Aoba.getInstance().entityManager.getPlayers()) {
 			if (player == MC.player || MC.player.distanceToSqr(player) > radius.getValueSqr())
-				continue;
-			if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(player))
 				continue;
 
 			// Find ideal placement for the player.
@@ -473,8 +467,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				continue;
 
 			for (Player player : MC.level.players()) {
-				if (player == MC.player
-						|| (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(player)))
+				if (player == MC.player)
 					continue;
 
 				// Skip if it does not meet the minimum crystal damage.

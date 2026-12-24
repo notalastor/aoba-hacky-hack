@@ -45,12 +45,8 @@ public class EntityESP extends Module implements Render3DListener {
 	private final EnumSetting<DrawMode> drawMode = EnumSetting.<DrawMode>builder().id("entityesp_draw_mode")
 			.displayName("Draw Mode").description("Draw Mode").defaultValue(DrawMode.Model).build();
 
-	private final ShaderSetting color_friend = ShaderSetting.builder().id("entityesp_color_friend")
-			.displayName("Friend Color").description("Color used for players in your friends list.")
-			.defaultValue(Shader.solid(new Color(0f, 1f, 0f, 1f))).build();
-
 	private final ShaderSetting color_enemy = ShaderSetting.builder().id("entityesp_color_enemy")
-			.displayName("Enemy Color").description("Color used for players not in your friends list.")
+			.displayName("Player Color").description("Color used for players.")
 			.defaultValue(Shader.solid(new Color(1f, 1f, 0f, 1f))).build();
 
 	private final ShaderSetting color_animal = ShaderSetting.builder().id("entityesp_color_animal")
@@ -81,7 +77,6 @@ public class EntityESP extends Module implements Render3DListener {
 
 		addSetting(drawMode);
 		addSetting(showEntities);
-		addSetting(color_friend);
 		addSetting(color_enemy);
 		addSetting(color_animal);
 		addSetting(color_monster);
@@ -143,7 +138,7 @@ public class EntityESP extends Module implements Render3DListener {
 			return null;
 
 		if (entity instanceof Player player)
-			return EntityUtils.isFriend(player) ? color_friend.getValue() : color_enemy.getValue();
+			return color_enemy.getValue();
 		if (entity instanceof Animal)
 			return color_animal.getValue();
 		if (entity instanceof Enemy)

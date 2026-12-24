@@ -58,13 +58,10 @@ import net.aoba.gui.navigation.huds.ModuleArrayListHud;
 import net.aoba.gui.navigation.huds.ModuleSelectorHud;
 import net.aoba.gui.navigation.huds.NetherCoordsHud;
 import net.aoba.gui.navigation.huds.PingHud;
-import net.aoba.gui.navigation.huds.RadarHud;
 import net.aoba.gui.navigation.huds.SpeedHud;
 import net.aoba.gui.navigation.huds.TimeHud;
 import net.aoba.gui.navigation.huds.WatermarkHud;
 import net.aoba.gui.navigation.windows.AntiCheatWindow;
-import net.aoba.gui.navigation.windows.AuthCrackerWindow;
-import net.aoba.gui.navigation.windows.FriendsWindow;
 import net.aoba.gui.navigation.windows.PathfindingWindow;
 import net.aoba.gui.navigation.windows.SearchWindow;
 import net.aoba.gui.navigation.windows.UIOptionsWindow;
@@ -204,7 +201,6 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	public ModuleSelectorHud moduleSelector;
 	public ArmorHud armorHud;
-	public RadarHud radarHud;
 	public TimeHud timeHud;
 	public DayHud dayHud;
 	public ModuleArrayListHud moduleArrayListHud;
@@ -252,13 +248,11 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	public void Initialize() {
 		System.out.println("Initializing");
-		toolsPane.addWindow(new AuthCrackerWindow());
 		toolsPane.addWindow(new PathfindingWindow());
 		toolsPane.addWindow(new MacroWindow());
 		
 		moduleSelector = new ModuleSelectorHud();
 		armorHud = new ArmorHud(0, 0);
-		radarHud = new RadarHud(0, 0);
 		timeHud = new TimeHud(0, 0);
 		dayHud = new DayHud(0, 0);
 		moduleArrayListHud = new ModuleArrayListHud(0, 0);
@@ -271,7 +265,7 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		inputHud = new InputHud(0,0);
 		minimapHud = new MinimapHud(10, 10);
 
-		ArrayList<HudWindow> huds = Lists.newArrayList(moduleSelector, armorHud, radarHud, timeHud, dayHud,
+		ArrayList<HudWindow> huds = Lists.newArrayList(moduleSelector, armorHud, timeHud, dayHud,
 				moduleArrayListHud, watermarkHud, coordsHud, netherCoordsHud, fpsHud, pingHud, speedHud, inputHud, minimapHud);
 		hudPane.addWindow(new UIOptionsWindow());
 		hudPane.addWindow(new ToggleHudsTab(huds));
@@ -331,7 +325,6 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		modulesPane.addWindow(searchWindow);
 		modulesPane.addWindow(new SettingsWindow());
 		modulesPane.addWindow(new AntiCheatWindow());
-		modulesPane.addWindow(new FriendsWindow());
 
 		pages.add(modulesPane);
 		pages.add(toolsPane);

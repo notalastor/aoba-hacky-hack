@@ -64,9 +64,6 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 			.description("Entity types that KillAura will target.")
 			.defaultValue(Set.of(EntityTypes.PLAYER)).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("killaura_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(false).build();
-
 	private final BooleanSetting ignoreDead = BooleanSetting.builder().id("killaura_ignore_dead")
 			.displayName("Ignore Dead").description("Skip entities that are dead or dying.").defaultValue(true).build();
 
@@ -140,7 +137,6 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 		addSetting(fov);
 		addSetting(bodyPart);
 		addSetting(targetEntities);
-		addSetting(targetFriends);
 		addSetting(ignoreDead);
 		addSetting(ignoreInvisible);
 		addSetting(ignoreSleeping);
@@ -298,8 +294,6 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 			return false;
 
 		if (entity instanceof Player player) {
-			if (!targetFriends.getValue() && EntityUtils.isFriend(player))
-				return false;
 			if (ignoreNPCs.getValue() && EntityUtils.isNPC(player))
 				return false;
 		}

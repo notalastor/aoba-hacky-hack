@@ -45,9 +45,6 @@ public class MaceAura extends Module implements SubtickListener, TickListener {
 	private final BooleanSetting targetPlayers = BooleanSetting.builder().id("maceaura_target_players")
 			.displayName("Target Players").description("Target Players.").defaultValue(true).build();
 
-	private final BooleanSetting targetFriends = BooleanSetting.builder().id("maceaura_target_friends")
-			.displayName("Target Friends").description("Target Friends.").defaultValue(false).build();
-
 	private final BooleanSetting triggerOnClick = BooleanSetting.builder().id("maceaura_trigger_on_click")
 			.displayName("Trigger On Click").description("Only attack while the attack key is held down.")
 			.defaultValue(false).build();
@@ -67,7 +64,6 @@ public class MaceAura extends Module implements SubtickListener, TickListener {
 		addSetting(targetAnimals);
 		addSetting(targetMonsters);
 		addSetting(targetPlayers);
-		addSetting(targetFriends);
 		addSetting(triggerOnClick);
 
 		setDetectable(
@@ -133,8 +129,6 @@ public class MaceAura extends Module implements SubtickListener, TickListener {
 		if (targetPlayers.getValue()) {
 			for (Player player : MC.level.players()) {
 				if (player == MC.player)
-					continue;
-				if (!targetFriends.getValue() && Aoba.getInstance().friendsList.contains(player))
 					continue;
 
 				double distSqr = playerPos.distanceToSqr(player.getPosition(partialTick));

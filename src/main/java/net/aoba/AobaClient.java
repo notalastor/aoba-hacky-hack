@@ -45,7 +45,6 @@ import net.aoba.rendering.Compositor;
 import net.aoba.rendering.Renderer2D;
 import net.aoba.rendering.Renderer3D;
 import net.aoba.rendering.shaders.ShaderManager;
-import net.aoba.settings.friends.FriendsList;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.entrypoint.EntrypointContainer;
 import net.minecraft.client.KeyMapping;
@@ -69,7 +68,6 @@ public class AobaClient {
 	public FontManager fontManager;
 	public CombatManager combatManager;
 	public SettingManager settingManager;
-	public FriendsList friendsList;
 	public EventManager eventManager;
 	public MacroManager macroManager;
 	public EntityManager entityManager;
@@ -118,8 +116,6 @@ public class AobaClient {
 		LOGGER.info("[Aoba] Reading Settings");
 		settingManager = new SettingManager();
 
-		LOGGER.info("[Aoba] Reading Friends List");
-		friendsList = new FriendsList();
 
 		LOGGER.info("[Aoba] Initializing Commands");
 		commandManager = new CommandManager(addons);
@@ -185,7 +181,6 @@ public class AobaClient {
 		try {
 			SettingManager.saveSettings();
 			altManager.saveAlts();
-			friendsList.save();
 			macroManager.save();
 			moduleManager.modules.forEach(Module::onDisable);
 		} catch (Exception e) {

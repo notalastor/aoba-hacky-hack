@@ -31,7 +31,6 @@ import net.aoba.module.modules.combat.AntiKnockback;
 import net.aoba.module.modules.combat.AutoCooldown;
 import net.aoba.module.modules.combat.AutoAnchor;
 import net.aoba.module.modules.combat.AutoRespawn;
-import net.aoba.module.modules.combat.AutoSoup;
 import net.aoba.module.modules.combat.AutoTotem;
 import net.aoba.module.modules.combat.BedAura;
 import net.aoba.module.modules.combat.BowAimbot;
@@ -127,7 +126,6 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public AutoOminousBottle autoOminousBottle = new AutoOminousBottle();
 	public AutoShear autoShear = new AutoShear();
 	public AutoSign autosign = new AutoSign();
-	public AutoSoup autosoup = new AutoSoup();
 	public AutoTotem autoTotem = new AutoTotem();
 	public AutoTool autotool = new AutoTool();
 	public AutoRespawn autorespawn = new AutoRespawn();
@@ -139,7 +137,6 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public ChestESP chestesp = new ChestESP();
 	public Criticals criticals = new Criticals();
 	public ClickTP clickTP = new ClickTP();
-	public DiscordRPCModule discordRPC = new DiscordRPCModule();
 	public ElytraFly elytraFly = new ElytraFly(); 
 	public ElytraTarget elytraTarget = new ElytraTarget();
 	public EntityControl entityControl = new EntityControl();
@@ -163,7 +160,6 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public KnockbackDisplacer knockbackDisplacer = new KnockbackDisplacer();
 	public KillAura killaura = new KillAura();
 	public MaceAura maceaura = new MaceAura();
-	public MCA mcf = new MCA();
 	public Nametags nametags = new Nametags();
 	public Noclip noclip = new Noclip();
 	public NoFall nofall = new NoFall();
