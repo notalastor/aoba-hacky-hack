@@ -1,0 +1,42 @@
+[22:15:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:15:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=0 guiScale=4
+[22:15:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:15:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
+[22:15:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:15:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=0 guiScale=4
+[22:15:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=0 guiScale=4
+[22:15:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=0 guiScale=4
+[22:15:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:15:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:15:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:15:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:15:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 846.0,25.0 87.0x37.0
+[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 933.0,25.0 75.0x37.0
+[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 1008.0,25.0 66.0x37.0
+[22:15:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:15:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:15:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:15:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:15:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big closed classic -> screen=none page=Combat classicOpen=false classicTab=1 guiScale=4
+[22:16:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
+[22:16:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=1 guiScale=3
+[22:16:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=1 guiScale=3
+[22:16:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=1 guiScale=3
+[22:16:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=1 guiScale=3
+[22:16:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=1 guiScale=3
+[22:16:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=1 guiScale=3
+[22:16:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=1 guiScale=3
+[22:16:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
+[22:16:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=1 guiScale=3
+[22:16:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=1 guiScale=3
+[22:16:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
+[22:16:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
+[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 526.0,25.0 87.0x37.0
+[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 613.0,25.0 75.0x37.0
+[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 688.0,25.0 66.0x37.0
+[22:16:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
+[22:16:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
+[22:16:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
+[22:16:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
+[22:16:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid closed classic -> screen=none page=Combat classicOpen=false classicTab=1 guiScale=3
