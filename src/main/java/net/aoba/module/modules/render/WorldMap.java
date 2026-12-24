@@ -251,7 +251,9 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 
 	@Override
 	public void onKeyDown(KeyDownEvent event) {
-		if (MC.player == null || MC.gui.screen() != null)
+		var gui = Aoba.getInstance().guiManager;
+		if (MC.player == null || MC.gui.screen() != null || gui.isClickGuiOpen()
+				|| net.aoba.gui.GuiManager.isKeyboardInputActive())
 			return;
 		int key = event.GetKey();
 		if (key == openKey.getValue().getKeyCode()) {

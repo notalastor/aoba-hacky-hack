@@ -46,9 +46,9 @@ public class MinimapHud extends HudWindow {
 	private long composedAt;
 
 	public MinimapHud(float x, float y) {
-		super("MinimapHud", x, y, 220f, 290f);
-		setProperty(UIElement.MinHeightProperty, 200.0f);
-		setProperty(UIElement.MinWidthProperty, 140.0f);
+		super("MinimapHud", x, y, 230f, 310f);
+		setProperty(UIElement.MinHeightProperty, 230.0f);
+		setProperty(UIElement.MinWidthProperty, 160.0f);
 		resizeMode = ResizeMode.WidthAndHeight;
 	}
 
@@ -63,7 +63,7 @@ public class MinimapHud extends HudWindow {
 
 	private void drawMap(Renderer2D renderer, WorldMap module, MapData data, float partialTicks) {
 		Rectangle pos = getActualSize();
-		float size = Math.min(pos.width(), pos.height() - 20);
+		float size = Math.min(pos.width(), pos.height() - 76);
 		float scale = module.zoomScale();
 		float x = pos.x(), y = pos.y();
 		if (module.enlarged) {
@@ -74,7 +74,7 @@ public class MinimapHud extends HudWindow {
 			y = (screenH - size) / 2;
 			scale = Math.max(1f, scale);
 		}
-		float radius = size / 2 - 9;
+		float radius = size / 2 - 15;
 		float cx = x + size / 2, cy = y + size / 2;
 		boolean round = module.round.getValue();
 
@@ -114,7 +114,7 @@ public class MinimapHud extends HudWindow {
 				continue;
 			float[] p = project(point.x + 0.5 - px, point.z + 0.5 - pz, scale, cos, sin);
 			float limit = limit(p[0], p[1], radius, round);
-			WaypointRenderer.icon(renderer, point, cx + p[0] * limit, cy + p[1] * limit, limit < 1 ? 11 : 13);
+			WaypointRenderer.icon(renderer, point, cx + p[0] * limit, cy + p[1] * limit, limit < 1 ? 15 : 18);
 		}
 
 		drawArrow(renderer, cx, cy, Math.toRadians(MC.player.getViewYRot(partialTicks)) + angle);
@@ -183,7 +183,7 @@ public class MinimapHud extends HudWindow {
 			if (entity == MC.player)
 				continue;
 			Shader color;
-			float dot = 3;
+			float dot = 4;
 			if (entity instanceof AbstractClientPlayer player) {
 				if (module.players.getValue() && !player.isSpectator())
 					players.add(player);
@@ -198,7 +198,7 @@ public class MinimapHud extends HudWindow {
 				color = PASSIVE;
 			} else if (entity instanceof ItemEntity && module.items.getValue()) {
 				color = BONE;
-				dot = 2;
+				dot = 3;
 			} else {
 				continue;
 			}
@@ -219,13 +219,13 @@ public class MinimapHud extends HudWindow {
 			float limit = limit(p[0], p[1], radius, round);
 			float hx = cx + p[0] * limit, hy = cy + p[1] * limit;
 			boolean friend = Aoba.getInstance().friendsList.contains(player);
-			renderer.drawBox(hx - 7, hy - 7, 14, 14, friend ? GOLD : PINK);
+			renderer.drawBox(hx - 10, hy - 10, 20, 20, friend ? GOLD : PINK);
 			Identifier skin = player.getSkin().body().texturePath();
-			renderer.drawSprite(skin, 8 / 64f, 8 / 64f, 16 / 64f, 16 / 64f, hx - 6, hy - 6, 12, 12, MAP);
-			renderer.drawSprite(skin, 40 / 64f, 8 / 64f, 48 / 64f, 16 / 64f, hx - 6, hy - 6, 12, 12, MAP);
+			renderer.drawSprite(skin, 8 / 64f, 8 / 64f, 16 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
+			renderer.drawSprite(skin, 40 / 64f, 8 / 64f, 48 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
 			int dy = (int) (player.getY() - MC.player.getY());
 			String name = player.getName().getString() + (Math.abs(dy) > 3 ? (dy > 0 ? " +" : " ") + dy : "");
-			renderer.drawStringWithScale(name, hx - font.width(name) / 2f, hy + 8, friend ? GOLD : BONE, 1f, font);
+			renderer.drawStringWithScale(name, hx - font.width(name) * 0.75f, hy + 12, friend ? GOLD : BONE, 1.5f, font);
 		}
 	}
 
@@ -242,8 +242,8 @@ public class MinimapHud extends HudWindow {
 	private static void drawArrow(Renderer2D renderer, float cx, float cy, double facing) {
 		// facing is measured like Minecraft yaw: 0 points down the screen.
 		float fx = -(float) Math.sin(facing), fy = (float) Math.cos(facing);
-		arrow(renderer, cx, cy, fx, fy, 10, VOID);
-		arrow(renderer, cx, cy, fx, fy, 8, PINK);
+		arrow(renderer, cx, cy, fx, fy, 14, VOID);
+		arrow(renderer, cx, cy, fx, fy, 11, PINK);
 	}
 
 	private static void arrow(Renderer2D renderer, float cx, float cy, float fx, float fy, float s, Shader shader) {
@@ -273,9 +273,9 @@ public class MinimapHud extends HudWindow {
 			float reach = radius + 3;
 			double edge = round ? 1 : Math.max(Math.abs(dx), Math.abs(dy));
 			float x = cx + (float) (dx * reach / edge), y = cy + (float) (dy * reach / edge);
-			renderer.drawEllipse(x, y, 8, i == 0 ? GOLD : GOLD_DARK);
-			renderer.drawEllipse(x, y, 7, i == 0 ? CRIMSON : VOID);
-			renderer.drawStringWithScale(letters[i], x - font.width(letters[i]) * 0.6f, y - 5, BONE, 1.2f, font);
+			renderer.drawEllipse(x, y, 12, i == 0 ? GOLD : GOLD_DARK);
+			renderer.drawEllipse(x, y, 11, i == 0 ? CRIMSON : VOID);
+			renderer.drawStringWithScale(letters[i], x - font.width(letters[i]), y - 8, BONE, 2f, font);
 		}
 	}
 
@@ -292,10 +292,10 @@ public class MinimapHud extends HudWindow {
 					+ (module.inCave ? "  Cave" : ""));
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		for (String line : lines) {
-			float w = font.width(line) * 1.5f;
-			renderer.drawRoundedBox(cx - w / 2 - 6, y, w + 12, 17, 4, VOID);
-			renderer.drawStringWithScale(line, cx - w / 2, y + 3, BONE, 1.5f, font);
-			y += 19;
+			float w = font.width(line) * 2f;
+			renderer.drawRoundedBox(cx - w / 2 - 6, y, w + 12, 22, 4, VOID);
+			renderer.drawStringWithScale(line, cx - w / 2, y + 3, BONE, 2f, font);
+			y += 24;
 		}
 	}
 

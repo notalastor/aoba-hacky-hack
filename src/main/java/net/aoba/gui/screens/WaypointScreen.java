@@ -205,7 +205,8 @@ public class WaypointScreen extends Screen {
 
 	@Override
 	public boolean charTyped(CharacterEvent event) {
-		if (editing == null || input[focus].length() >= 32)
+		// Nothing drawn yet: this is the hotkey that opened the screen arriving as text.
+		if (hits.isEmpty() || editing == null || input[focus].length() >= 32)
 			return false;
 		String typed = event.codepointAsString();
 		if (focus == 0 || typed.matches("[0-9-]"))
