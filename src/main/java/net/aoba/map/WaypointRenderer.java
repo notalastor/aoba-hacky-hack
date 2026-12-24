@@ -39,6 +39,20 @@ public final class WaypointRenderer {
 		}
 	}
 
+	/** Two expanding rings for a second and a half after a waypoint is placed. */
+	public static void ping(Renderer2D renderer, MapData.Waypoint point, float x, float y, long since) {
+		float t = (System.currentTimeMillis() - since) / 1500f;
+		if (t >= 1f)
+			return;
+		for (int i = 0; i < 2; i++) {
+			float wave = (t * 2 + i * 0.5f) % 1f;
+			float r = 6 + wave * 22;
+			Shader ring = Shader.solid(new Color((point.color >> 16) & 255, (point.color >> 8) & 255,
+					point.color & 255, (int) (230 * (1 - wave) * (1 - t))));
+			renderer.drawRoundedBoxOutline(x - r, y - r, r * 2, r * 2, r, 2f, ring);
+		}
+	}
+
 	/** Projects every visible waypoint onto the screen. Coordinates are GUI scaled. */
 	public static void draw(Renderer2D renderer, MapData data) {
 		Camera camera = MC.gameRenderer.mainCamera();
@@ -49,7 +63,7 @@ public final class WaypointRenderer {
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 
 		for (MapData.Waypoint point : data.waypoints) {
-			if (!point.visible)
+			if (!data.shows(point))
 				continue;
 			double dx = point.x + 0.5 - camera.position().x;
 			double dy = point.y + 1.0 - camera.position().y;

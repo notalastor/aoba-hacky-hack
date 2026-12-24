@@ -24,7 +24,6 @@ import net.minecraft.world.entity.player.Player;
  * Baritone mod is installed.
  */
 public class BaritoneScreen extends Screen {
-	private static final String PREFIX = "#";
 	private static final String[] TABS = { "Travel", "Mine", "Actions", "Options" };
 	private static final Shader ACCENT = Shader.solid(new Color(255, 45, 117));
 	private static final Shader CARD = Shader.solid(new Color(36, 10, 15, 235));
@@ -69,7 +68,8 @@ public class BaritoneScreen extends Screen {
 	}
 
 	private void command(String command) {
-		minecraft.player.connection.sendChat(PREFIX + command);
+		if (!net.aoba.map.Pathing.command(command))
+			net.aoba.module.Module.sendChatMessage("Baritone isn't installed. Nothing was sent.");
 	}
 
 	@Override

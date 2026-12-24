@@ -27,6 +27,9 @@ import net.aoba.gui.screens.WaypointScreen;
 import net.aoba.gui.screens.WorldMapScreen;
 import net.aoba.map.MapData;
 import net.aoba.map.MapScanner;
+import net.aoba.map.MapSfx;
+import net.aoba.map.MobHeads;
+import net.aoba.map.Pathing;
 import net.aoba.map.WaypointRenderer;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
@@ -73,6 +76,12 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			"Show waypoint markers in the game view.", true);
 	public final BooleanSetting deathPoints = bool("minimap_death", "Death Waypoint",
 			"Mark where you died.", true);
+	public final BooleanSetting mobHeads = bool("minimap_heads", "Mob Heads",
+			"Show mobs as face icons instead of dots.", true);
+	public final BooleanSetting sounds = bool("minimap_sounds", "Map Sounds",
+			"Sounds when you use the maps and waypoints.", true);
+	public final BooleanSetting animations = bool("minimap_animations", "Map Animations",
+			"Sliding, fading and ping effects on the maps.", true);
 	public final FloatSetting zoom = FloatSetting.builder().id("minimap_zoom").displayName("Zoom")
 			.description("Minimap zoom level.").defaultValue(2f).minValue(0f).maxValue(ZOOMS.length - 1f).step(1f)
 			.build();
@@ -89,6 +98,10 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	/** True while the underground view is showing. */
 	public boolean inCave;
 
+	/** The newest waypoint, for the ping effect. */
+	public MapData.Waypoint pinged;
+	public long pingedAt;
+
 	private MapData data;
 	private String dataKey;
 	private final Set<Long> scanned = new HashSet<>();
@@ -100,7 +113,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		setCategory(Category.of("Render"));
 		setDescription("Minimap, world map, radar and waypoints.");
 		for (var setting : new net.aoba.settings.Setting<?>[] { round, rotate, zoom, coords, biome, info, players,
-				hostiles, passives, items, caveMode, grid, trails, inWorld, deathPoints, openKey, waypointKey,
+				hostiles, passives, items, mobHeads, sounds, animations, caveMode, grid, trails, inWorld, deathPoints, openKey, waypointKey,
 				listKey, zoomInKey, zoomOutKey, enlargeKey })
 			addSetting(setting);
 	}
@@ -172,6 +185,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			data.save();
 		data = null;
 		dataKey = null;
+		MobHeads.clear();
 		scanned.clear();
 	}
 
@@ -257,6 +271,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			return;
 		int key = event.GetKey();
 		if (key == openKey.getValue().getKeyCode()) {
+			MapSfx.OPEN.play();
 			MC.gui.setScreen(new WorldMapScreen(this));
 		} else if (key == waypointKey.getValue().getKeyCode()) {
 			if (getData() != null)
@@ -267,10 +282,13 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 				MC.gui.setScreen(WaypointScreen.list(this));
 		} else if (key == zoomInKey.getValue().getKeyCode()) {
 			zoom.setValue(Math.min(ZOOMS.length - 1f, zoom.getValue() + 1f));
+			MapSfx.ZOOM_IN.play();
 		} else if (key == zoomOutKey.getValue().getKeyCode()) {
 			zoom.setValue(Math.max(0f, zoom.getValue() - 1f));
+			MapSfx.ZOOM_OUT.play();
 		} else if (key == enlargeKey.getValue().getKeyCode()) {
 			enlarged = !enlarged;
+			(enlarged ? MapSfx.OPEN : MapSfx.CLOSE).play();
 		}
 	}
 
@@ -285,10 +303,30 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		return ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, Math.round(zoom.getValue())))];
 	}
 
+	/** Starts Baritone walking there. Y may be null if the height is unknown. */
+	public boolean goTo(int x, Integer y, int z) {
+		if (!Pathing.command("goto " + x + (y == null ? "" : " " + y) + " " + z)) {
+			MapSfx.ERROR.play();
+			sendChatMessage("Go here needs Baritone, which isn't installed. Nothing was sent.");
+			return false;
+		}
+		MapSfx.GO.play();
+		sendChatMessage("Heading to " + x + ", " + z + ". Type #stop to cancel.");
+		return true;
+	}
+
+	public void ping(MapData.Waypoint point) {
+		pinged = point;
+		pingedAt = System.currentTimeMillis();
+	}
+
 	public MapData.Waypoint newWaypoint(String name, int x, int y, int z) {
 		MapData map = getData();
 		int color = COLORS[map == null ? 0 : map.waypoints.size() % COLORS.length];
-		return new MapData.Waypoint(name, x, y, z, color);
+		MapData.Waypoint point = new MapData.Waypoint(name, x, y, z, color);
+		if (map != null)
+			point.set = map.currentSet;
+		return point;
 	}
 
 	public static int nextColor(int color) {

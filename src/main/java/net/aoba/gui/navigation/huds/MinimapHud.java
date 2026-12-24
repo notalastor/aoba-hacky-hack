@@ -12,6 +12,7 @@ import net.aoba.gui.types.Rectangle;
 import net.aoba.gui.types.ResizeMode;
 import net.aoba.map.MapData;
 import net.aoba.map.MapRenderer;
+import net.aoba.map.MobHeads;
 import net.aoba.map.WaypointRenderer;
 import net.aoba.module.modules.render.WorldMap;
 import net.aoba.rendering.Renderer2D;
@@ -39,11 +40,14 @@ public class MinimapHud extends HudWindow {
 	private static final Shader HOSTILE = Shader.solid(new Color(255, 40, 50));
 	private static final Shader LOW = Shader.solid(new Color(120, 110, 105));
 
+	private static final Shader FADED = Shader.image(new Color(140, 140, 140, 180));
 	private MapRenderer texture;
 	private MapData composedData;
 	private int composedRevision = -1, composedX, composedZ;
 	private String composedFlags = "";
 	private long composedAt;
+	private float shownScale, enlarge;
+	private long lastFrame = System.nanoTime();
 
 	public MinimapHud(float x, float y) {
 		super("MinimapHud", x, y, 230f, 310f);
@@ -66,14 +70,27 @@ public class MinimapHud extends HudWindow {
 		float size = Math.min(pos.width(), pos.height() - 76);
 		float scale = module.zoomScale();
 		float x = pos.x(), y = pos.y();
-		if (module.enlarged) {
-			// Centred on the screen at twice the zoom area.
+
+		// Ease the zoom and the enlarge, independent of frame rate.
+		long now = System.nanoTime();
+		float dt = Math.min(0.1f, (now - lastFrame) / 1_000_000_000f);
+		lastFrame = now;
+		boolean animate = module.animations.getValue();
+		float ease = animate ? 1f - (float) Math.exp(-12f * dt) : 1f;
+		enlarge += ((module.enlarged ? 1f : 0f) - enlarge) * ease;
+		if (Math.abs(enlarge - (module.enlarged ? 1f : 0f)) < 0.005f)
+			enlarge = module.enlarged ? 1f : 0f;
+		if (enlarge > 0) {
 			float screenW = MC.getWindow().getScreenWidth(), screenH = MC.getWindow().getScreenHeight();
-			size = Math.min(screenW, screenH) * 0.7f;
-			x = (screenW - size) / 2;
-			y = (screenH - size) / 2;
-			scale = Math.max(1f, scale);
+			float big = Math.min(screenW, screenH) * 0.7f;
+			x += ((screenW - big) / 2 - x) * enlarge;
+			y += ((screenH - big) / 2 - y) * enlarge;
+			size += (big - size) * enlarge;
+			if (module.enlarged)
+				scale = Math.max(1f, scale);
 		}
+		shownScale = shownScale == 0 ? scale : shownScale + (scale - shownScale) * ease;
+		scale = shownScale;
 		float radius = size / 2 - 15;
 		float cx = x + size / 2, cy = y + size / 2;
 		boolean round = module.round.getValue();
@@ -110,16 +127,18 @@ public class MinimapHud extends HudWindow {
 
 		// Waypoints stick to the edge when off the map.
 		for (MapData.Waypoint point : data.waypoints) {
-			if (!point.visible)
+			if (!data.shows(point))
 				continue;
 			float[] p = project(point.x + 0.5 - px, point.z + 0.5 - pz, scale, cos, sin);
 			float limit = limit(p[0], p[1], radius, round);
 			WaypointRenderer.icon(renderer, point, cx + p[0] * limit, cy + p[1] * limit, limit < 1 ? 15 : 18);
+			if (animate && point == module.pinged)
+				WaypointRenderer.ping(renderer, point, cx + p[0] * limit, cy + p[1] * limit, module.pingedAt);
 		}
 
 		drawArrow(renderer, cx, cy, Math.toRadians(MC.player.getViewYRot(partialTicks)) + angle);
 		drawCompass(renderer, cx, cy, radius, round, cos, sin);
-		if (!module.enlarged)
+		if (enlarge == 0)
 			drawInfo(renderer, module, cx, y + size + 2);
 	}
 
@@ -184,6 +203,7 @@ public class MinimapHud extends HudWindow {
 				continue;
 			Shader color;
 			float dot = 4;
+			LivingEntity mob = entity instanceof LivingEntity living ? living : null;
 			if (entity instanceof AbstractClientPlayer player) {
 				if (module.players.getValue() && !player.isSpectator())
 					players.add(player);
@@ -206,8 +226,16 @@ public class MinimapHud extends HudWindow {
 			if (limit(p[0], p[1], radius, round) < 1)
 				continue;
 			// Mobs well above or below the player are greyed out.
-			if (Math.abs(entity.getY() - MC.player.getY()) > 12)
+			boolean far = Math.abs(entity.getY() - MC.player.getY()) > 12;
+			if (far)
 				color = LOW;
+			if (mob != null && module.mobHeads.getValue()) {
+				// A coloured rim keeps friend and foe readable behind the face.
+				renderer.drawEllipse(cx + p[0], cy + p[1], 10, color);
+				renderer.drawEllipse(cx + p[0], cy + p[1], 8.5f, VOID);
+				if (MobHeads.draw(renderer, mob, cx + p[0], cy + p[1], 13, far ? FADED : MAP))
+					continue;
+			}
 			renderer.drawEllipse(cx + p[0], cy + p[1], dot + 1, VOID);
 			renderer.drawEllipse(cx + p[0], cy + p[1], dot, color);
 		}

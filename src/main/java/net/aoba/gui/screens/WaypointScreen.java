@@ -7,6 +7,7 @@ import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
 import net.aoba.map.MapData;
+import net.aoba.map.MapSfx;
 import net.aoba.map.WaypointRenderer;
 import net.aoba.module.modules.render.WorldMap;
 import net.aoba.rendering.Renderer2D;
@@ -43,6 +44,12 @@ public class WaypointScreen extends Screen {
 	/** Name, X, Y, Z. */
 	private final String[] input = new String[4];
 	private int focus, color, scroll;
+	/** True while typing the name of a new set. */
+	private boolean namingSet;
+	private String set;
+	private float intro;
+	private long lastFrame = System.nanoTime();
+	private int mouseX, mouseY;
 
 	private WaypointScreen(WorldMap module) {
 		super(Component.nullToEmpty("Waypoints"));
@@ -75,6 +82,7 @@ public class WaypointScreen extends Screen {
 		input[2] = "" + point.y;
 		input[3] = "" + point.z;
 		color = point.color;
+		set = point.set;
 		focus = 0;
 	}
 
@@ -94,35 +102,65 @@ public class WaypointScreen extends Screen {
 		renderer.beginFrame(graphics, minecraft.getDeltaTracker());
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		hits.clear();
+		this.mouseX = mouseX;
+		this.mouseY = mouseY;
 
-		float h = 40 + ROWS * ROW + 34;
-		float x = (width - PANEL) / 2f, y = (height - h) / 2f;
+		// Slide up when opening.
+		long now = System.nanoTime();
+		float dt = Math.min(0.1f, (now - lastFrame) / 1_000_000_000f);
+		lastFrame = now;
+		intro = module.animations.getValue() ? intro + (1f - intro) * (1f - (float) Math.exp(-14f * dt)) : 1f;
+
+		float h = 40 + ROWS * ROW + 58;
+		float x = (width - PANEL) / 2f, y = (height - h) / 2f + (1 - intro) * 30;
 		renderer.drawBox(0, 0, width, height, DIM);
 		renderer.drawRoundedBox(x - 2, y - 2, PANEL + 4, h + 4, 8, GOLD);
 		renderer.drawRoundedBox(x, y, PANEL, h, 7, BACK);
-		String title = editing == null ? "Waypoints" : creating ? "New waypoint" : "Edit waypoint";
+		String title = namingSet ? "New set" : editing == null ? "Waypoints" : creating ? "New waypoint" : "Edit waypoint";
 		renderer.drawStringWithScale(title, x + 12, y + 10, PINK, 1.5f, font);
 		renderer.drawBox(x + 10, y + 27, PANEL - 20, 1, CRIMSON);
 
-		if (editing == null)
+		if (namingSet)
+			drawSetName(renderer, font, data, x, y + 34, h);
+		else if (editing == null)
 			drawList(renderer, font, data, x, y + 34, h);
 		else
 			drawEditor(renderer, font, data, x, y + 34, h);
 	}
 
 	private void drawList(Renderer2D renderer, Font font, MapData data, float x, float y, float h) {
-		scroll = Math.max(0, Math.min(scroll, data.waypoints.size() - ROWS));
-		if (data.waypoints.isEmpty())
-			renderer.drawStringWithScale("No waypoints in this dimension yet.", x + 12, y + 8, FADED, 1f, font);
-		for (int i = scroll; i < Math.min(data.waypoints.size(), scroll + ROWS); i++) {
-			MapData.Waypoint point = data.waypoints.get(i);
+		// Which set is shown, with controls to switch, add and remove sets.
+		button(renderer, font, "<", x + 8, y, 16, () -> data.cycleSet(-1));
+		String current = "Set: " + font.plainSubstrByWidth(data.currentSet, 90);
+		renderer.drawStringWithScale(current, x + 30, y + 3, GOLD, 1f, font);
+		button(renderer, font, ">", x + 150, y, 16, () -> data.cycleSet(1));
+		button(renderer, font, "+ Set", x + 184, y, 46, () -> {
+			namingSet = true;
+			input[0] = "";
+			focus = 0;
+		});
+		if (!data.currentSet.equals(MapData.DEFAULT_SET))
+			button(renderer, font, "Remove set", x + 234, y, 58, data::removeSet);
+		y += 22;
+
+		List<MapData.Waypoint> points = data.waypoints.stream()
+				.filter(point -> point.death || point.set.equals(data.currentSet)).toList();
+		scroll = Math.max(0, Math.min(scroll, points.size() - ROWS));
+		if (points.isEmpty())
+			renderer.drawStringWithScale("No waypoints in this set yet.", x + 12, y + 8, FADED, 1f, font);
+		for (int i = scroll; i < Math.min(points.size(), scroll + ROWS); i++) {
+			MapData.Waypoint point = points.get(i);
 			float ry = y + (i - scroll) * ROW;
 			renderer.drawRoundedBox(x + 8, ry, PANEL - 16, ROW - 2, 4, ROW_BACK);
 			WaypointRenderer.icon(renderer, point, x + 19, ry + 9, 11);
 			int distance = (int) Math.hypot(point.x - minecraft.player.getX(), point.z - minecraft.player.getZ());
-			String name = font.plainSubstrByWidth(point.name, 110);
+			String name = font.plainSubstrByWidth(point.name, 82);
 			renderer.drawStringWithScale(name, x + 30, ry + 5, point.visible ? BONE : FADED, 1f, font);
-			renderer.drawStringWithScale(distance + "m", x + 146, ry + 5, FADED, 1f, font);
+			renderer.drawStringWithScale(distance + "m", x + 116, ry + 5, FADED, 1f, font);
+			button(renderer, font, "Go", x + 156, ry + 2, 24, () -> {
+				if (module.goTo(point.x, point.death ? Integer.valueOf(point.y) : null, point.z))
+					onClose();
+			});
 			button(renderer, font, point.visible ? "Hide" : "Show", x + 184, ry + 2, 34, () -> {
 				point.visible = !point.visible;
 				data.save();
@@ -131,14 +169,31 @@ public class WaypointScreen extends Screen {
 			button(renderer, font, "Delete", x + 254, ry + 2, 36, () -> {
 				data.waypoints.remove(point);
 				data.save();
+				MapSfx.DELETE.play();
 			});
 		}
-		button(renderer, font, "New", x + 8, y - 34 + h - 24, 60, () -> {
+		button(renderer, font, "New", x + 8, y - 56 + h - 24, 60, () -> {
 			open(module.newWaypoint("Point " + (data.waypoints.size() + 1), minecraft.player.getBlockX(),
 					minecraft.player.getBlockY(), minecraft.player.getBlockZ()));
 			creating = true;
 		});
-		button(renderer, font, "Close", x + PANEL - 68, y - 34 + h - 24, 60, this::onClose);
+		button(renderer, font, "Close", x + PANEL - 68, y - 56 + h - 24, 60, this::onClose);
+	}
+
+	private void drawSetName(Renderer2D renderer, Font font, MapData data, float x, float y, float h) {
+		renderer.drawRoundedBox(x + 12, y, PANEL - 24, 20, 4, PINK);
+		renderer.drawRoundedBox(x + 13, y + 1, PANEL - 26, 18, 3, ROW_BACK);
+		renderer.drawStringWithScale(input[0] + "_", x + 19, y + 6, BONE, 1f, font);
+		button(renderer, font, "Create", x + 8, y - 34 + h - 24, 60, () -> createSet(data));
+		button(renderer, font, "Back", x + PANEL - 68, y - 34 + h - 24, 60, () -> namingSet = false);
+	}
+
+	private void createSet(MapData data) {
+		if (input[0].isBlank())
+			return;
+		data.addSet(input[0].trim());
+		namingSet = false;
+		MapSfx.SAVE.play();
 	}
 
 	private void drawEditor(Renderer2D renderer, Font font, MapData data, float x, float y, float h) {
@@ -155,13 +210,18 @@ public class WaypointScreen extends Screen {
 		renderer.drawStringWithScale("Color", x + 14, y + 102, GOLD, 1f, font);
 		renderer.drawRoundedBox(x + 60, y + 98, 40, 16, 4, WaypointRenderer.solid(color));
 		hits.add(new Hit(x + 60, y + 98, 40, 16, () -> color = WorldMap.nextColor(color)));
+		renderer.drawStringWithScale("Set", x + 14, y + 126, GOLD, 1f, font);
+		button(renderer, font, font.plainSubstrByWidth(set, 100), x + 60, y + 123, 110,
+				() -> set = data.sets.get(Math.floorMod(data.sets.indexOf(set) + 1, data.sets.size())));
 
 		button(renderer, font, "Save", x + 8, y - 34 + h - 24, 60, () -> save(data));
 		button(renderer, font, "Cancel", x + PANEL - 68, y - 34 + h - 24, 60, this::onClose);
 	}
 
 	private void button(Renderer2D renderer, Font font, String label, float x, float y, float w, Runnable action) {
-		renderer.drawRoundedBox(x, y, w, 14, 4, CRIMSON);
+		boolean hover = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + 14;
+		float grow = hover && module.animations.getValue() ? 1 : 0;
+		renderer.drawRoundedBox(x - grow, y - grow, w + grow * 2, 14 + grow * 2, 4, hover ? PINK : CRIMSON);
 		renderer.drawStringWithScale(label, x + (w - font.width(label)) / 2, y + 3, BONE, 1f, font);
 		hits.add(new Hit(x, y, w, 14, action));
 	}
@@ -174,11 +234,16 @@ public class WaypointScreen extends Screen {
 			editing.y = y;
 			editing.z = z;
 			editing.color = color;
-			if (creating)
+			editing.set = set;
+			if (creating) {
 				data.waypoints.add(editing);
+				module.ping(editing);
+			}
 			data.save();
+			MapSfx.SAVE.play();
 			onClose();
 		} catch (NumberFormatException e) {
+			MapSfx.ERROR.play();
 			focus = 1;
 		}
 	}
@@ -189,6 +254,7 @@ public class WaypointScreen extends Screen {
 			for (Hit hit : hits) {
 				if (event.x() >= hit.x && event.x() <= hit.x + hit.w && event.y() >= hit.y
 						&& event.y() <= hit.y + hit.h) {
+					MapSfx.CLICK.play();
 					hit.action.run();
 					return true;
 				}
@@ -206,30 +272,34 @@ public class WaypointScreen extends Screen {
 	@Override
 	public boolean charTyped(CharacterEvent event) {
 		// Nothing drawn yet: this is the hotkey that opened the screen arriving as text.
-		if (hits.isEmpty() || editing == null || input[focus].length() >= 32)
+		if (hits.isEmpty() || editing == null && !namingSet || input[focus].length() >= 32)
 			return false;
 		String typed = event.codepointAsString();
-		if (focus == 0 || typed.matches("[0-9-]"))
+		if (namingSet || focus == 0 || typed.matches("[0-9-]"))
 			input[focus] += typed;
 		return true;
 	}
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (editing != null) {
+		if (editing != null || namingSet) {
 			if (event.key() == BACKSPACE) {
 				if (!input[focus].isEmpty())
 					input[focus] = input[focus].substring(0, input[focus].length() - 1);
 				return true;
 			}
-			if (event.key() == TAB) {
+			if (event.key() == TAB && !namingSet) {
 				focus = (focus + 1) % 4;
 				return true;
 			}
 			if (event.key() == ENTER || event.key() == NUMPAD_ENTER) {
 				MapData data = module.getData();
-				if (data != null)
-					save(data);
+				if (data != null) {
+					if (namingSet)
+						createSet(data);
+					else
+						save(data);
+				}
 				return true;
 			}
 		}

@@ -19,7 +19,8 @@ public class MapData {
 	/** Blocks per chunk side. */
 	public static final int RES = 16;
 	public static final byte UNKNOWN = 0, NEW = 1, OLD = 2;
-	private static final int MAGIC = 0x414D4150, VERSION = 2;
+	private static final int MAGIC = 0x414D4150, VERSION = 3;
+	public static final String DEFAULT_SET = "Default";
 
 	public static class Tile {
 		/** 0xRRGGBB per block, 0 where nothing was found. */
@@ -32,6 +33,7 @@ public class MapData {
 		public String name;
 		public int x, y, z, color;
 		public boolean visible = true, death;
+		public String set = DEFAULT_SET;
 
 		public Waypoint(String name, int x, int y, int z, int color) {
 			this.name = name;
@@ -46,6 +48,9 @@ public class MapData {
 	/** Underground view around the player. Never saved. */
 	public final Map<Long, Tile> caveTiles = new HashMap<>();
 	public final List<Waypoint> waypoints = new ArrayList<>();
+	/** Waypoint sets; only the current one is shown. Never empty. */
+	public final List<String> sets = new ArrayList<>(List.of(DEFAULT_SET));
+	public String currentSet = DEFAULT_SET;
 	/** Bumped on every change so the renderer knows when to repaint. */
 	public int revision;
 	private final Map<Long, Integer> regionRevisions = new HashMap<>();
@@ -58,6 +63,35 @@ public class MapData {
 
 	public static long key(int x, int z) {
 		return (x & 0xFFFFFFFFL) | ((long) z << 32);
+	}
+
+	/** Death points show in every set. */
+	public boolean shows(Waypoint w) {
+		return w.visible && (w.death || w.set.equals(currentSet));
+	}
+
+	public void cycleSet(int step) {
+		currentSet = sets.get(Math.floorMod(sets.indexOf(currentSet) + step, sets.size()));
+		save();
+	}
+
+	public void addSet(String name) {
+		if (!sets.contains(name))
+			sets.add(name);
+		currentSet = name;
+		save();
+	}
+
+	/** Removes the current set and moves its waypoints to the default one. */
+	public void removeSet() {
+		if (currentSet.equals(DEFAULT_SET))
+			return;
+		for (Waypoint w : waypoints)
+			if (w.set.equals(currentSet))
+				w.set = DEFAULT_SET;
+		sets.remove(currentSet);
+		currentSet = DEFAULT_SET;
+		save();
 	}
 
 	/** Marks a chunk as changed. */
@@ -84,12 +118,21 @@ public class MapData {
 					waypoints.add(new Waypoint(in.readUTF(), in.readInt(), 64, in.readInt(), 0xE6B422));
 				return;
 			}
-			if (in.readInt() != VERSION)
+			int version = in.readInt();
+			if (version < 2 || version > VERSION)
 				return;
+			if (version >= 3) {
+				sets.clear();
+				for (int i = in.readInt(); i > 0; i--)
+					sets.add(in.readUTF());
+				currentSet = in.readUTF();
+			}
 			for (int i = in.readInt(); i > 0; i--) {
 				Waypoint w = new Waypoint(in.readUTF(), in.readInt(), in.readInt(), in.readInt(), in.readInt());
 				w.visible = in.readBoolean();
 				w.death = in.readBoolean();
+				if (version >= 3)
+					w.set = in.readUTF();
 				waypoints.add(w);
 			}
 			for (int i = in.readInt(); i > 0; i--) {
@@ -115,6 +158,10 @@ public class MapData {
 					new BufferedOutputStream(Files.newOutputStream(file)))) {
 				out.writeInt(MAGIC);
 				out.writeInt(VERSION);
+				out.writeInt(sets.size());
+				for (String set : sets)
+					out.writeUTF(set);
+				out.writeUTF(currentSet);
 				out.writeInt(waypoints.size());
 				for (Waypoint w : waypoints) {
 					out.writeUTF(w.name);
@@ -124,6 +171,7 @@ public class MapData {
 					out.writeInt(w.color);
 					out.writeBoolean(w.visible);
 					out.writeBoolean(w.death);
+					out.writeUTF(w.set);
 				}
 				out.writeInt(tiles.size());
 				for (Map.Entry<Long, Tile> e : tiles.entrySet()) {
