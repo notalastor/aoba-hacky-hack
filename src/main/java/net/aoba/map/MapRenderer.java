@@ -58,6 +58,8 @@ public final class MapRenderer implements AutoCloseable {
 								float shade = slope > 0 ? Math.min(1.25f, 1.08f + slope * 0.04f)
 										: slope < 0 ? Math.max(0.62f, 0.84f + slope * 0.04f) : 0.96f;
 								rgb = MapScanner.scale(rgb, shade);
+							} else {
+								rgb = VOID & 0xFFFFFF; // Solid rock in the underground view.
 							}
 							if (trail != MapData.UNKNOWN)
 								rgb = MapScanner.mix(rgb, trail == MapData.NEW ? 0xFF2D75 : 0x3CC878, 0.3f);
