@@ -42,12 +42,14 @@ public class ScreensTest implements FabricClientGameTest {
 			context.takeScreenshot("3-settings");
 			context.runOnClient(client -> client.gui.setScreen(null));
 
-			world.getServer().runCommand("execute in minecraft:the_nether run tp @p 0 60 0");
-			context.waitTicks(100);
-			world.getServer().runCommand("execute at @p run fill ~-12 ~ ~-12 ~12 ~5 ~12 air");
-			world.getServer().runCommand("execute at @p run fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 netherrack");
-			world.getServer().runCommand("execute at @p run fill ~4 ~-1 ~-12 ~7 ~-1 ~12 lava");
+			String nether = "execute in minecraft:the_nether run ";
+			world.getServer().runCommand(nether + "forceload add -32 -32 31 31");
 			context.waitTicks(200);
+			world.getServer().runCommand(nether + "fill -14 60 -14 14 64 14 air");
+			world.getServer().runCommand(nether + "fill -14 59 -14 14 59 14 netherrack");
+			world.getServer().runCommand(nether + "fill 4 59 -14 7 59 14 lava");
+			world.getServer().runCommand(nether + "tp @p 0 60 0");
+			context.waitTicks(300);
 			context.takeScreenshot("4-nether");
 		}
 	}
