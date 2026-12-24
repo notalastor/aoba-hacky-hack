@@ -47,7 +47,7 @@ public class ScreensTest implements FabricClientGameTest {
 		}
 		context.getInput().setCursorPos(at[0], at[1]);
 		context.waitTicks(5);
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);
 	}
 
@@ -110,7 +110,7 @@ public class ScreensTest implements FabricClientGameTest {
 				continue;
 			context.getInput().setCursorPos(tabs[i][0] * s, tabs[i][1] * s);
 			context.waitTicks(5);
-			context.getInput().pressMouse(0);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(20);
 			state(context, tag + " classic tab " + i);
 			context.takeScreenshot(tag + "-classic-tab" + i);
@@ -125,6 +125,7 @@ public class ScreensTest implements FabricClientGameTest {
 		context.getInput().resizeWindow(1920, 1080);
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(100);
+			log("constants left=" + InputConstants.MOUSE_BUTTON_LEFT + " right=" + InputConstants.MOUSE_BUTTON_RIGHT + " middle=" + InputConstants.MOUSE_BUTTON_MIDDLE);
 			run(context, 1920, 1080, "big");
 			run(context, 1280, 720, "mid");
 		}
