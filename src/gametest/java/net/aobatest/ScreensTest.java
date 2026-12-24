@@ -120,14 +120,106 @@ public class ScreensTest implements FabricClientGameTest {
 		state(context, tag + " closed classic");
 	}
 
+	private void trading(ClientGameTestContext context, TestSingleplayerContext world) {
+		context.getInput().resizeWindow(1920, 1080);
+		context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.state.setValue(false));
+		world.getServer().runCommand("kill @e[type=!player]");
+		world.getServer().runCommand("gamemode survival @a");
+		world.getServer().runCommand("tp @a 0.5 -60 0.5 -90 20");
+		context.waitTicks(20);
+		for (String c : new String[] { "fill 2 -60 -1 3 -59 1 glass", "setblock 2 -60 0 air", "setblock 2 -59 0 air",
+				"setblock 1 -59 0 glass", "setblock 1 -60 0 lectern",
+				"summon villager 2.5 -60 0.5" })
+			world.getServer().runCommand(c);
+		for (String c : new String[] { "item replace entity @a hotbar.0 with lectern 1",
+				"item replace entity @a hotbar.1 with diamond_axe", "item replace entity @a hotbar.2 with book 3",
+				"item replace entity @a hotbar.3 with emerald 64" })
+			world.getServer().runCommand(c);
+		context.runOnClient(client -> Aoba.getInstance().moduleManager.lecternroller.state.setValue(true));
+		context.waitTicks(200);
+		context.takeScreenshot("villager-setup");
+		context.getInput().pressKey(InputConstants.KEY_K);
+		context.waitTicks(20);
+		context.takeScreenshot("book-screen");
+		context.runOnClient(client -> client.gui.setScreen(null));
+		context.waitTicks(10);
+		context.runOnClient(client -> {
+			Object config = get(Aoba.getInstance().moduleManager.lecternroller,
+					net.aoba.module.modules.world.LecternRoller.class, "config");
+			try {
+				config.getClass().getField("enchantment").set(config, "minecraft:unbreaking");
+				config.getClass().getField("maxPrice").set(config, 64);
+			} catch (Exception e) {
+				throw new RuntimeException(e);
+			}
+		});
+		context.getInput().pressKey(InputConstants.KEY_R);
+		int approvals = 0, seen = 0;
+		for (int i = 0; i < 1500; i++) {
+			context.waitTicks(10);
+			String screen = context.computeOnClient(client -> client.gui.screen() == null ? ""
+					: client.gui.screen().getClass().getSimpleName());
+			if (screen.equals("ConfirmScreen")) {
+				context.takeScreenshot("confirm" + approvals++);
+				context.waitTicks(25);
+				context.clickScreenButton("gui.yes");
+				log("approved");
+			}
+			String phase = context.computeOnClient(client -> {
+				Object macro = get(Aoba.getInstance().moduleManager.lecternroller,
+						net.aoba.module.modules.world.LecternRoller.class, "macro");
+				return macro == null ? "none" : get(macro, macro.getClass(), "phase") + " rolls="
+						+ get(macro, macro.getClass(), "rolls");
+			});
+			if (i % 50 == 0)
+				log("t" + i + " " + screen + " " + phase);
+			if (i > 5 && phase.startsWith("IDLE")) {
+				log("end " + phase);
+				break;
+			}
+		}
+		context.takeScreenshot("villager-done");
+		log("inventory " + context.computeOnClient(client -> {
+			StringBuilder out = new StringBuilder();
+			for (int i = 0; i < 9; i++)
+				out.append(client.player.getInventory().getItem(i)).append("; ");
+			return out.toString();
+		}));
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.getInput().resizeWindow(1920, 1080);
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(100);
-			log("constants left=" + InputConstants.MOUSE_BUTTON_LEFT + " right=" + InputConstants.MOUSE_BUTTON_RIGHT + " middle=" + InputConstants.MOUSE_BUTTON_MIDDLE);
+			log("constants left=" + InputConstants.MOUSE_BUTTON_LEFT + " right=" + InputConstants.MOUSE_BUTTON_RIGHT);
 			run(context, 1920, 1080, "big");
-			run(context, 1280, 720, "mid");
+
+			context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.state.setValue(true));
+			world.getServer().runCommand("time set day");
+			world.getServer().runCommand("gamemode creative @a");
+			String[] mobs = { "zombie", "cow", "pig", "sheep", "creeper", "skeleton", "enderman", "spider", "villager",
+					"wolf", "chicken", "horse" };
+			for (int i = 0; i < mobs.length; i++) {
+				double angle = Math.PI * 2 * i / mobs.length;
+				world.getServer().runCommand("execute at @p run summon " + mobs[i] + " ~" + Math.round(Math.cos(angle) * 14)
+						+ " ~ ~" + Math.round(Math.sin(angle) * 14) + " {NoAI:1b}");
+			}
+			context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.zoom.setValue(3f));
+			context.waitTicks(100);
+			context.takeScreenshot("heads");
+
+			context.getInput().pressKey(InputConstants.KEY_RSHIFT);
+			context.waitTicks(30);
+			click(context, "tab.World");
+			state(context, "lectern tab");
+			click(context, "card.LecternRoller");
+			context.waitTicks(20);
+			context.takeScreenshot("lectern-panel");
+			context.runOnClient(client -> client.gui.setScreen(null));
+			context.waitTicks(10);
+
+			trading(context, world);
 		}
 	}
 }
