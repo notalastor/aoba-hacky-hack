@@ -695,10 +695,16 @@ public class AobaClickScreen extends Screen {
 		}
 	}
 
+	private void updateMousePosition(double screenX, double screenY) {
+		mouseX = (float) ((screenX - originX) / zoom);
+		mouseY = (float) ((screenY - originY) / zoom);
+	}
+
 	// ---- input
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		updateMousePosition(event.x(), event.y());
 		if (binding != null) {
 			binding = null;
 			return true;
@@ -730,7 +736,7 @@ public class AobaClickScreen extends Screen {
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		if (dragging == null)
 			return false;
-		mouseX = (float) ((event.x() - originX) / zoom);
+		updateMousePosition(event.x(), event.y());
 		drag();
 		return true;
 	}
