@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -30,8 +32,10 @@ import net.minecraft.network.chat.Component;
  */
 public class WorldMapScreen extends Screen {
 	private static final int REGION = 512;
-	private static final int KEY_W = 87, KEY_A = 65, KEY_S = 83, KEY_D = 68, KEY_SPACE = 32;
-	private static final int RIGHT = 262, LEFT = 263, DOWN = 264, UP = 265;
+	private static final int KEY_W = InputConstants.KEY_W, KEY_A = InputConstants.KEY_A, KEY_S = InputConstants.KEY_S,
+			KEY_D = InputConstants.KEY_D, KEY_SPACE = InputConstants.KEY_SPACE;
+	private static final int RIGHT = InputConstants.KEY_RIGHT, LEFT = InputConstants.KEY_LEFT,
+			DOWN = InputConstants.KEY_DOWN, UP = InputConstants.KEY_UP;
 	private static final Shader MAP = Shader.image(new Color(255, 255, 255));
 	private static final Shader BACK = Shader.solid(new Color(18, 5, 8));
 	private static final Shader BAR = Shader.solid(new Color(58, 13, 20, 235));
@@ -63,7 +67,7 @@ public class WorldMapScreen extends Screen {
 	/** Screen point that stays fixed while zooming. */
 	private double zoomX, zoomY;
 	private float menuX, menuY, menuOpen, intro;
-	private boolean dragging, recentering, trails, grid;
+	private boolean dragging, recentering, trails, grid, zoomedAtCursor;
 	private long lastFrame = System.nanoTime(), lastDrag;
 
 	public WorldMapScreen(WorldMap module) {
@@ -159,7 +163,7 @@ public class WorldMapScreen extends Screen {
 		}
 		float old = scale;
 		scale += (targetScale - scale) * (animate ? 1f - (float) Math.exp(-14f * dt) : 1f);
-		if (!recentering) {
+		if (!recentering && zoomedAtCursor) {
 			// Keep the block under the cursor where it is.
 			centerX += (zoomX - width / 2.0) * (1 / old - 1 / scale);
 			centerZ += (zoomY - height / 2.0) * (1 / old - 1 / scale);
@@ -348,6 +352,7 @@ public class WorldMapScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		zoomedAtCursor = true;
 		zoomX = mouseX;
 		zoomY = mouseY;
 		float next = (float) Math.max(0.25, Math.min(8, targetScale * Math.pow(1.25, scrollY)));
@@ -402,7 +407,8 @@ public class WorldMapScreen extends Screen {
 			MapSfx.CLICK.play();
 			return true;
 		}
-		if (key == KEY_W || key == KEY_A || key == KEY_S || key == KEY_D || key >= RIGHT && key <= UP) {
+		if (key == KEY_W || key == KEY_A || key == KEY_S || key == KEY_D || key == RIGHT || key == LEFT || key == DOWN
+				|| key == UP) {
 			held.add(key);
 			menu.clear();
 			return true;

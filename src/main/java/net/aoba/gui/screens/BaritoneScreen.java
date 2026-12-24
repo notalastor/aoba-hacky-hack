@@ -3,6 +3,8 @@ package net.aoba.gui.screens;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -31,7 +33,8 @@ public class BaritoneScreen extends Screen {
 	private static final Shader KNOB = Shader.solid(new Color(244, 233, 220));
 	private static final Shader STOP = Shader.solid(new Color(193, 18, 31));
 	private static final float W = 340, H = 214, SIDE = 84;
-	private static final int ENTER = 257, NUMPAD_ENTER = 335, BACKSPACE = 259, TAB = 258;
+	private static final int ENTER = InputConstants.KEY_RETURN, NUMPAD_ENTER = InputConstants.KEY_NUMPADENTER,
+			BACKSPACE = InputConstants.KEY_BACKSPACE, TAB = InputConstants.KEY_TAB;
 
 	private record Hit(float x, float y, float w, float h, Runnable action) {
 	}

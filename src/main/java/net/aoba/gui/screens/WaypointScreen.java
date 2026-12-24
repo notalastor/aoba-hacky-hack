@@ -3,6 +3,8 @@ package net.aoba.gui.screens;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -22,7 +24,8 @@ import net.minecraft.network.chat.Component;
 
 /** The waypoint list, and the editor for one waypoint. */
 public class WaypointScreen extends Screen {
-	private static final int ENTER = 257, TAB = 258, BACKSPACE = 259, NUMPAD_ENTER = 335;
+	private static final int ENTER = InputConstants.KEY_RETURN, NUMPAD_ENTER = InputConstants.KEY_NUMPADENTER,
+			BACKSPACE = InputConstants.KEY_BACKSPACE, TAB = InputConstants.KEY_TAB;
 	private static final int PANEL = 300, ROW = 20, ROWS = 8;
 	private static final Shader DIM = Shader.solid(new Color(10, 2, 4, 170));
 	private static final Shader BACK = Shader.solid(new Color(18, 5, 8, 245));
