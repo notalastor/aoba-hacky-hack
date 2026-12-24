@@ -558,6 +558,13 @@ public class AobaClickScreen extends Screen {
 			at += 11;
 		}
 		at += 8;
+		if (selected instanceof ModuleScreen own) {
+			button("own." + selected.getName(), own.screenButtonLabel(), left, at, width, () -> {
+				GuiSfx.CLICK.play();
+				minecraft.gui.setScreen(own.createScreen(this));
+			});
+			at += 28;
+		}
 		for (Setting<?> setting : selected.getSettings())
 			if (setting != selected.state)
 				at += row(setting, left, at, width);

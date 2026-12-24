@@ -88,6 +88,7 @@ import net.aoba.module.modules.combat.AutoElytraMace;
 import net.aoba.module.modules.combat.SwordPvP;
 import net.aoba.module.modules.world.AutoWither;
 import net.aoba.module.modules.world.Lavacast;
+import net.aoba.module.modules.world.LecternRoller;
 import net.aoba.module.modules.world.AutoExtinguish;
 import net.aoba.module.modules.misc.AutoLog;
 import net.aoba.module.modules.render.LavaWarning;
@@ -198,6 +199,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public ChunkBorders chunkborders = new ChunkBorders();
 	public AutoWither autowither = new AutoWither();
 	public Lavacast lavacast = new Lavacast();
+	public LecternRoller lecternroller = new LecternRoller();
 	public Pitch40 pitch40 = new Pitch40();
 	public AutoElytraMace autoelytramace = new AutoElytraMace();
 	public SwordPvP swordpvp = new SwordPvP();
