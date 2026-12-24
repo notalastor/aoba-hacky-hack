@@ -181,7 +181,8 @@ public class ScreensTest implements FabricClientGameTest {
 		context.takeScreenshot("villager-done");
 		log("inventory " + context.computeOnClient(client -> {
 			StringBuilder out = new StringBuilder();
-			for (int i = 0; i < 9; i++)
+			for (int i = 0; i < 36; i++)
+				if (!client.player.getInventory().getItem(i).isEmpty())
 				out.append(client.player.getInventory().getItem(i)).append("; ");
 			return out.toString();
 		}));
