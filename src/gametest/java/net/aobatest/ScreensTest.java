@@ -70,7 +70,7 @@ public class ScreensTest implements FabricClientGameTest {
 		context.getInput().pressKey(InputConstants.KEY_RSHIFT);
 		context.waitTicks(30);
 		state(context, tag + " open");
-		for (String name : new String[] { "Movement", "Render", "World", "Misc", "HUD", "Friends", "Settings", "Combat" }) {
+		for (String name : new String[] { "Movement", "Render", "World", "Misc", "HUD", "Settings", "Combat" }) {
 			click(context, "tab." + name);
 			state(context, tag + " tab " + name);
 		}
@@ -217,6 +217,8 @@ public class ScreensTest implements FabricClientGameTest {
 			click(context, "card.LecternRoller");
 			context.waitTicks(20);
 			context.takeScreenshot("lectern-panel");
+			click(context, "tab.Combat");
+			context.takeScreenshot("combat");
 			context.runOnClient(client -> client.gui.setScreen(null));
 			context.waitTicks(10);
 
