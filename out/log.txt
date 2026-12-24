@@ -1,27 +1,9 @@
-[22:14:25] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
-[22:14:26] [main/INFO] (Sodium) Loaded configuration file for Sodium: 37 options available, 0 override(s) found
-[22:14:26] [main/INFO] (Sodium-GraphicsAdapterProbe) Searching for graphics cards...
-[22:14:26] [main/WARN] (Sodium-GraphicsAdapterProbe) Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
-[22:14:26] [main/WARN] (Sodium-Workarounds) Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
-[22:14:26] [main/WARN] (Sodium-Workarounds) This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
-[22:14:27] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[22:14:29] [Datafixer Bootstrap #0/INFO] (Minecraft) 307 Datafixer optimizations took 679 milliseconds
-[22:14:35] [Render thread/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
-[22:14:35] [Render thread/INFO] (Minecraft) Setting user: Player0
-[22:14:36] [Render thread/INFO] (Mod Menu/Update Checker) Checking mod updates...
-[22:14:36] [Render thread/INFO] (Indigo) [Indigo] Different rendering plugin detected; not applying Indigo.
-[22:14:36] [Render thread/ERROR] (Minecraft) Illegal option value 0 for Anisotropic Filtering
-[22:14:36] [Download-1/INFO] (Mod Menu/Update Checker) Update available for 'sodium@0.9.2+mc26.3', (-> mc26.3-0.9.4-fabric)
-[22:14:36] [Download-1/INFO] (Mod Menu/Update Checker) Update available for 'fabric-api@0.161.0+26.3', (-> 0.170.0+26.3)
-[22:14:36] [Download-1/INFO] (Mod Menu/Update Checker) Update available for 'modmenu@21.0.0', (-> 21.0.3)
-[22:14:36] [Render thread/INFO] (Sodium) Setting exclusive fullscreen to true by default, as the user is not on Windows and the language cannot be guessed.
-[22:14:36] [ModMenu/Update Checker/Fabric Loader/INFO] (Mod Menu/Update Checker) Update available for 'fabricloader@0.19.5'
-[22:14:36] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.4.3-snapshot
-[22:14:36] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App name: Minecraft
-[22:14:36] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App version: 26.3
-[22:14:36] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App ID: com.mojang.minecraft
-[22:14:36] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
-[22:14:39] [Render thread/ERROR] (Minecraft) Failed to create backend OpenGL
+[22:21:17] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.4.3-snapshot
+[22:21:17] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App name: Minecraft
+[22:21:17] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App version: 26.3
+[22:21:17] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App ID: com.mojang.minecraft
+[22:21:17] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[22:21:25] [Render thread/ERROR] (Minecraft) Failed to create backend OpenGL
 
 com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
 	at knot//com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:83)
@@ -32,17 +14,16 @@ com.mojang.renderpearl.api.device.BackendCreationException: Failed to create win
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:14:39] [Render thread/INFO] (Minecraft) Optional FeatureSet [NV Diagnostic Checkpoint] not supported
-[22:14:39] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Wireframe]
-[22:14:39] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [EXT MultiDraw]
-[22:14:39] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Calibrated Timestamps]
-[22:14:39] [Render thread/INFO] (Minecraft) Optional FeatureSet [AMD Buffer Marker] not supported
-[22:14:39] [Render thread/INFO] (Minecraft) Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
-[22:14:39] [Render thread/INFO] (Minecraft) Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
-[22:14:39] [Render thread/INFO] (Minecraft) Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
-[22:14:39] [Render thread/INFO] (Minecraft) Created window using SDL video driver: x11
-[22:14:40] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
-[22:14:40] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+[22:21:25] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Wireframe]
+[22:21:25] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [EXT MultiDraw]
+[22:21:25] [Render thread/INFO] (Minecraft) Optional FeatureSet [AMD Buffer Marker] not supported
+[22:21:25] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Calibrated Timestamps]
+[22:21:25] [Render thread/INFO] (Minecraft) Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[22:21:25] [Render thread/INFO] (Minecraft) Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[22:21:25] [Render thread/INFO] (Minecraft) Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[22:21:25] [Render thread/INFO] (Minecraft) Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[22:21:25] [Render thread/INFO] (Minecraft) Created window using SDL video driver: x11
+[22:21:26] [Render thread/ERROR] (Minecraft) Error while loading the narrator
 
 com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
 	at knot//com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:82)
@@ -76,10 +57,11 @@ Native library (linux-x86-64/libflite.so) not found in resource path (/home/runn
 		at knot//com.sun.jna.Native.extractFromResourcePath(Native.java:1141)
 		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297)
 		... 12 more
-[22:14:40] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
-[22:14:41] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
-[22:14:41] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
-[22:14:41] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[22:21:26] [Download-3/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[22:21:26] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
+[22:21:26] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[22:21:26] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[22:21:26] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
 ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
@@ -96,7 +78,7 @@ ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
 ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
-[22:14:44] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+[22:21:28] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
 
 java.lang.IllegalStateException: Failed to open OpenAL device
 	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
@@ -116,30 +98,30 @@ java.lang.IllegalStateException: Failed to open OpenAL device
 	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
 	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
 	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bdo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:7228)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zmo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:6728)
 	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
-[22:14:44] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Starting Client
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Starting addon initialization
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Reading Settings
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Reading Friends List
-[22:14:45] [Render thread/ERROR] (FriendsList) Failed to load friends list
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[22:21:28] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[22:21:29] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[22:21:29] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[22:21:29] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Starting Client
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Starting addon initialization
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Reading Settings
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Reading Friends List
+[22:21:29] [Render thread/ERROR] (FriendsList) Failed to load friends list
 
 java.io.FileNotFoundException: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/friends.xml (No such file or directory)
 	at java.base/java.io.FileInputStream.open0(Native Method)
@@ -148,7 +130,7 @@ java.io.FileNotFoundException: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack
 	at knot//net.aoba.settings.friends.FriendsList.load(FriendsList.java:49)
 	at knot//net.aoba.settings.friends.FriendsList.<init>(FriendsList.java:30)
 	at knot//net.aoba.AobaClient.loadAssets(AobaClient.java:122)
-	at knot//net.minecraft.client.Minecraft.handler$bac000$aoba$onfinishedloading(Minecraft.java:6263)
+	at knot//net.minecraft.client.Minecraft.handler$zkp000$aoba$onfinishedloading(Minecraft.java:5763)
 	at knot//net.minecraft.client.Minecraft.onResourceLoadFinished(Minecraft.java)
 	at knot//net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:766)
 	at knot//net.minecraft.util.Util.ifElse(Util.java:692)
@@ -159,48 +141,48 @@ java.io.FileNotFoundException: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack
 	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1255)
 	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
 	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bdo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:7228)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zmo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:6728)
 	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Initializing Commands
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Initializing Font Manager
-[22:14:45] [Render thread/INFO] (FontManager) [Aoba] Loaded built-in font: lato_regular
-[22:14:45] [Render thread/INFO] (FontManager) [Aoba] Loaded built-in font: helvetica
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Initializing Combat Manager
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Initializing Entity Manager
-[22:14:45] [Render thread/INFO] (AobaClient) [Aoba] Initializing Macro Manager
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Shader Effects
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Render API: Vulkan
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Rainbow
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Blur
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Blur Gradient
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Gradient
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Radial Gradient
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Conical Gradient
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Diamond Gradient
-[22:14:46] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Image
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Renderers
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Rotation Manager
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Modules
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing GUI
-[22:14:46] [Render thread/INFO] (Minecraft) [STDOUT]: Initializing
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Loading Settings
-[22:14:46] [Render thread/INFO] (SettingManager) Loading global config.
-[22:14:46] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/globals.xml (No such file or directory)
-[22:14:46] [Render thread/INFO] (SettingManager) Loading config default.
-[22:14:46] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/default.xml (No such file or directory)
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Alt Manager
-[22:14:46] [Render thread/ERROR] (AltManager) Alts file not found! Cannot load alts.
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Initializing Proxy Manager
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Registering Shutdown Hook
-[22:14:46] [Render thread/INFO] (AobaClient) [Aoba] Aoba-chan initialized and ready to play!
-[22:14:46] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
-[22:14:50] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
-[22:14:50] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Commands
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Font Manager
+[22:21:29] [Render thread/INFO] (FontManager) [Aoba] Loaded built-in font: lato_regular
+[22:21:29] [Render thread/INFO] (FontManager) [Aoba] Loaded built-in font: helvetica
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Combat Manager
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Entity Manager
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Macro Manager
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Shader Effects
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Render API: Vulkan
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Rainbow
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Blur
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Blur Gradient
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Gradient
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Radial Gradient
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Conical Gradient
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Diamond Gradient
+[22:21:29] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Image
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Renderers
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Rotation Manager
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Modules
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing GUI
+[22:21:29] [Render thread/INFO] (Minecraft) [STDOUT]: Initializing
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Loading Settings
+[22:21:29] [Render thread/INFO] (SettingManager) Loading global config.
+[22:21:29] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/globals.xml (No such file or directory)
+[22:21:29] [Render thread/INFO] (SettingManager) Loading config default.
+[22:21:29] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/default.xml (No such file or directory)
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Alt Manager
+[22:21:29] [Render thread/ERROR] (AltManager) Alts file not found! Cannot load alts.
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Initializing Proxy Manager
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Registering Shutdown Hook
+[22:21:29] [Render thread/INFO] (AobaClient) [Aoba] Aoba-chan initialized and ready to play!
+[22:21:29] [Download-3/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[22:21:33] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
+[22:21:33] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -222,146 +204,165 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
 	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
 	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTaskOnOtherThread$0(ThreadingImpl.java:210)
-	at knot//net.minecraft.client.Minecraft.postRunTasks(Minecraft.java:7308)
-	at knot//net.minecraft.client.Minecraft.handler$bdo000$fabric-client-gametest-api-v1$postRunTasksHook(Minecraft.java:7260)
+	at knot//net.minecraft.client.Minecraft.postRunTasks(Minecraft.java:6808)
+	at knot//net.minecraft.client.Minecraft.handler$zmo000$fabric-client-gametest-api-v1$postRunTasksHook(Minecraft.java:6760)
 	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
 	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
 	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bdo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:7228)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zmo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:6728)
 	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:14:50] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@82bd77b
-[22:14:50] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 1.268 ms
-[22:14:50] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
-[22:14:50] [Server thread/INFO] (Minecraft) Generating keypair
-[22:14:51] [Server thread/INFO] (Minecraft) Selecting global world spawn...
-[22:14:51] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
-[22:14:51] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[22:14:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[22:14:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[22:14:51] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:52] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:52] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:52] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:52] [Server thread/INFO] (Minecraft) Loading 48 chunks for player spawn...
-[22:14:52] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:53] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:53] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:53] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:53] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:53] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:53] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:54] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:54] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
-[22:14:54] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:54] [Server thread/INFO] (Minecraft) Time elapsed: 2838 ms
-[22:14:54] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:54] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2156ms or 43 ticks behind
-[22:14:54] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:54] [Server thread/INFO] (Minecraft) Player0[local:E:98f00a2f] logged in with entity id 1 at (0.5, -60.0, 0.5)
-[22:14:55] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
-[22:14:55] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
-[22:14:55] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
-[22:14:55] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[22:14:55] [Render thread/INFO] (Minecraft) Loaded 2 advancements
-[22:14:55] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:55] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[22:14:55] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[22:14:55] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
-[22:14:55] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
-[22:14:55] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:55] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
-[22:14:56] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:56] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[22:14:56] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:57] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:57] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:57] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@52a838f2
-[22:14:57] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
-[22:15:04] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[22:15:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:15:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=0 guiScale=4
-[22:15:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
-[22:15:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
-[22:15:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
-[22:15:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=0 guiScale=4
-[22:15:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=0 guiScale=4
-[22:15:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=0 guiScale=4
-[22:15:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:15:38] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 28504ms or 570 ticks behind
-[22:15:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
-[22:15:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
-[22:15:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
-[22:15:45] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[22:15:46] [Render thread/INFO] (SettingManager) Saving global config.
-[22:15:46] [Render thread/INFO] (SettingManager) Saving config default.
-[22:15:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 846.0,25.0 87.0x37.0
-[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 933.0,25.0 75.0x37.0
-[22:15:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 1008.0,25.0 66.0x37.0
-[22:15:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:15:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:15:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:15:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
-[22:15:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big closed classic -> screen=none page=Combat classicOpen=false classicTab=1 guiScale=4
-[22:15:59] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1920, height=1080, presentMode=FIFO]]
-
-com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
-	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
-	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
-	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
-	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1274)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bdo000$fabric-client-gametest-api-v1$onRun(Minecraft.java:7228)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:16:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
-[22:16:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=1 guiScale=3
-[22:16:06] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 13901ms or 278 ticks behind
-[22:16:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=1 guiScale=3
-[22:16:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=1 guiScale=3
-[22:16:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=1 guiScale=3
-[22:16:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=1 guiScale=3
-[22:16:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=1 guiScale=3
-[22:16:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=1 guiScale=3
-[22:16:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
-[22:16:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=1 guiScale=3
-[22:16:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=1 guiScale=3
-[22:16:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=1 guiScale=3
-[22:16:21] [Render thread/INFO] (SettingManager) Saving global config.
-[22:16:21] [Render thread/INFO] (SettingManager) Saving config default.
-[22:16:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
-[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 526.0,25.0 87.0x37.0
-[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 613.0,25.0 75.0x37.0
-[22:16:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 688.0,25.0 66.0x37.0
-[22:16:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
-[22:16:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
-[22:16:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
-[22:16:29] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 7566ms or 151 ticks behind
-[22:16:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=3
-[22:16:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mid closed classic -> screen=none page=Combat classicOpen=false classicTab=1 guiScale=3
-[22:16:31] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[22:16:31] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[22:16:31] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[22:16:31] [Server thread/INFO] (Minecraft) Stopping server
-[22:16:31] [Server thread/INFO] (Minecraft) Saving players
-[22:16:31] [Server thread/INFO] (Minecraft) Saving worlds
-[22:16:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[22:16:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[22:16:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[22:16:31] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[22:16:32] [Render thread/INFO] (Minecraft) Stopping!
-[22:16:32] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+[22:21:33] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@26b286d4
+[22:21:33] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 704.8 μs
+[22:21:33] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[22:21:33] [Server thread/INFO] (Minecraft) Generating keypair
+[22:21:33] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[22:21:34] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[22:21:34] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:21:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:21:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:21:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:21:34] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:34] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:34] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:34] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Server thread/INFO] (Minecraft) Loading 48 chunks for player spawn...
+[22:21:35] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:35] [Server thread/INFO] (Minecraft) Time elapsed: 1894 ms
+[22:21:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:36] [Server thread/INFO] (Minecraft) Player0[local:E:463da77d] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[22:21:36] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[22:21:36] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[22:21:36] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[22:21:36] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[22:21:36] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[22:21:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:36] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:21:36] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[22:21:36] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[22:21:36] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[22:21:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:36] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[22:21:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:36] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2020ms or 40 ticks behind
+[22:21:36] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[22:21:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:38] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@af307c2
+[22:21:38] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[22:21:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE constants left=1 right=3
+[22:21:44] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[22:21:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big open -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:21:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Movement -> screen=AobaClickScreen page=Movement classicOpen=false classicTab=0 guiScale=4
+[22:21:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:21:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab World -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
+[22:21:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:22:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab HUD -> screen=AobaClickScreen page=HUD classicOpen=false classicTab=0 guiScale=4
+[22:22:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Friends -> screen=AobaClickScreen page=Friends classicOpen=false classicTab=0 guiScale=4
+[22:22:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Settings -> screen=AobaClickScreen page=Settings classicOpen=false classicTab=0 guiScale=4
+[22:22:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big tab Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:22:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 19248ms or 384 ticks behind
+[22:22:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Render -> screen=AobaClickScreen page=Render classicOpen=false classicTab=0 guiScale=4
+[22:22:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Misc -> screen=AobaClickScreen page=Misc classicOpen=false classicTab=0 guiScale=4
+[22:22:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big side Combat -> screen=AobaClickScreen page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:22:16] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[22:22:17] [Render thread/INFO] (SettingManager) Saving global config.
+[22:22:17] [Render thread/INFO] (SettingManager) Saving config default.
+[22:22:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 0 846.0,25.0 87.0x37.0
+[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 1 933.0,25.0 75.0x37.0
+[22:22:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE classic cell 2 1008.0,25.0 66.0x37.0
+[22:22:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
+[22:22:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 1 -> screen=none page=Combat classicOpen=true classicTab=1 guiScale=4
+[22:22:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 2 -> screen=none page=Combat classicOpen=true classicTab=2 guiScale=4
+[22:22:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big classic tab 0 -> screen=none page=Combat classicOpen=true classicTab=0 guiScale=4
+[22:22:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE big closed classic -> screen=none page=Combat classicOpen=false classicTab=0 guiScale=4
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:day
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Cow
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Sheep
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Creeper
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Skeleton
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Enderman
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Spider
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Villager
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Wolf
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Chicken
+[22:22:29] [Server thread/INFO] (Minecraft) System chat: Summoned new Horse
+[22:22:29] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[22:22:33] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 7360ms or 147 ticks behind
+[22:22:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE lectern tab -> screen=AobaClickScreen page=World classicOpen=false classicTab=0 guiScale=4
+[22:22:48] [Render thread/INFO] (SettingManager) Saving global config.
+[22:22:48] [Render thread/INFO] (SettingManager) Saving config default.
+[22:22:48] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/10, l='ServerLevel[New World]', x=-6.50, y=-60.00, z=-11.50] died, message: 'Villager was killed'
+[22:22:48] [Server thread/INFO] (Minecraft) System chat: Killed 12 entities
+[22:22:48] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[22:22:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, -60.000000, 0.500000
+[22:22:49] [Render thread/INFO] (Minecraft) Villager Villager['Villager'/10, l='ClientLevel', x=-6.50, y=-60.00, z=-11.50] died, message: 'Villager died'
+[22:22:49] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Successfully filled 12 block(s)
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, -60, 0
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, -59, 0
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Changed the block at 1, -59, 0
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Changed the block at 1, -60, 0
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Summoned new Villager
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Lectern]
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Axe]
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Book]
+[22:22:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Emerald]
+[22:22:50] [Render thread/INFO] (Minecraft) Loaded 7 advancements
+[22:22:59] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10741ms or 214 ticks behind
+[22:23:03] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[22:23:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:23:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:23:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:23:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Started. Press R again to stop. You can switch to other windows; it keeps running.
+[22:23:09] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Started. Press R again to stop. You can switch to other windows; it keeps running.
+[22:23:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[22:23:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t0 ConfirmScreen BREAK rolls=0
+[22:23:17] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[22:23:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:23:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:23:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:23:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[22:23:24] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9806ms or 196 ticks behind
+[22:23:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Found it after 6 rerolls. Buying to lock it...
+[22:23:30] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Found it after 6 rerolls. Buying to lock it...
+[22:23:30] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [What a Deal!]
+[22:23:30] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [What a Deal!]
+[22:23:30] [Render thread/INFO] (Minecraft) Loaded 11 advancements
+[22:23:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Done: bought the book after 6 rerolls; the villager is locked.
+[22:23:30] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Done: bought the book after 6 rerolls; the villager is locked.
+[22:23:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE end IDLE rolls=6
+[22:23:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 40 minecraft:emerald; 1 minecraft:diamond_axe; 0 minecraft:air; 0 minecraft:air; 0 minecraft:air; 0 minecraft:air; 1 minecraft:enchanted_book; 1 minecraft:enchanted_book; 1 minecraft:enchanted_book; 
+[22:23:31] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[22:23:31] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[22:23:31] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[22:23:31] [Server thread/INFO] (Minecraft) Stopping server
+[22:23:31] [Server thread/INFO] (Minecraft) Saving players
+[22:23:31] [Server thread/INFO] (Minecraft) Saving worlds
+[22:23:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:23:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:23:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:23:31] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:23:32] [Render thread/INFO] (Minecraft) Stopping!
+[22:23:32] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1920, height=1080, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -377,16 +378,15 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:16:32] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[22:16:32] [Render thread/INFO] (SettingManager) Saving global config.
-[22:16:32] [Render thread/INFO] (SettingManager) Saving config default.
-[22:16:32] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[22:16:32] [Render thread/INFO] (FriendsList) Saved friends list to /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/friends.xml
-[22:16:32] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[22:16:32] [Thread-1/INFO] (SettingManager) Saving global config.
-[22:16:32] [Thread-1/INFO] (SettingManager) Saving config default.
-2026-12-24T22:16:32.344660624Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
-[22:16:32] [Thread-1/INFO] (FriendsList) Saved friends list to /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/friends.xml
+[22:23:32] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[22:23:32] [Render thread/INFO] (SettingManager) Saving global config.
+[22:23:32] [Render thread/INFO] (SettingManager) Saving config default.
+[22:23:32] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[22:23:32] [Render thread/INFO] (FriendsList) Saved friends list to /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/friends.xml
+[22:23:32] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[22:23:32] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-24T22:23:32.413017520Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[22:23:32] [Thread-1/INFO] (FriendsList) Saved friends list to /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/friends.xml
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 57s
+BUILD SUCCESSFUL in 3m 33s
 10 actionable tasks: 9 executed, 1 up-to-date
