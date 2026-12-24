@@ -165,9 +165,9 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 			.displayName("UI Component Border Color").description("Background colors of components (i.e TextBox).")
 			.defaultValue(Shader.solid(new Color(150, 30, 48, 230))).build();
 	
-	public static ShaderSetting windowBackgroundColor = ShaderSetting.builder().id("ui_window_background_color")
+	public static ShaderSetting windowBackgroundColor = ShaderSetting.builder().id("ui_window_background")
 			.displayName("UI Background Color").description("Color of the background.")
-			.defaultValue(Shader.blur(new Color(18, 5, 8, 245), 60f, 5f)).build();
+			.defaultValue(Shader.solid(new Color(18, 5, 8, 245))).build();
 
 	public static ShaderSetting panelBackgroundColor = ShaderSetting.builder().id("ui_panel_background_color")
 			.displayName("UI Panel Background Color").description("Accent color of the background.")

@@ -90,6 +90,12 @@ public class AobaClickScreen extends Screen {
 			page = categories().get(0);
 	}
 
+	/** No vanilla blur or darkening behind this screen. */
+	@Override
+	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+			final float a) {
+	}
+
 	@Override
 	public boolean isPauseScreen() {
 		return false;
@@ -783,7 +789,8 @@ public class AobaClickScreen extends Screen {
 			typing = null;
 			return true;
 		}
-		if (key == Aoba.getInstance().guiManager.clickGuiButton.getValue().getKeyCode()) {
+		// Until the first frame this is still the key press that opened the menu.
+		if (!hits.isEmpty() && key == Aoba.getInstance().guiManager.clickGuiButton.getValue().getKeyCode()) {
 			onClose();
 			return true;
 		}

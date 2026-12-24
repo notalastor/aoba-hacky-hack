@@ -78,6 +78,12 @@ public class WorldMapScreen extends Screen {
 		centerZ = net.aoba.AobaClient.MC.player.getZ();
 	}
 
+	/** No vanilla blur or darkening behind this screen. */
+	@Override
+	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+			final float a) {
+	}
+
 	@Override
 	public boolean isPauseScreen() {
 		return false;

@@ -65,6 +65,12 @@ public class BaritoneScreen extends Screen {
 			knobs[i] = optionState[i] ? 1 : 0;
 	}
 
+	/** No vanilla blur or darkening behind this screen. */
+	@Override
+	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+			final float a) {
+	}
+
 	@Override
 	public boolean isPauseScreen() {
 		return false;

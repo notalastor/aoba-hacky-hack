@@ -123,7 +123,7 @@ public class MinimapHud extends HudWindow {
 		}
 		renderer.drawTexturedTriangles(texture.id, verts, uvs, MAP);
 
-		drawEntities(renderer, module, cx, cy, radius, round, px, pz, scale, cos, sin);
+		drawEntities(renderer, module, cx, cy, radius, round, px, pz, scale, angle);
 
 		// Waypoints stick to the edge when off the map.
 		for (MapData.Waypoint point : data.waypoints) {
@@ -196,7 +196,8 @@ public class MinimapHud extends HudWindow {
 	}
 
 	private void drawEntities(Renderer2D renderer, WorldMap module, float cx, float cy, float radius, boolean round,
-			double px, double pz, float scale, float cos, float sin) {
+			double px, double pz, float scale, double angle) {
+		float cos = (float) Math.cos(angle), sin = (float) Math.sin(angle);
 		List<AbstractClientPlayer> players = new ArrayList<>();
 		for (Entity entity : MC.level.entitiesForRendering()) {
 			if (entity == MC.player)
@@ -229,15 +230,16 @@ public class MinimapHud extends HudWindow {
 			boolean far = Math.abs(entity.getY() - MC.player.getY()) > 12;
 			if (far)
 				color = LOW;
-			if (mob != null && module.mobHeads.getValue()) {
-				// A coloured rim keeps friend and foe readable behind the face.
-				renderer.drawEllipse(cx + p[0], cy + p[1], 10, color);
-				renderer.drawEllipse(cx + p[0], cy + p[1], 8.5f, VOID);
-				if (MobHeads.draw(renderer, mob, cx + p[0], cy + p[1], 13, far ? FADED : MAP))
+			float x = cx + p[0], y = cy + p[1];
+			if (mob != null) {
+				double facing = Math.toRadians(mob.getYHeadRot()) + angle;
+				if (module.mobHeads.getValue() && MobHeads.draw(renderer, mob, x, y, 14, far ? FADED : MAP)) {
+					drawLook(renderer, x, y, facing, 9, color);
 					continue;
+				}
+				drawLook(renderer, x, y, facing, dot + 2, color);
 			}
-			renderer.drawEllipse(cx + p[0], cy + p[1], dot + 1, VOID);
-			renderer.drawEllipse(cx + p[0], cy + p[1], dot, color);
+			renderer.drawEllipse(x, y, dot, color);
 		}
 
 		// Players last so they are never hidden under mobs. Off-map ones stay on the edge.
@@ -247,14 +249,26 @@ public class MinimapHud extends HudWindow {
 			float limit = limit(p[0], p[1], radius, round);
 			float hx = cx + p[0] * limit, hy = cy + p[1] * limit;
 			boolean friend = Aoba.getInstance().friendsList.contains(player);
-			renderer.drawBox(hx - 10, hy - 10, 20, 20, friend ? GOLD : PINK);
 			Identifier skin = player.getSkin().body().texturePath();
 			renderer.drawSprite(skin, 8 / 64f, 8 / 64f, 16 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
 			renderer.drawSprite(skin, 40 / 64f, 8 / 64f, 48 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
+			drawLook(renderer, hx, hy, Math.toRadians(player.getYHeadRot()) + angle, 11, friend ? GOLD : PINK);
 			int dy = (int) (player.getY() - MC.player.getY());
 			String name = player.getName().getString() + (Math.abs(dy) > 3 ? (dy > 0 ? " +" : " ") + dy : "");
 			renderer.drawStringWithScale(name, hx - font.width(name) * 0.75f, hy + 12, friend ? GOLD : BONE, 1.5f, font);
 		}
+	}
+
+	/** A small arrowhead just outside an icon, pointing where its owner looks. */
+	private static void drawLook(Renderer2D renderer, float x, float y, double facing, float reach, Shader shader) {
+		// Same convention as yaw: 0 points down the screen.
+		float fx = -(float) Math.sin(facing), fy = (float) Math.cos(facing);
+		float tipX = x + fx * (reach + 6), tipY = y + fy * (reach + 6);
+		float baseX = x + fx * reach, baseY = y + fy * reach;
+		float left = x - reach - 8, top = y - reach - 8, size = (reach + 8) * 2;
+		renderer.drawPolygon(left, top, size, size, new float[] { (tipX - left) / size, (tipY - top) / size,
+				(baseX - fy * 4 - left) / size, (baseY + fx * 4 - top) / size, (baseX + fy * 4 - left) / size,
+				(baseY - fx * 4 - top) / size }, shader);
 	}
 
 	private static float[] project(double dx, double dz, float scale, float cos, float sin) {
