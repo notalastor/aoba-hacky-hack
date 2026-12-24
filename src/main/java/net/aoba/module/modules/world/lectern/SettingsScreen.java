@@ -90,7 +90,7 @@ public final class SettingsScreen extends Screen {
         next = addRenderableWidget(Button.builder(Component.literal("Next >"), b -> { page++; refresh(); })
                 .bounds(px + pw - 80, navY, 70, 20).build());
 
-        int y = navY + 28;
+        int y = navY + 24;
         stepper(y,      () -> cfg.minLevel, v -> cfg.minLevel = v, 1, () -> Math.max(1, selectedMax()));
         stepper(y + 22, () -> cfg.minPrice, v -> cfg.minPrice = v, 1, () -> cfg.maxPrice);
         stepper(y + 44, () -> cfg.maxPrice, v -> cfg.maxPrice = v, 1, () -> TradeModel.MAX_PRICE, () -> cfg.minPrice);
@@ -173,7 +173,9 @@ public final class SettingsScreen extends Screen {
         g.fill(px, py + ph - 1, px + pw, py + ph, 0xFFE6B422);
         g.fill(px, py, px + 1, py + ph, 0xFFE6B422);
         g.fill(px + pw - 1, py, px + pw, py + ph, 0xFFE6B422);
-        g.text(font, "Lectern Roller - target trade", px + 10, py + 10, 0xFFE6B422, true);
+        String sel = cfg.enchantment;
+        for (Choice c : all) if (c.id().equals(cfg.enchantment)) sel = c.name();
+        g.text(font, "Target book: " + sel, px + 10, py + 10, 0xFFE6B422, true);
         if (all.isEmpty())
             g.text(font, "Join a world to list enchantments.", px + 10, py + 60, 0xFFAAAAAA, true);
 
@@ -182,10 +184,7 @@ public final class SettingsScreen extends Screen {
         String pg = "Page " + (page + 1) + "/" + pages;
         g.text(font, pg, px + (pw - font.width(pg)) / 2, navY + 6, 0xFFAAAAAA, true);
 
-        int y = navY + 28;
-        String sel = cfg.enchantment;
-        for (Choice c : all) if (c.id().equals(cfg.enchantment)) sel = c.name();
-        g.text(font, "Selected: " + sel, px + 10, y - 12, 0xFF8CFF8C, true);
+        int y = navY + 24;
         g.text(font, "Minimum level", px + 10, y + 6, 0xFFFFFFFF, true);
         g.text(font, "Minimum price (emeralds)", px + 10, y + 28, 0xFFFFFFFF, true);
         g.text(font, "Maximum price (emeralds)", px + 10, y + 50, 0xFFFFFFFF, true);

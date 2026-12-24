@@ -300,9 +300,10 @@ public final class RerollMacro {
         if (!(Compat.screen(mc) instanceof MerchantScreen screen)) { stop(mc, "Stopped: trade screen closed before buying.", false); return; }
         MerchantMenu menu = screen.getMenu();
         buyTicks++;
+        // A plain click takes exactly one trade. A shift-click would keep buying until the emeralds ran out.
         if (!buyClicked) {
             if (menu.getSlot(2).hasItem()) {
-                try { quickMoveSlot(mc, menu.containerId, 2, p); }
+                try { pickUpSlot(mc, menu.containerId, 2, p); }
                 catch (RuntimeException e) { stop(mc, "Found the trade but couldn't click it: " + e.getMessage(), false); return; }
                 buyClicked = true; buyTicks = 0;
             } else if (buyTicks > 20) {
@@ -310,10 +311,15 @@ public final class RerollMacro {
             }
             return;
         }
-        if (buyTicks >= 6) {
-            boolean have = hasGoalBook(p);
+        if (buyTicks == 3 && !menu.getCarried().isEmpty()) {
+            // Slots 3 and up are the player's inventory.
+            for (int i = 3; i < menu.slots.size(); i++)
+                if (!menu.getSlot(i).hasItem()) { pickUpSlot(mc, menu.containerId, i, p); break; }
+        }
+        if (buyTicks >= 8) {
+            boolean have = isGoalBook(menu.getCarried()) || hasGoalBook(p);
             p.closeContainer();
-            stop(mc, have ? "Done: bought the book after " + rolls + " rerolls; the villager is locked."
+            stop(mc, have ? "Done: bought one book after " + rolls + " rerolls; the villager is locked."
                           : "Clicked buy but no matching book is in your inventory. Check the villager manually.", false);
         }
     }
@@ -333,14 +339,17 @@ public final class RerollMacro {
     }
 
     private boolean hasGoalBook(LocalPlayer p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (!s.is(Items.ENCHANTED_BOOK)) continue;
-            ItemEnchantments ench = s.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
-            for (var h : ench.keySet())
-                if (h.unwrapKey().orElseThrow().identifier().toString().equals(goal.enchantId())
-                        && ench.getLevel(h) >= goal.minLevel()) return true;
-        }
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++)
+            if (isGoalBook(p.getInventory().getItem(i))) return true;
+        return false;
+    }
+
+    private boolean isGoalBook(ItemStack s) {
+        if (!s.is(Items.ENCHANTED_BOOK)) return false;
+        ItemEnchantments ench = s.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+        for (var h : ench.keySet())
+            if (h.unwrapKey().orElseThrow().identifier().toString().equals(goal.enchantId())
+                    && ench.getLevel(h) >= goal.minLevel()) return true;
         return false;
     }
 
@@ -398,13 +407,13 @@ public final class RerollMacro {
     }
 
     private static java.lang.reflect.Method clickMethod;
-    private static Object quickMoveInput;
+    private static Object pickUpInput;
 
     /**
-     * Shift-clicks a menu slot. The game's click method has been renamed between releases, so it is located
+     * Left-clicks a menu slot. The game's click method has been renamed between releases, so it is located
      * by its shape (int, int, int, ContainerInput, Player) instead of by name.
      */
-    private static void quickMoveSlot(Minecraft mc, int containerId, int slot, LocalPlayer p) {
+    private static void pickUpSlot(Minecraft mc, int containerId, int slot, LocalPlayer p) {
         try {
             if (clickMethod == null) {
                 for (var m : MultiPlayerGameMode.class.getMethods()) {
@@ -413,10 +422,10 @@ public final class RerollMacro {
                             && t[3] == ContainerInput.class) { clickMethod = m; break; }
                 }
                 Object[] all = ContainerInput.class.getEnumConstants();
-                if (all != null) for (Object o : all) if (o.toString().equals("QUICK_MOVE")) quickMoveInput = o;
-                if (clickMethod == null || quickMoveInput == null) throw new IllegalStateException("click method not found");
+                if (all != null) for (Object o : all) if (o.toString().equals("PICKUP")) pickUpInput = o;
+                if (clickMethod == null || pickUpInput == null) throw new IllegalStateException("click method not found");
             }
-            clickMethod.invoke(mc.gameMode, containerId, slot, 0, quickMoveInput, p);
+            clickMethod.invoke(mc.gameMode, containerId, slot, 0, pickUpInput, p);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(String.valueOf(e.getCause() != null ? e.getCause() : e));
         }
