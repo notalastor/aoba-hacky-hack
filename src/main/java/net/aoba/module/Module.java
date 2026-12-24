@@ -477,7 +477,7 @@ public abstract class Module {
 	public static void sendChatMessage(String message) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gui != null) {
-			mc.gui.hud.getChat().addClientSystemMessage(Component.nullToEmpty(ChatFormatting.DARK_PURPLE + "[" + ChatFormatting.LIGHT_PURPLE + "Aoba"
+			mc.gui.hud.getChat().addClientSystemMessage(Component.nullToEmpty(ChatFormatting.DARK_PURPLE + "[" + ChatFormatting.LIGHT_PURPLE + "Client"
 					+ ChatFormatting.DARK_PURPLE + "] " + ChatFormatting.RESET + message));
 		}
 	}

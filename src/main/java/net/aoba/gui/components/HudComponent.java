@@ -35,7 +35,7 @@ public class HudComponent extends Component {
 		grid.addChild(nameComponent);
 
 		statusComponent = new StringComponent(hud.activated.getValue() ? "-" : "+");
-		statusComponent.setProperty(ForegroundProperty, Shader.solid(hud.activated.getValue() ? new Color(255, 0, 0) : new Color(0, 255, 0)));
+		statusComponent.setProperty(ForegroundProperty, Shader.solid(hud.activated.getValue() ? new Color(255, 45, 117) : new Color(122, 74, 80)));
 		statusComponent.setProperty(UIElement.VerticalAlignmentProperty, VerticalAlignment.Center);
 		grid.addChild(statusComponent);
 
@@ -56,10 +56,10 @@ public class HudComponent extends Component {
 
 		if (hud.activated.getValue()) {
 			statusComponent.setProperty(StringComponent.TextProperty, "-");
-			statusComponent.setProperty(ForegroundProperty, Shader.solid(Colors.Red));
+			statusComponent.setProperty(ForegroundProperty, Shader.solid(new Color(255, 45, 117)));
 		} else {
 			statusComponent.setProperty(StringComponent.TextProperty, "+");
-			statusComponent.setProperty(ForegroundProperty, Shader.solid(Colors.Green));
+			statusComponent.setProperty(ForegroundProperty, Shader.solid(new Color(122, 74, 80)));
 		}
 	}
 }

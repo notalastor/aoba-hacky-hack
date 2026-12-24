@@ -120,6 +120,16 @@ public class Renderer2D extends AbstractRenderer {
 	}
 
 	/**
+	 * Draws textured triangles (x,y and u,v pairs, three vertices per triangle).
+	 */
+	public void drawTexturedTriangles(Identifier texture, float[] verts, float[] uvs, Shader shader) {
+		if (shader == null)
+			return;
+		submitElement(new Matrix3x2f(drawContext.pose()), verts, uvs, verts.length / 2,
+				drawContext.scissorStack.peek(), shader, texture);
+	}
+
+	/**
 	 * Draws a sub-region of an atlas texture as a quad.
 	 */
 	public void drawSprite(Identifier atlas, float u0, float v0, float u1, float v1, float x, float y, float width,
@@ -326,6 +336,12 @@ public class Renderer2D extends AbstractRenderer {
 		drawStringWithScale(text, x, y, shader, 2.0f, font);
 	}
 
+	/** Text with a soft drop shadow, readable over the world without a box behind it. */
+	public void drawShadowString(String text, float x, float y, Shader shader, Shader shadow, float scale, Font font) {
+		drawStringWithScale(text, x + scale, y + scale, shadow, scale, font);
+		drawStringWithScale(text, x, y, shader, scale, font);
+	}
+
 	/**
 	 * Draws a string at the given position using a font size in points.
 	 *
@@ -354,9 +370,22 @@ public class Renderer2D extends AbstractRenderer {
 				drawContext.pose().scale(scale, scale);
 			}
 
-			Matrix3x2fc pose = new Matrix3x2f(drawContext.pose());
+			// Start the text on a whole screen pixel, otherwise every letter is smeared.
+			Matrix3x2f pose = new Matrix3x2f(drawContext.pose());
+			float pixels = MC.getWindow().getGuiScale();
+			boolean pixelFont = font == MC.font;
+			if (pixelFont) {
+				// Each dot of the pixel font must cover a whole number of screen pixels.
+				float size = (float) Math.hypot(pose.m00, pose.m01) * pixels;
+				if (size > 0)
+					pose.scale(Math.max(1, Math.round(size)) / size);
+			}
+			pose.m20 = Math.round(pose.m20 * pixels) / pixels;
+			pose.m21 = Math.round(pose.m21 * pixels) / pixels;
 			ScreenRectangle scissor = drawContext.scissorStack.peek();
-			GpuSampler textSampler = RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR);
+			// Smoothing would smear the pixel font.
+			GpuSampler textSampler = RenderSystem.getSamplerCache()
+					.getRepeat(pixelFont ? FilterMode.NEAREST : FilterMode.LINEAR);
 			Font.PreparedText prepared = font.prepareText(text, 0, 0, 0xFFFFFFFF, false, 0);
 			prepared.visit(new Font.GlyphVisitor() {
 				@Override

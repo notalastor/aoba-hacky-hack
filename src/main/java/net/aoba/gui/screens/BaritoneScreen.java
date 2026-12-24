@@ -3,6 +3,8 @@ package net.aoba.gui.screens;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
@@ -24,15 +26,15 @@ import net.minecraft.world.entity.player.Player;
  * Baritone mod is installed.
  */
 public class BaritoneScreen extends Screen {
-	private static final String PREFIX = "#";
 	private static final String[] TABS = { "Travel", "Mine", "Actions", "Options" };
-	private static final Shader ACCENT = Shader.solid(new Color(127, 119, 221));
-	private static final Shader CARD = Shader.solid(new Color(68, 68, 65, 220));
-	private static final Shader OFF = Shader.solid(new Color(136, 135, 128));
-	private static final Shader KNOB = Shader.solid(new Color(241, 239, 232));
-	private static final Shader STOP = Shader.solid(new Color(163, 45, 45));
+	private static final Shader ACCENT = Shader.solid(new Color(255, 45, 117));
+	private static final Shader CARD = Shader.solid(new Color(36, 10, 15, 235));
+	private static final Shader OFF = Shader.solid(new Color(122, 74, 80));
+	private static final Shader KNOB = Shader.solid(new Color(244, 233, 220));
+	private static final Shader STOP = Shader.solid(new Color(193, 18, 31));
 	private static final float W = 340, H = 214, SIDE = 84;
-	private static final int ENTER = 257, NUMPAD_ENTER = 335, BACKSPACE = 259, TAB = 258;
+	private static final int ENTER = InputConstants.KEY_RETURN, NUMPAD_ENTER = InputConstants.KEY_NUMPADENTER,
+			BACKSPACE = InputConstants.KEY_BACKSPACE, TAB = InputConstants.KEY_TAB;
 
 	private record Hit(float x, float y, float w, float h, Runnable action) {
 	}
@@ -63,13 +65,20 @@ public class BaritoneScreen extends Screen {
 			knobs[i] = optionState[i] ? 1 : 0;
 	}
 
+	/** No vanilla blur or darkening behind this screen. */
+	@Override
+	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
+			final float a) {
+	}
+
 	@Override
 	public boolean isPauseScreen() {
 		return false;
 	}
 
 	private void command(String command) {
-		minecraft.player.connection.sendChat(PREFIX + command);
+		if (!net.aoba.map.Pathing.command(command))
+			net.aoba.module.Module.sendChatMessage("Baritone isn't installed. Nothing was sent.");
 	}
 
 	@Override

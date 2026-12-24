@@ -38,7 +38,7 @@ public class MainMenuScreen extends Screen {
 	int smallScreenHeightOffset = 0;
 
 	public MainMenuScreen() {
-		super(Component.nullToEmpty("Aoba Client Main Menu"));
+		super(Component.nullToEmpty("Sajjad's Edition Main Menu"));
 	}
 
 	public void init() {
@@ -107,10 +107,6 @@ public class MainMenuScreen extends Screen {
 		creditsButton.setPressAction(b -> MC.gui.setScreen(new AobaCreditsScreen()));
 		addRenderableWidget(creditsButton);
 
-		AobaImageButtonWidget discordButton = new AobaImageButtonWidget(width - 60, height - 30, 20, 20,
-				TextureBank.discord);
-		discordButton.setPressAction(b -> Blaze3D.openUri(URI.create("https://discord.gg/CDa4etPFtk")));
-		addRenderableWidget(discordButton);
 
 	}
 
@@ -128,7 +124,7 @@ public class MainMenuScreen extends Screen {
 		drawContext.blit(RenderPipelines.GUI_TEXTURED, TextureBank.mainmenu_logo, logoX, logoY, 0, 0, logoWidth,
 				LOGO_HEIGHT, 719, 270, 719, 270);
 
-		drawContext.text(font, "Aoba Client", 2, height - 10, 0xFFFF00FF);
+		drawContext.text(font, "Sajjad's Edition", 2, height - 10, 0xFFFF2D75);
 
 		if (AobaClient.addons.isEmpty()) {
 			String noAddonsText = "No addons loaded";

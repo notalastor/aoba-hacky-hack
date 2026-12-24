@@ -63,7 +63,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	private final FloatSetting swapDelay = FloatSetting.builder().id("autoelytramace_swap_delay")
 			.displayName("Swap Delay")
 			.description("Ticks between swapping to the chestplate and swinging. 1 is fastest. Raise it if hits do not smash on your server.")
-			.defaultValue(1f).minValue(1f).maxValue(4f).step(1f).build();
+			.defaultValue(1f).minValue(0f).maxValue(4f).step(1f).build();
 
 	private final BooleanSetting waitCooldown = BooleanSetting.builder().id("autoelytramace_cooldown")
 			.displayName("Wait For Cooldown")
@@ -103,6 +103,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	}
 
 	private static final double MIN_DROP = 3.0;
+	// Small tolerance on the reach test, enough for a fast target, tight enough to not swing at misses.
+	private static final double REACH_MARGIN = 0.15;
 	// Mace bonus is 4/block for the first 3, 2/block for the next 5, then 1/block. Past ~24 blocks of
 	// height the extra damage per block is small, but speed for the spear charge keeps building.
 	private static final double DTAP_MIN_HEIGHT = 20.0;
@@ -348,7 +350,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			}
 			peakY = Math.max(peakY, y);
 			steer(aimPoint(), turn);
-			int ahead = Math.round(swapDelay.getValue()) + 1;
+			int ahead = Math.round(swapDelay.getValue());
 			double dist = MC.player.position().distanceTo(target.position());
 			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
 			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
@@ -396,7 +398,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				}
 				finishSpear();
 			}
-			if (dtap && spearHit || inReach(0) || dist <= 4.3) {
+			if (dtap && spearHit || inReach(0)) {
 				int axe = findAxe();
 				if (!dtap && autoStun.getValue() && !stunned && axe >= 0 && target.isBlocking()) {
 					// Disable the shield first. The mace is selected again on the next tick.
@@ -498,7 +500,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		Vec3 playerVel = MC.player.getDeltaMovement();
 		Vec3 targetVel = new Vec3(target.getX() - target.xo, target.getY() - target.yo, target.getZ() - target.zo);
 		Vec3 eye = MC.player.getEyePosition().add(playerVel.scale(ticksAhead));
-		AABB box = target.getBoundingBox().move(targetVel.scale(ticksAhead)).inflate(0.5);
+		AABB box = target.getBoundingBox().move(targetVel.scale(ticksAhead)).inflate(REACH_MARGIN);
 		double range = MC.player.entityInteractionRange();
 		return box.distanceToSqr(eye) <= range * range;
 	}

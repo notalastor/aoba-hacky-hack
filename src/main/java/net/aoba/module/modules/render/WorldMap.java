@@ -15,49 +15,115 @@ import net.aoba.event.events.ChunkEvent;
 import net.aoba.event.events.GameLeftEvent;
 import net.aoba.event.events.KeyDownEvent;
 import net.aoba.event.events.ReceivePacketEvent;
+import net.aoba.event.events.Render2DEvent;
+import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.ChunkListener;
 import net.aoba.event.listeners.GameLeftListener;
 import net.aoba.event.listeners.KeyDownListener;
 import net.aoba.event.listeners.ReceivePacketListener;
+import net.aoba.event.listeners.Render2DListener;
+import net.aoba.event.listeners.TickListener;
+import net.aoba.gui.screens.WaypointScreen;
 import net.aoba.gui.screens.WorldMapScreen;
 import net.aoba.map.MapData;
+import net.aoba.map.MapScanner;
+import net.aoba.map.MapSfx;
+import net.aoba.map.MobHeads;
+import net.aoba.map.Pathing;
+import net.aoba.map.WaypointRenderer;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.settings.types.BooleanSetting;
+import net.aoba.settings.types.FloatSetting;
 import net.aoba.settings.types.KeybindSetting;
 import net.aoba.utils.input.Keybind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 
-public class WorldMap extends Module
-		implements ChunkListener, ReceivePacketListener, KeyDownListener, GameLeftListener {
+public class WorldMap extends Module implements ChunkListener, ReceivePacketListener, KeyDownListener,
+		GameLeftListener, TickListener, Render2DListener {
 
-	public final BooleanSetting trails = BooleanSetting.builder().id("worldmap_trails").displayName("Chunk Trails")
-			.description("Red: newly generated. Green: generated earlier.").defaultValue(true).build();
-	private final KeybindSetting openKey = KeybindSetting.builder().id("worldmap_open").displayName("Open Map Key")
-			.defaultValue(Keybind.from(InputConstants.KEY_M)).build();
-	private final KeybindSetting waypointKey = KeybindSetting.builder().id("worldmap_waypoint")
-			.displayName("Waypoint Key").defaultValue(Keybind.from(InputConstants.KEY_B)).build();
+	private static final int[] COLORS = { 0xC1121F, 0xFF2D75, 0xE6B422, 0xF4E9DC, 0x3CC878, 0x46A0FF, 0xA45CFF,
+			0xFF8C28 };
+	/** Zoom levels in screen pixels per block. */
+	public static final float[] ZOOMS = { 0.5f, 1f, 2f, 3f, 5f };
+
+	public final BooleanSetting round = bool("minimap_round", "Round Map", "Circle instead of square.", true);
+	public final BooleanSetting rotate = bool("minimap_rotate", "Rotate With Player",
+			"Off locks north to the top.", true);
+	public final BooleanSetting coords = bool("minimap_coords", "Coordinates", "Show position under the map.", true);
+	public final BooleanSetting biome = bool("minimap_biome", "Biome", "Show the biome under the map.", true);
+	public final BooleanSetting info = bool("minimap_info", "Facing and Light", "Show direction and light level.",
+			true);
+	public final BooleanSetting players = bool("minimap_players", "Players", "Player heads on the map.", true);
+	public final BooleanSetting hostiles = bool("minimap_hostiles", "Hostile Mobs", "Red dots.", true);
+	public final BooleanSetting passives = bool("minimap_passives", "Passive Mobs", "Green dots.", true);
+	public final BooleanSetting items = bool("minimap_items", "Items", "White dots for dropped items.", true);
+	public final BooleanSetting caveMode = bool("minimap_cave", "Cave Mode",
+			"Switch to an underground view when you are below ground.", true);
+	public final BooleanSetting grid = bool("minimap_grid", "Chunk Grid", "Draw chunk borders on the map.", false);
+	public final BooleanSetting trails = bool("worldmap_trails", "Chunk Trails",
+			"Pink: newly generated. Green: generated earlier.", false);
+	public final BooleanSetting inWorld = bool("minimap_inworld", "Waypoints In World",
+			"Show waypoint markers in the game view.", true);
+	public final BooleanSetting deathPoints = bool("minimap_death", "Death Waypoint",
+			"Mark where you died.", true);
+	public final BooleanSetting mobHeads = bool("minimap_heads", "Mob Heads",
+			"Show mobs as face icons instead of dots.", true);
+	public final BooleanSetting sounds = bool("minimap_sounds", "Map Sounds",
+			"Sounds when you use the maps and waypoints.", true);
+	public final BooleanSetting animations = bool("minimap_animations", "Map Animations",
+			"Sliding, fading and ping effects on the maps.", true);
+	public final FloatSetting zoom = FloatSetting.builder().id("minimap_zoom").displayName("Zoom")
+			.description("Minimap zoom level.").defaultValue(2f).minValue(0f).maxValue(ZOOMS.length - 1f).step(1f)
+			.build();
+
+	private final KeybindSetting openKey = key("worldmap_open", "World Map Key", InputConstants.KEY_M);
+	private final KeybindSetting waypointKey = key("worldmap_waypoint", "New Waypoint Key", InputConstants.KEY_B);
+	private final KeybindSetting listKey = key("minimap_list", "Waypoint List Key", InputConstants.KEY_U);
+	private final KeybindSetting zoomInKey = key("minimap_zoom_in", "Zoom In Key", InputConstants.KEY_I);
+	private final KeybindSetting zoomOutKey = key("minimap_zoom_out", "Zoom Out Key", InputConstants.KEY_O);
+	private final KeybindSetting enlargeKey = key("minimap_enlarge", "Enlarge Key", InputConstants.KEY_Z);
+
+	/** Toggled by the enlarge key. */
+	public boolean enlarged;
+	/** The height layer on screen: the surface, or a slice around the player. */
+	public int layer = MapData.SURFACE;
+
+	/** The newest waypoint, for the ping effect. */
+	public MapData.Waypoint pinged;
+	public long pingedAt;
 
 	private MapData data;
 	private String dataKey;
 	private final Set<Long> scanned = new HashSet<>();
+	private int ticks, cursor, settle;
+	private boolean wasDead;
 
 	public WorldMap() {
-		super("WorldMap");
+		super("Minimap");
 		setCategory(Category.of("Render"));
-		setDescription("Minimap, world map, waypoints and chunk trails.");
-		addSetting(trails);
-		addSetting(openKey);
-		addSetting(waypointKey);
+		setDescription("Minimap, world map, radar and waypoints.");
+		for (var setting : new net.aoba.settings.Setting<?>[] { round, rotate, zoom, coords, biome, info, players,
+				hostiles, passives, items, mobHeads, sounds, animations, caveMode, grid, trails, inWorld, deathPoints, openKey, waypointKey,
+				listKey, zoomInKey, zoomOutKey, enlargeKey })
+			addSetting(setting);
+	}
+
+	private static BooleanSetting bool(String id, String name, String description, boolean value) {
+		return BooleanSetting.builder().id(id).displayName(name).description(description).defaultValue(value).build();
+	}
+
+	private static KeybindSetting key(String id, String name, int code) {
+		return KeybindSetting.builder().id(id).displayName(name).defaultValue(Keybind.from(code)).build();
 	}
 
 	@Override
@@ -66,6 +132,8 @@ public class WorldMap extends Module
 		Aoba.getInstance().eventManager.AddListener(ReceivePacketListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(KeyDownListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(GameLeftListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(Render2DListener.class, this);
 	}
 
 	@Override
@@ -74,11 +142,21 @@ public class WorldMap extends Module
 		Aoba.getInstance().eventManager.RemoveListener(ReceivePacketListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(KeyDownListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(GameLeftListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(Render2DListener.class, this);
+		showHud(false);
 		close();
 	}
 
 	@Override
 	public void onToggle() {
+	}
+
+	/** One switch: the module turns its HUD element on and off. */
+	private void showHud(boolean show) {
+		var gui = Aoba.getInstance().guiManager;
+		if (gui != null && gui.minimapHud != null && gui.minimapHud.activated.getValue() != show)
+			gui.minimapHud.activated.setValue(show);
 	}
 
 	/** Map for the current world and dimension, or null outside a world. */
@@ -107,6 +185,7 @@ public class WorldMap extends Module
 			data.save();
 		data = null;
 		dataKey = null;
+		MobHeads.clear();
 		scanned.clear();
 	}
 
@@ -116,24 +195,148 @@ public class WorldMap extends Module
 	}
 
 	@Override
-	public void onKeyDown(KeyDownEvent event) {
-		if (MC.player == null || MC.gui.screen() != null)
+	public void onTick(TickEvent.Pre event) {
+	}
+
+	@Override
+	public void onTick(TickEvent.Post event) {
+		showHud(true);
+		MapData map = getData();
+		if (map == null || MC.player == null)
 			return;
-		if (event.GetKey() == openKey.getValue().getKeyCode()) {
-			MC.gui.setScreen(new WorldMapScreen(this));
-		} else if (event.GetKey() == waypointKey.getValue().getKeyCode()) {
-			addWaypoint(MC.player.getBlockX(), MC.player.getBlockZ());
+		ticks++;
+
+		boolean dead = MC.player.isDeadOrDying();
+		if (dead && !wasDead && deathPoints.getValue()) {
+			// Keep only the latest death.
+			map.waypoints.removeIf(w -> w.death);
+			MapData.Waypoint point = new MapData.Waypoint("Death", MC.player.getBlockX(), MC.player.getBlockY(),
+					MC.player.getBlockZ(), 0xC1121F);
+			point.death = true;
+			map.waypoints.add(point);
+			map.save();
+		}
+		wasDead = dead;
+
+		updateLayer();
+
+		// Keep the area around the player fresh: the own chunk often, the rest in turns.
+		int cx = MC.player.getBlockX() >> 4, cz = MC.player.getBlockZ() >> 4;
+		if (ticks % 4 == 0)
+			scan(map, cx, cz);
+		int radius = 6, side = radius * 2 + 1;
+		for (int i = 0; i < (inCave() ? 6 : 3); i++) {
+			cursor = (cursor + 1) % (side * side);
+			scan(map, cx - radius + cursor % side, cz - radius + cursor / side);
+		}
+		if (ticks % 1200 == 0)
+			map.save();
+	}
+
+	public boolean inCave() {
+		return layer != MapData.SURFACE;
+	}
+
+	private void updateLayer() {
+		BlockPos pos = MC.player.blockPosition();
+		boolean below;
+		if (MC.level.dimensionType().hasCeiling()) {
+			below = pos.getY() < 127; // Above the Nether roof the surface view is right.
+		} else {
+			int cover = MC.level.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) - pos.getY();
+			below = cover > 5 && MC.level.getBrightness(LightLayer.SKY, pos.above()) < 10;
+		}
+		int wanted = caveMode.getValue() && below ? Math.floorDiv(pos.getY(), MapData.LAYER_HEIGHT)
+				: MapData.SURFACE;
+		if (wanted == layer) {
+			settle = 0;
+		} else if (++settle > 8) { // Ignore jumps and doorways.
+			layer = wanted;
+			settle = 0;
 		}
 	}
 
-	public void addWaypoint(int x, int z) {
-		MapData map = getData();
-		if (map == null)
+	private void scan(MapData map, int cx, int cz) {
+		if (!MC.level.hasChunk(cx, cz))
 			return;
-		String name = "Point " + (map.waypoints.size() + 1);
-		map.waypoints.add(new MapData.Waypoint(name, x, z));
-		map.save();
-		sendChatMessage(name + " added at " + x + ", " + z);
+		LevelChunk chunk = MC.level.getChunk(cx, cz);
+		MapData.Tile tile = map.tiles(layer).computeIfAbsent(MapData.key(cx, cz), k -> new MapData.Tile());
+		int caveY = inCave() ? MC.player.getBlockY() : Integer.MIN_VALUE;
+		if (MapScanner.paint(MC.level, chunk, tile, caveY))
+			map.touch(layer, cx, cz);
+	}
+
+	@Override
+	public void onKeyDown(KeyDownEvent event) {
+		var gui = Aoba.getInstance().guiManager;
+		if (MC.player == null || MC.gui.screen() != null || gui.isClickGuiOpen()
+				|| net.aoba.gui.GuiManager.isKeyboardInputActive())
+			return;
+		int key = event.GetKey();
+		if (key == openKey.getValue().getKeyCode()) {
+			MapSfx.OPEN.play();
+			MC.gui.setScreen(new WorldMapScreen(this));
+		} else if (key == waypointKey.getValue().getKeyCode()) {
+			if (getData() != null)
+				MC.gui.setScreen(WaypointScreen.create(this, MC.player.getBlockX(), MC.player.getBlockY(),
+						MC.player.getBlockZ()));
+		} else if (key == listKey.getValue().getKeyCode()) {
+			if (getData() != null)
+				MC.gui.setScreen(WaypointScreen.list(this));
+		} else if (key == zoomInKey.getValue().getKeyCode()) {
+			zoom.setValue(Math.min(ZOOMS.length - 1f, zoom.getValue() + 1f));
+			MapSfx.ZOOM_IN.play();
+		} else if (key == zoomOutKey.getValue().getKeyCode()) {
+			zoom.setValue(Math.max(0f, zoom.getValue() - 1f));
+			MapSfx.ZOOM_OUT.play();
+		} else if (key == enlargeKey.getValue().getKeyCode()) {
+			enlarged = !enlarged;
+			(enlarged ? MapSfx.OPEN : MapSfx.CLOSE).play();
+		}
+	}
+
+	@Override
+	public void onRender(Render2DEvent event) {
+		MapData map = getData();
+		if (map != null && inWorld.getValue() && MC.gui.screen() == null)
+			WaypointRenderer.draw(event.getRenderer(), map);
+	}
+
+	public float zoomScale() {
+		return ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, Math.round(zoom.getValue())))];
+	}
+
+	/** Starts Baritone walking there. Y may be null if the height is unknown. */
+	public boolean goTo(int x, Integer y, int z) {
+		if (!Pathing.command("goto " + x + (y == null ? "" : " " + y) + " " + z)) {
+			MapSfx.ERROR.play();
+			sendChatMessage("Go here needs Baritone, which isn't installed. Nothing was sent.");
+			return false;
+		}
+		MapSfx.GO.play();
+		sendChatMessage("Heading to " + x + ", " + z + ". Type #stop to cancel.");
+		return true;
+	}
+
+	public void ping(MapData.Waypoint point) {
+		pinged = point;
+		pingedAt = System.currentTimeMillis();
+	}
+
+	public MapData.Waypoint newWaypoint(String name, int x, int y, int z) {
+		MapData map = getData();
+		int color = COLORS[map == null ? 0 : map.waypoints.size() % COLORS.length];
+		MapData.Waypoint point = new MapData.Waypoint(name, x, y, z, color);
+		if (map != null)
+			point.set = map.currentSet;
+		return point;
+	}
+
+	public static int nextColor(int color) {
+		for (int i = 0; i < COLORS.length; i++)
+			if (COLORS[i] == color)
+				return COLORS[(i + 1) % COLORS.length];
+		return COLORS[0];
 	}
 
 	@Override
@@ -142,12 +345,16 @@ public class WorldMap extends Module
 		if (map == null)
 			return;
 		LevelChunk chunk = event.getChunk();
-		long key = MapData.key(chunk.getPos().x(), chunk.getPos().z());
+		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
+		long key = MapData.key(cx, cz);
 		MapData.Tile tile = map.tiles.computeIfAbsent(key, k -> new MapData.Tile());
-		paint(chunk, tile);
+		if (!MC.level.dimensionType().hasCeiling() && MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
+			map.touch(MapData.SURFACE, cx, cz);
 		// A trail verdict is only trustworthy the first time a chunk is seen.
-		if (scanned.add(key) && tile.trail == MapData.UNKNOWN && hasFlowedLiquid(chunk))
+		if (scanned.add(key) && tile.trail == MapData.UNKNOWN && hasFlowedLiquid(chunk)) {
 			tile.trail = MapData.OLD;
+			map.touch(MapData.SURFACE, cx, cz);
+		}
 	}
 
 	@Override
@@ -156,36 +363,12 @@ public class WorldMap extends Module
 		if (map == null)
 			return;
 		LevelChunk chunk = event.getChunk();
-		MapData.Tile tile = map.tiles.get(MapData.key(chunk.getPos().x(), chunk.getPos().z()));
-		if (tile != null)
-			paint(chunk, tile); // pick up block changes made while loaded
-	}
-
-	private void paint(LevelChunk chunk, MapData.Tile tile) {
-		Level level = MC.level;
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		for (int row = 0; row < MapData.RES; row++) {
-			for (int col = 0; col < MapData.RES; col++) {
-				int lx = col * 2, lz = row * 2;
-				int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, lx, lz);
-				// Under a ceiling (the Nether) look down from the player instead.
-				if (level.dimensionType().hasCeiling() && MC.player != null)
-					top = MC.player.getBlockY() + 8;
-				int rgb = 0;
-				for (int y = top; y >= level.getMinY(); y--) {
-					pos.set(chunk.getPos().getMinBlockX() + lx, y, chunk.getPos().getMinBlockZ() + lz);
-					rgb = chunk.getBlockState(pos).getMapColor(level, pos).col;
-					if (rgb != 0) {
-						// Light height shading.
-						float shade = 0.8f + 0.05f * Math.floorMod(y, 5);
-						rgb = ((int) (((rgb >> 16) & 255) * shade) << 16)
-								| ((int) (((rgb >> 8) & 255) * shade) << 8) | (int) ((rgb & 255) * shade);
-						break;
-					}
-				}
-				tile.colors[row * MapData.RES + col] = rgb;
-			}
-		}
+		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
+		MapData.Tile tile = map.tiles.get(MapData.key(cx, cz));
+		// Pick up block changes made while loaded.
+		if (tile != null && !MC.level.dimensionType().hasCeiling()
+				&& MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
+			map.touch(MapData.SURFACE, cx, cz);
 	}
 
 	/** Liquid that had already flowed when the chunk arrived means it is old. */
@@ -220,13 +403,15 @@ public class WorldMap extends Module
 		MapData map = getData();
 		if (map == null || state.getFluidState().isEmpty() || state.getFluidState().isSource())
 			return;
-		MapData.Tile tile = map.tiles.get(MapData.key(pos.getX() >> 4, pos.getZ() >> 4));
+		int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
+		MapData.Tile tile = map.tiles.get(MapData.key(cx, cz));
 		if (tile == null || tile.trail != MapData.UNKNOWN)
 			return;
 		for (Direction dir : new Direction[] { Direction.EAST, Direction.NORTH, Direction.WEST, Direction.SOUTH,
 				Direction.UP }) {
 			if (MC.level.getBlockState(pos.relative(dir)).getFluidState().isSource()) {
 				tile.trail = MapData.NEW;
+				map.touch(MapData.SURFACE, cx, cz);
 				return;
 			}
 		}

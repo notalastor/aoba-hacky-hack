@@ -28,7 +28,8 @@ public class AobaGlyphProvider implements GlyphProvider {
 	private final long emboldenStrength;
 	private final CodepointMap<GlyphEntry> glyphs = new CodepointMap<>(GlyphEntry[]::new, GlyphEntry[][]::new);
 
-	private static final int OVERSAMPLE = 2;
+	// Glyphs are drawn at up to twice their GUI size on screen and supersampled 2x.
+	private static final int OVERSAMPLE = 4;
 
 	public AobaGlyphProvider(ByteBuffer fontMemory, FT_Face face, float atlasSize, float emboldenPixels) {
 		this.fontMemory = fontMemory;
