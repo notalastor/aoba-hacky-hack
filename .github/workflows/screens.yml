@@ -25,7 +25,9 @@ jobs:
       - name: how text input is switched on
         if: always()
         run: |
-          jar=$(find ~/.gradle . -name '*.jar' -path '*minecraft*' | xargs -r ls -S | head -1)
+          for jar in $(find ~/.gradle . -name '*.jar' -path '*minecraft*'); do
+            unzip -l "$jar" | grep -q 'net/minecraft/client/gui/components/EditBox.class' && break
+          done
           echo "$jar" > javap.txt
           javap -c -p -classpath "$jar" net.minecraft.client.gui.components.EditBox | grep -A30 'void setFocused(boolean)' >> javap.txt || true
       - name: save results
@@ -34,6 +36,7 @@ jobs:
           rm -rf out; mkdir -p out
           find build . -name '*.png' -path '*screenshots*' -exec cp {} out/ \; || true
           tail -n 400 game.log > out/log.txt
+          cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true
           grep PROBE game.log > out/probe.txt || true
           cp javap.txt out/ || true
           git config user.name probe && git config user.email probe@users.noreply.github.com
