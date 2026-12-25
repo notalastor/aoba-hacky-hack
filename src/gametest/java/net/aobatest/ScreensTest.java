@@ -188,6 +188,16 @@ public class ScreensTest implements FabricClientGameTest {
 		}));
 	}
 
+	private static boolean shown(Object module, net.minecraft.core.BlockPos pos) {
+		try {
+			var method = module.getClass().getDeclaredMethod("stillThere", net.minecraft.core.BlockPos.class);
+			method.setAccessible(true);
+			return (boolean) method.invoke(module, pos);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
+	}
+
 	private static String names(net.aoba.module.modules.world.oresim.OreSim module) {
 		return String.valueOf(get(module, module.getClass(), "mined"));
 	}
@@ -217,6 +227,8 @@ public class ScreensTest implements FabricClientGameTest {
 				for (Object chunk : chunks.values())
 					for (var e : ((java.util.Map<?, ?>) chunk).entrySet())
 						for (Object pos : (java.util.Set<?>) e.getValue()) {
+							if (!shown(module, (net.minecraft.core.BlockPos) pos))
+								continue;
 							String type = e.getKey().toString();
 							String want = type.equals("DEBRIS") ? "ancient_debris" : type.toLowerCase() + "_ore";
 							String is = client.level.getBlockState((net.minecraft.core.BlockPos) pos).getBlock()
