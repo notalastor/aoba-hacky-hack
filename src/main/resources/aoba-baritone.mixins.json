@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "net.aoba.mixin.baritone",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "net.aoba.mixin.baritone.BaritonePlugin",
+  "client": [
+    "MineProcessMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

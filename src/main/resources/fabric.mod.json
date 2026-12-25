@@ -17,7 +17,8 @@
 	},
 	"mixins": [
 		"aoba.mixins.json",
-		"aoba-sodium.mixins.json"
+		"aoba-sodium.mixins.json",
+		"aoba-baritone.mixins.json"
 	],
 	"accessWidener" : "aoba.accesswidener",
 	"depends": {

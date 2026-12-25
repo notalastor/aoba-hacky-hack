@@ -52,10 +52,6 @@ public class OreSim extends Module
 	private static final int IDLE_TICKS = 100, TARGET_TICKS = 1200;
 	/** Ores given up on in a row before mining stops. */
 	private static final int MAX_FAILURES = 8;
-	/** Blocks an ore can stand in for, besides ores themselves. Dirt, logs and the like never hold one. */
-	private static final Set<String> HOST_BLOCKS = Set.of("stone", "granite", "diorite", "andesite", "tuff",
-			"deepslate", "netherrack", "basalt", "blackstone", "ancient_debris");
-
 	private final Map<OreType, BooleanSetting> picked = new EnumMap<>(OreType.class);
 	private final Map<OreType, Shader> shaders = new EnumMap<>(OreType.class);
 	private final FloatSetting chunkRange = FloatSetting.builder().id("oresim_range").displayName("Chunk Range")
@@ -63,6 +59,11 @@ public class OreSim extends Module
 			.build();
 	private final KeybindSetting mineKey = KeybindSetting.builder().id("oresim_mine_key")
 			.displayName("Mine / Stop Key").defaultValue(Keybind.from(InputConstants.KEY_J)).build();
+
+	private final BooleanSetting radar = BooleanSetting.builder().id("oresim_baritone")
+			.displayName("Baritone uses OreSim").description("Baritone's mine command goes to the predicted ores.")
+			.defaultValue(false).onUpdate(value -> sincePublish = 20).build();
+	private int sincePublish = 20;
 
 	private final Map<Long, Map<OreType, Set<BlockPos>>> chunks = new HashMap<>();
 	private final Set<BlockPos> givenUp = new HashSet<>();
@@ -88,6 +89,7 @@ public class OreSim extends Module
 			shaders.put(type, Shader.solid(type.color));
 			addSetting(setting);
 		}
+		addSetting(radar);
 		addSetting(chunkRange);
 		addSetting(mineKey);
 	}
@@ -108,6 +110,10 @@ public class OreSim extends Module
 			ui.note("World seed: automatic in singleplayer.");
 		else
 			ui.field("seed", "World seed of this server", seeds().typed(), seeds()::type);
+		if (radar.getValue())
+			ui.note(net.aoba.mixin.baritone.BaritonePlugin.matches()
+					? "Baritone's mine command now follows OreSim, e.g. #mine diamond_ore."
+					: "Needs baritone-standalone-fabric-1.20.0.");
 		ui.button("mine", mining ? "Stop mining" : "Start mining", () -> {
 			if (!mining)
 				ui.closeMenu();
@@ -127,6 +133,8 @@ public class OreSim extends Module
 	@Override
 	public void onDisable() {
 		stopMining(null);
+		OreRadar.publish(null);
+		sincePublish = 20;
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(KeyDownListener.class, this);
@@ -201,6 +209,7 @@ public class OreSim extends Module
 		if (MC.level == null || MC.player == null) {
 			mining = false;
 			chunks.clear();
+			OreRadar.publish(null);
 			level = null;
 			return;
 		}
@@ -213,9 +222,12 @@ public class OreSim extends Module
 			givenUp.clear();
 			generator = seed == null ? null : new OreGenerator(level.dimension(), seed);
 		}
-		if (generator == null)
+		if (generator == null) {
+			OreRadar.publish(null);
 			return;
+		}
 		predictNearby();
+		publish();
 		if (mining)
 			mine();
 	}
@@ -255,8 +267,27 @@ public class OreSim extends Module
 
 	/** Not mined yet, and a block that can really be an ore (anti-xray servers show stone instead). */
 	private boolean stillThere(BlockPos pos) {
-		String name = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
-		return name.endsWith("_ore") || HOST_BLOCKS.contains(name);
+		return OreRadar.canHideOre(level.getBlockState(pos));
+	}
+
+	/** Hands Baritone's miner a fresh copy of the unmined predictions, once a second. */
+	private void publish() {
+		if (!radar.getValue()) {
+			OreRadar.publish(null);
+			return;
+		}
+		if (++sincePublish < 20)
+			return;
+		sincePublish = 0;
+		Map<OreType, List<BlockPos>> ores = new EnumMap<>(OreType.class);
+		for (Map<OreType, Set<BlockPos>> chunk : chunks.values())
+			chunk.forEach((type, positions) -> {
+				List<BlockPos> list = ores.computeIfAbsent(type, t -> new ArrayList<>());
+				for (BlockPos pos : positions)
+					if (stillThere(pos))
+						list.add(pos);
+			});
+		OreRadar.publish(ores);
 	}
 
 	/** Baritone won't dig next to water or lava, and nobody can dig bedrock to fit their head in. */
