@@ -70,7 +70,12 @@ public class PathfindingWindow extends Window
 	}
 
 	private static final Minecraft MC = Minecraft.getInstance();
-	private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+	private static final ExecutorService executor = Executors.newSingleThreadExecutor(task -> {
+		// A daemon, so a finished path never keeps the game from closing.
+		Thread thread = new Thread(task, "Aoba-pathfinder");
+		thread.setDaemon(true);
+		return thread;
+	});
 
 	private final ButtonComponent startButton;
 	private final StringComponent startButtonText;
