@@ -1,11 +1,16 @@
 package net.aoba.gui.screens;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -15,51 +20,73 @@ import net.aoba.gui.GuiManager;
 import net.aoba.gui.GuiSfx;
 import net.aoba.gui.colors.Color;
 import net.aoba.gui.navigation.HudWindow;
+import net.aoba.gui.screens.ModulePanel.Ui;
 import net.aoba.gui.types.Rectangle;
+import net.aoba.managers.SettingManager;
+import net.aoba.module.AntiCheat;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.rendering.Renderer2D;
 import net.aoba.rendering.shaders.Shader;
 import net.aoba.settings.Setting;
+import net.aoba.settings.types.BlocksSetting;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.ColorSetting;
+import net.aoba.settings.types.EntitiesSetting;
 import net.aoba.settings.types.EnumSetting;
 import net.aoba.settings.types.FloatSetting;
+import net.aoba.settings.types.FontSetting;
+import net.aoba.settings.types.HotbarSetting;
 import net.aoba.settings.types.IntegerSetting;
 import net.aoba.settings.types.KeybindSetting;
+import net.aoba.settings.types.RangeSetting;
+import net.aoba.settings.types.ShaderSetting;
 import net.aoba.settings.types.StringSetting;
 import net.aoba.utils.input.Keybind;
+import net.aoba.utils.types.Range;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 
 /**
- * The client menu: tabs and a sidebar, module cards in three columns and the
- * selected module's settings on the right. Laid out in its own units and scaled
- * to fit the window.
+ * The client menu: tabs, a sidebar and cards in three columns. Clicking a card
+ * opens its settings underneath. Laid out in its own units and scaled to fit
+ * the window.
  */
 public class AobaClickScreen extends Screen {
 	private static final float W = 920, H = 500;
-	private static final float SIDE = 156, PANEL_X = 700, TOP = 100;
-	private static final float CARD_W = 168, GAP = 8;
+	private static final float SIDE = 156, TOP = 100;
+	private static final float CARD_W = 240, GAP = 8, HEAD = 46, INNER = CARD_W - 20;
+	private static final int COLUMNS = 3, LIST_ROWS = 6;
 
 	private static final Map<Integer, Shader> SHADERS = new HashMap<>();
 	private static final int VOID = 0xF8120508, BAR = 0xFF17070B, CARD = 0xFF1F0A10, CARD_HOVER = 0xFF2C0E17,
 			LINE = 0xFF48131F, TRACK = 0xFF3A0D14, CRIMSON = 0xFFC1121F, PINK = 0xFFFF2D75, GOLD = 0xFFE6B422,
 			BONE = 0xFFF4E9DC, FADED = 0xFF9A7B76;
 
-	private static final String HUD = "HUD", SETTINGS = "Settings";
+	private static final String TOOLS = "Tools", HUD = "HUD", SETTINGS = "Settings";
 
 	/** Remembered between openings. */
 	private static String page;
-	private static Module selected;
+	private static final Set<String> expanded = new HashSet<>();
+	private static final Map<String, String> listSearch = new HashMap<>();
 
-	private record Hit(String id, float x, float y, float w, float h, Runnable action, Setting<?> slider) {
+	private record Hit(String id, float x, float y, float w, float h, Runnable action, Runnable right) {
 	}
+
+	/** One box in the grid. {@code on} is null when there is nothing to switch. */
+	private record Card(String key, String title, String status, Boolean on, Runnable flip, Consumer<Panel> body) {
+	}
+
+	private static final int[] PALETTE = { CRIMSON, PINK, GOLD, BONE, 0xFF3CC878, 0xFF46A0FF, 0xFFA45CFF, VOID };
+	private final Map<String, Integer> swatchIndex = new HashMap<>();
 
 	private static class Ember {
 		float x, y, speed, size, phase;
@@ -73,20 +100,42 @@ public class AobaClickScreen extends Screen {
 	private Renderer2D renderer;
 	private Font font;
 	private float k = 1, originX, originY, mouseX, mouseY, dt;
-	private float open, slide, scroll, shownScroll, panelScroll, contentHeight, panelHeight;
+	private float open, slide, scroll, shownScroll, contentHeight;
 	private float clipTop, clipBottom;
 	private long lastFrame = System.nanoTime();
-	private String search = "", hovered = "";
-	private KeybindSetting binding;
-	private StringSetting typing;
-	private Setting<?> dragging;
-	private float dragX, dragW, zoom = 1;
-	private Module panelShown;
+	private String search = "", hovered = "", profileName = "";
+	/** While set, only measure: nothing is drawn or clickable. */
+	private boolean measuring;
+	private String binding, focus, focusText = "";
+	private Consumer<Keybind> bindSet;
+	private Consumer<String> focusSet;
+	private String dragging;
+	private Consumer<Float> dragSet;
+	private float dragMin, dragMax, dragStep, dragX, dragW, zoom = 1;
+	/** Scroll to this card once it has been laid out. */
+	private String reveal;
 
 	public AobaClickScreen() {
 		super(Component.nullToEmpty("Client Menu"));
 		if (page == null || !pages().contains(page))
 			page = categories().get(0);
+	}
+
+	/** The menu, showing this module's card opened. */
+	public static AobaClickScreen openAt(Module module) {
+		page = module.getCategory().getName();
+		expanded.add(module.getName());
+		AobaClickScreen screen = new AobaClickScreen();
+		screen.reveal = module.getName();
+		return screen;
+	}
+
+	/** Text only arrives while a text box has focus, so keep an unseen one focused. */
+	@Override
+	protected void init() {
+		EditBox keyboard = new EditBox(minecraft.font, -200, -200, 100, 20, Component.literal("Search"));
+		addWidget(keyboard);
+		setFocused(keyboard);
 	}
 
 	/** No vanilla blur or darkening behind this screen. */
@@ -114,7 +163,7 @@ public class AobaClickScreen extends Screen {
 
 	private static List<String> pages() {
 		List<String> pages = categories();
-		pages.addAll(List.of(HUD, SETTINGS));
+		pages.addAll(List.of(TOOLS, HUD, SETTINGS));
 		return pages;
 	}
 
@@ -133,6 +182,7 @@ public class AobaClickScreen extends Screen {
 		page = name;
 		search = "";
 		scroll = shownScroll = 0;
+		focus = null;
 		slide = 0;
 		GuiSfx.TAB.play();
 	}
@@ -158,11 +208,18 @@ public class AobaClickScreen extends Screen {
 	}
 
 	private void box(float x, float y, float w, float h, float r, int argb) {
-		renderer.drawRoundedBox(x, y, w, h, r, color(argb));
+		if (!measuring)
+			renderer.drawRoundedBox(x, y, w, h, r, color(argb));
+	}
+
+	private void dot(float x, float y, float r, int argb) {
+		if (!measuring)
+			renderer.drawEllipse(x, y, r, color(argb));
 	}
 
 	private void text(String s, float x, float y, int argb, float scale) {
-		renderer.drawStringWithScale(s, x, y, color(argb), scale, font);
+		if (!measuring)
+			renderer.drawStringWithScale(s, x, y, color(argb), scale, font);
 	}
 
 	private String fit(String s, float width, float scale) {
@@ -188,10 +245,14 @@ public class AobaClickScreen extends Screen {
 				&& mouseY < clipBottom;
 	}
 
-	private void hit(String id, float x, float y, float w, float h, Runnable action, Setting<?> slider) {
+	private void hit(String id, float x, float y, float w, float h, Runnable action) {
+		hit(id, x, y, w, h, action, null);
+	}
+
+	private void hit(String id, float x, float y, float w, float h, Runnable action, Runnable right) {
 		float top = Math.max(y, clipTop), bottom = Math.min(y + h, clipBottom);
-		if (bottom > top)
-			hits.add(new Hit(id, x, top, w, bottom - top, action, slider));
+		if (!measuring && bottom > top)
+			hits.add(new Hit(id, x, top, w, bottom - top, action, right));
 	}
 
 	private void clip(float x, float y, float w, float h) {
@@ -211,15 +272,15 @@ public class AobaClickScreen extends Screen {
 		if (t > 0.05f)
 			box(x - 2, y - 2, 34, 20, 10, alpha(GOLD, 0.22f * t));
 		box(x, y, 30, 16, 8, mix(TRACK, GOLD, t));
-		renderer.drawEllipse(x + 8 + 14 * t, y + 8, 6, color(mix(FADED, BONE, t)));
+		dot(x + 8 + 14 * t, y + 8, 6, mix(FADED, BONE, t));
 	}
 
 	private void button(String id, String label, float x, float y, float w, Runnable action) {
 		boolean hover = over(x, y, w, 20);
 		float t = ease("button." + id, hover ? 1 : 0);
 		box(x - t, y - t, w + t * 2, 20 + t * 2, 6, mix(TRACK, CRIMSON, t));
-		text(label, x + (w - font.width(label)) / 2f, y + 6, BONE, 1f);
-		hit(id, x, y, w, 20, action, null);
+		text(fit(label, w - 8, 1f), x + (w - Math.min(w - 8, font.width(label))) / 2f, y + 6, BONE, 1f);
+		hit(id, x, y, w, 20, action);
 	}
 
 	// ---- frame
@@ -264,7 +325,6 @@ public class AobaClickScreen extends Screen {
 		drawHeader();
 		drawSidebar();
 		drawContent();
-		drawPanel();
 
 		graphics.pose().popMatrix();
 
@@ -316,7 +376,7 @@ public class AobaClickScreen extends Screen {
 		boolean hover = over(W - 40, 16, 24, 24);
 		box(W - 40, 16, 24, 24, 7, hover ? CRIMSON : BAR);
 		text("x", W - 28 - font.width("x") * 0.75f, 21, BONE, 1.5f);
-		hit("close", W - 40, 16, 24, 24, this::onClose, null);
+		hit("close", W - 40, 16, 24, 24, this::onClose);
 
 		// Top tabs.
 		renderer.drawBox(1, 54, W - 2, 1, color(LINE));
@@ -335,7 +395,7 @@ public class AobaClickScreen extends Screen {
 				markX = x;
 				markW = w;
 			}
-			hit("tab." + name, x, 58, w, 32, () -> show(name), null);
+			hit("tab." + name, x, 58, w, 32, () -> show(name));
 			x += w + 4;
 		}
 		box(ease("mark.x", markX) + 6, 87, ease("mark.w", markW) - 12, 3, 1.5f, GOLD);
@@ -361,179 +421,438 @@ public class AobaClickScreen extends Screen {
 					&& m.getCategory().getName().equals(name) && m.state.getValue()).count();
 			if (on > 0)
 				text("" + on, SIDE - 24 - font.width("" + on), y + (step - 4) / 2 - 4, GOLD, 1f);
-			hit("side." + name, 10, y, SIDE - 20, step - 4, () -> show(name), null);
+			hit("side." + name, 10, y, SIDE - 20, step - 4, () -> show(name));
 		}
-		button("classic", "Tools and macros", 10, H - 34, SIDE - 20, () -> {
-			GuiSfx.CLICK.play();
-			Aoba.getInstance().guiManager.openClassicGui(1);
-		});
 	}
 
-	// ---- middle column
+	// ---- cards
+
+	private List<Card> cards() {
+		List<Card> cards = new ArrayList<>();
+		String query = search.toLowerCase();
+		boolean searching = !query.isEmpty();
+		AntiCheat antiCheat = Aoba.getInstance().moduleManager.antiCheat.getValue();
+		if (searching || categories().contains(page))
+			for (Module module : visibleModules()) {
+				boolean on = module.state.getValue();
+				cards.add(new Card(module.getName(), module.getName(),
+						module.isDetectable(antiCheat) ? "Blocked" : on ? "Enabled" : "Disabled", on, () -> {
+							module.toggle();
+							(module.state.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
+						}, panel -> moduleBody(panel, module)));
+			}
+		if (searching || page.equals(TOOLS)) {
+			tool(cards, "PathFinding", "Walk, fly or teleport to coordinates",
+					Aoba.getInstance().guiManager.pathfinding::buildPanel);
+			tool(cards, "Macros", "Record and replay your inputs", ToolPanels::macros);
+		}
+		if (page.equals(HUD) && !searching)
+			for (HudWindow hud : Aoba.getInstance().guiManager.huds) {
+				if (hud == Aoba.getInstance().guiManager.minimapHud)
+					continue;
+				boolean on = hud.activated.getValue();
+				cards.add(new Card("hud." + hud.getID(), hud.getID().replace("Hud", ""), on ? "Shown" : "Hidden", on,
+						() -> {
+							hud.activated.setValue(!hud.activated.getValue());
+							(hud.activated.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
+						}, null));
+			}
+		if (page.equals(SETTINGS) && !searching)
+			settingsCards(cards);
+		return cards;
+	}
+
+	private void tool(List<Card> cards, String name, String status, Consumer<Ui> body) {
+		if (name.toLowerCase().contains(search.toLowerCase()))
+			cards.add(new Card("tool." + name, name, status, null, null, body::accept));
+	}
+
+	private void settingsCards(List<Card> cards) {
+		GuiManager gui = Aoba.getInstance().guiManager;
+		cards.add(new Card("menu", "Menu", "Key, sounds and font", null, null, panel -> {
+			for (Setting<?> setting : List.<Setting<?>>of(gui.clickGuiButton, GuiManager.guiSounds,
+					GuiManager.guiAnimations, GuiManager.enableCustomTitle, GuiManager.fontSetting))
+				panel.setting(setting);
+		}));
+		cards.add(new Card("look", "Colors and style", "HUD and map panel colors", null, null, panel -> {
+			for (Setting<?> setting : List.<Setting<?>>of(GuiManager.foregroundColor, GuiManager.foregroundHeaderColor,
+					GuiManager.foregroundAccentColor, GuiManager.windowBorderColor, GuiManager.windowBackgroundColor,
+					GuiManager.roundingRadius, GuiManager.lineThickness))
+				panel.setting(setting);
+		}));
+		cards.add(new Card("anticheat", "AntiCheat", "Block detectable modules", null, null, panel -> {
+			panel.setting(Aoba.getInstance().moduleManager.antiCheat);
+			panel.note("Modules known to be detected by the chosen anti-cheat are disabled.");
+		}));
+		cards.add(new Card("profiles", "Config profiles", "Load or save settings", null, null, panel -> {
+			for (String name : List.copyOf(SettingManager.configNames))
+				panel.choice("load." + name, "Load " + name, false, () -> SettingManager.setCurrentConfig(name));
+			panel.field("copy", "New profile name", profileName, value -> profileName = value);
+			panel.button("save", "Save a copy", () -> {
+				if (profileName.isBlank())
+					return;
+				try {
+					SettingManager.saveCopy(profileName.trim().replaceAll("[^A-Za-z0-9 _-]", ""));
+					SettingManager.refreshSettingFiles();
+					profileName = "";
+				} catch (java.io.IOException e) {
+					com.mojang.logging.LogUtils.getLogger().error("Could not save the profile", e);
+				}
+			});
+		}));
+	}
+
+	private void moduleBody(Panel panel, Module module) {
+		for (String line : wrap(module.getDescription(), INNER))
+			panel.line(line);
+		panel.gap(4);
+		for (Setting<?> setting : module.getSettings())
+			if (setting != module.state)
+				panel.setting(setting);
+		if (module instanceof ModulePanel own)
+			own.buildPanel(panel);
+	}
 
 	private void drawContent() {
-		float x = SIDE + 14, y = TOP + 22, w = PANEL_X - x - 10, h = H - y - 10;
+		float x = SIDE + 14, y = TOP + 22, w = W - x - 14, h = H - y - 10;
 		text(search.isEmpty() ? page.toUpperCase() : "SEARCH", x, TOP + 3, GOLD, 1.3f);
 
 		scroll = Math.max(0, Math.min(scroll, contentHeight - h));
 		shownScroll += (scroll - shownScroll) * (1 - (float) Math.exp(-18 * dt));
-		float offset = y - shownScroll + (1 - slide) * 24;
+		float top = y - shownScroll + (1 - slide) * 24;
+		List<Card> cards = cards();
 
 		clip(x - 4, y - 2, w + 8, h + 2);
-		if (!search.isEmpty() || categories().contains(page))
-			drawModules(x, offset);
-		else if (page.equals(HUD))
-			drawHud(x, offset);
-		else
-			drawClientSettings(x, offset, w);
+		float[] columns = new float[COLUMNS];
+		if (page.equals(HUD) && search.isEmpty()) {
+			button("move", "Move HUD elements", x, top, CARD_W, () -> {
+				GuiSfx.CLICK.play();
+				minecraft.gui.setScreen(new HudMoveScreen(this));
+			});
+			Arrays.fill(columns, 28);
+		}
+		// A card keeps its column when another one opens, so nothing jumps sideways.
+		for (int i = 0; i < cards.size(); i++) {
+			Card card = cards.get(i);
+			int column = i % COLUMNS;
+			if (card.key.equals(reveal)) {
+				scroll = columns[column];
+				reveal = null;
+			}
+			columns[column] += drawCard(card, x + column * (CARD_W + GAP), top + columns[column]) + GAP;
+		}
+		contentHeight = 6;
+		for (float column : columns)
+			contentHeight = Math.max(contentHeight, column + 6);
+		if (cards.isEmpty())
+			text("Nothing matches \"" + search + "\".", x, top + 6, FADED, 1f);
 		unclip();
 
 		if (contentHeight > h) {
 			float bar = Math.max(24, h * h / contentHeight);
-			box(PANEL_X - 9, y + (h - bar) * shownScroll / (contentHeight - h), 3, bar, 1.5f, CRIMSON);
+			box(W - 9, y + (h - bar) * Math.min(1, shownScroll / (contentHeight - h)), 3, bar, 1.5f, CRIMSON);
 		}
 	}
 
-	/** The first few numbers of an enabled module get sliders on its card. */
-	private static List<Setting<?>> quickSettings(Module module) {
-		return module.getSettings().stream()
-				.filter(s -> s instanceof FloatSetting || s instanceof IntegerSetting).limit(3)
-				.<Setting<?>>map(s -> s).toList();
+	private float drawCard(Card card, float x, float y) {
+		boolean open = card.body != null && expanded.contains(card.key);
+		float body = 0;
+		if (open) {
+			measuring = true;
+			Panel panel = new Panel(card.key, x + 10, y + HEAD);
+			card.body.accept(panel);
+			body = panel.y - y - HEAD + 8;
+			measuring = false;
+		}
+		float height = HEAD + ease("height." + card.key, body);
+		if (y + height < clipTop || y > clipBottom)
+			return height;
+
+		boolean on = card.on != null && card.on;
+		float hover = ease("hover." + card.key, over(x, y, CARD_W, height) ? 1 : 0);
+		if (hover > 0.02f)
+			box(x - 3, y - 1, CARD_W + 6, height + 5, 12, alpha(CRIMSON, 0.14f * hover));
+		box(x, y, CARD_W, height, 10, open ? GOLD : mix(LINE, CRIMSON, Math.max(hover, on ? 0.7f : 0)));
+		box(x + 1, y + 1, CARD_W - 2, height - 2, 9, mix(CARD, CARD_HOVER, open ? 0 : hover));
+
+		text(fit(card.title, INNER - 50, 1.15f), x + 10, y + 10,
+				card.on == null || on ? BONE : mix(FADED, BONE, hover), 1.15f);
+		String status = card.body == null ? card.status : card.status + (open ? "  -" : "  +");
+		text(fit(status, INNER - 40, 1f), x + 10, y + 27, on ? GOLD : FADED, 1f);
+
+		Runnable expand = card.body == null ? card.flip : () -> {
+			if (!expanded.remove(card.key))
+				expanded.add(card.key);
+			focus = null;
+			GuiSfx.CLICK.play();
+		};
+		hit("card." + card.key, x, y, CARD_W, HEAD, expand, card.flip);
+		if (card.on != null) {
+			toggle("toggle." + card.key, x + CARD_W - 40, y + 11, on);
+			hit("switch." + card.key, x + CARD_W - 46, y + 6, 42, 28, card.flip, card.flip);
+		}
+
+		if (open) {
+			float top = clipTop, bottom = clipBottom;
+			// The body unfolds: cut it off at the card's current height.
+			clip(x, Math.max(top, y + HEAD - 6), CARD_W, Math.max(0, Math.min(bottom, y + height - 2)
+					- Math.max(top, y + HEAD - 6)));
+			box(x + 10, y + HEAD - 4, INNER, 1, 0, LINE);
+			card.body.accept(new Panel(card.key, x + 10, y + HEAD + 2));
+			renderer.endClip();
+			clipTop = top;
+			clipBottom = bottom;
+			renderer.beginClip(new Rectangle(SIDE + 10, top, W - SIDE - 16, bottom - top));
+		}
+		return height;
 	}
 
-	private void drawModules(float x, float top) {
-		float[] columns = new float[3];
-		List<Module> modules = visibleModules();
-		for (Module module : modules) {
-			int column = columns[1] < columns[0] ? 1 : 0;
-			if (columns[2] < columns[column])
-				column = 2;
-			float cx = x + column * (CARD_W + GAP), cy = top + columns[column];
-			String key = module.getName();
-			boolean on = module.state.getValue();
-			List<Setting<?>> quick = quickSettings(module);
-			float height = ease("height." + key, on && !quick.isEmpty() ? 46 + quick.size() * 28 : 46);
-			columns[column] += height + GAP;
-			if (cy + height < clipTop || cy > clipBottom)
-				continue;
+	// ---- controls
 
-			float hover = ease("hover." + key, over(cx, cy, CARD_W, height) ? 1 : 0);
-			float lift = hover * 2;
-			cy -= lift;
-			int border = module == selected ? GOLD : mix(LINE, CRIMSON, Math.max(hover, on ? 0.7f : 0));
-			if (hover > 0.02f)
-				box(cx - 3, cy - 1, CARD_W + 6, height + 7, 12, alpha(CRIMSON, 0.16f * hover));
-			box(cx, cy, CARD_W, height, 10, border);
-			box(cx + 1, cy + 1, CARD_W - 2, height - 2, 9, mix(CARD, CARD_HOVER, hover));
+	/** Draws controls one under another inside a card. */
+	private final class Panel implements Ui {
+		private final String card;
+		private final float x;
+		private float y;
 
-			boolean blocked = module.isDetectable(Aoba.getInstance().moduleManager.antiCheat.getValue());
-			text(fit(key, CARD_W - 52, 1.15f), cx + 10, cy + 10, on ? BONE : mix(FADED, BONE, hover), 1.15f);
-			text(blocked ? "Blocked" : on ? "Enabled" : "Disabled", cx + 10, cy + 27, on ? GOLD : FADED, 1f);
-			toggle("toggle." + key, cx + CARD_W - 40, cy + 11, on);
+		Panel(String card, float x, float y) {
+			this.card = card;
+			this.x = x;
+			this.y = y;
+		}
 
-			hit("card." + key, cx, cy, CARD_W, height, () -> {
-				selected = module;
-				panelScroll = 0;
+		private String id(String id) {
+			return card + "/" + id;
+		}
+
+		void gap(float height) {
+			y += height;
+		}
+
+		void line(String text) {
+			text(text, x, y, FADED, 1f);
+			y += 11;
+		}
+
+		@Override
+		public void note(String note) {
+			for (String text : wrap(note, INNER))
+				line(text);
+			y += 5;
+		}
+
+		@Override
+		public void toggle(String id, String name, boolean value, Runnable flip) {
+			text(fit(name, INNER - 36, 1f), x, y + 6, BONE, 1f);
+			if (!measuring)
+				AobaClickScreen.this.toggle(id(id), x + INNER - 30, y + 2, value);
+			hit(id(id), x, y, INNER, 20, () -> {
+				flip.run();
+				(value ? GuiSfx.OFF : GuiSfx.ON).play();
+			});
+			y += 24;
+		}
+
+		@Override
+		public void slider(String id, String name, float min, float max, float step, float value, Consumer<Float> set) {
+			String key = id(id);
+			if (!measuring) {
+				String shown = step >= 1 ? "" + Math.round(value) : String.format("%.2f", value);
+				text(fit(name, INNER - font.width(shown) - 8, 1f), x, y, FADED, 1f);
+				text(shown, x + INNER - font.width(shown), y, GOLD, 1f);
+				float t = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
+				t = ease("slider." + key, t);
+				boolean hot = key.equals(dragging) || over(x, y + 9, INNER, 14);
+				box(x, y + 14, INNER, 4, 2, TRACK);
+				box(x, y + 14, Math.max(4, INNER * t), 4, 2, GOLD);
+				if (hot)
+					dot(x + INNER * t, y + 16, 9, alpha(GOLD, 0.25f));
+				dot(x + INNER * t, y + 16, hot ? 6 : 5, GOLD);
+				float left = x;
+				hit(key, x - 4, y + 8, INNER + 8, 16, () -> {
+					dragging = key;
+					dragSet = set;
+					dragMin = min;
+					dragMax = max;
+					dragStep = step;
+					dragX = left;
+					dragW = INNER;
+					drag();
+				});
+			}
+			y += 30;
+		}
+
+		/** A titled box that shows a value and reacts to clicks. */
+		private void valueBox(String key, String name, String value, boolean active, Runnable action) {
+			text(fit(name, INNER, 1f), x, y, FADED, 1f);
+			box(x, y + 11, INNER, 19, 6, active ? PINK : over(x, y + 11, INNER, 19) ? CRIMSON : LINE);
+			box(x + 1, y + 12, INNER - 2, 17, 5, BAR);
+			// Keep the end of long input visible.
+			while (value.length() > 1 && font.width(value) > INNER - 14)
+				value = value.substring(1);
+			text(value, x + 7, y + 17, BONE, 1f);
+			hit(key, x, y + 11, INNER, 19, () -> {
 				GuiSfx.CLICK.play();
-			}, null);
-			hit("switch." + key, cx + CARD_W - 46, cy + 6, 42, 28, () -> {
-				module.toggle();
-				selected = module;
-				(module.state.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
-			}, null);
+				action.run();
+			});
+			y += 35;
+		}
 
-			float sy = cy + 46;
-			for (Setting<?> setting : quick) {
-				if (sy + 24 > cy + height)
-					break;
-				slider(setting, cx + 10, sy, CARD_W - 20);
-				sy += 28;
+		@Override
+		public void field(String id, String name, String value, Consumer<String> set) {
+			String key = id(id);
+			boolean active = key.equals(focus);
+			if (active)
+				focusSet = set;
+			valueBox(key, name, active ? focusText + "_" : value, active, () -> {
+				focus = key;
+				focusText = value;
+				focusSet = set;
+			});
+		}
+
+		@Override
+		public void keybind(String id, String name, Keybind value, Consumer<Keybind> set) {
+			String key = id(id);
+			boolean active = key.equals(binding);
+			valueBox(key, name, active ? "Press a key..." : value.getKey().getDisplayName().getString(), active, () -> {
+				binding = key;
+				bindSet = set;
+			});
+		}
+
+		@Override
+		public void button(String id, String label, Runnable action) {
+			AobaClickScreen.this.button(id(id), label, x, y, INNER, () -> {
+				GuiSfx.CLICK.play();
+				focus = null;
+				action.run();
+			});
+			y += 25;
+		}
+
+		@Override
+		public void choice(String id, String label, boolean selected, Runnable pick) {
+			boolean hover = over(x, y, INNER, 17);
+			box(x, y, INNER, 16, 5, selected ? CRIMSON : hover ? TRACK : BAR);
+			text(fit(label, INNER - 12, 1f), x + 6, y + 4, selected || hover ? BONE : FADED, 1f);
+			hit(id(id), x, y, INNER, 16, () -> {
+				GuiSfx.CLICK.play();
+				pick.run();
+			});
+			y += 18;
+		}
+
+		@Override
+		public void closeMenu() {
+			onClose();
+		}
+
+		/** Draws the right control for a setting. */
+		@SuppressWarnings({ "unchecked", "rawtypes" })
+		void setting(Setting<?> setting) {
+			String id = setting.ID, name = setting.displayName;
+			if (setting instanceof BooleanSetting flag) {
+				toggle(id, name, flag.getValue(), () -> flag.setValue(!flag.getValue()));
+			} else if (setting instanceof FloatSetting f) {
+				slider(id, name, f.min_value, f.max_value, f.step, f.getValue(), f::setValue);
+			} else if (setting instanceof IntegerSetting i) {
+				slider(id, name, i.min_value, i.max_value, 1, i.getValue(), v -> i.setValue(Math.round(v)));
+			} else if (setting instanceof RangeSetting range) {
+				Range now = range.getValue();
+				slider(id + ".min", name + " (min)", range.min_value, range.max_value, range.step, now.min(),
+						v -> range.setValue(new Range(v, Math.max(v, range.getValue().max()))));
+				slider(id + ".max", name + " (max)", range.min_value, range.max_value, range.step, now.max(),
+						v -> range.setValue(new Range(Math.min(v, range.getValue().min()), v)));
+			} else if (setting instanceof EnumSetting choice) {
+				button(id, name + ": " + choice.getValue(), () -> {
+					Enum current = (Enum) choice.getValue();
+					Object[] all = current.getDeclaringClass().getEnumConstants();
+					choice.setValue(all[(current.ordinal() + 1) % all.length]);
+				});
+			} else if (setting instanceof KeybindSetting key) {
+				keybind(id, name, key.getValue(), key::setValue);
+			} else if (setting instanceof StringSetting string) {
+				field(id, name, string.getValue(), string::setValue);
+			} else if (setting instanceof ColorSetting tint) {
+				swatch(id, name, color(0xFF000000 | rgb(tint.getValue())), () -> {
+					int next = nextColor(rgb(tint.getValue()));
+					tint.setValue(new Color((next >> 16) & 255, (next >> 8) & 255, next & 255,
+							Math.round(tint.getValue().getAlpha() * 255)));
+				});
+			} else if (setting instanceof ShaderSetting shader) {
+				swatch(id, name, shader.getValue(), () -> {
+					int next = PALETTE[swatchIndex.merge(id, 1, Integer::sum) % PALETTE.length];
+					shader.setValue(Shader.solid(new Color((next >> 16) & 255, (next >> 8) & 255, next & 255)));
+				});
+			} else if (setting instanceof FontSetting fontChoice) {
+				List<String> names = List.copyOf(Aoba.getInstance().fontManager.fonts.keySet());
+				button(id, name + ": " + fontChoice.getFontName(), () -> fontChoice
+						.setFontName(names.get((names.indexOf(fontChoice.getFontName()) + 1) % names.size())));
+			} else if (setting instanceof HotbarSetting hotbar) {
+				text(name, x, y, FADED, 1f);
+				y += 11;
+				float slot = INNER / 9f;
+				for (int i = 0; i < 9; i++) {
+					int index = i;
+					boolean used = hotbar.getValueAt(i);
+					box(x + i * slot, y, slot - 2, 18, 4, used ? CRIMSON : TRACK);
+					text("" + (i + 1), x + i * slot + 8, y + 5, used ? BONE : FADED, 1f);
+					hit(id(id + i), x + i * slot, y, slot - 2, 18, () -> hotbar.setValueAt(index, !used));
+				}
+				y += 24;
+			} else if (setting instanceof BlocksSetting blocks) {
+				picker(id, name, BuiltInRegistries.BLOCK, blocks.getValue(), block -> block.getName().getString(),
+						picked -> blocks.setValue(new HashSet<>(picked)));
+			} else if (setting instanceof EntitiesSetting entities) {
+				picker(id, name, BuiltInRegistries.ENTITY_TYPE, entities.getValue(),
+						type -> type.getDescription().getString(), picked -> entities.setValue(new HashSet<>(picked)));
 			}
 		}
-		contentHeight = Math.max(columns[0], Math.max(columns[1], columns[2])) + 6;
-		if (modules.isEmpty())
-			text("No module matches \"" + search + "\".", x, top + 6, FADED, 1f);
-	}
 
-	private void drawHud(float x, float top) {
-		List<HudWindow> huds = Aoba.getInstance().guiManager.huds.stream()
-				.filter(h -> h != Aoba.getInstance().guiManager.minimapHud).toList();
-		button("move", "Move HUD elements", x, top, 160, () -> {
-			GuiSfx.CLICK.play();
-			Aoba.getInstance().guiManager.openClassicGui(2);
-		});
-		for (int i = 0; i < huds.size(); i++) {
-			HudWindow hud = huds.get(i);
-			float cx = x + (i % 3) * (CARD_W + GAP), cy = top + 28 + (i / 3) * 44;
-			boolean on = hud.activated.getValue();
-			box(cx, cy, CARD_W, 36, 9, on ? CRIMSON : LINE);
-			box(cx + 1, cy + 1, CARD_W - 2, 34, 8, over(cx, cy, CARD_W, 36) ? CARD_HOVER : CARD);
-			text(fit(hud.getID().replace("Hud", ""), CARD_W - 52, 1.15f), cx + 10, cy + 13, BONE, 1.15f);
-			toggle("hud." + hud.getID(), cx + CARD_W - 40, cy + 10, on);
-			hit("card.hud." + hud.getID(), cx, cy, CARD_W, 36, () -> {
-				hud.activated.setValue(!hud.activated.getValue());
-				(hud.activated.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
-			}, null);
-		}
-		contentHeight = 28 + ((huds.size() + 2) / 3) * 44;
-	}
-
-	private void drawClientSettings(float x, float top, float w) {
-		float y = top;
-		for (Setting<?> setting : List.<Setting<?>>of(Aoba.getInstance().guiManager.clickGuiButton,
-				GuiManager.guiSounds, GuiManager.guiAnimations, GuiManager.enableTooltips))
-			y += row(setting, x, y, w);
-		button("options", "More client options", x, y + 6, 170, () -> {
-			GuiSfx.CLICK.play();
-			Aoba.getInstance().guiManager.openClassicGui(2);
-		});
-		contentHeight = y - top + 34;
-	}
-
-	// ---- settings
-
-	private void drawPanel() {
-		float x = PANEL_X, y = TOP, w = W - x - 12, h = H - y - 12;
-		box(x, y, w, h, 10, LINE);
-		box(x + 1, y + 1, w - 2, h - 2, 9, BAR);
-		text("SETTINGS", x + 12, y + 10, GOLD, 1.3f);
-		if (selected == null) {
-			text("Click a module to see", x + 12, y + 34, FADED, 1f);
-			text("all of its settings.", x + 12, y + 46, FADED, 1f);
-			return;
-		}
-		float view = h - 34;
-		panelScroll = Math.max(0, Math.min(panelScroll, panelHeight - view));
-		// Settings slide in when another module is picked.
-		if (panelShown != selected) {
-			panelShown = selected;
-			anim.put("panel", 0f);
-		}
-		float in = ease("panel", 1);
-
-		clip(x + 2, y + 30, w - 4, view);
-		float left = x + 12 + (1 - in) * 20, width = w - 24;
-		float top = y + 32 - panelScroll;
-		float at = top;
-		text(fit(selected.getName(), width, 1.4f), left, at, BONE, 1.4f);
-		at += 18;
-		for (String line : wrap(selected.getDescription(), width)) {
-			text(line, left, at, FADED, 1f);
-			at += 11;
-		}
-		at += 8;
-		if (selected instanceof ModuleScreen own) {
-			button("own." + selected.getName(), own.screenButtonLabel(), left, at, width, () -> {
+		private void swatch(String id, String name, Shader shader, Runnable next) {
+			text(fit(name, INNER - 40, 1f), x, y + 4, BONE, 1f);
+			box(x + INNER - 31, y, 31, 16, 5, LINE);
+			if (!measuring)
+				renderer.drawRoundedBox(x + INNER - 29, y + 2, 27, 12, 3, shader);
+			hit(id(id), x, y, INNER, 16, () -> {
 				GuiSfx.CLICK.play();
-				minecraft.gui.setScreen(own.createScreen(this));
+				next.run();
 			});
-			at += 28;
+			y += 22;
 		}
-		for (Setting<?> setting : selected.getSettings())
-			if (setting != selected.state)
-				at += row(setting, left, at, width);
-		panelHeight = at - top + 6;
-		unclip();
+
+		/** A searchable list for settings that hold a set of blocks or mobs. */
+		private <T> void picker(String id, String name, Registry<T> registry, Set<T> chosen,
+				Function<T, String> label, Consumer<Set<T>> save) {
+			String key = id(id);
+			field(id, name + " (" + chosen.size() + " picked)", listSearch.getOrDefault(key, ""),
+					value -> listSearch.put(key, value));
+			String query = listSearch.getOrDefault(key, "").toLowerCase();
+			// With nothing typed, list what is already picked.
+			List<T> found = registry.stream()
+					.filter(item -> query.isEmpty() ? chosen.contains(item)
+							: label.apply(item).toLowerCase().contains(query))
+					.limit(LIST_ROWS).toList();
+			for (T item : found)
+				choice(id + "." + registry.getKey(item), label.apply(item), chosen.contains(item), () -> {
+					Set<T> next = new HashSet<>(chosen);
+					if (!next.remove(item))
+						next.add(item);
+					save.accept(next);
+				});
+			if (found.isEmpty())
+				line(query.isEmpty() ? "Type a name to add one." : "No match.");
+			y += 6;
+		}
+	}
+
+	private static int nextColor(int current) {
+		for (int i = 0; i < PALETTE.length; i++)
+			if ((PALETTE[i] & 0xFFFFFF) == current)
+				return PALETTE[(i + 1) % PALETTE.length];
+		return PALETTE[0];
 	}
 
 	private List<String> wrap(String text, float width) {
@@ -553,118 +872,12 @@ public class AobaClickScreen extends Screen {
 		return lines;
 	}
 
-	/** Draws one setting and returns the height it took. */
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	private float row(Setting<?> setting, float x, float y, float w) {
-		String id = "set." + setting.ID;
-		if (setting instanceof FloatSetting || setting instanceof IntegerSetting) {
-			slider(setting, x, y, w);
-			return 30;
-		}
-		String name = setting.displayName;
-		if (setting instanceof BooleanSetting flag) {
-			text(fit(name, w - 36, 1f), x, y + 6, BONE, 1f);
-			toggle(id, x + w - 30, y + 2, flag.getValue());
-			hit(id, x, y, w, 20, () -> {
-				flag.setValue(!flag.getValue());
-				(flag.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
-			}, null);
-			return 24;
-		}
-		text(name, x, y, FADED, 1f);
-		String value;
-		Runnable action;
-		if (setting instanceof EnumSetting choice) {
-			value = choice.getValue().toString();
-			action = () -> {
-				Enum current = (Enum) choice.getValue();
-				Object[] all = current.getDeclaringClass().getEnumConstants();
-				choice.setValue(all[(current.ordinal() + 1) % all.length]);
-			};
-		} else if (setting instanceof KeybindSetting key) {
-			value = binding == key ? "Press a key..." : key.getValue().getKey().getDisplayName().getString();
-			action = () -> binding = key;
-		} else if (setting instanceof StringSetting string) {
-			value = string.getValue() + (typing == string ? "_" : "");
-			action = () -> typing = string;
-		} else if (setting instanceof ColorSetting tint) {
-			value = "Next color";
-			action = () -> {
-				int[] palette = { CRIMSON, PINK, GOLD, BONE, 0xFF3CC878, 0xFF46A0FF, 0xFFA45CFF };
-				int current = 0;
-				for (int i = 0; i < palette.length; i++)
-					if ((palette[i] & 0xFFFFFF) == rgb(tint.getValue()))
-						current = i + 1;
-				int next = palette[current % palette.length];
-				tint.setValue(new Color((next >> 16) & 255, (next >> 8) & 255, next & 255,
-						Math.round(tint.getValue().getAlpha() * 255)));
-			};
-		} else {
-			value = "Edit in classic menu";
-			action = () -> Aoba.getInstance().guiManager.openClassicGui(0);
-		}
-		boolean active = binding == setting || typing == setting;
-		box(x, y + 11, w, 19, 6, active ? PINK : over(x, y + 11, w, 19) ? CRIMSON : LINE);
-		box(x + 1, y + 12, w - 2, 17, 5, CARD);
-		float room = w - 14;
-		if (setting instanceof ColorSetting tint) {
-			box(x + w - 24, y + 14, 20, 13, 3, 0xFF000000 | rgb(tint.getValue()));
-			room -= 26;
-		}
-		text(fit(value, room, 1f), x + 7, y + 17, BONE, 1f);
-		hit(id, x, y + 11, w, 19, () -> {
-			GuiSfx.CLICK.play();
-			action.run();
-		}, null);
-		return 35;
-	}
-
-	private void slider(Setting<?> setting, float x, float y, float w) {
-		float min, max, value;
-		String shown;
-		if (setting instanceof FloatSetting f) {
-			min = f.min_value;
-			max = f.max_value;
-			value = f.getValue();
-			shown = f.step >= 1 ? "" + Math.round(value) : String.format("%.2f", value);
-		} else {
-			IntegerSetting i = (IntegerSetting) setting;
-			min = i.min_value;
-			max = i.max_value;
-			value = i.getValue();
-			shown = "" + i.getValue();
-		}
-		text(fit(setting.displayName, w - font.width(shown) - 8, 1f), x, y, FADED, 1f);
-		text(shown, x + w - font.width(shown), y, GOLD, 1f);
-		float t = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
-		t = ease("slider." + setting.ID, t);
-		boolean hot = dragging == setting || over(x, y + 9, w, 14);
-		box(x, y + 14, w, 4, 2, TRACK);
-		box(x, y + 14, Math.max(4, w * t), 4, 2, GOLD);
-		if (hot)
-			renderer.drawEllipse(x + w * t, y + 16, 9, color(alpha(GOLD, 0.25f)));
-		renderer.drawEllipse(x + w * t, y + 16, hot ? 6 : 5, color(GOLD));
-		hit("slider." + setting.ID, x - 4, y + 8, w + 8, 16, () -> {
-			dragging = setting;
-			dragX = x;
-			dragW = w;
-			drag();
-		}, setting);
-	}
-
 	private void drag() {
 		float t = Math.max(0, Math.min(1, (mouseX - dragX) / dragW));
-		if (dragging instanceof FloatSetting f) {
-			float before = f.getValue();
-			f.setValue(f.min_value + t * (f.max_value - f.min_value));
-			if (before != f.getValue())
-				GuiSfx.SLIDE.play();
-		} else if (dragging instanceof IntegerSetting i) {
-			int before = i.getValue();
-			i.setValue(Math.round(i.min_value + t * (i.max_value - i.min_value)));
-			if (before != i.getValue())
-				GuiSfx.SLIDE.play();
-		}
+		float value = dragMin + t * (dragMax - dragMin);
+		if (dragStep > 0)
+			value = Math.min(dragMax, dragMin + Math.round((value - dragMin) / dragStep) * dragStep);
+		dragSet.accept(value);
 	}
 
 	// ---- input
@@ -675,23 +888,17 @@ public class AobaClickScreen extends Screen {
 			binding = null;
 			return true;
 		}
-		typing = null;
+		focus = null;
 		// Topmost first: things drawn later sit on top.
 		for (int i = hits.size() - 1; i >= 0; i--) {
 			Hit hit = hits.get(i);
 			float x = mouseX, y = mouseY;
 			if (x >= hit.x && x < hit.x + hit.w && y >= hit.y && y < hit.y + hit.h) {
 				// Right-click a card to switch it without aiming at the toggle.
-				if (event.button() == MouseButton.RIGHT && hit.id.startsWith("card.") && !hit.id.startsWith("card.hud.")) {
-					String name = hit.id.substring(5);
-					Module module = Aoba.getInstance().moduleManager.getModuleByName(name);
-					if (module != null) {
-						module.toggle();
-						(module.state.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
-					}
-				} else if (event.button() == MouseButton.LEFT) {
+				if (event.button() == MouseButton.RIGHT && hit.right != null)
+					hit.right.run();
+				else if (event.button() == MouseButton.LEFT)
 					hit.action.run();
-				}
 				return true;
 			}
 		}
@@ -715,10 +922,7 @@ public class AobaClickScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-		if (mouseX >= PANEL_X)
-			panelScroll -= (float) scrollY * 30;
-		else
-			scroll -= (float) scrollY * 46;
+		scroll -= (float) scrollY * 46;
 		return true;
 	}
 
@@ -728,8 +932,11 @@ public class AobaClickScreen extends Screen {
 		if (hits.isEmpty() || binding != null)
 			return false;
 		String typed = event.codepointAsString();
-		if (typing != null) {
-			typing.setValue(typing.getValue() + typed);
+		if (focus != null) {
+			if (focusText.length() < 96) {
+				focusText += typed;
+				focusSet.accept(focusText);
+			}
 		} else if (search.length() < 24 && typed.matches("[A-Za-z0-9 _-]")) {
 			search += typed;
 			scroll = shownScroll = 0;
@@ -741,24 +948,26 @@ public class AobaClickScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		int key = event.key();
 		if (binding != null) {
-			binding.setValue(key == InputConstants.KEY_ESCAPE ? Keybind.from(InputConstants.UNKNOWN)
+			bindSet.accept(key == InputConstants.KEY_ESCAPE ? Keybind.from(InputConstants.UNKNOWN)
 					: Keybind.from(key));
 			binding = null;
 			GuiSfx.ON.play();
 			return true;
 		}
 		if (key == InputConstants.KEY_BACKSPACE) {
-			if (typing != null) {
-				String value = typing.getValue();
-				if (!value.isEmpty())
-					typing.setValue(value.substring(0, value.length() - 1));
+			if (focus != null) {
+				if (!focusText.isEmpty()) {
+					focusText = focusText.substring(0, focusText.length() - 1);
+					focusSet.accept(focusText);
+				}
 			} else if (!search.isEmpty()) {
 				search = search.substring(0, search.length() - 1);
 			}
 			return true;
 		}
-		if (key == InputConstants.KEY_RETURN && typing != null) {
-			typing = null;
+		if (focus != null && key != InputConstants.KEY_ESCAPE) {
+			if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER)
+				focus = null;
 			return true;
 		}
 		// Until the first frame this is still the key press that opened the menu.

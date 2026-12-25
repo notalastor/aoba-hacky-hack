@@ -30,7 +30,7 @@ public class CmdClickgui extends Command {
                 Aoba.getInstance().guiManager.clickGuiButton.setValue(Keybind.from(InputConstants.Type.KEYBOARD.getOrCreate((int) keybind)));
                 break;
             case "open":
-                Aoba.getInstance().guiManager.setClickGuiOpen(true);
+                Aoba.getInstance().guiManager.requestMenu();
                 break;
             default:
                 throw new InvalidSyntaxException(this);

@@ -47,6 +47,10 @@ public class MacroRecorder
 	/**
 	 * Begins recording a Macro
 	 */
+	public boolean isRecording() {
+		return recording;
+	}
+
 	public void startRecording() {
 		if (!recording) {
 			currentMacro = new LinkedList<MacroEvent>();
@@ -114,7 +118,7 @@ public class MacroRecorder
 	public void onKeyUp(KeyUpEvent event) {
 		if (event.GetKey() != Aoba.getInstance().guiManager.clickGuiButton.getValue().getKeyCode()
 				&& event.GetKey() != 256
-				&& !Aoba.getInstance().guiManager.isClickGuiOpen()) {
+				&& !Aoba.getInstance().guiManager.isMenuOpen()) {
 			heldKeys.remove(Integer.valueOf(event.GetKey()));
 			long timeStamp = System.nanoTime() - startTime;
 			currentMacro.add(new KeyClickMacroEvent(timeStamp, event.GetKey(), event.GetKeyCode(), event.GetAction(),
@@ -126,7 +130,7 @@ public class MacroRecorder
 	public void onKeyDown(KeyDownEvent event) {
 		if (event.GetKey() != Aoba.getInstance().guiManager.clickGuiButton.getValue().getKeyCode()
 				&& event.GetKey() != 256
-				&& !Aoba.getInstance().guiManager.isClickGuiOpen()) {
+				&& !Aoba.getInstance().guiManager.isMenuOpen()) {
 			heldKeys.add(event.GetKey());
 			long timeStamp = System.nanoTime() - startTime;
 			currentMacro.add(new KeyClickMacroEvent(timeStamp, event.GetKey(), event.GetKeyCode(), event.GetAction(),
@@ -137,7 +141,7 @@ public class MacroRecorder
 
 	@Override
 	public void onMouseScroll(MouseScrollEvent event) {
-		if (!Aoba.getInstance().guiManager.isClickGuiOpen()) {
+		if (!Aoba.getInstance().guiManager.isMenuOpen()) {
 			long timeStamp = System.nanoTime() - startTime;
 			currentMacro.add(new MouseScrollMacroEvent(timeStamp, event.GetHorizontal(), event.GetVertical()));
 		}
@@ -145,7 +149,7 @@ public class MacroRecorder
 
 	@Override
 	public void onMouseMove(MouseMoveEvent mouseMoveEvent) {
-		if (!Aoba.getInstance().guiManager.isClickGuiOpen()) {
+		if (!Aoba.getInstance().guiManager.isMenuOpen()) {
 			if (mouseMoveEvent.getX() == 0 && mouseMoveEvent.getY() == 0)
 				return;
 
@@ -161,7 +165,7 @@ public class MacroRecorder
 
 	@Override
 	public void onMouseClick(MouseClickEvent mouseClickEvent) {
-		if (!Aoba.getInstance().guiManager.isClickGuiOpen()) {
+		if (!Aoba.getInstance().guiManager.isMenuOpen()) {
 			if (mouseClickEvent.action == InputConstants.PRESS)
 				heldMouseButtons.add(mouseClickEvent.button);
 			else if (mouseClickEvent.action == InputConstants.RELEASE)
