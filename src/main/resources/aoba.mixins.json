@@ -65,7 +65,10 @@
     "AbstractContainerScreenMixin",
     "AbstractHorseMixin",
     "ClientChunkCacheMixin",
-	"AnimalMixin"
+	"AnimalMixin",
+    "CountPlacementAccessor",
+    "HeightRangePlacementAccessor",
+    "RarityFilterAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
