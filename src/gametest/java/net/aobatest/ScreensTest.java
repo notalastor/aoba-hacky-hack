@@ -188,41 +188,89 @@ public class ScreensTest implements FabricClientGameTest {
 		}));
 	}
 
+	private static String names(net.aoba.module.modules.world.oresim.OreSim module) {
+		return String.valueOf(get(module, module.getClass(), "mined"));
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.getInput().resizeWindow(1920, 1080);
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
 			context.waitTicks(100);
-			log("constants left=" + InputConstants.MOUSE_BUTTON_LEFT + " right=" + InputConstants.MOUSE_BUTTON_RIGHT);
-			run(context, 1920, 1080, "big");
-
-			context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.state.setValue(true));
+			world.getServer().runCommand("gamemode spectator @a");
+			world.getServer().runCommand("difficulty peaceful");
 			world.getServer().runCommand("time set day");
-			world.getServer().runCommand("gamemode creative @a");
-			String[] mobs = { "zombie", "cow", "pig", "sheep", "creeper", "skeleton", "enderman", "spider", "villager",
-					"wolf", "chicken", "horse" };
-			for (int i = 0; i < mobs.length; i++) {
-				double angle = Math.PI * 2 * i / mobs.length;
-				world.getServer().runCommand("execute at @p run summon " + mobs[i] + " ~" + Math.round(Math.cos(angle) * 14)
-						+ " ~ ~" + Math.round(Math.sin(angle) * 14) + " {NoAI:1b}");
-			}
-			context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.zoom.setValue(3f));
-			context.waitTicks(100);
-			context.takeScreenshot("heads");
+			context.waitTicks(200);
+			context.runOnClient(client -> {
+				var module = Aoba.getInstance().moduleManager.oresim;
+				for (String name : new String[] { "iron", "redstone", "lapis", "gold", "coal", "copper", "emerald" })
+					for (var setting : module.getSettings())
+						if (setting.ID.equals("oresim_" + name))
+							((net.aoba.settings.types.BooleanSetting) setting).setValue(true);
+				module.state.setValue(true);
+			});
+			context.waitTicks(400);
+			log("accuracy " + context.computeOnClient(client -> {
+				var module = Aoba.getInstance().moduleManager.oresim;
+				java.util.Map<?, ?> chunks = (java.util.Map<?, ?>) get(module, module.getClass(), "chunks");
+				java.util.Map<String, int[]> count = new java.util.TreeMap<>();
+				for (Object chunk : chunks.values())
+					for (var e : ((java.util.Map<?, ?>) chunk).entrySet())
+						for (Object pos : (java.util.Set<?>) e.getValue()) {
+							String type = e.getKey().toString();
+							String want = type.equals("DEBRIS") ? "ancient_debris" : type.toLowerCase() + "_ore";
+							String is = client.level.getBlockState((net.minecraft.core.BlockPos) pos).getBlock()
+									.getDescriptionId();
+							int[] c = count.computeIfAbsent(type, k -> new int[2]);
+							c[0]++;
+							if (is.contains(want))
+								c[1]++;
+						}
+				StringBuilder out = new StringBuilder("chunks=" + chunks.size());
+				count.forEach((k, v) -> out.append(" ").append(k).append(" ").append(v[1]).append("/").append(v[0]));
+				return out.toString();
+			}));
 
-			context.getInput().pressKey(InputConstants.KEY_RSHIFT);
-			context.waitTicks(30);
-			click(context, "tab.World");
-			state(context, "lectern tab");
-			click(context, "card.LecternRoller");
+			context.runOnClient(client -> client.gui.setScreen(Aoba.getInstance().moduleManager.oresim.createScreen(null)));
 			context.waitTicks(20);
-			context.takeScreenshot("lectern-panel");
-			click(context, "tab.Combat");
-			context.takeScreenshot("combat");
+			context.takeScreenshot("oresim-screen");
 			context.runOnClient(client -> client.gui.setScreen(null));
-			context.waitTicks(10);
 
-			trading(context, world);
+			// Stand the player in a small room deep down, next to the diamonds.
+			world.getServer().runCommand("execute at @a run tp @a ~ -54 ~");
+			context.waitTicks(100);
+			world.getServer().runCommand("execute at @a run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 stone");
+			world.getServer().runCommand("execute at @a run fill ~-1 ~ ~-1 ~1 ~2 ~1 air");
+			world.getServer().runCommand("gamemode survival @a");
+			world.getServer().runCommand("effect give @a resistance infinite 4 true");
+			world.getServer().runCommand("effect give @a fire_resistance infinite 0 true");
+			world.getServer().runCommand("effect give @a saturation infinite 0 true");
+			world.getServer().runCommand("item replace entity @a hotbar.0 with netherite_pickaxe[enchantments={efficiency:5}]");
+			world.getServer().runCommand("item replace entity @a hotbar.1 with cobblestone 64");
+			world.getServer().runCommand("item replace entity @a hotbar.2 with netherite_shovel[enchantments={efficiency:5}]");
+			context.waitTicks(100);
+			context.takeScreenshot("oresim-boxes");
+			context.getInput().pressKey(InputConstants.KEY_J);
+			for (int i = 0; i < 40; i++) {
+				context.waitTicks(100);
+				log("mine " + i + " " + context.computeOnClient(client -> {
+					var module = Aoba.getInstance().moduleManager.oresim;
+					return "mining=" + get(module, module.getClass(), "mining") + " mined=" + names(module) + " target="
+							+ get(module, module.getClass(), "target") + " at=" + client.player.blockPosition();
+				}));
+				if (i == 2)
+					context.takeScreenshot("oresim-mining");
+			}
+			log("inventory " + context.computeOnClient(client -> {
+				StringBuilder out = new StringBuilder();
+				for (int i = 0; i < 36; i++)
+					if (!client.player.getInventory().getItem(i).isEmpty())
+						out.append(client.player.getInventory().getItem(i)).append("; ");
+				return out.toString();
+			}));
+			context.getInput().pressKey(InputConstants.KEY_J);
+			context.waitTicks(20);
+			context.takeScreenshot("oresim-stopped");
 		}
 	}
 }

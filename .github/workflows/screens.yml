@@ -16,6 +16,10 @@ jobs:
           distribution: 'microsoft'
       - name: display and software graphics
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1
+      - name: Baritone
+        run: |
+          mkdir -p libs
+          curl -sSfL -o libs/baritone.jar https://github.com/cabaletta/baritone/releases/download/v1.20.0/baritone-standalone-fabric-1.20.0.jar
       - name: run the game
         run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace > game.log 2>&1
       - name: save results
