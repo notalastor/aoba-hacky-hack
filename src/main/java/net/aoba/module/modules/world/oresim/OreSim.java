@@ -38,6 +38,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Shows where the world seed puts ores, and walks Baritone to every picked type, nearest first.
@@ -295,7 +296,7 @@ public class OreSim extends Module
 			target = null;
 		}
 		if (target != null) {
-			double distance = MC.player.position().distanceTo(target.getCenter());
+			double distance = MC.player.position().distanceTo(Vec3.atCenterOf(target));
 			if (distance < closest - 0.5) {
 				closest = distance;
 				stuckTicks = 0;
@@ -321,7 +322,7 @@ public class OreSim extends Module
 				return;
 			}
 			target = next;
-			closest = MC.player.position().distanceTo(target.getCenter());
+			closest = MC.player.position().distanceTo(Vec3.atCenterOf(target));
 			stuckTicks = 0;
 			Pathing.command("goto " + target.getX() + " " + target.getY() + " " + target.getZ());
 		}
