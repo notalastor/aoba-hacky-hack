@@ -1,90 +1,111 @@
-	at knot//net.aoba.gui.navigation.windows.PathfindingWindow.buildPanel(PathfindingWindow.java:307)
-	at knot//net.aoba.gui.screens.AobaClickScreen.drawCard(AobaClickScreen.java:563)
-	at knot//net.aoba.gui.screens.AobaClickScreen.drawContent(AobaClickScreen.java:542)
-	at knot//net.aoba.gui.screens.AobaClickScreen.extractRenderState(AobaClickScreen.java:327)
-	at knot//net.minecraft.client.gui.screens.Screen.extractRenderStateWithTooltipAndSubtitles(Screen.java:120)
-	at knot//net.minecraft.client.gui.Gui.mixinextras$bridge$extractRenderStateWithTooltipAndSubtitles$41(Gui.java)
-	at knot//net.minecraft.client.gui.Gui.wrapOperation$bef000$fabric-screen-api-v1$onExtractGui(Gui.java:617)
-	at knot//net.minecraft.client.gui.Gui.extractRenderState(Gui.java:182)
-	at knot//net.minecraft.client.renderer.GameRenderer.extract(GameRenderer.java:456)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:158)
+	at knot//net.minecraft.client.sounds.SoundEngineExecutor.run(SoundEngineExecutor.java:51)
+	at knot//net.minecraft.client.sounds.SoundEngineExecutor$$Lambda/0x000000006a187820.run(Unknown Source)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
 
--- Screen render details --
-Details:
-	Screen name: net.aoba.gui.screens.AobaClickScreen
-	Mouse location: Scaled: (154.260880, 82.043541). Absolute: (617.043518, 328.174164)
-	Screen size: Scaled: (480, 270). Absolute: (1920, 1080). Scale factor of 4
+
+"Common-Cleaner" daemon prio=8 Id=22 TIMED_WAITING on java.lang.ref.ReferenceQueue$Lock@4594c914
+	at java.base@25.0.5.0.2/java.lang.Object.wait0(Native Method)
+	-  waiting on java.lang.ref.ReferenceQueue$Lock@4594c914
+	at java.base@25.0.5.0.2/java.lang.Object.wait(Object.java:389)
+	at java.base@25.0.5.0.2/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+	at java.base@25.0.5.0.2/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+	at java.base@25.0.5.0.2/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:146)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
+	at java.base@25.0.5.0.2/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+
+
+"JNA Cleaner" daemon prio=5 Id=36 TIMED_WAITING on java.lang.ref.ReferenceQueue$Lock@34af4f5f
+	at java.base@25.0.5.0.2/java.lang.Object.wait0(Native Method)
+	-  waiting on java.lang.ref.ReferenceQueue$Lock@34af4f5f
+	at java.base@25.0.5.0.2/java.lang.Object.wait(Object.java:389)
+	at java.base@25.0.5.0.2/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+	at java.base@25.0.5.0.2/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+	at knot//com.sun.jna.internal.Cleaner$CleanerThread.run(Cleaner.java:154)
+
+
+"Minecraft Services Discovery" daemon prio=5 Id=39 TIMED_WAITING on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4ca853e1
+	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
+	-  waiting on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4ca853e1
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+	at java.base@25.0.5.0.2/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+	at java.base@25.0.5.0.2/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
+
+
+"Netty Local IO #0" daemon prio=5 Id=74 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@4112b000
+	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
+	-  waiting on io.netty.channel.local.LocalIoHandler@4112b000
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
+
+	Number of locked synchronizers = 1
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@69e0cc0e
+
+
+"Netty Local IO #1" daemon prio=5 Id=75 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@45ac4d1
+	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
+	-  waiting on io.netty.channel.local.LocalIoHandler@45ac4d1
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
+
+	Number of locked synchronizers = 1
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@7ce6bb71
+
+
+"Netty Local IO #2" daemon prio=5 Id=76 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@3ff3c73e
+	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
+	-  waiting on io.netty.channel.local.LocalIoHandler@3ff3c73e
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
+	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
+
+	Number of locked synchronizers = 1
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@6b35f8e8
+
+
+"Timer hack thread" daemon prio=5 Id=37 TIMED_WAITING
+	at java.base@25.0.5.0.2/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base@25.0.5.0.2/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base@25.0.5.0.2/java.lang.Thread.sleep(Thread.java:540)
+	at knot//net.minecraft.util.Util$9.run(Util.java:1009)
+
+
 Stacktrace:
-	at knot//net.minecraft.client.gui.Gui.extractRenderState(Gui.java:182)
-	at knot//net.minecraft.client.renderer.GameRenderer.extract(GameRenderer.java:456)
-	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1368)
-	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1274)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$301(Minecraft.java:967)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$301$302(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bkn000$fabric-client-gametest-api-v1$onRun(Minecraft.java:9228)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+	at knot//net.minecraft.server.dedicated.ServerWatchdog.createWatchdogCrashReport(ServerWatchdog.java:83)
+	at knot//com.mojang.blaze3d.platform.ClientShutdownWatchdog.lambda$startShutdownWatchdog$0(ClientShutdownWatchdog.java:44)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
 
--- Render Frame Details --
+-- Client watchdog shutdown details --
 Details:
 	Modules: 
-	Post effects: [minecraft:end_of_frame]
 Stacktrace:
-	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1274)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$301(Minecraft.java:967)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$301$302(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bkn000$fabric-client-gametest-api-v1$onRun(Minecraft.java:9228)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-
--- Uptime --
-Details:
-	JVM uptime: 114.321s
-	Wall uptime: 105.432s
-	High-res time: 104.477s
-	Client ticks: 521 ticks / 26.050s
-Stacktrace:
-	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2540)
-	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1011)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$301(Minecraft.java:988)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$301$302(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$bkn000$fabric-client-gametest-api-v1$onRun(Minecraft.java:9228)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-
--- Window --
-Details:
-	Error section: Render
-
--- Affected level --
-Details:
-	All players: 1 total; LocalPlayer{name=Player0, id=14, pos=(8.5, 67.0, 1.5), mode=CREATIVE, permission=none}
-	Chunk stats: 289, 157
-	Level dimension: minecraft:overworld
-	Level time: 449 game time, 1341 day time
-	Level spawn location: World: (0,73,0), Section: (at 0,9,0 in 0,4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
-	Server brand: fabric
-	Server type: Integrated singleplayer server
-	Tracked entity count: 30
-	Client weather: Raining: false, thundering: false
-
--- Last reload --
-Details:
-	Reload number: 1
-	Reload reason: initial
-	Finished: Yes
-	Packs: vanilla, vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
+	at knot//com.mojang.blaze3d.platform.ClientShutdownWatchdog.lambda$startShutdownWatchdog$0(ClientShutdownWatchdog.java:44)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
 
 -- System Details --
 Details:
@@ -93,9 +114,9 @@ Details:
 	Operating System: Linux (amd64) version 7.0.0-1020-azure
 	Java Version: 25.0.5.0.2, Microsoft
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Microsoft
-	Memory: 99728984 bytes (95 MiB) / 698351616 bytes (666 MiB) up to 4190109696 bytes (3996 MiB)
-	Memory (heap): init: 250MiB, used: 569MiB, committed: 666MiB, max: 3996MiB
-	Memory (non-heap): init: 007MiB, used: 248MiB, committed: 256MiB, max: 000MiB
+	Memory: 237066088 bytes (226 MiB) / 717225984 bytes (684 MiB) up to 4190109696 bytes (3996 MiB)
+	Memory (heap): init: 250MiB, used: 455MiB, committed: 684MiB, max: 3996MiB
+	Memory (non-heap): init: 007MiB, used: 241MiB, committed: 258MiB, max: 000MiB
 	CPUs: 4
 	Processor Vendor: GenuineIntel
 	Processor Name: Intel(R) Xeon(R) 6973P-C
@@ -111,19 +132,19 @@ Details:
 	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
 	Virtual memory max (MiB): 11063.44
-	Virtual memory used (MiB): 4230.65
+	Virtual memory used (MiB): 4269.91
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 84595.13, total: 147718.61
-	Space in storage for workdir (MiB): available: 84595.13, total: 147718.61
+	Space in storage for java.io.tmpdir (MiB): available: 84588.66, total: 147718.61
+	Space in storage for workdir (MiB): available: 84588.66, total: 147718.61
 	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1020-azure
 	Process Elevated: false
-	Process Loads: Uptime: 114s, user: 379s (332.06%), kernel: 5s (4.20%), total: 384s (336.26%)
-	Process Virtual Size (MiB): 10097.31
-	Process Resident Size (MiB): 2199.17
+	Process Loads: Uptime: 386s, user: 1189s (308.11%), kernel: 17s (4.32%), total: 1205s (312.42%)
+	Process Virtual Size (MiB): 9231.74
+	Process Resident Size (MiB): 1951.15
 	JVM Flags: 1 total; -XX:StackShadowPages=32
 	Debug Flags: 0 total; 
 	Fabric Mods: 
@@ -187,8 +208,8 @@ Details:
 		sodium: Sodium 0.9.2+mc26.3
 	Launched Version: Fabric
 	Backend library: LWJGL version 3.4.3-snapshot
-	Window size: 1920x1080
-	Surface Info: acquired, FIFO, 1920 x 1080
+	Window size: <not initialized>
+	Surface Info: <no surface>
 	SDL Platform: Linux
 	Graphics Device: llvmpipe (LLVM 20.1.2, 256 bits)
 	Graphics Backend: Vulkan
@@ -197,37 +218,16 @@ Details:
 	Graphics Device Extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
 	Graphics Device Type: CPU
 	Graphics Device Features: DeviceFeatures[wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=true, multiDrawDirectSeparate=false, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
-	Backend failure message: Failed to create window for OpenGL context: Couldn't find matching GLX visual
-	Backend failure reason: opengl_missing
-	Backend failure missing capabilities: 
 	GL debug messages: 
 	Is Modded: Definitely; Client brand changed to 'fabric'
-	Universe: 400921fb54442d18
+	Universe: 404
 	Type: Client
-	Transparency: regular
-	Render Distance: 5/5 chunks
-	Narrator config: OFF
-	Narrator status: false
-	Resource Packs: vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
-	Sound Cache: 0 bytes in 0 buffers
-	Current Language: en_us
 	Locale: en
 	System encoding: UTF-8
 	File encoding: UTF-8
 	CPU: 4x Intel(R) Xeon(R) 6973P-C
-	Server Running: true
-	Player Count: 1 / 8; [ServerPlayer['Player0'/14, l='ServerLevel[New World]', x=8.50, y=67.00, z=1.50]]
-	Active Data Packs: vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1
-	Available Data Packs: fabric-convention-tags-v2, fabric-gametest-api-v1, minecart_improvements, redstone_experiments, trade_rebalance, vanilla
-	Enabled Feature Flags: minecraft:vanilla
-	World Generation: Stable
-	World Seed: -8925150960909937901
-	Suppressed Exceptions: ~~NONE~~
-	Type: Integrated Server
-	Is Modded: Definitely; Client brand changed to 'fabric'; Server brand changed to 'fabric'
-	Launched Version: Fabric
-#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/crash-reports/crash-2026-12-25_11.59.34-client.txt
-2026-12-25T11:59:36.297109064Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/crash-reports/crash-2026-12-25_12.23.09-client.txt
+2026-12-25T12:23:09.476492059Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 > Task :runClientGameTest FAILED
 
@@ -237,7 +237,7 @@ FAILURE: Build failed with an exception.
 
 * What went wrong:
 Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
-> Process 'command 'xvfb-run'' finished with non-zero exit value 255
+> Process 'command 'xvfb-run'' finished with non-zero exit value 248
 
 * Try:
 > Run with --info or --debug option to get more log output.
@@ -279,7 +279,7 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClie
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 255
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 248
 	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
 	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
 	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 41s
+BUILD FAILED in 7m 11s
 10 actionable tasks: 9 executed, 1 up-to-date

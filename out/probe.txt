@@ -1,2 +1,19 @@
-[11:58:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE focused net.minecraft.client.gui.components.EditBox@617f6d06
-[11:58:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE search=sim
+[12:17:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE focused net.minecraft.client.gui.components.EditBox@62d01e68
+[12:17:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE search=sim
+[12:18:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE field x=12
+[12:18:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE after record screen=none
+[12:19:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE macros=1
+[12:19:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE move screen=HudMoveScreen
+[12:19:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE after esc screen=AobaClickScreen
+[12:20:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE closed screen=none
+[12:20:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K screen=AobaClickScreen
+[12:20:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE book=minecraft:unbreaking
+[12:20:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Started. Press R again to stop. You can switch to other windows; it keeps running.
+[12:20:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[12:20:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t0 ConfirmScreen BREAK rolls=0
+[12:21:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[12:21:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t50  WAIT_JOB rolls=10
+[12:22:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t100  PLACE rolls=17
+[12:22:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Stopped: timed out during PLACE.
+[12:22:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE end IDLE rolls=17
+[12:22:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 1 minecraft:diamond_axe; 3 minecraft:book; 64 minecraft:emerald; 

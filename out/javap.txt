@@ -1,1 +1,32 @@
-/home/runner/.gradle/caches/fabric-loom/26.3/minecraft-server.jar
+/home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/26.3/minecraft-merged-deobf-26.3.jar
+  public void setFocused(boolean);
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field canLoseFocus:Z
+         4: ifne          12
+         7: iload_1
+         8: ifne          12
+        11: return
+        12: aload_0
+        13: iload_1
+        14: invokespecial #644                // Method net/minecraft/client/gui/components/AbstractWidget.setFocused:(Z)V
+        17: iload_1
+        18: ifeq          28
+        21: aload_0
+        22: invokestatic  #111                // Method net/minecraft/util/Util.getMillis:()J
+        25: putfield      #113                // Field focusedTime:J
+        28: aload_0
+        29: invokevirtual #367                // Method isEditable:()Z
+        32: ifeq          43
+        35: invokestatic  #351                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        38: aload_0
+        39: iload_1
+        40: invokevirtual #648                // Method net/minecraft/client/Minecraft.onTextInputFocusChange:(Lnet/minecraft/client/gui/components/events/GuiEventListener;Z)V
+        43: return
+
+  private boolean isEditable();
+    Code:
+         0: aload_0
+         1: getfield      #87                 // Field isEditable:Z
+         4: ireturn
+
