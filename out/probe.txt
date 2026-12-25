@@ -1,0 +1,42 @@
+[06:55:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE accuracy chunks=49 COAL 1448/6311 COPPER 2506/5264 DIAMOND 1188/1394 GOLD 1220/1364 IRON 3764/4085 LAPIS 1202/1317 REDSTONE 1885/2104
+[06:55:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 0 mining=true mined=2 target=BlockPos{x=-16, y=-54, z=-6} at=BlockPos{x=-15, y=-54, z=-6}
+[06:55:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 1 mining=true mined=8 target=BlockPos{x=-14, y=-57, z=-7} at=BlockPos{x=-15, y=-56, z=-7}
+[06:55:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 2 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 3 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 4 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 5 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 6 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 7 mining=true mined=12 target=BlockPos{x=-16, y=-61, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 8 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 9 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 10 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 11 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 12 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 13 mining=true mined=12 target=BlockPos{x=-16, y=-62, z=-10} at=BlockPos{x=-15, y=-59, z=-8}
+[06:56:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 14 mining=true mined=12 target=BlockPos{x=-11, y=-59, z=-5} at=BlockPos{x=-14, y=-59, z=-8}
+[06:57:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 15 mining=true mined=13 target=BlockPos{x=-11, y=-60, z=-5} at=BlockPos{x=-11, y=-59, z=-5}
+[06:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 16 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 17 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 18 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 19 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 20 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 21 mining=true mined=15 target=BlockPos{x=-9, y=-62, z=-2} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 22 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 23 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 24 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 25 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 26 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 27 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-4} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 28 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 29 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 30 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 31 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 32 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 33 mining=true mined=15 target=BlockPos{x=-8, y=-62, z=-3} at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 34 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 35 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 36 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 37 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:58:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 38 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:59:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE mine 39 mining=false mined=15 target=null at=BlockPos{x=-11, y=-60, z=-4}
+[06:59:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 1 minecraft:netherite_pickaxe; 64 minecraft:cobblestone; 1 minecraft:netherite_shovel; 30 minecraft:cobbled_deepslate; 51 minecraft:redstone; 3 minecraft:raw_iron; 
