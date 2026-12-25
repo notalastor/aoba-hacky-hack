@@ -442,7 +442,7 @@ public class AobaClickScreen extends Screen {
 						}, panel -> moduleBody(panel, module)));
 			}
 		if (searching || page.equals(TOOLS)) {
-			tool(cards, "PathFinding", "Walk, fly or teleport to coordinates",
+			tool(cards, "PathFinding", "Go to coordinates",
 					Aoba.getInstance().guiManager.pathfinding::buildPanel);
 			tool(cards, "Macros", "Record and replay your inputs", ToolPanels::macros);
 		}
