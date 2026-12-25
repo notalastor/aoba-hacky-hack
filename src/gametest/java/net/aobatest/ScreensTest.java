@@ -83,8 +83,14 @@ public class ScreensTest implements FabricClientGameTest {
 		context.waitTicks(200);
 		context.takeScreenshot("villager-setup");
 		context.runOnClient(client -> {
-			Object config = get(Aoba.getInstance().moduleManager.lecternroller,
-					net.aoba.module.modules.world.LecternRoller.class, "config");
+			Object config;
+			try {
+				var load = net.aoba.module.modules.world.LecternRoller.class.getDeclaredMethod("config");
+				load.setAccessible(true);
+				config = load.invoke(Aoba.getInstance().moduleManager.lecternroller);
+			} catch (ReflectiveOperationException e) {
+				throw new RuntimeException(e);
+			}
 			try {
 				config.getClass().getField("enchantment").set(config, "minecraft:unbreaking");
 				config.getClass().getField("maxPrice").set(config, 64);
