@@ -64,62 +64,6 @@ public class ScreensTest implements FabricClientGameTest {
 				+ client.getWindow().getGuiScale()));
 	}
 
-	private void run(ClientGameTestContext context, int w, int h, String tag) {
-		context.getInput().resizeWindow(w, h);
-		context.waitTicks(20);
-		context.getInput().pressKey(InputConstants.KEY_RSHIFT);
-		context.waitTicks(30);
-		state(context, tag + " open");
-		for (String name : new String[] { "Movement", "Render", "World", "Misc", "HUD", "Settings", "Combat" }) {
-			click(context, "tab." + name);
-			state(context, tag + " tab " + name);
-		}
-		for (String name : new String[] { "Render", "Misc", "Combat" }) {
-			click(context, "side." + name);
-			state(context, tag + " side " + name);
-		}
-		context.takeScreenshot(tag + "-menu");
-		click(context, "classic");
-		context.waitTicks(30);
-		state(context, tag + " classic");
-		context.takeScreenshot(tag + "-classic");
-		double s = context.computeOnClient(client -> 1.0);
-		int[][] tabs = context.computeOnClient(client -> {
-			Object control = Aoba.getInstance().guiManager.clickGuiTabControl;
-			Object strip = get(control, control.getClass(), "tabStrip");
-			try {
-				Method children = strip.getClass().getMethod("getChildren");
-				List<?> cells = (List<?>) children.invoke(strip);
-				int[][] out = new int[cells.size()][];
-				for (int i = 0; i < cells.size(); i++) {
-					Object r = cells.get(i).getClass().getMethod("getActualSize").invoke(cells.get(i));
-					float x = (float) r.getClass().getMethod("x").invoke(r);
-					float y = (float) r.getClass().getMethod("y").invoke(r);
-					float cw = (float) r.getClass().getMethod("width").invoke(r);
-					float ch = (float) r.getClass().getMethod("height").invoke(r);
-					out[i] = new int[] { (int) (x + cw / 2), (int) (y + ch / 2) };
-					log("classic cell " + i + " " + x + "," + y + " " + cw + "x" + ch);
-				}
-				return out;
-			} catch (Exception e) {
-				throw new RuntimeException(e);
-			}
-		});
-		for (int i : new int[] { 0, 1, 2, 0 }) {
-			if (i >= tabs.length)
-				continue;
-			context.getInput().setCursorPos(tabs[i][0] * s, tabs[i][1] * s);
-			context.waitTicks(5);
-			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-			context.waitTicks(20);
-			state(context, tag + " classic tab " + i);
-			context.takeScreenshot(tag + "-classic-tab" + i);
-		}
-		context.getInput().pressKey(InputConstants.KEY_RSHIFT);
-		context.waitTicks(20);
-		state(context, tag + " closed classic");
-	}
-
 	private void trading(ClientGameTestContext context, TestSingleplayerContext world) {
 		context.getInput().resizeWindow(1920, 1080);
 		context.runOnClient(client -> Aoba.getInstance().moduleManager.worldmap.state.setValue(false));
@@ -138,11 +82,6 @@ public class ScreensTest implements FabricClientGameTest {
 		context.runOnClient(client -> Aoba.getInstance().moduleManager.lecternroller.state.setValue(true));
 		context.waitTicks(200);
 		context.takeScreenshot("villager-setup");
-		context.getInput().pressKey(InputConstants.KEY_K);
-		context.waitTicks(20);
-		context.takeScreenshot("book-screen");
-		context.runOnClient(client -> client.gui.setScreen(null));
-		context.waitTicks(10);
 		context.runOnClient(client -> {
 			Object config = get(Aoba.getInstance().moduleManager.lecternroller,
 					net.aoba.module.modules.world.LecternRoller.class, "config");
@@ -188,18 +127,49 @@ public class ScreensTest implements FabricClientGameTest {
 		}));
 	}
 
-	private static boolean shown(Object module, net.minecraft.core.BlockPos pos) {
-		try {
-			var method = module.getClass().getDeclaredMethod("stillThere", net.minecraft.core.BlockPos.class);
-			method.setAccessible(true);
-			return (boolean) method.invoke(module, pos);
-		} catch (ReflectiveOperationException e) {
-			throw new AssertionError(e);
+	private String screen(ClientGameTestContext context) {
+		return context.computeOnClient(client -> client.gui.screen() == null ? "none"
+				: client.gui.screen().getClass().getSimpleName());
+	}
+
+	/** Puts a hit box into view with the real scroll wheel, then clicks it. */
+	private void reach(ClientGameTestContext context, String id) {
+		context.computeOnClient(client -> {
+			((AobaClickScreen) client.gui.screen()).mouseScrolled(0, 0, 0, 100);
+			return null;
+		});
+		context.waitTicks(10);
+		for (int i = 0; i < 30; i++) {
+			boolean there = context.computeOnClient(client -> {
+				for (Object hit : (List<?>) get(client.gui.screen(), AobaClickScreen.class, "hits"))
+					if (get(hit, hit.getClass(), "id").equals(id) && (float) get(hit, hit.getClass(), "h") > 10)
+						return true;
+				return false;
+			});
+			if (there)
+				break;
+			context.getInput().scroll(-1.5);
+			context.waitTicks(6);
+		}
+		click(context, id);
+	}
+
+	private void open(ClientGameTestContext context) {
+		if (screen(context).equals("none")) {
+			context.getInput().pressKey(InputConstants.KEY_RSHIFT);
+			context.waitTicks(30);
 		}
 	}
 
-	private static String names(net.aoba.module.modules.world.oresim.OreSim module) {
-		return String.valueOf(get(module, module.getClass(), "mined"));
+	private void type(ClientGameTestContext context, String text) {
+		context.getInput().typeChars(text);
+		context.waitTicks(10);
+	}
+
+	private void clearSearch(ClientGameTestContext context, int letters) {
+		for (int i = 0; i < letters; i++)
+			context.getInput().pressKey(InputConstants.KEY_BACKSPACE);
+		context.waitTicks(10);
 	}
 
 	@Override
@@ -207,82 +177,105 @@ public class ScreensTest implements FabricClientGameTest {
 		context.getInput().resizeWindow(1920, 1080);
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
 			context.waitTicks(100);
-			world.getServer().runCommand("gamemode spectator @a");
 			world.getServer().runCommand("difficulty peaceful");
 			world.getServer().runCommand("time set day");
-			context.waitTicks(200);
+			world.getServer().runCommand("gamemode creative @a");
+			context.waitTicks(100);
+
+			open(context);
+			log("focused " + context.computeOnClient(client -> String.valueOf(client.gui.screen().getFocused())));
+			type(context, "sim");
+			log("search=" + context.computeOnClient(client -> (String) get(client.gui.screen(), AobaClickScreen.class, "search")));
+			context.takeScreenshot("menu-search");
+			click(context, "card.OreSim");
+			context.waitTicks(20);
+			context.takeScreenshot("menu-oresim");
+			clearSearch(context, 3);
+
+			click(context, "tab.Combat");
+			context.takeScreenshot("menu-combat");
+			click(context, "card.KillAura");
+			context.waitTicks(20);
+			context.takeScreenshot("menu-combat-open");
+
+			click(context, "tab.Render");
+			click(context, "card.EntityESP");
+			click(context, "card.BlockESP");
+			context.waitTicks(20);
+			context.takeScreenshot("menu-render-open");
+
+			click(context, "tab.Tools");
+			click(context, "card.tool.PathFinding");
+			click(context, "card.tool.Macros");
+			context.waitTicks(20);
+			context.takeScreenshot("menu-tools");
+			reach(context, "tool.PathFinding/x");
+			type(context, "12");
+			log("field x=" + context.computeOnClient(client -> (String) get(client.gui.screen(), AobaClickScreen.class, "focusText")));
+			reach(context, "tool.Macros/record");
+			log("after record screen=" + screen(context));
+			context.getInput().pressKey(InputConstants.KEY_W);
+			context.waitTicks(20);
+			open(context);
+			reach(context, "tool.Macros/record");
+			context.waitTicks(10);
+			context.takeScreenshot("menu-macro-recorded");
+			reach(context, "tool.Macros/name");
+			type(context, "walk");
+			reach(context, "tool.Macros/save");
+			log("macros=" + context.computeOnClient(client -> Aoba.getInstance().macroManager.getMacros().size()));
+			context.takeScreenshot("menu-macro-saved");
+
+			click(context, "tab.HUD");
+			context.takeScreenshot("menu-hud");
+			click(context, "card.hud.CoordsHud");
+			context.waitTicks(10);
+			reach(context, "move");
+			context.waitTicks(20);
+			log("move screen=" + screen(context));
+			context.takeScreenshot("hud-move");
+			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+			context.waitTicks(20);
+			log("after esc screen=" + screen(context));
+
+			click(context, "tab.Settings");
+			for (String card : new String[] { "menu", "look", "profiles" })
+				click(context, "card." + card);
+			context.waitTicks(20);
+			context.takeScreenshot("menu-settings");
+
+			click(context, "tab.Misc");
+			click(context, "card.Baritone");
+			context.waitTicks(20);
+			context.takeScreenshot("menu-baritone");
+			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+			context.waitTicks(20);
+			log("closed screen=" + screen(context));
+
 			context.runOnClient(client -> {
-				var module = Aoba.getInstance().moduleManager.oresim;
-				for (String name : new String[] { "iron", "redstone", "lapis", "gold", "coal", "copper", "emerald" })
-					for (var setting : module.getSettings())
-						if (setting.ID.equals("oresim_" + name))
-							((net.aoba.settings.types.BooleanSetting) setting).setValue(true);
-				module.state.setValue(true);
+				Aoba.getInstance().moduleManager.lecternroller.state.setValue(true);
+				Aoba.getInstance().moduleManager.oresim.state.setValue(true);
 			});
-			context.waitTicks(400);
-			log("accuracy " + context.computeOnClient(client -> {
-				var module = Aoba.getInstance().moduleManager.oresim;
-				java.util.Map<?, ?> chunks = (java.util.Map<?, ?>) get(module, module.getClass(), "chunks");
-				java.util.Map<String, int[]> count = new java.util.TreeMap<>();
-				for (Object chunk : chunks.values())
-					for (var e : ((java.util.Map<?, ?>) chunk).entrySet())
-						for (Object pos : (java.util.Set<?>) e.getValue()) {
-							if (!shown(module, (net.minecraft.core.BlockPos) pos))
-								continue;
-							String type = e.getKey().toString();
-							String want = type.equals("DEBRIS") ? "ancient_debris" : type.toLowerCase() + "_ore";
-							String is = client.level.getBlockState((net.minecraft.core.BlockPos) pos).getBlock()
-									.getDescriptionId();
-							int[] c = count.computeIfAbsent(type, k -> new int[2]);
-							c[0]++;
-							if (is.contains(want))
-								c[1]++;
-						}
-				StringBuilder out = new StringBuilder("chunks=" + chunks.size());
-				count.forEach((k, v) -> out.append(" ").append(k).append(" ").append(v[1]).append("/").append(v[0]));
-				return out.toString();
+			context.getInput().pressKey(InputConstants.KEY_K);
+			context.waitTicks(30);
+			log("K screen=" + screen(context));
+			context.takeScreenshot("menu-lectern");
+			reach(context, "LecternRoller/search");
+			type(context, "unbr");
+			context.takeScreenshot("menu-lectern-search");
+			reach(context, "LecternRoller/minecraft:unbreaking");
+			log("book=" + context.computeOnClient(client -> {
+				Object config = get(Aoba.getInstance().moduleManager.lecternroller,
+						net.aoba.module.modules.world.LecternRoller.class, "config");
+				try {
+					return (String) config.getClass().getField("enchantment").get(config);
+				} catch (Exception e) {
+					throw new RuntimeException(e);
+				}
 			}));
-
-			context.runOnClient(client -> client.gui.setScreen(Aoba.getInstance().moduleManager.oresim.createScreen(null)));
+			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 			context.waitTicks(20);
-			context.takeScreenshot("oresim-screen");
-			context.runOnClient(client -> client.gui.setScreen(null));
-
-			// Stand the player in a small room deep down, next to the diamonds.
-			world.getServer().runCommand("execute at @a run tp @a ~ -54 ~");
-			context.waitTicks(100);
-			world.getServer().runCommand("execute at @a run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 stone");
-			world.getServer().runCommand("execute at @a run fill ~-1 ~ ~-1 ~1 ~2 ~1 air");
-			world.getServer().runCommand("gamemode survival @a");
-			world.getServer().runCommand("effect give @a resistance infinite 4 true");
-			world.getServer().runCommand("effect give @a fire_resistance infinite 0 true");
-			world.getServer().runCommand("effect give @a saturation infinite 0 true");
-			world.getServer().runCommand("item replace entity @a hotbar.0 with netherite_pickaxe[enchantments={efficiency:5}]");
-			world.getServer().runCommand("item replace entity @a hotbar.1 with cobblestone 64");
-			world.getServer().runCommand("item replace entity @a hotbar.2 with netherite_shovel[enchantments={efficiency:5}]");
-			context.waitTicks(100);
-			context.takeScreenshot("oresim-boxes");
-			context.getInput().pressKey(InputConstants.KEY_J);
-			for (int i = 0; i < 40; i++) {
-				context.waitTicks(100);
-				log("mine " + i + " " + context.computeOnClient(client -> {
-					var module = Aoba.getInstance().moduleManager.oresim;
-					return "mining=" + get(module, module.getClass(), "mining") + " mined=" + names(module) + " target="
-							+ get(module, module.getClass(), "target") + " at=" + client.player.blockPosition();
-				}));
-				if (i == 2)
-					context.takeScreenshot("oresim-mining");
-			}
-			log("inventory " + context.computeOnClient(client -> {
-				StringBuilder out = new StringBuilder();
-				for (int i = 0; i < 36; i++)
-					if (!client.player.getInventory().getItem(i).isEmpty())
-						out.append(client.player.getInventory().getItem(i)).append("; ");
-				return out.toString();
-			}));
-			context.getInput().pressKey(InputConstants.KEY_J);
-			context.waitTicks(20);
-			context.takeScreenshot("oresim-stopped");
+			trading(context, world);
 		}
 	}
 }
