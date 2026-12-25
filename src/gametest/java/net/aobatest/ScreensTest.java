@@ -217,21 +217,40 @@ public class ScreensTest implements FabricClientGameTest {
 			});
 			context.waitTicks(400);
 			log("mixin matches=" + context.computeOnClient(client -> net.aoba.mixin.baritone.BaritonePlugin.matches()));
-			context.runOnClient(client -> client.gui.setScreen(AobaClickScreen.openAt(Aoba.getInstance().moduleManager.oresim)));
-			context.waitTicks(20);
-			context.takeScreenshot("oresim-option");
-			context.runOnClient(client -> {
-				client.gui.setScreen(null);
-				client.player.connection.sendChat("#mine diamond_ore deepslate_diamond_ore");
-			});
-			for (int i = 0; i < 24; i++) {
-				context.waitTicks(100);
-				log("mine " + i + " " + context.computeOnClient(client -> client.player.blockPosition().toShortString()
-						+ " inv=" + inventory(client)));
+			// Stand-in for an anti-xray server: no diamond ore is left for Baritone to see.
+			for (String ore : new String[] { "diamond_ore", "deepslate_diamond_ore" })
+				for (int x = -48; x < 48; x += 16)
+					for (int z = -48; z < 48; z += 16)
+						world.getServer().runCommand("execute at @a run fill ~" + x + " -64 ~" + z + " ~" + (x + 15)
+								+ " -40 ~" + (z + 15) + " deepslate replace " + ore);
+			context.waitTicks(100);
+			log("mixin applied=" + context.computeOnClient(client -> {
+				try {
+					for (var method : Class.forName("baritone.kf").getDeclaredMethods())
+						if (method.getName().contains("aoba$rescan"))
+							return true;
+					return false;
+				} catch (ClassNotFoundException e) {
+					return false;
+				}
+			}));
+			for (String option : new String[] { "on", "off" }) {
+				context.runOnClient(client -> {
+					for (var setting : Aoba.getInstance().moduleManager.oresim.getSettings())
+						if (setting.ID.equals("oresim_baritone"))
+							((net.aoba.settings.types.BooleanSetting) setting).setValue(option.equals("on"));
+				});
+				context.waitTicks(60);
+				context.runOnClient(client -> client.player.connection.sendChat("#mine diamond_ore deepslate_diamond_ore"));
+				for (int i = 0; i < 6; i++) {
+					context.waitTicks(100);
+					log(option + " " + i + " " + context.computeOnClient(client -> client.player.blockPosition().toShortString()
+							+ " inv=" + inventory(client)));
+				}
+				context.takeScreenshot("radar-" + option);
+				context.runOnClient(client -> client.player.connection.sendChat("#stop"));
+				context.waitTicks(40);
 			}
-			context.takeScreenshot("oresim-radar");
-			context.runOnClient(client -> client.player.connection.sendChat("#stop"));
-			context.waitTicks(40);
 		}
 		log("done");
 	}
