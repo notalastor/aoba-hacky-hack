@@ -92,7 +92,10 @@ public class ScreensTest implements FabricClientGameTest {
 				throw new RuntimeException(e);
 			}
 		});
-		context.getInput().pressKey(InputConstants.KEY_R);
+		context.getInput().pressKey(InputConstants.KEY_K);
+		context.waitTicks(30);
+		reach(context, "LecternRoller/start");
+		log("after start screen=" + screen(context));
 		int approvals = 0, seen = 0;
 		for (int i = 0; i < 1500; i++) {
 			context.waitTicks(10);
@@ -175,107 +178,39 @@ public class ScreensTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.getInput().resizeWindow(1920, 1080);
-		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(100);
 			world.getServer().runCommand("difficulty peaceful");
 			world.getServer().runCommand("time set day");
-			world.getServer().runCommand("gamemode creative @a");
+			world.getServer().runCommand("gamemode survival @a");
 			context.waitTicks(100);
 
 			open(context);
-			log("focused " + context.computeOnClient(client -> String.valueOf(client.gui.screen().getFocused())));
-			type(context, "sim");
-			log("search=" + context.computeOnClient(client -> (String) get(client.gui.screen(), AobaClickScreen.class, "search")));
-			context.takeScreenshot("menu-search");
-			click(context, "card.OreSim");
-			context.waitTicks(20);
-			context.takeScreenshot("menu-oresim");
-			clearSearch(context, 3);
-
-			click(context, "tab.Combat");
-			context.takeScreenshot("menu-combat");
-			click(context, "card.KillAura");
-			context.waitTicks(20);
-			context.takeScreenshot("menu-combat-open");
-
-			click(context, "tab.Render");
-			click(context, "card.EntityESP");
-			click(context, "card.BlockESP");
-			context.waitTicks(20);
-			context.takeScreenshot("menu-render-open");
-
 			click(context, "tab.Tools");
 			click(context, "card.tool.PathFinding");
-			click(context, "card.tool.Macros");
-			context.waitTicks(20);
-			context.takeScreenshot("menu-tools");
+			reach(context, "tool.PathFinding/here");
 			reach(context, "tool.PathFinding/x");
-			type(context, "12");
-			log("field x=" + context.computeOnClient(client -> (String) get(client.gui.screen(), AobaClickScreen.class, "focusText")));
-			reach(context, "tool.Macros/record");
-			log("after record screen=" + screen(context));
-			context.getInput().pressKey(InputConstants.KEY_W);
-			context.waitTicks(20);
-			open(context);
-			reach(context, "tool.Macros/record");
-			context.waitTicks(10);
-			context.takeScreenshot("menu-macro-recorded");
-			reach(context, "tool.Macros/name");
-			type(context, "walk");
-			reach(context, "tool.Macros/save");
-			log("macros=" + context.computeOnClient(client -> Aoba.getInstance().macroManager.getMacros().size()));
-			context.takeScreenshot("menu-macro-saved");
+			clearSearch(context, 10);
+			type(context, "8");
+			reach(context, "tool.PathFinding/go");
+			log("path screen=" + screen(context) + " from=" + context.computeOnClient(client -> client.player.blockPosition().toShortString()));
+			context.waitTicks(200);
+			log("path at=" + context.computeOnClient(client -> client.player.blockPosition().toShortString()));
 
-			click(context, "tab.HUD");
-			context.takeScreenshot("menu-hud");
-			click(context, "card.hud.CoordsHud");
-			context.waitTicks(10);
-			reach(context, "move");
+			context.runOnClient(client -> client.gui.setScreen(AobaClickScreen.openAt(Aoba.getInstance().moduleManager.oresim)));
 			context.waitTicks(20);
-			log("move screen=" + screen(context));
-			context.takeScreenshot("hud-move");
-			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+			context.runOnClient(client -> Aoba.getInstance().moduleManager.oresim.state.setValue(true));
+			reach(context, "OreSim/mine");
 			context.waitTicks(20);
-			log("after esc screen=" + screen(context));
-
-			click(context, "tab.Settings");
-			for (String card : new String[] { "menu", "look", "profiles" })
-				click(context, "card." + card);
-			context.waitTicks(20);
-			context.takeScreenshot("menu-settings");
-
-			click(context, "tab.Misc");
-			click(context, "card.Baritone");
-			context.waitTicks(20);
-			context.takeScreenshot("menu-baritone");
-			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-			context.waitTicks(20);
-			log("closed screen=" + screen(context));
-
-			context.runOnClient(client -> {
-				Aoba.getInstance().moduleManager.lecternroller.state.setValue(true);
-				Aoba.getInstance().moduleManager.oresim.state.setValue(true);
-			});
-			context.getInput().pressKey(InputConstants.KEY_K);
-			context.waitTicks(30);
-			log("K screen=" + screen(context));
-			context.takeScreenshot("menu-lectern");
-			reach(context, "LecternRoller/search");
-			type(context, "unbr");
-			context.takeScreenshot("menu-lectern-search");
-			reach(context, "LecternRoller/minecraft:unbreaking");
-			log("book=" + context.computeOnClient(client -> {
-				Object config = get(Aoba.getInstance().moduleManager.lecternroller,
-						net.aoba.module.modules.world.LecternRoller.class, "config");
-				try {
-					return (String) config.getClass().getField("enchantment").get(config);
-				} catch (Exception e) {
-					throw new RuntimeException(e);
-				}
+			log("oresim screen=" + screen(context) + " mining=" + context.computeOnClient(client -> {
+				var module = Aoba.getInstance().moduleManager.oresim;
+				return String.valueOf(get(module, module.getClass(), "mining"));
 			}));
-			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-			context.waitTicks(20);
+			context.getInput().pressKey(InputConstants.KEY_J);
+			context.runOnClient(client -> Aoba.getInstance().moduleManager.oresim.state.setValue(false));
+			context.waitTicks(40);
 			trading(context, world);
 		}
+		log("done");
 	}
 }
