@@ -1,12 +1,18 @@
+	-  waiting on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@587d899c
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+	at java.base@25.0.5.0.2/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+	at java.base@25.0.5.0.2/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+	at java.base@25.0.5.0.2/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
 	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
 	at java.base@25.0.5.0.2/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base@25.0.5.0.2/java.lang.Thread.runWith(Thread.java:1487)
 	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
 
 
-"Netty Local IO #0" daemon prio=5 Id=76 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@74611220
+"Netty Local IO #0" daemon prio=5 Id=77 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@1c077801
 	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
-	-  waiting on io.netty.channel.local.LocalIoHandler@74611220
+	-  waiting on io.netty.channel.local.LocalIoHandler@1c077801
 	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
 	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
 	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
@@ -17,12 +23,12 @@
 	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
 
 	Number of locked synchronizers = 1
-	- java.util.concurrent.locks.ReentrantLock$NonfairSync@282cd5e5
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@7e1bb00a
 
 
-"Netty Local IO #1" daemon prio=5 Id=77 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@631e27aa
+"Netty Local IO #1" daemon prio=5 Id=78 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@271a1c3
 	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
-	-  waiting on io.netty.channel.local.LocalIoHandler@631e27aa
+	-  waiting on io.netty.channel.local.LocalIoHandler@271a1c3
 	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
 	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
 	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
@@ -33,12 +39,12 @@
 	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
 
 	Number of locked synchronizers = 1
-	- java.util.concurrent.locks.ReentrantLock$NonfairSync@7f696e53
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@7a0df1d9
 
 
-"Netty Local IO #2" daemon prio=5 Id=78 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@51dfa249
+"Netty Local IO #2" daemon prio=5 Id=79 TIMED_WAITING on io.netty.channel.local.LocalIoHandler@629793f
 	at java.base@25.0.5.0.2/jdk.internal.misc.Unsafe.park(Native Method)
-	-  waiting on io.netty.channel.local.LocalIoHandler@51dfa249
+	-  waiting on io.netty.channel.local.LocalIoHandler@629793f
 	at java.base@25.0.5.0.2/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
 	at knot//io.netty.channel.local.LocalIoHandler.run(LocalIoHandler.java:63)
 	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
@@ -49,7 +55,7 @@
 	at java.base@25.0.5.0.2/java.lang.Thread.run(Thread.java:1474)
 
 	Number of locked synchronizers = 1
-	- java.util.concurrent.locks.ReentrantLock$NonfairSync@2d5345d1
+	- java.util.concurrent.locks.ReentrantLock$NonfairSync@2149ca67
 
 
 "Timer hack thread" daemon prio=5 Id=37 TIMED_WAITING
@@ -75,45 +81,40 @@ Stacktrace:
 Details:
 	Minecraft Version: 26.3
 	Minecraft Version ID: 26.3
-	Operating System: Linux (amd64) version 7.0.0-1018-aws
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
 	Java Version: 25.0.5.0.2, Microsoft
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Microsoft
-	Memory: 132431904 bytes (126 MiB) / 786432000 bytes (750 MiB) up to 4116709376 bytes (3926 MiB)
-	Memory (heap): init: 246MiB, used: 620MiB, committed: 750MiB, max: 3926MiB
-	Memory (non-heap): init: 007MiB, used: 229MiB, committed: 261MiB, max: 000MiB
+	Memory: 227938952 bytes (217 MiB) / 692060160 bytes (660 MiB) up to 4190109696 bytes (3996 MiB)
+	Memory (heap): init: 250MiB, used: 438MiB, committed: 660MiB, max: 3996MiB
+	Memory (non-heap): init: 007MiB, used: 238MiB, committed: 263MiB, max: 000MiB
 	CPUs: 4
-	Processor Vendor: GenuineIntel
-	Processor Name: Intel(R) Xeon(R) 6975P-C
-	Identifier: Intel64 Family 6 Model 173 Stepping 1
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD EPYC 9V45 96-Core Processor
+	Identifier: AuthenticAMD Family 26 Model 2 Stepping 1
 	Microarchitecture: unknown
 	Frequency (GHz): -0.00
 	Number of physical packages: 1
 	Number of physical CPUs: 2
 	Number of logical CPUs: 4
-	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
-	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 name: hyperv_drmdrmfb
+	Graphics card #0 vendor: unknown
 	Graphics card #0 VRAM (MiB): 0.00
-	Graphics card #0 deviceId: 0x7113
+	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
-	Graphics card #1 name: Device
-	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
-	Graphics card #1 VRAM (MiB): 4.00
-	Graphics card #1 deviceId: 0x1111
-	Graphics card #1 versionInfo: unknown
-	Virtual memory max (MiB): 10922.77
-	Virtual memory used (MiB): 3911.13
+	Virtual memory max (MiB): 11063.94
+	Virtual memory used (MiB): 3779.64
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 87994.45, total: 147718.61
-	Space in storage for workdir (MiB): available: 87994.45, total: 147718.61
-	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1018-aws
+	Space in storage for java.io.tmpdir (MiB): available: 84587.89, total: 147718.61
+	Space in storage for workdir (MiB): available: 84587.89, total: 147718.61
+	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1020-azure
 	Process Elevated: false
-	Process Loads: Uptime: 365s, user: 1018s (279.24%), kernel: 21s (5.74%), total: 1039s (284.98%)
-	Process Virtual Size (MiB): 8998.06
-	Process Resident Size (MiB): 1928.84
+	Process Loads: Uptime: 325s, user: 871s (267.72%), kernel: 23s (7.11%), total: 894s (274.83%)
+	Process Virtual Size (MiB): 9028.82
+	Process Resident Size (MiB): 1797.43
 	JVM Flags: 1 total; -XX:StackShadowPages=32
 	Debug Flags: 0 total; 
 	Fabric Mods: 
@@ -194,9 +195,8 @@ Details:
 	Locale: en
 	System encoding: UTF-8
 	File encoding: UTF-8
-	CPU: 4x Intel(R) Xeon(R) 6975P-C
-#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/crash-reports/crash-2026-12-25_06.59.23-client.txt
-2026-12-25T06:59:23.889472782Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+	CPU: 4x AMD EPYC 9V45 96-Core Processor
+#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/crash-reports/crash-2026-12-25_07.17.12-client.txt
 
 > Task :runClientGameTest FAILED
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 6m 47s
+BUILD FAILED in 6m 3s
 10 actionable tasks: 9 executed, 1 up-to-date
