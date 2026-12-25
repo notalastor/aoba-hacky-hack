@@ -181,41 +181,57 @@ public class ScreensTest implements FabricClientGameTest {
 		context.waitTicks(10);
 	}
 
+	private static String inventory(net.minecraft.client.Minecraft client) {
+		StringBuilder out = new StringBuilder();
+		for (int i = 0; i < 36; i++)
+			if (!client.player.getInventory().getItem(i).isEmpty())
+				out.append(client.player.getInventory().getItem(i)).append("; ");
+		return out.toString();
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.getInput().resizeWindow(1920, 1080);
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
 			context.waitTicks(100);
 			world.getServer().runCommand("difficulty peaceful");
 			world.getServer().runCommand("time set day");
-			world.getServer().runCommand("gamemode survival @a");
+			world.getServer().runCommand("gamemode spectator @a");
 			context.waitTicks(100);
-
-			open(context);
-			click(context, "tab.Tools");
-			click(context, "card.tool.PathFinding");
-			reach(context, "tool.PathFinding/here");
-			reach(context, "tool.PathFinding/x");
-			clearSearch(context, 10);
-			type(context, "8");
-			reach(context, "tool.PathFinding/go");
-			log("path screen=" + screen(context) + " from=" + context.computeOnClient(client -> client.player.blockPosition().toShortString()));
-			context.waitTicks(200);
-			log("path at=" + context.computeOnClient(client -> client.player.blockPosition().toShortString()));
-
+			world.getServer().runCommand("execute at @a run tp @a ~ -54 ~");
+			context.waitTicks(100);
+			world.getServer().runCommand("execute at @a run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 stone");
+			world.getServer().runCommand("execute at @a run fill ~-1 ~ ~-1 ~1 ~2 ~1 air");
+			world.getServer().runCommand("gamemode survival @a");
+			world.getServer().runCommand("effect give @a resistance infinite 4 true");
+			world.getServer().runCommand("effect give @a fire_resistance infinite 0 true");
+			world.getServer().runCommand("item replace entity @a hotbar.0 with netherite_pickaxe[enchantments={efficiency:5}]");
+			world.getServer().runCommand("item replace entity @a hotbar.1 with cobblestone 64");
+			world.getServer().runCommand("item replace entity @a hotbar.2 with netherite_shovel[enchantments={efficiency:5}]");
+			context.runOnClient(client -> {
+				var module = Aoba.getInstance().moduleManager.oresim;
+				for (var setting : module.getSettings())
+					if (setting.ID.equals("oresim_baritone"))
+						((net.aoba.settings.types.BooleanSetting) setting).setValue(true);
+				module.state.setValue(true);
+			});
+			context.waitTicks(400);
+			log("mixin matches=" + context.computeOnClient(client -> net.aoba.mixin.baritone.BaritonePlugin.matches()));
 			context.runOnClient(client -> client.gui.setScreen(AobaClickScreen.openAt(Aoba.getInstance().moduleManager.oresim)));
 			context.waitTicks(20);
-			context.runOnClient(client -> Aoba.getInstance().moduleManager.oresim.state.setValue(true));
-			reach(context, "OreSim/mine");
-			context.waitTicks(20);
-			log("oresim screen=" + screen(context) + " mining=" + context.computeOnClient(client -> {
-				var module = Aoba.getInstance().moduleManager.oresim;
-				return String.valueOf(get(module, module.getClass(), "mining"));
-			}));
-			context.getInput().pressKey(InputConstants.KEY_J);
-			context.runOnClient(client -> Aoba.getInstance().moduleManager.oresim.state.setValue(false));
+			context.takeScreenshot("oresim-option");
+			context.runOnClient(client -> {
+				client.gui.setScreen(null);
+				client.player.connection.sendChat("#mine diamond_ore deepslate_diamond_ore");
+			});
+			for (int i = 0; i < 24; i++) {
+				context.waitTicks(100);
+				log("mine " + i + " " + context.computeOnClient(client -> client.player.blockPosition().toShortString()
+						+ " inv=" + inventory(client)));
+			}
+			context.takeScreenshot("oresim-radar");
+			context.runOnClient(client -> client.player.connection.sendChat("#stop"));
 			context.waitTicks(40);
-			trading(context, world);
 		}
 		log("done");
 	}
