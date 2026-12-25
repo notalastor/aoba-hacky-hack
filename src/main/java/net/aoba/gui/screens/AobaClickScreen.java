@@ -702,12 +702,14 @@ public class AobaClickScreen extends Screen {
 		@Override
 		public void field(String id, String name, String value, Consumer<String> set) {
 			String key = id(id);
+			// A text setting nobody has typed in yet has no value at all.
+			String now = value == null ? "" : value;
 			boolean active = key.equals(focus);
 			if (active)
 				focusSet = set;
-			valueBox(key, name, active ? focusText + "_" : value, active, () -> {
+			valueBox(key, name, active ? focusText + "_" : now, active, () -> {
 				focus = key;
-				focusText = value;
+				focusText = now;
 				focusSet = set;
 			});
 		}
