@@ -1,3 +1,13 @@
-[12:28:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE path screen=none from=2, -60, 0
-[12:28:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE path at=8, -60, 0
-[12:28:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE oresim screen=none mining=true
+[12:37:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE path screen=none from=2, -60, 0
+[12:37:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE path at=8, -60, 0
+[12:37:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE oresim screen=none mining=true
+[12:37:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE after start screen=ConfirmScreen
+[12:38:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Started. Press R again to stop. You can switch to other windows; it keeps running.
+[12:38:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[12:38:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t0 ConfirmScreen BREAK rolls=0
+[12:38:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE approved
+[12:38:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE t50  PLACE rolls=4
+[12:38:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE chat: Stopped: timed out during PLACE.
+[12:38:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE end IDLE rolls=4
+[12:38:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE inventory 1 minecraft:diamond_axe; 3 minecraft:book; 64 minecraft:emerald; 
+[12:38:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
