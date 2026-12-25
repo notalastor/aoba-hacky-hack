@@ -23,7 +23,7 @@ public final class OreRadar {
 	private static final Set<String> HOST_BLOCKS = Set.of("stone", "granite", "diorite", "andesite", "tuff",
 			"deepslate", "netherrack", "basalt", "blackstone", "ancient_debris");
 
-	/** Null while the option is off. */
+	/** Null while OreSim is off or has no seed. */
 	private static volatile Map<OreType, List<BlockPos>> predicted;
 	private static Object lastFilter;
 	private static Set<OreType> lastTypes;
@@ -47,30 +47,40 @@ public final class OreRadar {
 
 	/**
 	 * The predicted positions for what this miner is after, or null to let Baritone
-	 * search for itself (option off, or it is mining something that isn't an ore).
+	 * search for itself (OreSim off, or it is mining something that isn't an ore).
 	 */
 	public static List<BlockPos> locations(Object mineProcess) {
 		Map<OreType, List<BlockPos>> ores = predicted;
 		if (ores == null)
 			return null;
-		Set<OreType> types = null;
-		try {
-			for (Field field : mineProcess.getClass().getDeclaredFields()) {
-				if (field.getType().getName().equals("baritone.dz")) {
-					field.setAccessible(true);
-					Object filter = field.get(mineProcess);
-					types = filter == null ? null : types(filter);
-				}
-			}
-		} catch (ReflectiveOperationException e) {
-			return null;
-		}
-		if (types == null || types.isEmpty())
+		Set<OreType> types = wanted(mineProcess);
+		if (types.isEmpty())
 			return null;
 		List<BlockPos> out = new ArrayList<>();
 		for (OreType type : types)
 			out.addAll(ores.getOrDefault(type, List.of()));
 		return out;
+	}
+
+	/** True if this miner is after ores that OreSim is steering it to. */
+	public static boolean steers(Object mineProcess) {
+		return predicted != null && !wanted(mineProcess).isEmpty();
+	}
+
+	private static Set<OreType> wanted(Object mineProcess) {
+		try {
+			for (Field field : mineProcess.getClass().getDeclaredFields()) {
+				if (field.getType().getName().equals("baritone.dz")) {
+					field.setAccessible(true);
+					Object filter = field.get(mineProcess);
+					if (filter != null)
+						return types(filter);
+				}
+			}
+		} catch (ReflectiveOperationException e) {
+			com.mojang.logging.LogUtils.getLogger().error("Could not read Baritone's miner", e);
+		}
+		return Set.of();
 	}
 
 	private static synchronized Set<OreType> types(Object filter) {

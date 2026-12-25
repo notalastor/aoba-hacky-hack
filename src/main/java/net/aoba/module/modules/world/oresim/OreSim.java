@@ -60,9 +60,6 @@ public class OreSim extends Module
 	private final KeybindSetting mineKey = KeybindSetting.builder().id("oresim_mine_key")
 			.displayName("Mine / Stop Key").defaultValue(Keybind.from(InputConstants.KEY_J)).build();
 
-	private final BooleanSetting radar = BooleanSetting.builder().id("oresim_baritone")
-			.displayName("Baritone uses OreSim").description("Baritone's mine command goes to the predicted ores.")
-			.defaultValue(false).onUpdate(value -> sincePublish = 20).build();
 	private int sincePublish = 20;
 
 	private final Map<Long, Map<OreType, Set<BlockPos>>> chunks = new HashMap<>();
@@ -89,7 +86,6 @@ public class OreSim extends Module
 			shaders.put(type, Shader.solid(type.color));
 			addSetting(setting);
 		}
-		addSetting(radar);
 		addSetting(chunkRange);
 		addSetting(mineKey);
 	}
@@ -110,10 +106,9 @@ public class OreSim extends Module
 			ui.note("World seed: automatic in singleplayer.");
 		else
 			ui.field("seed", "World seed of this server", seeds().typed(), seeds()::type);
-		if (radar.getValue())
-			ui.note(net.aoba.mixin.baritone.BaritonePlugin.matches()
-					? "Baritone's mine command now follows OreSim, e.g. #mine diamond_ore."
-					: "Needs baritone-standalone-fabric-1.20.0.");
+		ui.note(net.aoba.mixin.baritone.BaritonePlugin.matches()
+				? "While on, Baritone's mine command digs only to these ores."
+				: "#mine follows OreSim only with baritone-standalone-fabric-1.20.0.");
 		ui.button("mine", mining ? "Stop mining" : "Start mining", () -> {
 			if (!mining)
 				ui.closeMenu();
@@ -272,10 +267,6 @@ public class OreSim extends Module
 
 	/** Hands Baritone's miner a fresh copy of the unmined predictions, once a second. */
 	private void publish() {
-		if (!radar.getValue()) {
-			OreRadar.publish(null);
-			return;
-		}
 		if (++sincePublish < 20)
 			return;
 		sincePublish = 0;
