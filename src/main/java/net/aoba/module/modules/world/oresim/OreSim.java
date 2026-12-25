@@ -33,6 +33,8 @@ import net.aoba.utils.input.Keybind;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -47,8 +49,13 @@ import net.minecraft.world.phys.Vec3;
 public class OreSim extends Module
 		implements TickListener, Render3DListener, KeyDownListener, ModuleScreen {
 	private static final int CHUNKS_PER_TICK = 3, MAX_BOXES = 2500;
-	/** Ticks without getting closer before an ore is given up on. */
-	private static final int STUCK_TICKS = 600;
+	/** Ticks of standing still without digging, or on one ore in all, before it is given up on. */
+	private static final int IDLE_TICKS = 100, TARGET_TICKS = 1200;
+	/** Ores given up on in a row before mining stops. */
+	private static final int MAX_FAILURES = 8;
+	/** Blocks an ore can stand in for, besides ores themselves. Dirt, logs and the like never hold one. */
+	private static final Set<String> HOST_BLOCKS = Set.of("stone", "granite", "diorite", "andesite", "tuff",
+			"deepslate", "netherrack", "basalt", "blackstone", "ancient_debris");
 
 	private final Map<OreType, BooleanSetting> picked = new EnumMap<>(OreType.class);
 	private final Map<OreType, Shader> shaders = new EnumMap<>(OreType.class);
@@ -67,8 +74,8 @@ public class OreSim extends Module
 
 	private boolean mining;
 	private BlockPos target;
-	private double closest;
-	private int stuckTicks, failures, mined;
+	private Vec3 anchor;
+	private int idleTicks, targetTicks, emptyTicks, failures, mined;
 
 	public OreSim() {
 		super("OreSim");
@@ -180,6 +187,7 @@ public class OreSim extends Module
 		target = null;
 		mined = 0;
 		failures = 0;
+		emptyTicks = 0;
 		givenUp.clear();
 		tell("Mining. Press " + mineKey.getValue().getKey().getDisplayName().getString() + " again to stop.");
 	}
@@ -261,9 +269,22 @@ public class OreSim extends Module
 		return true;
 	}
 
-	/** Still a block there: not mined, and not a cave or lava. */
+	/** Not mined yet, and a block that can really be an ore (anti-xray servers show stone instead). */
 	private boolean stillThere(BlockPos pos) {
-		return level.getBlockState(pos).canOcclude();
+		String name = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
+		return name.endsWith("_ore") || HOST_BLOCKS.contains(name);
+	}
+
+	/** Baritone won't dig next to water or lava, and nobody can dig bedrock to fit their head in. */
+	private boolean reachable(BlockPos pos) {
+		for (BlockPos feetOrHead : new BlockPos[] { pos, pos.above() }) {
+			if (level.getBlockState(feetOrHead).getDestroySpeed(level, feetOrHead) < 0)
+				return false;
+			for (Direction side : Direction.values())
+				if (!level.getFluidState(feetOrHead.relative(side)).isEmpty())
+					return false;
+		}
+		return true;
 	}
 
 	/** Every picked, unmined, predicted ore in the loaded range. */
@@ -296,15 +317,21 @@ public class OreSim extends Module
 			target = null;
 		}
 		if (target != null) {
-			double distance = MC.player.position().distanceTo(Vec3.atCenterOf(target));
-			if (distance < closest - 0.5) {
-				closest = distance;
-				stuckTicks = 0;
-			} else if (++stuckTicks > STUCK_TICKS) {
+			if (MC.gameMode.isDestroying() || MC.player.position().distanceTo(anchor) > 1.5) {
+				anchor = MC.player.position();
+				idleTicks = 0;
+			} else {
+				idleTicks++;
+			}
+			if (idleTicks > IDLE_TICKS || ++targetTicks > TARGET_TICKS) {
+				// The rest of the vein is just as hard to get to.
+				for (BlockPos pos : wanted())
+					if (pos.distSqr(target) <= 4)
+						givenUp.add(pos);
 				givenUp.add(target);
 				target = null;
-				if (++failures >= 3) {
-					stopMining("Stopped: Baritone couldn't reach the last 3 ores.");
+				if (++failures >= MAX_FAILURES) {
+					stopMining("Stopped: Baritone couldn't reach the last " + MAX_FAILURES + " veins. Mined " + mined + ".");
 					return;
 				}
 			}
@@ -313,17 +340,17 @@ public class OreSim extends Module
 			BlockPos from = MC.player.blockPosition();
 			BlockPos next = null;
 			for (BlockPos pos : wanted())
-				if (next == null || pos.distSqr(from) < next.distSqr(from))
+				if ((next == null || pos.distSqr(from) < next.distSqr(from)) && reachable(pos))
 					next = pos;
 			if (next == null) {
 				// Chunks may still be on the way; give up only once everything in range is predicted.
-				if (++stuckTicks > 200)
+				if (++emptyTicks > 200)
 					stopMining("No picked ores left nearby. Move further and start again. Mined " + mined + ".");
 				return;
 			}
 			target = next;
-			closest = MC.player.position().distanceTo(Vec3.atCenterOf(target));
-			stuckTicks = 0;
+			anchor = MC.player.position();
+			idleTicks = targetTicks = emptyTicks = 0;
 			Pathing.command("goto " + target.getX() + " " + target.getY() + " " + target.getZ());
 		}
 	}
