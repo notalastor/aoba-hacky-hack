@@ -212,6 +212,7 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 	public SpeedHud speedHud;
 	public InputHud inputHud;
 	public MinimapHud minimapHud;
+	public PathfindingWindow pathfinding;
 	/** Every HUD element that can be switched on. */
 	public final List<HudWindow> huds = new ArrayList<>();
 
@@ -248,7 +249,8 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	public void Initialize() {
 		System.out.println("Initializing");
-		toolsPane.addWindow(new PathfindingWindow());
+		pathfinding = new PathfindingWindow();
+		toolsPane.addWindow(pathfinding);
 		toolsPane.addWindow(new MacroWindow());
 		
 		moduleSelector = new ModuleSelectorHud();
@@ -438,13 +440,17 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		}
 	}
 
-	/** The older window layout, still used for the tools and for moving the HUD. */
-	public void openClassicGui(int tab) {
-		MC.gui.setScreen(null);
-		clickGuiTabControl.setProperty(TabComponent.SelectedIndexProperty, tab);
-		setClickGuiOpen(true);
-		if (MC.mouseHandler.isMouseGrabbed())
-			MC.mouseHandler.releaseMouse();
+	private boolean openRequested;
+
+	/** Opens the menu on the next tick, for callers whose own screen is still closing. */
+	public void requestMenu() {
+		openRequested = true;
+	}
+
+	/** True while the player is in one of the client's menus. */
+	public boolean isMenuOpen() {
+		return clickGuiOpen || MC.gui.screen() instanceof AobaClickScreen
+				|| MC.gui.screen() instanceof net.aoba.gui.screens.HudMoveScreen;
 	}
 
 	public void setHudActive(HudWindow hud, boolean state) {
@@ -468,6 +474,11 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	@Override
 	public void onTick(TickEvent.Post event) {
+		if (openRequested && MC.gui.screen() == null) {
+			openRequested = false;
+			MC.gui.setScreen(new AobaClickScreen());
+		}
+
 		if (clickGuiOpen) {
 			clickGuiTabControl.update();
 			int selectedIdx = clickGuiTabControl.getSelectedIndex();

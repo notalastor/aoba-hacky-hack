@@ -62,7 +62,8 @@ import net.minecraft.world.phys.Vec3;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
 
-public class PathfindingWindow extends Window implements TickListener, Render3DListener {
+public class PathfindingWindow extends Window
+		implements TickListener, Render3DListener, net.aoba.gui.screens.ModulePanel {
 
 	public enum Pathfinder {
 		Walk, Fly, Teleport,
@@ -283,6 +284,39 @@ public class PathfindingWindow extends Window implements TickListener, Render3DL
 		setContent(stackPanel);
 
 		pathManager = new WalkingPathManager();
+	}
+
+	/** The same controls as this window, inside the menu. */
+	@Override
+	public void buildPanel(Ui ui) {
+		ui.note("Walks, flies or teleports you to coordinates.");
+		ui.button("mode", "Mode: " + pathfinderMode.getValue(), () -> {
+			Pathfinder[] all = Pathfinder.values();
+			pathfinderMode.setValue(all[(pathfinderMode.getValue().ordinal() + 1) % all.length]);
+		});
+		ui.toggle("water", avoidWater.displayName, avoidWater.getValue(),
+				() -> avoidWater.setValue(!avoidWater.getValue()));
+		ui.toggle("lava", avoidLava.displayName, avoidLava.getValue(),
+				() -> avoidLava.setValue(!avoidLava.getValue()));
+		if (pathfinderMode.getValue() == Pathfinder.Teleport)
+			ui.slider("radius", radius.displayName, radius.min_value, radius.max_value, 1, radius.getValue(),
+					radius::setValue);
+		if (pathfinderMode.getValue() == Pathfinder.Fly)
+			ui.slider("speed", maxSpeed.displayName, maxSpeed.min_value, maxSpeed.max_value, 0.5f,
+					maxSpeed.getValue(), maxSpeed::setValue);
+		ui.field("x", "X", locationX.getValue(), locationX::setValue);
+		ui.field("y", "Y", locationY.getValue(), locationY::setValue);
+		ui.field("z", "Z", locationZ.getValue(), locationZ::setValue);
+		ui.button("here", "Use my position", setPositionRunnable);
+		ui.button("go", isStarted ? "Cancel" : "Start", () -> {
+			if (isStarted)
+				clearRunnable.run();
+			else if (NumberUtils.isParsable(locationX.getValue()) && NumberUtils.isParsable(locationY.getValue())
+					&& NumberUtils.isParsable(locationZ.getValue())) {
+				startRunnable.run();
+				ui.closeMenu();
+			}
+		});
 	}
 
 	private void recalculatePathAsync() {

@@ -21,7 +21,7 @@ import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.KeyDownListener;
 import net.aoba.event.listeners.Render3DListener;
 import net.aoba.event.listeners.TickListener;
-import net.aoba.gui.screens.ModuleScreen;
+import net.aoba.gui.screens.ModulePanel;
 import net.aoba.map.Pathing;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
@@ -30,7 +30,6 @@ import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.FloatSetting;
 import net.aoba.settings.types.KeybindSetting;
 import net.aoba.utils.input.Keybind;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
  * The positions come from the generator, not from the blocks the server shows.
  */
 public class OreSim extends Module
-		implements TickListener, Render3DListener, KeyDownListener, ModuleScreen {
+		implements TickListener, Render3DListener, KeyDownListener, ModulePanel {
 	private static final int CHUNKS_PER_TICK = 3, MAX_BOXES = 2500;
 	/** Ticks of standing still without digging, or on one ore in all, before it is given up on. */
 	private static final int IDLE_TICKS = 100, TARGET_TICKS = 1200;
@@ -84,7 +83,7 @@ public class OreSim extends Module
 		for (OreType type : OreType.values()) {
 			BooleanSetting setting = BooleanSetting.builder().id("oresim_" + type.name().toLowerCase())
 					.displayName(type.label).description("Show and mine " + type.label + ".")
-					.defaultValue(type.selectedByDefault).build();
+					.defaultValue(type.selectedByDefault).onUpdate(value -> target = null).build();
 			picked.put(type, setting);
 			shaders.put(type, Shader.solid(type.color));
 			addSetting(setting);
@@ -99,36 +98,21 @@ public class OreSim extends Module
 		return seeds;
 	}
 
-	boolean isPicked(OreType type) {
+	private boolean isPicked(OreType type) {
 		return picked.get(type).getValue();
 	}
 
-	void togglePicked(OreType type) {
-		picked.get(type).toggle();
-		// The current target may no longer be wanted.
-		target = null;
-	}
-
-	boolean isMining() {
-		return mining;
-	}
-
-	String typedSeed() {
-		return seeds().typed();
-	}
-
-	void typeSeed(String text) {
-		seeds().type(text);
-	}
-
 	@Override
-	public String screenButtonLabel() {
-		return "Pick ores and mine";
-	}
-
-	@Override
-	public Screen createScreen(Screen parent) {
-		return new OreSimScreen(this, parent);
+	public void buildPanel(Ui ui) {
+		if (MC.getSingleplayerServer() != null)
+			ui.note("World seed: automatic in singleplayer.");
+		else
+			ui.field("seed", "World seed of this server", seeds().typed(), seeds()::type);
+		ui.button("mine", mining ? "Stop mining" : "Start mining", () -> {
+			if (!mining)
+				ui.closeMenu();
+			toggleMining();
+		});
 	}
 
 	@Override
@@ -137,7 +121,7 @@ public class OreSim extends Module
 		Aoba.getInstance().eventManager.AddListener(Render3DListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(KeyDownListener.class, this);
 		if (MC.player != null && seeds().current() == null)
-			tell("No world seed for this server yet. Press \"Pick ores and mine\" and type it in.");
+			tell("No world seed for this server yet. Type it in under OreSim in the menu.");
 	}
 
 	@Override
