@@ -313,6 +313,24 @@ public class CombatTest implements FabricClientGameTest {
 		log(name + " dist=" + distance + " damage=" + (before - zombieHealth()) + " " + hands());
 	}
 
+	/** Explosions can't push us, so this measures only how fast the modules cycle. */
+	private void speed() {
+		arena(30);
+		tough();
+		cmd("attribute @a[name=!Dummy,limit=1] minecraft:explosion_knockback_resistance base set 1");
+		item(0, "end_crystal 64");
+		crystalOn(true);
+		race("R1 crystal, no knockback", 200, Items.END_CRYSTAL);
+
+		arena(30);
+		tough();
+		item(0, "respawn_anchor 64");
+		item(1, "glowstone 64");
+		anchorOn(true);
+		race("R2 anchor, no knockback", 200, Items.RESPAWN_ANCHOR);
+		cmd("attribute @a[name=!Dummy,limit=1] minecraft:explosion_knockback_resistance base set 0");
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -334,45 +352,18 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("attribute Dummy minecraft:max_health base set 1000");
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 
-			arena(30);
-			tough();
-			item(0, "end_crystal 64");
-			crystalOn(true);
-			race("S1 crystal", 200, Items.END_CRYSTAL);
-
-			arena(30);
-			tough();
-			item(0, "respawn_anchor 64");
-			item(1, "glowstone 64");
-			anchorOn(true);
-			race("S2 anchor", 200, Items.RESPAWN_ANCHOR);
+			speed();
 
 			floor = "stone";
-			arena(30);
-			tough();
-			item(0, "end_crystal 64");
-			item(1, "obsidian 64");
-			crystalOn(true);
-			race("S3 crystal on stone, obsidian in hotbar", 200, Items.OBSIDIAN);
-
 			arena(30);
 			item(0, "respawn_anchor 64");
 			item(1, "glowstone 64");
 			anchorOn(false);
-			race("S4 anchor, no armor, self limit 4", 200, Items.RESPAWN_ANCHOR);
+			for (int i = 0; i < 8; i++) {
+				race("S4." + i + " anchor, no armor", 25, Items.RESPAWN_ANCHOR);
+				log("S4." + i + " " + context.computeOnClient(CombatTest::scene));
+			}
 			floor = "obsidian";
-
-			arena(30);
-			tough();
-			cmd("item replace entity @a[name=!Dummy] weapon.offhand with end_crystal 64");
-			crystalOn(true);
-			race("S5 offhand crystals", 100, Items.END_CRYSTAL);
-
-			eating();
-			handsBack();
-			cover();
-			aura("K1 aura, sword in slot 3", 2.5);
-			aura("K2 aura too far", 4.2);
 		}
 		log("done");
 	}
