@@ -226,8 +226,9 @@ public class InteractionUtils {
 		double bestDistanceSqr = Double.MAX_VALUE;
 
 		for (Direction dir : Direction.values()) {
+			// Fire and grass don't cover a face.
 			BlockPos neighbor = pos.relative(dir);
-			if (!MC.level.getBlockState(neighbor).isAir())
+			if (!MC.level.getBlockState(neighbor).canBeReplaced() || !isFacingPlayer(pos, dir))
 				continue;
 
 			Vec3 faceCenter = Vec3.atCenterOf(pos).add(dir.getStepX() * 0.5, dir.getStepY() * 0.5, dir.getStepZ() * 0.5);
@@ -247,6 +248,14 @@ public class InteractionUtils {
 		}
 
 		return best;
+	}
+
+	/** False for the faces on the far side of a block, which no click from here can reach. */
+	public static boolean isFacingPlayer(BlockPos pos, Direction face) {
+		Vec3 faceCenter = Vec3.atCenterOf(pos).add(face.getStepX() * 0.5, face.getStepY() * 0.5,
+				face.getStepZ() * 0.5);
+		Vec3 toEye = MC.player.getEyePosition().subtract(faceCenter);
+		return toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ() > 0;
 	}
 
 	public static BlockPos findNearestBlockOf(Block block, float radius) {

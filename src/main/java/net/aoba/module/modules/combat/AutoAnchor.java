@@ -540,7 +540,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					Direction placementFace = null;
 					for (Direction d : Direction.values()) {
 						BlockPos neighbor = anchorPos.relative(d);
-						if (!MC.level.getBlockState(neighbor).isSolid())
+						if (!MC.level.getBlockState(neighbor).isSolid()
+								|| !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
 							continue;
 						if (d == Direction.DOWN) {
 							placementBlockPos = neighbor;
@@ -628,7 +629,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		// Check for crosshair raycast if useRaycast enabled.
 		BlockHitResult hit;
 		if (useRaycast.getValue()) {
-			hit = InteractionUtils.raycastBlock(anchorPos, clickFace);
+			hit = InteractionUtils.raycastBlock(anchorPos);
 		} else
 			hit = new BlockHitResult(hitPos, clickFace, anchorPos, false);
 
@@ -689,7 +690,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			if (neighborState.is(Blocks.RESPAWN_ANCHOR))
 				continue;
 
-			if (neighborState.isSolid())
+			if (neighborState.isSolid() && InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
 				return true;
 		}
 		return false;
@@ -740,7 +741,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			BlockState neighborState = MC.level.getBlockState(neighbor);
 			if (neighborState.is(Blocks.RESPAWN_ANCHOR))
 				continue;
-			if (!neighborState.isSolid())
+			if (!neighborState.isSolid() || !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
 				continue;
 			if (d == Direction.DOWN) {
 				placementPos = neighbor;
