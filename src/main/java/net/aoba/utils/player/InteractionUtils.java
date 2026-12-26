@@ -263,7 +263,7 @@ public class InteractionUtils {
 		Vec3 faceCenter = Vec3.atCenterOf(pos).add(face.getStepX() * 0.49, face.getStepY() * 0.49,
 				face.getStepZ() * 0.49);
 		BlockHitResult ray = MC.level.clip(new ClipContext(MC.player.getEyePosition(), faceCenter,
-				ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, MC.player));
+				ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, MC.player));
 		return ray.getType() == HitResult.Type.BLOCK && ray.getBlockPos().equals(pos) && ray.getDirection() == face;
 	}
 
