@@ -1,394 +1,394 @@
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$zmf000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+[06:58:23] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:23] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[06:58:23] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[06:58:23] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[06:58:23] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[06:58:23] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:23] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[06:58:23] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:23] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[06:58:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:24] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4524ms or 90 ticks behind
+[06:58:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@6a6b5d5a
+[06:58:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: Game rule natural_health_regeneration is now set to false
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:58:36] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[06:58:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[06:58:39] [Render thread/INFO] (Minecraft) Loaded 13 advancements
+[06:58:41] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[06:58:41] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 249 at (0.0, 0.0, 0.0)
+[06:58:41] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[06:58:41] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[06:58:41] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[06:58:41] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[06:58:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Applied 3.0 damage to Dummy
+[06:58:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE dummy check health=17.0 seenByClient=2 npc=[false]
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Killed 25 entities
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:58:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:58:48] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9782ms or 195 ticks behind
+[06:58:50] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:58:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K1-facing dist=2.5 mode=NONE raycast=true -> swings=20 damage=9.400024
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [Monster Hunter]
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Killed 182 entities
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:58:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:58:56] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Monster Hunter]
+[06:58:56] [Render thread/INFO] (Minecraft) Loaded 55 advancements
+[06:58:57] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K2-turned-away dist=2.5 mode=NONE raycast=true -> swings=0 damage=0.0
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:05] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K3-turned-away-instant dist=2.5 mode=INSTANT raycast=true -> swings=20 damage=9.400024
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:12] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K4-turned-away-smooth dist=2.5 mode=SMOOTH raycast=true -> swings=15 damage=7.5200195
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:20] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K5-too-far dist=4.2 mode=NONE raycast=true -> swings=20 damage=9.400024
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:27] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K6-too-far-noraycast dist=4.2 mode=NONE raycast=false -> swings=20 damage=9.400024
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:35] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[06:59:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T1 triggerbot damage=6.501892
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[06:59:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[06:59:43] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Dummy blew up
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[06:59:45] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy blew up
+[06:59:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 1.0 blocks away: predicted=74.0 actual=20.0
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Killed 12 entities
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[06:59:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[06:59:48] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[06:59:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 3.0 blocks away: predicted=56.0 actual=0.0
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Killed 19 entities
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[06:59:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[06:59:52] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[06:59:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 5.0 blocks away: predicted=39.0 actual=0.0
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: No items were found on player Dummy
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Killed 3 entities
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[06:59:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Dummy has completed the challenge [Cover Me in Debris]
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[06:59:57] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[06:59:57] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy has completed the challenge [Cover Me in Debris]
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[06:59:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 1.0 blocks away: predicted=74.0 actual=0.0
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Removed 4 item(s) from player Dummy
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[06:59:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[07:00:01] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[07:00:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 3.0 blocks away: predicted=56.0 actual=0.0
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Removed 4 item(s) from player Dummy
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:00:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[07:00:06] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[07:00:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 5.0 blocks away: predicted=39.0 actual=0.0
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Removed 4 item(s) from player Dummy
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:00:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:10] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[07:00:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant start mode=INSTANT raycast=true
+[07:00:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
+[07:00:21] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Killed Falling Gravel
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Removed 64 item(s) from player Player0
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:00:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[07:00:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C2-none-noraycast start mode=NONE raycast=false
+[07:00:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C2-none-noraycast -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Killed 5 entities
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Removed 64 item(s) from player Player0
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:00:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[07:00:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[07:00:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:35] [Render thread/INFO] (Minecraft) Loaded 56 advancements
+[07:00:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant start mode=INSTANT raycast=true
+[07:00:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant -> ticks=300 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0 used2=0
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Removed 128 item(s) from player Player0
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:00:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Player0 has completed the challenge [Cover Me in Debris]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[07:00:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:00:53] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has completed the challenge [Cover Me in Debris]
+[07:00:53] [Render thread/INFO] (Minecraft) Loaded 59 advancements
+[07:00:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit start mode=INSTANT raycast=true
+[07:01:03] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2008ms or 40 ticks behind
+[07:01:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit -> ticks=300 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.07488251 used1=6 used2=10
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Successfully filled 65 block(s)
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Removed 116 item(s) from player Player0
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:01:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:01:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE X1 view vector with no goal: ok
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:01:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:01:14] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[07:01:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:01:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 AutoCrystal with default settings while looking at the sky...
+[07:01:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 survived
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Removed 64 item(s) from player Player0
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:01:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:01:22] [Server thread/INFO] (Minecraft) System chat: Marked 9 chunks in minecraft:the_nether from [-1, -1] to [1, 1] to be force loaded
+[07:01:22] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [We Need to Go Deeper]
+[07:01:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:01:22] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[07:01:22] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[07:01:22] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [We Need to Go Deeper]
+[07:01:22] [Render thread/INFO] (Minecraft) Loaded 83 advancements
+[07:01:22] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[07:01:22] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[07:01:23] [Render thread/INFO] (Minecraft) Loaded 83 advancements
+[07:01:25] [Server thread/INFO] (Minecraft) System chat: Player0 fell from a high place
+[07:01:25] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 fell from a high place
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Successfully filled 169 block(s)
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Successfully filled 168 block(s)
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[07:01:28] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[07:01:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE N1 nether: anchors used=0 dimension=ResourceKey[minecraft:dimension / minecraft:the_nether]
+[07:01:35] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[07:01:35] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[07:01:35] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[07:01:35] [Server thread/INFO] (Minecraft) Stopping server
+[07:01:35] [Server thread/INFO] (Minecraft) Saving players
+[07:01:35] [Server thread/INFO] (Minecraft) Saving worlds
+[07:01:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[07:01:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[07:01:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[07:01:36] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[07:01:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[07:01:36] [Render thread/INFO] (Minecraft) Stopping!
+[07:01:36] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
----- Minecraft Crash Report ----
-// This doesn't make any sense!
-
-Time: 2026-12-26 06:49:53
-Description: Unexpected error
-
-java.lang.NullPointerException: Cannot invoke "net.minecraft.world.phys.BlockHitResult.getDirection()" because "ray" is null
-	at knot//net.aoba.utils.player.InteractionUtils.raycastBlock(InteractionUtils.java:67)
-	at knot//net.aoba.module.modules.combat.AutoCrystal.placeCrystal(AutoCrystal.java:320)
-	at knot//net.aoba.module.modules.combat.AutoCrystal.onTick(AutoCrystal.java:254)
-	at knot//net.aoba.event.events.TickEvent$Pre.Fire(TickEvent.java:23)
-	at knot//net.aoba.managers.EventManager.Fire(EventManager.java:63)
-	at knot//net.minecraft.client.Minecraft.handler$zci000$aoba$onPreTick(Minecraft.java:3773)
-	at knot//net.minecraft.client.Minecraft.tick(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1255)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$zmf000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-
-
-A detailed walkthrough of the error, its code path and all known details is as follows:
----------------------------------------------------------------------------------------
-
--- Head --
-Thread: Render thread
-Stacktrace:
-	at knot//net.aoba.utils.player.InteractionUtils.raycastBlock(InteractionUtils.java:67)
-	at knot//net.aoba.module.modules.combat.AutoCrystal.placeCrystal(AutoCrystal.java:320)
-	at knot//net.aoba.module.modules.combat.AutoCrystal.onTick(AutoCrystal.java:254)
-	at knot//net.aoba.event.events.TickEvent$Pre.Fire(TickEvent.java:23)
-	at knot//net.aoba.managers.EventManager.Fire(EventManager.java:63)
-	at knot//net.minecraft.client.Minecraft.handler$zci000$aoba$onPreTick(Minecraft.java:3773)
-
--- Uptime --
-Details:
-	JVM uptime: 133.668s
-	Wall uptime: 126.757s
-	High-res time: 126.021s
-	Client ticks: 2213 ticks / 110.650s
-Stacktrace:
-	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2540)
-	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1011)
-	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:991)
-	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$zmf000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
-	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
-	at knot//net.minecraft.client.main.Main.main(Main.java:292)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-
--- Window --
-Details:
-	Error section: Pre render
-
--- Affected level --
-Details:
-	All players: 2 total; LocalPlayer{name=Player0, id=6, pos=(0.5, 101.0, 0.5), mode=SURVIVAL, permission=none}, RemotePlayer{name=Dummy, id=199, pos=(3.5, 101.0, 0.5), mode=SURVIVAL, permission=none}
-	Chunk stats: 289, 188
-	Level dimension: minecraft:overworld
-	Level time: 2129 game time, 20020 day time
-	Level spawn location: World: (128,72,0), Section: (at 0,8,0 in 8,4,0; chunk contains blocks 128,-64,0 to 143,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
-	Server brand: fabric
-	Server type: Integrated singleplayer server
-	Tracked entity count: 2
-	Client weather: Raining: false, thundering: false
-
--- Last reload --
-Details:
-	Reload number: 1
-	Reload reason: initial
-	Finished: Yes
-	Packs: vanilla, vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
-
--- System Details --
-Details:
-	Minecraft Version: 26.3
-	Minecraft Version ID: 26.3
-	Operating System: Linux (amd64) version 7.0.0-1020-azure
-	Java Version: 25.0.5.0.2, Microsoft
-	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Microsoft
-	Memory: 160298672 bytes (152 MiB) / 700448768 bytes (668 MiB) up to 4190109696 bytes (3996 MiB)
-	Memory (heap): init: 250MiB, used: 512MiB, committed: 668MiB, max: 3996MiB
-	Memory (non-heap): init: 007MiB, used: 233MiB, committed: 257MiB, max: 000MiB
-	CPUs: 4
-	Processor Vendor: AuthenticAMD
-	Processor Name: AMD EPYC 9V45 96-Core Processor
-	Identifier: AuthenticAMD Family 26 Model 2 Stepping 1
-	Microarchitecture: unknown
-	Frequency (GHz): -0.00
-	Number of physical packages: 1
-	Number of physical CPUs: 2
-	Number of logical CPUs: 4
-	Graphics card #0 name: hyperv_drmdrmfb
-	Graphics card #0 vendor: unknown
-	Graphics card #0 VRAM (MiB): 0.00
-	Graphics card #0 deviceId: unknown
-	Graphics card #0 versionInfo: unknown
-	Virtual memory max (MiB): 11063.94
-	Virtual memory used (MiB): 4425.50
-	Swap memory total (MiB): 3072.00
-	Swap memory used (MiB): 0.00
-	Space in storage for jna.tmpdir (MiB): <path not set>
-	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
-	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 84615.14, total: 147718.61
-	Space in storage for workdir (MiB): available: 84615.14, total: 147718.61
-	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1020-azure
-	Process Elevated: false
-	Process Loads: Uptime: 134s, user: 307s (229.51%), kernel: 9s (7.09%), total: 316s (236.60%)
-	Process Virtual Size (MiB): 10072.09
-	Process Resident Size (MiB): 2065.80
-	JVM Flags: 1 total; -XX:StackShadowPages=32
-	Debug Flags: 0 total; 
-	Fabric Mods: 
-		aoba: Sajjad's Edition 1.0.0
-		aoba-test: aoba-test 1.0.0
-		fabric-advancement-api-v1: Fabric Advancement API (v1) 1.0.0+38c7a2d55d
-		fabric-api: Fabric API 0.161.0+26.3
-		fabric-api-base: Fabric API Base 2.0.6+fcdff87f5d
-		fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.24+3434d6d95d
-		fabric-biome-api-v1: Fabric Biome API (v1) 20.0.9+74ed1ea55d
-		fabric-block-api-v1: Fabric Block API (v1) 3.1.0+0ae6f9115d
-		fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.9+3434d6d95d
-		fabric-client-gametest-api-v1: Fabric Client Game Test API (v1) 6.0.7+4be74c3f5d
-		fabric-command-api-v2: Fabric Command API (v2) 3.1.2+fcdff87f5d
-		fabric-content-registries-v0: Fabric Content Registries (v0) 15.0.4+74ed1ea55d
-		fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.10.3+6b5b47fd5d
-		fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.7+fcdff87f5d
-		fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.21+fcdff87f5d
-		fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.30+3434d6d95d
-		fabric-data-generation-api-v1: Fabric Data Generation API (v1) 27.2.4+427eab975d
-		fabric-debug-api-v1: Fabric Debug API (v1) 1.0.4+3434d6d95d
-		fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.19+47f74c985d
-		fabric-entity-events-v1: Fabric Entity Events (v1) 6.0.4+3434d6d95d
-		fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.3.6+3434d6d95d
-		fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.10+3434d6d95d
-		fabric-gametest-api-v1: Fabric Game Test API (v1) 4.0.32+3434d6d95d
-		fabric-item-api-v1: Fabric Item API (v1) 14.7.0+cf6bc2db5d
-		fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.8+3434d6d95d
-		fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.9+ffef5f675d
-		fabric-loot-api-v3: Fabric Loot API (v3) 4.0.8+4068fd645d
-		fabric-menu-api-v1: Fabric Menu API (v1) 2.0.27+ed66f0a35d
-		fabric-message-api-v1: Fabric Message API (v1) 7.0.10+3434d6d95d
-		fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.0.35+fcdff87f5d
-		fabric-networking-api-v1: Fabric Networking API (v1) 6.3.8+fcdff87f5d
-		fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.9+3434d6d95d
-		fabric-particles-v1: Fabric Particles (v1) 5.0.24+3434d6d95d
-		fabric-permission-api-v1: Fabric Permission API (v1) 1.0.8+fcdff87f5d
-		fabric-recipe-api-v1: Fabric Recipe API (v1) 10.0.8+fcdff87f5d
-		fabric-registry-sync-v0: Fabric Registry Sync (v0) 8.0.1+fcdff87f5d
-		fabric-renderer-api-v1: Fabric Renderer API (v1) 17.0.15+79385d0b5d
-		fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.23+b9d63e335d
-		fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.6+3434d6d95d
-		fabric-rendering-v1: Fabric Rendering (v1) 27.0.14+901a437c5d
-		fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.1.5+3434d6d95d
-		fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.26+4fc5413f5d
-		fabric-resource-loader-v1: Fabric Resource Loader (v1) 3.0.4+fcdff87f5d
-		fabric-screen-api-v1: Fabric Screen API (v1) 5.2.4+48607d035d
-		fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.7+74ed1ea55d
-		fabric-sound-api-v1: Fabric Sound API (v1) 2.0.7+3434d6d95d
-		fabric-tag-api-v1: Fabric Tag API (v1) 2.1.10+fcdff87f5d
-		fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.25+fcdff87f5d
-		fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.16+52268a0e5d
-		fabricloader: Fabric Loader 0.19.5
-		java: OpenJDK 64-Bit Server VM 25
-		minecraft: Minecraft 26.3
-		mixinextras: MixinExtras 0.5.5
-		modmenu: Mod Menu 21.0.0
-			placeholder-api: Placeholder API 3.2.0+26.3
-		sodium: Sodium 0.9.2+mc26.3
-	Launched Version: Fabric
-	Backend library: LWJGL version 3.4.3-snapshot
-	Window size: 1280x720
-	Surface Info: FIFO, 1280 x 720
-	SDL Platform: Linux
-	Graphics Device: llvmpipe (LLVM 20.1.2, 256 bits)
-	Graphics Backend: Vulkan
-	Graphics Vendor: 0x10005
-	Graphics Drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
-	Graphics Device Extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
-	Graphics Device Type: CPU
-	Graphics Device Features: DeviceFeatures[wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=true, multiDrawDirectSeparate=false, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
-	Backend failure message: Failed to create window for OpenGL context: Couldn't find matching GLX visual
-	Backend failure reason: opengl_missing
-	Backend failure missing capabilities: 
-	GL debug messages: 
-	Is Modded: Definitely; Client brand changed to 'fabric'
-	Universe: 400921fb54442d18
-	Type: Client
-	Transparency: regular
-	Render Distance: 5/5 chunks
-	Narrator config: OFF
-	Narrator status: false
-	Resource Packs: vanilla, aoba, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, modmenu, placeholder-api, sodium
-	Sound Cache: 0 bytes in 0 buffers
-	Current Language: en_us
-	Locale: en
-	System encoding: UTF-8
-	File encoding: UTF-8
-	CPU: 4x AMD EPYC 9V45 96-Core Processor
-	Server Running: true
-	Player Count: 2 / 8; [ServerPlayer['Player0'/6, l='ServerLevel[New World]', x=0.50, y=101.00, z=0.50], ServerPlayer['Dummy'/199, l='ServerLevel[New World]', x=3.50, y=101.00, z=0.50]]
-	Active Data Packs: vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1
-	Available Data Packs: fabric-convention-tags-v2, fabric-gametest-api-v1, minecart_improvements, redstone_experiments, trade_rebalance, vanilla
-	Enabled Feature Flags: minecraft:vanilla
-	World Generation: Stable
-	World Seed: -360795164781113697
-	Suppressed Exceptions: ~~NONE~~
-	Type: Integrated Server
-	Is Modded: Definitely; Client brand changed to 'fabric'; Server brand changed to 'fabric'
-	Launched Version: Fabric
-#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/crash-reports/crash-2026-12-26_06.49.53-client.txt
-2026-12-26T06:49:55.198126156Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
-
-> Task :runClientGameTest FAILED
+[07:01:36] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[07:01:36] [Render thread/INFO] (SettingManager) Saving global config.
+[07:01:36] [Render thread/INFO] (SettingManager) Saving config default.
+[07:01:36] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[07:01:36] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[07:01:36] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-26T07:01:36.822436490Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[07:01:36] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
-> Process 'command 'xvfb-run'' finished with non-zero exit value 255
-
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
-	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
-	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 255
-	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
-	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
-	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
-	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
-	at net.fabricmc.loom.task.AbstractRunTask.execWithXvfb(AbstractRunTask.java:305)
-	at net.fabricmc.loom.task.AbstractRunTask.execInternal(AbstractRunTask.java:281)
-	at net.fabricmc.loom.task.AbstractRunTask.exec(AbstractRunTask.java:254)
-	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
-	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
-	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
-	at org.gradle.internal.Either$Right.fold(Either.java:176)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
-
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 59s
+BUILD SUCCESSFUL in 4m 33s
 10 actionable tasks: 9 executed, 1 up-to-date
