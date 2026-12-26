@@ -357,9 +357,25 @@ public class CombatTest implements FabricClientGameTest {
 		cmd("title @a[name=!Dummy] actionbar \"" + text + "\"");
 	}
 
-	/** One picture per game tick, so the clip plays at the game's own speed. */
+	/** One picture per step; the game time of each is logged so the clip can play at real speed. */
 	private void frame(String scene, int i) {
+		context.runOnClient(client -> {
+			// Explosion smoke otherwise fills the whole picture.
+			try {
+				var field = Minecraft.class.getDeclaredField("particleEngine");
+				field.setAccessible(true);
+				Object engine = field.get(client);
+				var clear = engine.getClass().getDeclaredMethod("clearParticles");
+				clear.setAccessible(true);
+				clear.invoke(engine);
+			} catch (ReflectiveOperationException e) {
+				if (i == 0)
+					log("particles " + e);
+			}
+		});
 		context.takeScreenshot(TestScreenshotOptions.of(String.format("%s_%04d", scene, i)).withSize(1280, 720));
+		long time = world.getServer().computeOnServer(server -> server.overworld().getGameTime());
+		log("T " + scene + " " + i + " " + time);
 	}
 
 	private void fight(String scene, int frames) {
@@ -386,6 +402,8 @@ public class CombatTest implements FabricClientGameTest {
 			if (context.computeOnClient(client -> client.player.getHealth()) < 10)
 				heal();
 			frame(scene, i);
+			if (scene.equals("s3") && i % 20 == 0)
+				log("S3 " + i + " " + context.computeOnClient(client -> scene(client) + " fire=" + client.player.isOnFire()));
 		}
 		log(scene + " hits=" + hits + " damage=" + total);
 	}
@@ -468,6 +486,8 @@ public class CombatTest implements FabricClientGameTest {
 					show("Holding right click to eat, AutoCrystal is on");
 				if (i == 70)
 					context.getInput().releaseKey(options -> options.keyUse);
+				if (context.computeOnClient(client -> client.player.getHealth()) < 12)
+					heal();
 				frame("s4", i);
 			}
 
