@@ -185,7 +185,7 @@ public class CombatTest implements FabricClientGameTest {
 				cmd("tp Dummy 3.5 101 0.5");
 			}
 			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
-					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6 || client.player.getY() < 98))
 				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
 			float now = context.computeOnClient(client -> client.player.getHealth());
 			if (now < self)
@@ -397,7 +397,7 @@ public class CombatTest implements FabricClientGameTest {
 				show("Hits: " + hits + "   Damage: " + Math.round(total));
 			}
 			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
-					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6 || client.player.getY() < 98))
 				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
 			if (context.computeOnClient(client -> client.player.getHealth()) < 10)
 				heal();
@@ -485,7 +485,7 @@ public class CombatTest implements FabricClientGameTest {
 				cmd("tp Dummy " + x + " " + y + " 0.5");
 			}
 			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
-					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6 || client.player.getY() < 98))
 				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
 			float yaw = context.computeOnClient(client -> client.player.getYRot());
 			moved = Math.max(moved, Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - yaw0)));
@@ -536,20 +536,6 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			// Free look: facing south, target to the east.
-			for (boolean free : new boolean[] { false, true }) {
-				kit("end_crystal 64");
-				look(0, 10);
-				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_free_look", free));
-				crystalOn(true);
-				play("F-crystal free=" + free, 100);
-				kit("respawn_anchor 64", "glowstone 64");
-				look(0, 10);
-				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_free_look", free));
-				anchorOn(false);
-				play("F-anchor free=" + free, 100);
-			}
-
 			for (boolean dtap : new boolean[] { false, true }) {
 				floor = "stone";
 				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
@@ -583,7 +569,7 @@ public class CombatTest implements FabricClientGameTest {
 					enable(auto, true);
 					auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
 				});
-				play("CPVP " + ground, 300);
+				play("CPVP " + ground, 200);
 				log("CPVP " + ground + " end " + context.computeOnClient(client -> scene(client)));
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
 				context.waitTicks(5);

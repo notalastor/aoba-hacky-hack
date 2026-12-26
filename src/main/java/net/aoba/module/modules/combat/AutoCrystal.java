@@ -332,6 +332,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			}
 		}
 
+		if (followUp || Aoba.getInstance().moduleManager.autocpvp.running())
+			System.out.println("PROBE DBG t=" + now + " f=" + followUp + " atk=" + (attackTarget != null) + " pend=" + pendingTicks
+					+ " hand=" + (crystalHand() != null) + " place=" + (placeTarget == null ? "-" : placeTarget.placementPos().toShortString() + (base ? "B" : "C"))
+					+ " pw=" + placeWait + " lim=" + selfLimit() + " ray=" + (placeTarget != null && InteractionUtils.raycastBlock(placeTarget.placementPos()) != null));
+
 		// Rotate towards either attack target or placement.
 		Vec3 rotationGoal = null;
 		if (attackTarget != null) {
