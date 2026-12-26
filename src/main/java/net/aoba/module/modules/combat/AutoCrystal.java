@@ -767,7 +767,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 						continue;
 
 					Direction clickFace = InteractionUtils.getClosestDirection(pos);
-					if (clickFace == null)
+					// An aim point out of reach would leave us staring at it.
+					if (clickFace == null || useRaycast.getValue() && !InteractionUtils.inReach(pos, clickFace))
 						continue;
 					maxDamage = damage;
 					best = new BlockPlacement(pos, pos, clickFace);
