@@ -225,6 +225,10 @@ public class CombatTest implements FabricClientGameTest {
 				if (hits % 1 == 0)
 					world.getServer().runCommand("tp @a[name=!Dummy] 0.5 101 0.5");
 			}
+			// Knockback would slide us out of reach; hold the spot.
+			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+				world.getServer().runCommand("tp @a[name=!Dummy] 0.5 101 0.5");
 			float now = context.computeOnClient(client -> client.player.getHealth());
 			if (now < self)
 				taken += self - now;
