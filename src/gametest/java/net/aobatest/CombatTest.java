@@ -504,6 +504,40 @@ public class CombatTest implements FabricClientGameTest {
 		log(name + " seq " + line);
 	}
 
+	/** Counts smashes on a dummy that stays put, without holding the player in place. */
+	private void mace(String name, int ticks) {
+		StringBuilder line = new StringBuilder();
+		float dealt = 0, taken = 0, self = 20;
+		int hits = 0;
+		double top = 0;
+		for (int i = 0; i < ticks; i++) {
+			context.waitTicks(1);
+			float damage = world.getServer().computeOnServer(server -> {
+				float h = dummy.getHealth();
+				dummy.setHealth(1000);
+				return 1000 - h;
+			});
+			if (damage > 0) {
+				hits++;
+				dealt += damage;
+				line.append(Math.round(damage)).append("@").append(i).append(" ");
+				cmd("tp Dummy 3.5 101 0.5");
+			}
+			float now = context.computeOnClient(client -> client.player.getHealth());
+			if (now < self)
+				taken += self - now;
+			if (now < 12) {
+				heal();
+				now = 20;
+			}
+			self = now;
+			top = Math.max(top, context.computeOnClient(client -> client.player.getY()) - 101);
+		}
+		log(name + " -> ticks=" + ticks + " hits=" + hits + " dealt=" + Math.round(dealt) + " self=" + Math.round(taken)
+				+ " highest=" + Math.round(top) + " " + context.computeOnClient(client -> "pos=" + client.player.blockPosition().toShortString()) + " " + hands());
+		log(name + " seq " + line);
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -536,57 +570,23 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String ground : new String[] { "stone", "obsidian" })
-				for (boolean dtap : new boolean[] { false, true }) {
-					floor = ground;
-					kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
-					context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", dtap));
-					crystalOn(true);
-					play("D " + ground + " dtap=" + dtap, 200);
-				}
-			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", false));
-			floor = "obsidian";
-			for (boolean both : new boolean[] { false, true }) {
-				kit("respawn_anchor 64", "glowstone 64", "end_crystal 64", "obsidian 64");
-				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", true));
-				anchorOn(true);
-				if (both)
-					crystalOn(true);
-				play("SA smart, crystal module on=" + both, 200);
-			}
-			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", false));
-			// eating with the auto mode on
-			kit("netherite_sword", "end_crystal 64", "obsidian 64", "respawn_anchor 64", "glowstone 64", "golden_apple 8");
-			context.runOnClient(client -> {
-				var auto = Aoba.getInstance().moduleManager.autocpvp;
-				enable(auto, true);
-				client.player.getInventory().setSelectedSlot(5);
-				auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
-			});
-			context.waitTicks(20);
-			context.runOnClient(client -> client.options.keyUse.setDown(true));
-			context.waitTicks(80);
-			context.runOnClient(client -> client.options.keyUse.setDown(false));
-			log("EAT " + hands());
-			context.waitTicks(30);
-			log("EAT after " + hands());
-			context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
-			for (String ground : new String[] { "obsidian", "stone" }) {
-				floor = ground;
-				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64", "respawn_anchor 64",
-						"glowstone 64");
+			for (float height : new float[] { 0, 5, 7, 10 }) {
+				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
+				kit("mace", "firework_rocket[fireworks={flight_duration:1}] 64", "netherite_chestplate");
+				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
 				look(-90, 10);
 				context.runOnClient(client -> {
-					var auto = Aoba.getInstance().moduleManager.autocpvp;
-					enable(auto, true);
-					auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
+					var module = Aoba.getInstance().moduleManager.autoelytramace;
+					set(module, "autoelytramace_lightning", height > 0);
+					if (height > 0)
+						set(module, "autoelytramace_lightning_height", height);
+					enable(module, true);
 				});
-				play("CPVP " + ground, 200);
-				log("CPVP " + ground + " end " + context.computeOnClient(client -> scene(client)));
-				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
 				context.waitTicks(5);
-				log("CPVP off -> crystal=" + context.computeOnClient(c -> Aoba.getInstance().moduleManager.autocrystal.state.getValue())
-						+ " anchor=" + context.computeOnClient(c -> Aoba.getInstance().moduleManager.autoanchor.state.getValue()));
+				look(-90, 10);
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
+				mace("MACE lightning=" + height, 400);
+				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 			}
 		}
 		log("done");
