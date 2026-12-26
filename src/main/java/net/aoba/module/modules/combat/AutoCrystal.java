@@ -176,7 +176,9 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	/** Damage of the last thing that hit the target, which the next one has to beat while they're immune. */
 	private double lastHit;
 	private boolean worked;
-	private int comboTicks;
+	private int comboTicks, actedAt = -1000;
+	/** Longer than a target's immunity, so holding a crystal for it isn't a stall. */
+	private static final int STALL = 14;
 	/** Set while another module is chaining crystals after its own blast. */
 	private boolean followUp;
 
@@ -255,16 +257,19 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			Aoba.getInstance().rotationManager.release(aim);
 			return;
 		}
-		worked = step();
+		step();
 	}
 
-	boolean working() {
-		return worked;
+	/** True when nothing has actually been hit or placed for a while, whatever we are trying. */
+	boolean stalled() {
+		int since = MC.player.tickCount - actedAt;
+		return since < 0 || since > STALL;
 	}
 
 	/** One tick of the chain for a module that has just blown something up. False if there is nothing to do. */
 	boolean follow(float blastDamage, boolean begin) {
 		if (begin) {
+			actedAt = MC.player.tickCount;
 			lastHit = blastDamage;
 			attackWait = placeWait = 0;
 		}
@@ -277,6 +282,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	/** Another blast just hit them; time the next crystal around it. */
 	void noteBlast(float damage) {
 		lastHit = damage;
+		actedAt = MC.player.tickCount;
 		if (state.getValue()) {
 			comboTicks = 10;
 			attackWait = placeWait = 0;
@@ -352,6 +358,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				return true;
 			if (attackWait == 0 && attackCrystal(attackTarget)) {
 				attackWait = ticks(attackDelay);
+				actedAt = now;
 				attacked.put(attackTarget.getId(), now);
 				CombatHand.keep();
 				lastHit = bestDamage(attackTarget.position());
@@ -369,9 +376,12 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			if (placeWait > 0)
 				return true;
 			if (base) {
-				if (placeBase(placeTarget))
+				if (placeBase(placeTarget)) {
 					placeWait = ticks(placeDelay);
+					actedAt = now;
+				}
 			} else if (placeCrystal(placeTarget)) {
+				actedAt = now;
 				placeWait = ticks(placeDelay);
 				pending = placeTarget.placementPos();
 				pendingTicks = 10;
@@ -452,7 +462,9 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		double reach = MC.player.entityInteractionRange();
 		// A weak swing barely moves them, so keep crystaling until the sword is charged.
 		if (sword < 0 || target.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach
-				|| !charged(sword))
+				|| !charged(sword)
+				// No point knocking them up if no crystal may follow.
+				|| pickPlaceTarget() == null && (!placeObsidian.getValue() || pickBaseTarget() == null))
 			return false;
 
 		CombatHand.claim(this);

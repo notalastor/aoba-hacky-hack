@@ -169,11 +169,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			.description("Opens with an anchor, then chains crystals while the target is still reeling. Needs crystals, and obsidian if there is none around.")
 			.defaultValue(false).build();
 
-	/** Ticks the crystal chain may find nothing to do before we anchor again. */
-	private static final int CHAIN_IDLE = 8;
-
 	/** Ticks since our blast while chaining crystals, or -1. */
-	private int chain = -1, idle;
+	private int chain = -1;
 	private float blast;
 	private boolean opening;
 
@@ -255,17 +252,17 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		return state.getValue() && opening;
 	}
 
-	/** Runs the crystal chain after a blast. False once there is nothing left in it. */
+	/** Runs the crystal chain after a blast. False once the crystals stop landing. */
 	private boolean chainCrystals() {
 		AutoCrystal crystal = Aoba.getInstance().moduleManager.autocrystal;
 		// An enabled AutoCrystal runs itself; we only need to stay out of its way.
-		boolean worked = crystal.state.getValue() ? crystal.working()
-				: crystal.follow(blast, chain == 0);
+		if (!crystal.state.getValue())
+			crystal.follow(blast, chain == 0);
 		chain++;
-		idle = worked ? 0 : idle + 1;
-		if (idle <= CHAIN_IDLE)
+		if (!crystal.stalled())
 			return true;
 		crystal.stopAiming();
+		CombatHand.release(crystal);
 		return false;
 	}
 
@@ -304,6 +301,10 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			}
 			chain = -1;
 		}
+		// Crystals that are getting nowhere don't keep the anchor waiting.
+		AutoCrystal crystals = Aoba.getInstance().moduleManager.autocrystal;
+		if (smart() && crystals.stalled())
+			CombatHand.release(crystals);
 		if (CombatHand.busy() || !CombatHand.free(this)) {
 			Aoba.getInstance().rotationManager.release(aim);
 			return;
@@ -441,7 +442,6 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					chargeWait = ticks(chargeDelay);
 					if (willDetonate && smart() && hasCrystals()) {
 						chain = 0;
-						idle = 0;
 						blast = damage;
 						opening = false;
 						CombatHand.release(this);
