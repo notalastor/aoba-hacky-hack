@@ -161,6 +161,22 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 
 	private static final long BOX_DISPLAY_TIME_MS = 3000;
 
+	private final BooleanSetting freeLook = BooleanSetting.builder().id("autoanchor_free_look").displayName("Free Look")
+			.description("Aim silently: the server gets the aim, your camera and walking stay yours.")
+			.defaultValue(true).build();
+
+	private final BooleanSetting smartAnchor = BooleanSetting.builder().id("autoanchor_smart").displayName("Smart Anchor")
+			.description("Opens with an anchor, then chains crystals while the target is still reeling. Needs crystals, and obsidian if there is none around.")
+			.defaultValue(false).build();
+
+	/** Ticks the crystal chain may find nothing to do before we anchor again. */
+	private static final int CHAIN_IDLE = 8;
+
+	/** Ticks since our blast while chaining crystals, or -1. */
+	private int chain = -1, idle;
+	private float blast;
+	private boolean opening;
+
 	/** Ticks to go before the next charge or placement. */
 	private int chargeWait, placeWait;
 	private Goal<?> aim;
@@ -200,6 +216,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		addSetting(pitchRandomness);
 		addSetting(fakeRotation);
 		addSetting(moveFix);
+		addSetting(freeLook);
+		addSetting(smartAnchor);
 	}
 
 	@Override
@@ -207,7 +225,45 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
 		Aoba.getInstance().rotationManager.release(aim);
+		if (chain >= 0)
+			Aoba.getInstance().moduleManager.autocrystal.stopAiming();
+		chain = -1;
+		opening = false;
 		CombatHand.giveBack();
+	}
+
+	private boolean smart() {
+		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
+		return auto.running() ? auto.smartAnchor() : smartAnchor.getValue();
+	}
+
+	/** Has crystals wait for our next tick, so a new fight can open with an anchor. */
+	void openNext() {
+		opening = smart();
+	}
+
+	/** True while Smart Anchor is setting up its blast, so crystals hold back. */
+	boolean opening() {
+		return state.getValue() && opening;
+	}
+
+	/** Runs the crystal chain after a blast. False once there is nothing left in it. */
+	private boolean chainCrystals() {
+		AutoCrystal crystal = Aoba.getInstance().moduleManager.autocrystal;
+		// An enabled AutoCrystal runs itself; we only need to stay out of its way.
+		boolean worked = crystal.state.getValue() ? crystal.working()
+				: crystal.follow(blast, chain == 0);
+		chain++;
+		idle = worked ? 0 : idle + 1;
+		if (idle <= CHAIN_IDLE)
+			return true;
+		crystal.stopAiming();
+		return false;
+	}
+
+	private boolean hasCrystals() {
+		FindItemResult crystals = find(Items.END_CRYSTAL);
+		return MC.player.getOffhandItem().is(Items.END_CRYSTAL) || crystals.found() && crystals.isHotbar();
 	}
 
 	@Override
@@ -215,6 +271,9 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(Render3DListener.class, this);
 		chargeWait = placeWait = 0;
+		chain = -1;
+		// Crystals may tick before we do, and the anchor goes first.
+		opening = smart();
 	}
 
 	@Override
@@ -228,6 +287,15 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		if (placeWait > 0)
 			placeWait--;
 		CombatHand.tick();
+		opening = false;
+		if (chain >= 0) {
+			if (smart() && !CombatHand.busy() && chainCrystals()) {
+				// Let go of our own aim; the crystals have theirs.
+				Aoba.getInstance().rotationManager.release(aim);
+				return;
+			}
+			chain = -1;
+		}
 		if (CombatHand.busy() || !CombatHand.free(this)) {
 			Aoba.getInstance().rotationManager.release(aim);
 			return;
@@ -251,6 +319,10 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 				continue;
 
 			if (MC.player.distanceToSqr(living) > rangeSq)
+				continue;
+
+			LivingEntity locked = Aoba.getInstance().moduleManager.autocpvp.target();
+			if (locked != null && living != locked)
 				continue;
 
 			// Conditionally skip players.
@@ -281,6 +353,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 
 			if (canPlaceNow && chosenPlacement != null) {
 				CombatHand.claim(this);
+				opening = smart() && hasCrystals();
 				if (placeWait == 0 && placeAnchor(chosenPlacement))
 					placeWait = ticks(placeDelay);
 			} else if (rotationMode.getValue() != RotationMode.NONE && chosenPlacement != null) {
@@ -289,10 +362,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 						chosenPlacement.placementFace().getStepX() * 0.5,
 						chosenPlacement.placementFace().getStepY() * 0.5,
 						chosenPlacement.placementFace().getStepZ() * 0.5);
-				Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(clickVec)
-						.mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-						.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-						.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+				aimAt(clickVec);
 			} else {
 				Aoba.getInstance().rotationManager.release(aim);
 			}
@@ -306,10 +376,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 				if (clickFace != null) {
 					Vec3 hitPos = Vec3.atCenterOf(anchor).add(clickFace.getStepX() * 0.5, clickFace.getStepY() * 0.5,
 							clickFace.getStepZ() * 0.5);
-					Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(hitPos)
-							.mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-							.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-							.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+					aimAt(hitPos);
 				} else {
 					Aoba.getInstance().rotationManager.release(aim);
 				}
@@ -329,6 +396,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			BlockPos shieldPos = findShieldPosition(anchor);
 			if (shieldPos != null) {
 				CombatHand.claim(this);
+				opening = smart() && hasCrystals();
 				if (placeWait == 0 && placeShield(shieldPos))
 					placeWait = ticks(placeDelay);
 				return;
@@ -355,13 +423,41 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		boolean activateClickOk = !activateOnClick.getValue() || MC.options.keyUse.isDown();
 		if (activateClickOk) {
 			CombatHand.claim(this);
-			if (chargeWait == 0 && chargeAnchor(anchor))
-				chargeWait = ticks(chargeDelay);
+				opening = smart() && hasCrystals();
+			if (chargeWait == 0) {
+				// Work out what the blast does while the anchor is still there.
+				float damage = 0;
+				for (LivingEntity target : targets)
+					damage = Math.max(damage, DamageUtils.anchorDamage(target, Vec3.atCenterOf(anchor)));
+				if (chargeAnchor(anchor)) {
+					chargeWait = ticks(chargeDelay);
+					if (willDetonate && smart() && hasCrystals()) {
+						chain = 0;
+						idle = 0;
+						blast = damage;
+						opening = false;
+						CombatHand.release(this);
+						Aoba.getInstance().moduleManager.autocrystal.noteBlast(damage);
+					}
+				}
+			}
 		}
 	}
 
 	@Override
 	public void onTick(TickEvent.Post event) {
+	}
+
+	private void aimAt(Vec3 point) {
+		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
+		boolean free = freeLook.getValue() || auto.running();
+		RotationMode mode = auto.running() || free && rotationMode.getValue() == RotationMode.NONE ? RotationMode.INSTANT
+				: rotationMode.getValue();
+		Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(point).mode(mode)
+				.maxRotation(maxRotation.getValue()).pitchRandomness(pitchRandomness.getValue())
+				.yawRandomness(yawRandomness.getValue()).fakeRotation(free || fakeRotation.getValue())
+				// With free look walking has to follow the camera, not the aim.
+				.moveFix(!free && moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
 	}
 
 	/**
@@ -386,9 +482,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		Vec3 targetVec = Vec3.atCenterOf(placementPos).add(placementFace.getStepX() * 0.5,
 				placementFace.getStepY() * 0.5, placementFace.getStepZ() * 0.5);
 
-		Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(targetVec).mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-						.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-						.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+		aimAt(targetVec);
 
 		// Check crosshair raycast if useRaycast enabled.
 		BlockHitResult hit;
@@ -652,9 +746,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		Vec3 hitPos = Vec3.atCenterOf(anchorPos).add(clickFace.getStepX() * 0.5, clickFace.getStepY() * 0.5,
 				clickFace.getStepZ() * 0.5);
 
-		Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(hitPos).mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-						.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-						.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+		aimAt(hitPos);
 
 		// An empty anchor needs glowstone. A charged one is set off with anything else.
 		boolean charged = MC.level.getBlockState(anchorPos).getValue(RespawnAnchorBlock.CHARGE) > 0;
@@ -810,9 +902,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		Vec3 clickVec = Vec3.atCenterOf(placementPos).add(placementFace.getStepX() * 0.5,
 				placementFace.getStepY() * 0.5, placementFace.getStepZ() * 0.5);
 
-		Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(clickVec).mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-						.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-						.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+		aimAt(clickVec);
 
 		// Find glowstone in the hotbar.
 		FindItemResult glowstone = find(Items.GLOWSTONE);

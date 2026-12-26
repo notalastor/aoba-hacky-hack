@@ -41,7 +41,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -154,6 +158,28 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			.displayName("Place Obsidian").description("Puts down obsidian from the hotbar when there is none to use.")
 			.defaultValue(true).build();
 
+	private final BooleanSetting freeLook = BooleanSetting.builder().id("autocrystal_free_look").displayName("Free Look")
+			.description("Aim silently: the server gets the aim, your camera and walking stay yours.")
+			.defaultValue(true).build();
+
+	private final BooleanSetting dTap = BooleanSetting.builder().id("autocrystal_dtap").displayName("D-Tap")
+			.description("Knocks a target up with your sword first, then times two crystals onto them while they take more damage than you.")
+			.defaultValue(false).build();
+
+	/** How long one d-tap may take, and the rest between two. */
+	private static final int DTAP_TICKS = 30, DTAP_REST = 20;
+	/** Sword hits are weak, so any crystal above this gets through their immunity. */
+	private static final double SWORD_HIT = 5;
+
+	private int dtapTicks = -1, dtapRest, dtapBlasts;
+	private LivingEntity dtapTarget;
+	/** Damage of the last thing that hit the target, which the next one has to beat while they're immune. */
+	private double lastHit;
+	private boolean worked;
+	private int comboTicks;
+	/** Set while another module is chaining crystals after its own blast. */
+	private boolean followUp;
+
 	/** Ticks to go before the next hit or placement. */
 	private int attackWait, placeWait;
 	/** Crystals already hit, by id, so none is hit twice while the server removes it. */
@@ -193,6 +219,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		addSetting(fakeRotation);
 		addSetting(moveFix);
 		addSetting(placeObsidian);
+		addSetting(freeLook);
+		addSetting(dTap);
 		addSetting(color);
 	}
 
@@ -210,6 +238,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		Aoba.getInstance().eventManager.AddListener(Render3DListener.class, this);
 		attackWait = placeWait = pendingTicks = 0;
 		attacked.clear();
+		dtapTicks = -1;
+		dtapRest = 0;
 	}
 
 	@Override
@@ -219,6 +249,45 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 	@Override
 	public void onTick(TickEvent.Pre event) {
+		AutoAnchor anchor = Aoba.getInstance().moduleManager.autoanchor;
+		// Smart Anchor goes first: wait while it is setting up its blast.
+		if (anchor.opening()) {
+			Aoba.getInstance().rotationManager.release(aim);
+			return;
+		}
+		worked = step();
+	}
+
+	boolean working() {
+		return worked;
+	}
+
+	/** One tick of the chain for a module that has just blown something up. False if there is nothing to do. */
+	boolean follow(float blastDamage, boolean begin) {
+		if (begin) {
+			lastHit = blastDamage;
+			attackWait = placeWait = 0;
+		}
+		followUp = true;
+		boolean worked = step();
+		followUp = false;
+		return worked;
+	}
+
+	/** Another blast just hit them; time the next crystal around it. */
+	void noteBlast(float damage) {
+		lastHit = damage;
+		if (state.getValue()) {
+			comboTicks = 10;
+			attackWait = placeWait = 0;
+		}
+	}
+
+	void stopAiming() {
+		Aoba.getInstance().rotationManager.release(aim);
+	}
+
+	private boolean step() {
 		if (attackWait > 0)
 			attackWait--;
 		if (placeWait > 0)
@@ -229,10 +298,16 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			pendingTicks = crystalAt(pending) ? 0 : pendingTicks - 1;
 
 		CombatHand.tick();
+		if (dtapRest > 0)
+			dtapRest--;
+		if (comboTicks > 0)
+			comboTicks--;
 		if (CombatHand.busy() || !CombatHand.free(this)) {
 			Aoba.getInstance().rotationManager.release(aim);
-			return;
+			return false;
 		}
+		if (dTapping() && tickDTap())
+			return true;
 
 		// Find a target to attack first before finding a place target.
 		EndCrystal attackTarget = pickAttackTarget();
@@ -240,9 +315,14 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		boolean base = false;
 		if (attackTarget == null && pendingTicks == 0 && crystalHand() != null) {
 			placeTarget = pickPlaceTarget();
-			if (placeTarget == null && placeObsidian.getValue()) {
-				placeTarget = pickBaseTarget();
-				base = placeTarget != null;
+			if ((placeTarget == null || dtapTicks >= 0) && placeObsidian.getValue()) {
+				BlockPlacement fresh = pickBaseTarget();
+				// Mid d-tap a new, higher block often beats the floor.
+				if (fresh != null && (placeTarget == null
+						|| spotScore(fresh.placementPos()) > spotScore(placeTarget.placementPos()) + 1)) {
+					placeTarget = fresh;
+					base = true;
+				}
 			}
 		}
 
@@ -258,10 +338,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 		// Set rotation goal.
 		if (rotationGoal != null) {
-			Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(rotationGoal)
-					.mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
-					.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
-					.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+			aimAt(rotationGoal);
 		} else {
 			Aoba.getInstance().rotationManager.release(aim);
 		}
@@ -270,12 +347,18 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		boolean canAttack = !attackOnClick.getValue() || MC.options.keyAttack.isDown();
 		if (canAttack && attackTarget != null) {
 			CombatHand.claim(this);
+			// In a combo, a crystal set off inside their immunity is a wasted crystal.
+			if ((followUp || comboTicks > 0 || dtapTicks >= 0) && !getsThrough(attackTarget.position()))
+				return true;
 			if (attackWait == 0 && attackCrystal(attackTarget)) {
 				attackWait = ticks(attackDelay);
 				attacked.put(attackTarget.getId(), now);
 				CombatHand.keep();
+				lastHit = bestDamage(attackTarget.position());
+				if (dtapTicks >= 0)
+					dtapBlasts++;
 			}
-			return;
+			return true;
 		}
 
 		// Otherwise, place a new crystal if there's a valid spot and the cooldown has
@@ -284,7 +367,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		if (canPlace && placeTarget != null) {
 			CombatHand.claim(this);
 			if (placeWait > 0)
-				return;
+				return true;
 			if (base) {
 				if (placeBase(placeTarget))
 					placeWait = ticks(placeDelay);
@@ -293,7 +376,123 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				pending = placeTarget.placementPos();
 				pendingTicks = 10;
 			}
+			return true;
 		}
+		return attackTarget != null || pendingTicks > 0;
+	}
+
+	private boolean freeLooking() {
+		return freeLook.getValue() || Aoba.getInstance().moduleManager.autocpvp.running();
+	}
+
+	private boolean dTapping() {
+		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
+		return auto.running() ? auto.dTap() : dTap.getValue();
+	}
+
+	private RotationMode mode() {
+		if (Aoba.getInstance().moduleManager.autocpvp.running())
+			return RotationMode.INSTANT;
+		return freeLooking() && rotationMode.getValue() == RotationMode.NONE ? RotationMode.INSTANT : rotationMode.getValue();
+	}
+
+	private void aimAt(Vec3 point) {
+		boolean free = freeLooking();
+		Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(point).mode(mode())
+				.maxRotation(maxRotation.getValue()).pitchRandomness(pitchRandomness.getValue())
+				.yawRandomness(yawRandomness.getValue()).fakeRotation(free || fakeRotation.getValue())
+				// With free look walking has to follow the camera, not the aim.
+				.moveFix(!free && moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
+	}
+
+	/** The enemy the combo is aimed at: the nearest one. */
+	private Player nearestEnemy() {
+		Player nearest = null;
+		for (Player player : MC.level.players())
+			if (isEnemy(player) && (nearest == null || MC.player.distanceToSqr(player) < MC.player.distanceToSqr(nearest)))
+				nearest = player;
+		return nearest;
+	}
+
+	private double bestDamage(Vec3 explosion) {
+		Player enemy = nearestEnemy();
+		return enemy == null ? 0 : DamageUtils.crystalDamage(enemy, explosion);
+	}
+
+	/** Whether a blast here would do anything: they're out of immunity, or it beats what hit them. */
+	private boolean getsThrough(Vec3 explosion) {
+		Player enemy = nearestEnemy();
+		return enemy == null || enemy.hurtTime <= 1 || bestDamage(explosion) > lastHit + 1;
+	}
+
+	/** Starts and ends a d-tap. True while it is busy with the opening sword hit. */
+	private boolean tickDTap() {
+		if (dtapTicks >= 0) {
+			dtapTicks++;
+			boolean landed = dtapTicks > 8 && dtapTarget.onGround() && dtapTarget.hurtTime == 0;
+			if (dtapBlasts >= 2 || dtapTicks > DTAP_TICKS || landed || !dtapTarget.isAlive()) {
+				dtapTicks = -1;
+				dtapRest = DTAP_REST;
+			}
+			return false;
+		}
+
+		Player target = nearestEnemy();
+		if (target == null || dtapRest > 0 || !target.onGround() || target.hurtTime > 0 || crystalHand() == null)
+			return false;
+		int sword = knockbackSword();
+		double reach = MC.player.entityInteractionRange();
+		// A weak swing barely moves them, so keep crystaling until the sword is charged.
+		if (sword < 0 || target.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach
+				|| !charged(sword))
+			return false;
+
+		CombatHand.claim(this);
+		aimAt(target.getBoundingBox().getCenter());
+		if (InteractionUtils.raycastEntity(target, reach) == null)
+			return true;
+		// Swap and swing in one tick: swapping earlier would restart the charge.
+		CombatHand.borrow(sword);
+		InteractionUtils.attack(target);
+		dtapTarget = target;
+		dtapTicks = 0;
+		dtapBlasts = 0;
+		lastHit = SWORD_HIT;
+		attackWait = placeWait = 0;
+		return true;
+	}
+
+	/** Whether the sword in this slot would swing at full strength right now. */
+	private boolean charged(int slot) {
+		int held = MC.player.getInventory().getSelectedSlot();
+		MC.player.getInventory().setSelectedSlot(slot);
+		float charge = MC.player.getAttackStrengthScale(0.5f);
+		MC.player.getInventory().setSelectedSlot(held);
+		return charge >= 0.9f;
+	}
+
+	/** A sword in the hotbar, preferring one with Knockback. */
+	private int knockbackSword() {
+		int plain = -1;
+		for (int i = 0; i < 9; i++) {
+			ItemStack stack = MC.player.getInventory().getItem(i);
+			if (!stack.is(ItemTags.SWORDS))
+				continue;
+			for (var entry : stack.getEnchantments().entrySet())
+				if (entry.getKey().is(Enchantments.KNOCKBACK))
+					return i;
+			if (plain < 0)
+				plain = i;
+		}
+		return plain;
+	}
+
+	/** Damage to the target, looking a couple of ticks ahead while a d-tap has them in the air. */
+	private double damageTo(Player player, Vec3 explosion) {
+		if (dtapTicks < 0 || player != dtapTarget)
+			return DamageUtils.crystalDamage(player, explosion);
+		Vec3 ahead = new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo).scale(2);
+		return DamageUtils.crystalDamage(player, explosion, ahead);
 	}
 
 	/** The game runs in ticks of 50 ms. */
@@ -317,6 +516,9 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	}
 
 	private boolean isEnemy(Player player) {
+		LivingEntity locked = Aoba.getInstance().moduleManager.autocpvp.target();
+		if (locked != null && player != locked)
+			return false;
 		return player != MC.player && player.isAlive() && !player.isSpectator() && !player.isCreative()
 				&& MC.player.distanceToSqr(player) <= enemyRange.getValueSqr();
 	}
@@ -336,14 +538,25 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			Optional<BlockPlacement> candidate = findPlacement(player);
 			if (candidate.isEmpty())
 				continue;
-			double damage = DamageUtils.crystalDamage(player,
-					Vec3.atBottomCenterOf(candidate.get().placementPos().above()));
+			double damage = spotScore(player, candidate.get().placementPos());
 			if (damage > bestDamage) {
 				bestDamage = damage;
 				best = candidate.get();
 			}
 		}
 		return best;
+	}
+
+	/** What a spot is worth: the damage, or mid d-tap how much more they take than we do. */
+	private double spotScore(Player player, BlockPos base) {
+		Vec3 explosion = Vec3.atBottomCenterOf(base.above());
+		double damage = damageTo(player, explosion);
+		return dtapTicks < 0 ? damage : damage - DamageUtils.crystalDamage(MC.player, explosion);
+	}
+
+	private double spotScore(BlockPos base) {
+		Player enemy = nearestEnemy();
+		return enemy == null ? 0 : spotScore(enemy, base);
 	}
 
 	/** Whether a crystal on top of this block would be worth it, and how much it would hurt. */
@@ -364,12 +577,16 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		if (crystalBox.distanceToSqr(eye) > reach * reach)
 			return 0;
 
-		double damage = DamageUtils.crystalDamage(player, explosion);
+		double damage = damageTo(player, explosion);
 		if (damage < minDamage.getValue())
 			return 0;
-		if (antiSuicide.getValue() && DamageUtils.crystalDamage(MC.player, explosion) > maxSelfDamage.getValue())
+		double self = DamageUtils.crystalDamage(MC.player, explosion);
+		if (antiSuicide.getValue() && self > maxSelfDamage.getValue())
 			return 0;
-		return damage;
+		// Mid d-tap: only where they're up at the blast or above it, and it's them who come off worse.
+		if (dtapTicks >= 0 && (player.getY() < explosion.y - 0.1 || self >= damage))
+			return 0;
+		return dtapTicks < 0 ? damage : damage - self;
 	}
 
 	/** Somewhere to put obsidian, on a block face we can see, level with the enemy or lower. */
@@ -578,8 +795,10 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 					continue;
 
 				// Skip if it does not meet the minimum crystal damage.
-				double damage = DamageUtils.crystalDamage(player, crystal.position());
+				double damage = damageTo(player, crystal.position());
 				if (damage < minDamageRequired)
+					continue;
+				if (dtapTicks >= 0 && DamageUtils.crystalDamage(MC.player, crystal.position()) >= damage)
 					continue;
 
 				double distanceToPlayerSqr = MC.player.distanceToSqr(player);
@@ -627,7 +846,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		if (useRaycast.getValue()) {
 			double reach = MC.player.entityInteractionRange();
 			Vec3 eyePos = MC.player.getEyePosition();
-			Vec3 lookVec = MC.player.getViewVector(1.0F);
+			Vec3 lookVec = Aoba.getInstance().rotationManager.getViewVector();
 			Vec3 lookEnd = eyePos.add(lookVec.scale(reach));
 			AABB searchBox = MC.player.getBoundingBox().expandTowards(lookVec.scale(reach)).inflate(1.0, 1.0, 1.0);
 			EntityHitResult hit = ProjectileUtil.getEntityHitResult(MC.player, eyePos, lookEnd, searchBox,

@@ -3,6 +3,7 @@ package net.aoba.utils.player;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Keeps the combat modules out of the player's way. They borrow the hotbar and give it
@@ -26,11 +27,20 @@ public final class CombatHand {
 			return true;
 		if (MC.gui.screen() != null || MC.player.isUsingItem() || MC.gameMode.isDestroying())
 			return true;
-		if (wantsToEat()) {
+		if (wantsToEat() || wantsToThrow()) {
 			giveBack();
 			return true;
 		}
 		return false;
+	}
+
+	/** Throwing something by hand must go where the player looks, not where the aura aims. */
+	private static boolean wantsToThrow() {
+		if (!MC.options.keyUse.isDown())
+			return false;
+		ItemStack main = original >= 0 ? MC.player.getInventory().getItem(original) : MC.player.getMainHandItem();
+		return main.is(Items.ENDER_PEARL) || main.is(Items.WIND_CHARGE) || main.is(Items.EXPERIENCE_BOTTLE)
+				|| main.is(Items.SPLASH_POTION) || main.is(Items.FIREWORK_ROCKET);
 	}
 
 	private static boolean wantsToEat() {
@@ -61,6 +71,12 @@ public final class CombatHand {
 		MC.player.getInventory().setSelectedSlot(slot);
 		borrowed = slot;
 		keep();
+	}
+
+	/** Done with its turn early, so the next step of a combo can follow at once. */
+	public static void release(Object module) {
+		if (owner == module)
+			owner = null;
 	}
 
 	/** Still in use: don't give the slot back yet. */
