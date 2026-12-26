@@ -328,7 +328,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			}
 			if (!MC.player.isFallFlying()) {
 				reopenElytra();
-				return;
+				// Lightning fires its rocket on the very tick the elytra opens.
+				if (!quick || !MC.player.isFallFlying())
+					return;
 			}
 			peakY = Math.max(peakY, y);
 			double top = target.getY() + effectiveHeight();
@@ -569,8 +571,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			// An ordinary jump through the game's own jump input.
 			MC.options.keyJump.setDown(true);
 			jumpHeld = true;
-		} else if (openWait <= 0 && MC.player.getDeltaMovement().y <= 0) {
+		} else if (openWait <= 0 && (lightning.getValue() || MC.player.getDeltaMovement().y <= 0)) {
 			// Airborne and past the top of the jump: open the elytra like a player would.
+			// Lightning doesn't wait for the top; a second jump press works on the way up too.
 			MC.player.tryToStartFallFlying();
 			MC.player.connection.send(new ServerboundPlayerCommandPacket(MC.player,
 					ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
