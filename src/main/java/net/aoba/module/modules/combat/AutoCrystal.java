@@ -513,10 +513,13 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 	/** Damage to the target, looking a couple of ticks ahead while a d-tap has them in the air. */
 	private double damageTo(Player player, Vec3 explosion) {
-		if (dtapTicks < 0 || player != dtapTarget)
-			return DamageUtils.crystalDamage(player, explosion);
-		Vec3 ahead = new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo).scale(2);
-		return DamageUtils.crystalDamage(player, explosion, ahead);
+		return damageTo(player, explosion, null);
+	}
+
+	private double damageTo(Player player, Vec3 explosion, BlockPos cover) {
+		Vec3 ahead = dtapTicks < 0 || player != dtapTarget ? Vec3.ZERO
+				: new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo).scale(2);
+		return DamageUtils.crystalDamage(player, explosion, ahead, cover);
 	}
 
 	/** The game runs in ticks of 50 ms. */
@@ -574,8 +577,10 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	/** What a spot is worth: the damage, or mid d-tap how much more they take than we do. */
 	private double spotScore(Player player, BlockPos base) {
 		Vec3 explosion = Vec3.atBottomCenterOf(base.above());
-		double damage = damageTo(player, explosion);
-		return dtapTicks < 0 ? damage : damage - DamageUtils.crystalDamage(MC.player, explosion);
+		// The block itself shades whoever is below its top, also before it is placed.
+		double damage = damageTo(player, explosion, base);
+		return dtapTicks < 0 ? damage
+				: damage - DamageUtils.crystalDamage(MC.player, explosion, Vec3.ZERO, base);
 	}
 
 	private double spotScore(BlockPos base) {
@@ -601,10 +606,10 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		if (crystalBox.distanceToSqr(eye) > (reach - 0.1) * (reach - 0.1))
 			return 0;
 
-		double damage = damageTo(player, explosion);
+		double damage = damageTo(player, explosion, base);
 		if (damage < minDamage.getValue())
 			return 0;
-		double self = DamageUtils.crystalDamage(MC.player, explosion);
+		double self = DamageUtils.crystalDamage(MC.player, explosion, Vec3.ZERO, base);
 		if (self > selfLimit())
 			return 0;
 		// Mid d-tap: only where they're up at the blast or above it, and it's them who come off worse.

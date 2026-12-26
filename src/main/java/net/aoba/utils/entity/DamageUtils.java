@@ -54,10 +54,17 @@ public class DamageUtils {
 		return explosionDamage(target, crystal, 12f, false, MC.level.damageSources().explosion(null));
 	}
 
-	/** Crystal damage with the target moved by {@code offset} from where it is now. */
-	public static float crystalDamage(LivingEntity target, Vec3 crystal, Vec3 offset) {
+	/**
+	 * Crystal damage with the target moved by {@code offset} from where it is now,
+	 * and with a block standing at {@code cover} if that isn't null.
+	 */
+	public static float crystalDamage(LivingEntity target, Vec3 crystal, Vec3 offset, BlockPos cover) {
+		RaycastFactory factory = cover == null ? HIT_FACTORY
+				: (context, blockPos) -> blockPos.equals(cover)
+						? Shapes.block().clip(context.start(), context.end(), blockPos)
+						: HIT_FACTORY.apply(context, blockPos);
 		return explosionDamage(target, target.position().add(offset), target.getBoundingBox().move(offset), crystal,
-				12f, MC.level.damageSources().explosion(null), HIT_FACTORY);
+				12f, MC.level.damageSources().explosion(null), factory);
 	}
 
 	public static float anchorDamage(LivingEntity target, Vec3 anchorPos) {
