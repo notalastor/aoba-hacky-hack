@@ -1,33 +1,24 @@
-[19:42:34] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[19:42:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:42:56] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:56] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:56] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:42:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:42:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:42:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:42:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:43:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:43:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:obsidian} up=Block{minecraft:air} ents=0/0 dmg=2.7820799350738525 val=0.0 see=false in=true
-[19:43:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=2.5920002460479736 val=0.0 see=true in=true
-[19:43:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false -> ticks=120 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[19:43:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false seq 
-[19:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian -> ticks=200 sword=5 crystal=11 anchor=1 dealt=173 self=122 cameraTurned=0 slot=1 held=47 minecraft:end_crystal using=false
-[19:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian seq A15@7 C0@13 S0@18^ C17@30 C17@47 S0@61^ C14@66^ C17@83 S0@97^ C14@102^ C17@119 S0@133^ C14@137^ C17@154 S0@168^ C14@173^ C17@190 
-[19:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian end player=(-0.030921746953501694, 101.20829774267288, 0.8539478313023345) look=-90/9 slot=1 hp=20.0
-[19:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
-[19:43:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, 0 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=19.152000427246094 val=0.0 see=false in=true
-[19:43:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 3, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=19.152000427246094 val=19.152000427246094 see=false in=true
-[19:43:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE PB 2, 101, -1 feet=3, 101, 0 st=Block{minecraft:air} up=Block{minecraft:air} ents=0/0 dmg=17.7523193359375 val=0.0 see=false in=true
-[19:43:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone -> ticks=200 sword=6 crystal=1 anchor=1 dealt=28 self=11 cameraTurned=0 slot=0 held=1 minecraft:netherite_sword using=false
-[19:43:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone seq A15@7 C13@17 S0@30^ S0@63^ S0@96^ S0@130^ S0@163^ S0@196^ 
-[19:43:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone end player=(0.5, 99.85489329934836, 0.5) look=-90/10 slot=0 hp=20.0 fire[8, 101, 2] fire[4, 101, 5] fire[5, 101, 5] fire[0, 101, 6] fire[5, 101, 6] fire[7, 101, 6]
-[19:43:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
-[19:43:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[19:51:13] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[19:51:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
+[19:51:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false seq 
+[19:51:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
+[19:51:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true seq 
+[19:52:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false -> ticks=200 sword=0 crystal=14 anchor=0 dealt=301 self=237 cameraTurned=0 slot=1 held=49 minecraft:end_crystal using=false
+[19:52:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false seq C21@4 C21@19 C21@34 C21@49 C21@64 C21@79 C21@94 C21@109 C21@123 C21@138 C21@153 C21@168 C21@183 C21@198 
+[19:52:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true -> ticks=200 sword=6 crystal=15 anchor=0 dealt=317 self=161 cameraTurned=0 slot=1 held=47 minecraft:end_crystal using=false
+[19:52:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true seq S0@1^ C17@5^ C26@12 S0@32^ C17@36^ C26@43 C21@59 S0@70^ C17@74^ C26@81 C21@97 S0@108^ C17@112^ C26@119 C21@135 S0@146^ C17@150^ C26@157 C21@173 S0@184^ C16@189^ 
+[19:52:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false -> ticks=200 sword=0 crystal=13 anchor=1 dealt=274 self=215 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
+[19:52:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false seq A15@7 C2@13 C21@28 C21@43 C21@58 C21@73 C21@88 C21@103 C21@118 C21@133 C21@148 C21@163 C21@178 C21@193 
+[19:52:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true -> ticks=200 sword=0 crystal=14 anchor=1 dealt=274 self=216 cameraTurned=0 slot=2 held=49 minecraft:end_crystal using=false
+[19:52:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true seq A15@7 C0@9 C1@12 C21@28 C21@43 C21@58 C21@73 C21@88 C21@103 C21@118 C21@133 C21@148 C21@163 C21@178 C21@193 
+[19:53:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT slot=5 held=6 minecraft:golden_apple using=true
+[19:53:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT after slot=5 held=6 minecraft:golden_apple using=false
+[19:53:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian -> ticks=200 sword=6 crystal=11 anchor=1 dealt=172 self=122 cameraTurned=0 slot=1 held=47 minecraft:end_crystal using=false
+[19:53:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian seq A15@6 C0@11 S0@18^ C16@20^ C17@38 S0@52^ C14@57^ C17@74 S0@88^ C14@93^ C17@110 S0@124^ C14@129^ C17@146 S0@160^ C14@165^ C17@182 S0@196^ 
+[19:53:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian end player=(0.5, 101.0, 0.5) look=-90/9 slot=1 hp=20.0
+[19:53:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[19:53:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone -> ticks=200 sword=5 crystal=12 anchor=1 dealt=247 self=30 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
+[19:53:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone seq A15@7 C2@14 C21@20 S0@32^ C17@36^ C21@43 C21@59 S0@70^ C21@80 C21@102 S0@114^ C21@125 S0@146^ C20@148^ C21@157 C21@174 S0@186^ C21@196 
+[19:53:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone end player=(0.0030803889885855223, 100.0, 0.6656398703371382) look=-89/10 slot=1 hp=18.013935
+[19:53:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[19:53:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
