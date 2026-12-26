@@ -181,6 +181,9 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	private static final int STALL = 14;
 	/** Set while another module is chaining crystals after its own blast. */
 	private boolean followUp;
+	/** Raises the target in damage sums, to see what a knock-up would open. */
+	private double lift;
+	private static final double KNOCK_UP = 0.7;
 
 	/** Ticks to go before the next hit or placement. */
 	private int attackWait, placeWait;
@@ -467,8 +470,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		// A weak swing barely moves them, so keep crystaling until the sword is charged.
 		if (sword < 0 || target.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach
 				|| !charged(sword)
-				// No point knocking them up if no crystal may follow.
-				|| pickPlaceTarget() == null && (!placeObsidian.getValue() || pickBaseTarget() == null))
+				// No point knocking them up if no crystal can follow.
+				|| !followUpExists())
 			return false;
 
 		CombatHand.claim(this);
@@ -484,6 +487,14 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		lastHit = SWORD_HIT;
 		attackWait = placeWait = 0;
 		return true;
+	}
+
+	/** Whether there'd be a crystal worth setting off once they're off the ground. */
+	private boolean followUpExists() {
+		lift = KNOCK_UP;
+		boolean found = pickPlaceTarget() != null || placeObsidian.getValue() && pickBaseTarget() != null;
+		lift = 0;
+		return found;
 	}
 
 	/** Whether the sword in this slot would swing at full strength right now. */
@@ -517,7 +528,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	}
 
 	private double damageTo(Player player, Vec3 explosion, BlockPos cover) {
-		Vec3 ahead = dtapTicks < 0 || player != dtapTarget ? Vec3.ZERO
+		Vec3 ahead = dtapTicks < 0 || player != dtapTarget ? new Vec3(0, lift, 0)
 				: new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo).scale(2);
 		return DamageUtils.crystalDamage(player, explosion, ahead, cover);
 	}
@@ -612,10 +623,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		double self = DamageUtils.crystalDamage(MC.player, explosion, Vec3.ZERO, base);
 		if (self > selfLimit())
 			return 0;
-		// Mid d-tap: only where they're up at the blast or above it, and it's them who come off worse.
-		if (Aoba.getInstance().moduleManager.autocpvp.running() && self >= damage)
-			return 0;
-		if (dtapTicks >= 0 && (player.getY() < explosion.y - 0.1 || self >= damage))
+		// In a fight or mid d-tap it has to be them who come off worse.
+		if ((dtapTicks >= 0 || Aoba.getInstance().moduleManager.autocpvp.running()) && self >= damage)
 			return 0;
 		return dtapTicks < 0 ? damage : damage - self;
 	}
