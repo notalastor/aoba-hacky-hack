@@ -1,233 +1,394 @@
-Downloading https://services.gradle.org/distributions/gradle-9.7.0-bin.zip
-..............10%..............20%..............30%...............40%..............50%...............60%..............70%..............80%...............90%..............100%
+[08:45:09] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:45:09] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:09] [Server thread/INFO] (Minecraft) Preparing spawn area: 18%
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Server thread/INFO] (Minecraft) Preparing spawn area: 48%
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2076ms or 41 ticks behind
+[08:45:11] [Server thread/INFO] (Minecraft) Preparing spawn area: 57%
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Server thread/INFO] (Minecraft) Preparing spawn area: 59%
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Server thread/INFO] (Minecraft) Time elapsed: 6213 ms
+[08:45:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:11] [Server thread/INFO] (Minecraft) Player0[local:E:b1a6fa16] logged in with entity id 23 at (16.5, 79.0, -52.5)
+[08:45:12] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[08:45:12] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[08:45:12] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[08:45:12] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:45:12] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[08:45:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:12] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:45:12] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:45:12] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[08:45:12] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[08:45:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:12] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[08:45:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:13] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[08:45:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7d15c015
+[08:45:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Game rule natural_health_regeneration is now set to false
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:45:24] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:45:24] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[08:45:28] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[08:45:28] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 235 at (0.0, 0.0, 0.0)
+[08:45:28] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[08:45:28] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[08:45:28] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[08:45:28] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Killed 121 entities
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:45:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:45:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 8438ms or 168 ticks behind
+[08:45:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:45:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:45:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:45:35] [Server thread/INFO] (Minecraft) System chat: Player0 has completed the challenge [Cover Me in Debris]
+[08:45:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:45:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has completed the challenge [Cover Me in Debris]
+[08:45:36] [Render thread/INFO] (Minecraft) Loaded 5 advancements
+[08:45:36] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:45:36] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Explosion Knockback Resistance for entity Player0 set to 1.0
+[08:45:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:45:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R1 crystal, no knockback -> ticks=200 hits=21 firstHitTick=5 dealt=1570.6257 selfDamage=71.0744 left=23
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Killed 126 entities
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Removed 27 item(s) from player Player0
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:45:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:45:53] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:45:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[08:45:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[08:45:54] [Render thread/INFO] (Minecraft) Loaded 6 advancements
+[08:45:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:55] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 5779ms or 115 ticks behind
+[08:45:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:45:58] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:45:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:09] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R2 anchor, no knockback -> ticks=200 hits=16 firstHitTick=8 dealt=955.1699 selfDamage=32.88522 left=23
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Explosion Knockback Resistance for entity Player0 set to 0.0
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Killed Glowstone Dust
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Successfully filled 68 block(s)
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Removed 27 item(s) from player Player0
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:46:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:46:14] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:46:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:15] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[08:46:15] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[08:46:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:46:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.0 anchor, no armor -> ticks=25 hits=1 firstHitTick=8 dealt=59.69812 selfDamage=1.0 left=62
+[08:46:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.0 player=(0.5, 91.33329288645821, 0.5) look=21/0 slot=1 hp=12.394495 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:17] [Server thread/INFO] (Minecraft) System chat: Player0 was doomed to fall
+[08:46:17] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 was doomed to fall
+[08:46:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:18] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 8609ms or 172 ticks behind
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.1 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=12.394495 left=0
+[08:46:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.1 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.2 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.2 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.3 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.3 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.4 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.4 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.5 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.5 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.6 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.6 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:46:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.7 anchor, no armor -> ticks=25 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:46:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4.7 player=(0.5, 75.0, 0.5) look=21/0 slot=8 hp=0.0 fire[-2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[7, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[3, 101, -5] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[7, 101, -3] fire[-2, 101, -1] fire[6, 101, -1] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[8, 101, 0] fire[7, 101, 1] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-4, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[3, 101, 4] fire[6, 101, 4] fire[-1, 101, 5] fire[0, 101, 5] fire[1, 101, 5] fire[4, 101, 5] fire[6, 101, 5] fire[-3, 101, 6] fire[-2, 101, 6] fire[4, 101, 6]
+[08:46:34] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[08:46:34] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[08:46:34] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[08:46:34] [Server thread/INFO] (Minecraft) Stopping server
+[08:46:34] [Server thread/INFO] (Minecraft) Saving players
+[08:46:34] [Server thread/INFO] (Minecraft) Saving worlds
+[08:46:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[08:46:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[08:46:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[08:46:35] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:46:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[08:46:35] [Render thread/INFO] (Minecraft) Stopping!
+[08:46:35] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
-Welcome to Gradle 9.7.0!
-
-Here are the highlights of this release:
- - Isolated Projects graduates to incubating
- - Broader Configuration Cache compatibility
- - More source locations in problem reports
-
-For more details see https://docs.gradle.org/9.7.0/release-notes.html
-
-Starting a Gradle Daemon (subsequent builds will be faster)
-
-> Configure project :
-Fabric Loom: 1.18.4
-
-> Task :compileJava
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :processResources
-> Task :classes
-
-> Task :compileGametestJava FAILED
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:364: error: invalid method reference
-				log("S4." + i + " " + context.computeOnClient(CombatTest::scene));
-				                                              ^
-  cannot find symbol
-    symbol:   method scene()
-    location: class CombatTest
-1 error
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[08:46:35] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[08:46:35] [Render thread/INFO] (SettingManager) Saving global config.
+[08:46:35] [Render thread/INFO] (SettingManager) Saving config default.
+[08:46:35] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[08:46:35] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[08:46:35] [Thread-1/INFO] (SettingManager) Saving global config.
+[08:46:35] [Thread-1/INFO] (SettingManager) Saving config default.
+2026-12-26T08:46:35.606668062Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:364: error: invalid method reference
-  				log("S4." + i + " " + context.computeOnClient(CombatTest::scene));
-  				                                              ^
-    cannot find symbol
-      symbol:   method scene()
-      location: class CombatTest
-  1 error
-
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
-	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
-	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:364: error: invalid method reference
-				log("S4." + i + " " + context.computeOnClient(CombatTest::scene));
-				                                              ^
-  cannot find symbol
-    symbol:   method scene()
-    location: class CombatTest
-1 error
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:49)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:46)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:36)
-	at org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler.execute(DefaultToolchainJavaCompiler.java:57)
-	at org.gradle.api.tasks.compile.JavaCompile.lambda$createToolchainCompiler$0(JavaCompile.java:207)
-	at org.gradle.api.internal.tasks.compile.CleaningJavaCompiler.execute(CleaningJavaCompiler.java:53)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalCompilerFactory.lambda$createRebuildAllCompiler$0(IncrementalCompilerFactory.java:55)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:70)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:44)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:66)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:49)
-	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:225)
-	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:166)
-	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:151)
-	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
-	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
-	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
-	at org.gradle.internal.Either$Right.fold(Either.java:176)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
-
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -235,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 33s
-3 actionable tasks: 3 executed
+BUILD SUCCESSFUL in 2m 56s
+10 actionable tasks: 9 executed, 1 up-to-date
