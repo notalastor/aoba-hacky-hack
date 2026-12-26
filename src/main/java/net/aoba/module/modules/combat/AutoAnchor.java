@@ -232,6 +232,14 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		CombatHand.giveBack();
 	}
 
+	/** The most one of our own blasts may take off us. */
+	private double selfLimit() {
+		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
+		if (auto.running())
+			return auto.selfLimit();
+		return antiSuicide.getValue() ? maxSelfDamage.getValue() : Double.MAX_VALUE;
+	}
+
 	private boolean smart() {
 		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
 		return auto.running() ? auto.smartAnchor() : smartAnchor.getValue();
@@ -404,9 +412,9 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		}
 
 		// Do not detonate if the detonation will cause the player to die.
-		if (willDetonate && antiSuicide.getValue()) {
+		if (willDetonate) {
 			double selfDamage = DamageUtils.anchorDamage(MC.player, Vec3.atCenterOf(anchor));
-			if (selfDamage > maxSelfDamage.getValue()) {
+			if (selfDamage > selfLimit()) {
 				Aoba.getInstance().rotationManager.release(aim);
 				return;
 			}
@@ -666,8 +674,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					// much are out, so the best of the safe ones wins.
 					Vec3 explosionPos = Vec3.atCenterOf(anchorPos);
 					BlockPos cover = plannedCover(anchorPos);
-					if (antiSuicide.getValue()
-							&& DamageUtils.anchorDamage(MC.player, explosionPos, cover) > maxSelfDamage.getValue())
+					if (DamageUtils.anchorDamage(MC.player, explosionPos, cover) > selfLimit())
 						continue;
 					double explosionDmg = DamageUtils.anchorDamage(target, explosionPos, cover);
 					double distance = targetBlockPos.distSqr(anchorPos);
@@ -703,8 +710,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					&& (InteractionUtils.getClosestDirection(pos) == null || !willDamageAnyTarget(pos, targets)))
 				continue;
 			// One we would refuse to set off must not hold everything else up.
-			if (autoActivate.getValue() && antiSuicide.getValue() && DamageUtils.anchorDamage(MC.player,
-					Vec3.atCenterOf(pos), plannedCover(pos)) > maxSelfDamage.getValue())
+			if (autoActivate.getValue() && DamageUtils.anchorDamage(MC.player, Vec3.atCenterOf(pos),
+					plannedCover(pos)) > selfLimit())
 				continue;
 			nearest = pos;
 			nearestDistance = distance;

@@ -381,6 +381,14 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		return attackTarget != null || pendingTicks > 0;
 	}
 
+	/** The most one of our own blasts may take off us. */
+	private double selfLimit() {
+		AutoCPvP auto = Aoba.getInstance().moduleManager.autocpvp;
+		if (auto.running())
+			return auto.selfLimit();
+		return antiSuicide.getValue() ? maxSelfDamage.getValue() : Double.MAX_VALUE;
+	}
+
 	private boolean freeLooking() {
 		return freeLook.getValue() || Aoba.getInstance().moduleManager.autocpvp.running();
 	}
@@ -581,9 +589,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		if (damage < minDamage.getValue())
 			return 0;
 		double self = DamageUtils.crystalDamage(MC.player, explosion);
-		if (antiSuicide.getValue() && self > maxSelfDamage.getValue())
+		if (self > selfLimit())
 			return 0;
 		// Mid d-tap: only where they're up at the blast or above it, and it's them who come off worse.
+		if (Aoba.getInstance().moduleManager.autocpvp.running() && self >= damage)
+			return 0;
 		if (dtapTicks >= 0 && (player.getY() < explosion.y - 0.1 || self >= damage))
 			return 0;
 		return dtapTicks < 0 ? damage : damage - self;
@@ -758,7 +768,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	 * @return End Crystal to attack.
 	 */
 	private EndCrystal pickAttackTarget() {
-		double maxSelfDamageAllowed = maxSelfDamage.getValue();
 		double minDamageRequired = minDamage.getValue();
 		double rangeSqr = enemyRange.getValueSqr();
 
@@ -786,8 +795,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				continue;
 
 			// Skip if the crystal will kill the player.
-			if (antiSuicide.getValue()
-					&& DamageUtils.crystalDamage(MC.player, crystal.position()) > maxSelfDamageAllowed)
+			double self = DamageUtils.crystalDamage(MC.player, crystal.position());
+			if (self > selfLimit())
 				continue;
 
 			for (Player player : MC.level.players()) {
@@ -798,7 +807,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				double damage = damageTo(player, crystal.position());
 				if (damage < minDamageRequired)
 					continue;
-				if (dtapTicks >= 0 && DamageUtils.crystalDamage(MC.player, crystal.position()) >= damage)
+				if ((dtapTicks >= 0 || Aoba.getInstance().moduleManager.autocpvp.running()) && self >= damage)
 					continue;
 
 				double distanceToPlayerSqr = MC.player.distanceToSqr(player);
