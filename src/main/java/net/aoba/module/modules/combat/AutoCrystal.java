@@ -400,6 +400,13 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 					// The crystal appears, and explodes, at the bottom centre of the block above.
 					Vec3 explosion = Vec3.atBottomCenterOf(above);
+					// Blocks reach further than entities: don't place what we couldn't hit.
+					double hitReach = MC.player.entityInteractionRange();
+					AABB crystalBox = new AABB(explosion.x - 1, explosion.y, explosion.z - 1, explosion.x + 1,
+							explosion.y + 2, explosion.z + 1);
+					if (crystalBox.distanceToSqr(eye) > hitReach * hitReach)
+						continue;
+
 					double damage = DamageUtils.crystalDamage(player, explosion);
 					if (damage < minDamage.getValue() || damage <= maxDamage)
 						continue;
