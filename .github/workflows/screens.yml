@@ -7,7 +7,7 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-java@v4.6.0
@@ -15,14 +15,17 @@ jobs:
           java-version: 25
           distribution: 'microsoft'
       - name: display and software graphics
-        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1 ffmpeg
       - name: run the game
         run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace > game.log 2>&1
       - name: save results
         if: always()
         run: |
           rm -rf out; mkdir -p out
-          find build . -name '*.png' -path '*screenshots*' -exec cp {} out/ \; || true
+          for s in s1 s2 s3 s4 s5; do
+            ffmpeg -loglevel error -framerate 20 -pattern_type glob -i "build/run/clientGameTest/screenshots/*${s}_[0-9]*.png" \
+              -vf fps=30,format=yuv420p -c:v libx264 -crf 21 -preset veryfast out/$s.mp4 || true
+          done
           tail -n 400 game.log > out/log.txt
           grep -E 'error:|warning: \[removal\]|^e:' -A4 game.log | head -80 > out/compile.txt || true
           cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true

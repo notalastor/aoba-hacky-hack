@@ -14,6 +14,8 @@ import net.aoba.settings.Setting;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -348,6 +350,50 @@ public class CombatTest implements FabricClientGameTest {
 		cmd("attribute @a[name=!Dummy,limit=1] minecraft:explosion_knockback_resistance base set 0");
 	}
 
+	private int hits;
+	private float total;
+
+	private void show(String text) {
+		cmd("title @a[name=!Dummy] actionbar \"" + text + "\"");
+	}
+
+	/** One picture per game tick, so the clip plays at the game's own speed. */
+	private void frame(String scene, int i) {
+		context.takeScreenshot(TestScreenshotOptions.of(String.format("%s_%04d", scene, i)).withSize(1280, 720));
+	}
+
+	private void fight(String scene, int frames) {
+		hits = 0;
+		total = 0;
+		show("Hits: 0");
+		for (int i = 0; i < frames; i++) {
+			context.waitTicks(1);
+			float hp = world.getServer().computeOnServer(server -> {
+				float h = dummy.getHealth();
+				if (h < 1000)
+					dummy.setHealth(1000);
+				return h;
+			});
+			if (hp < 1000) {
+				hits++;
+				total += 1000 - hp;
+				cmd("tp Dummy 3.5 101 0.5 90 0");
+				show("Hits: " + hits + "   Damage: " + Math.round(total));
+			}
+			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
+			if (context.computeOnClient(client -> client.player.getHealth()) < 10)
+				heal();
+			frame(scene, i);
+		}
+		log(scene + " hits=" + hits + " damage=" + total);
+	}
+
+	private void camera(CameraType type) {
+		context.runOnClient(client -> client.options.setCameraType(type));
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -355,8 +401,13 @@ public class CombatTest implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
 			this.world = world;
 			context.waitTicks(100);
+			cmd("gamerule send_command_feedback false");
+			cmd("gamerule log_admin_commands false");
+			cmd("gamerule show_advancement_messages false");
 			cmd("difficulty normal");
-			cmd("time set midnight");
+			cmd("time set noon");
+			cmd("weather clear");
+			cmd("gamerule advance_time false");
 			cmd("gamerule spawn_mobs false");
 			cmd("gamerule natural_health_regeneration false");
 			cmd("gamemode creative @a");
@@ -368,19 +419,74 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("gamemode survival Dummy");
 			cmd("attribute Dummy minecraft:max_health base set 1000");
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
+			// Get the pop-ups for these items over with before filming.
+			cmd("recipe give @a[name=!Dummy] *");
+			cmd("advancement grant @a[name=!Dummy] only minecraft:story/obtain_armor");
+			cmd("advancement grant @a[name=!Dummy] only minecraft:nether/netherite_armor");
+			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
+			context.waitTicks(200);
 
-			speed();
+			camera(CameraType.THIRD_PERSON_BACK);
+			arena(28);
+			armor("Dummy");
+			tough();
+			cmd("attribute @a[name=!Dummy,limit=1] minecraft:explosion_knockback_resistance base set 1");
+			item(0, "end_crystal 64");
+			crystalOn(true);
+			fight("s1", 140);
 
+			floor = "stone";
+			arena(28);
+			armor("Dummy");
+			tough();
+			item(0, "end_crystal 64");
+			item(1, "obsidian 64");
+			crystalOn(true);
+			fight("s2", 120);
 			floor = "obsidian";
-			arena(30);
+
+			arena(28);
 			item(0, "respawn_anchor 64");
 			item(1, "glowstone 64");
 			anchorOn(false);
-			for (int i = 0; i < 8; i++) {
-				race("S4." + i + " anchor, no armor", 25, Items.RESPAWN_ANCHOR);
-				log("S4." + i + " " + context.computeOnClient(CombatTest::scene));
+			fight("s3", 140);
+
+			camera(CameraType.FIRST_PERSON);
+			arena(15);
+			tough();
+			item(0, "golden_apple 8");
+			item(1, "end_crystal 64");
+			context.runOnClient(client -> client.player.getInventory().setSelectedSlot(0));
+			context.waitTicks(10);
+			context.getInput().holdKey(options -> options.keyUse);
+			context.waitTicks(3);
+			crystalOn(true);
+			show("Holding right click to eat, AutoCrystal is on");
+			for (int i = 0; i < 100; i++) {
+				context.waitTicks(1);
+				if (i % 20 == 0)
+					show("Holding right click to eat, AutoCrystal is on");
+				if (i == 70)
+					context.getInput().releaseKey(options -> options.keyUse);
+				frame("s4", i);
 			}
-			floor = "obsidian";
+
+			camera(CameraType.THIRD_PERSON_BACK);
+			reset(-90, 20);
+			zombie(3.0);
+			item(3, "netherite_sword");
+			context.runOnClient(client -> {
+				Module m = Aoba.getInstance().moduleManager.killaura;
+				set(m, "killaura_target_entities", Set.of(EntityTypes.ZOMBIE));
+				enable(m, true);
+			});
+			float start = zombieHealth();
+			for (int i = 0; i < 100; i++) {
+				context.waitTicks(1);
+				if (i % 5 == 0)
+					show("Damage: " + Math.round(start - zombieHealth()));
+				frame("s5", i);
+			}
 		}
 		log("done");
 	}
