@@ -147,7 +147,8 @@ public class RotationManager implements TickListener, Render3DListener, SendPack
 		float pitch;
 		float yaw;
 		
-		if (currentGoal.isFakeRotation()) {
+		// No goal once a smooth rotation has arrived: that is just where the player looks.
+		if (currentGoal != null && currentGoal.isFakeRotation() && serverYaw != null && serverPitch != null) {
 			yaw =  serverYaw;
 			pitch = serverPitch;
 		} else {
