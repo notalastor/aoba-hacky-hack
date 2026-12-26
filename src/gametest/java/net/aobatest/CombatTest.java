@@ -51,7 +51,7 @@ public class CombatTest implements FabricClientGameTest {
 	@SuppressWarnings("unchecked")
 	private static <T> void set(Module module, String id, T value) {
 		for (Setting<?> s : module.getSettings())
-			if (s.ID.equals(id)) {
+			if (s.ID.equals(id) || s.ID.equals(id + "_v2")) {
 				((Setting<T>) s).setValue(value);
 				return;
 			}
@@ -441,9 +441,10 @@ public class CombatTest implements FabricClientGameTest {
 			Module m = Aoba.getInstance().moduleManager.autocrystal;
 			set(m, "autocrystal_rotation_mode", RotationMode.NONE);
 			set(m, "autocrystal_use_raycast", true);
+			set(m, "autocrystal_anti_suicide", true);
 			enable(m, true);
 		});
 		context.waitTicks(100);
-		log("X2 survived");
+		log("X2 survived alive=" + context.computeOnClient(client -> client.player.isAlive()));
 	}
 }
