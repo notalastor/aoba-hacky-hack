@@ -1,369 +1,370 @@
-[20:12:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:16] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false -> ticks=200 sword=0 crystal=13 anchor=1 dealt=294 self=215 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
-[20:12:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false seq A15@7 C21@18 C21@33 C21@48 C21@63 C21@78 C21@93 C21@108 C21@123 C21@138 C21@153 C21@168 C21@183 C21@198 
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Removed 249 item(s) from 2 players
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[20:12:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[20:12:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[20:12:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[20:12:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[20:12:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[20:12:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
-[20:12:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:29] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[20:12:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true -> ticks=200 sword=0 crystal=13 anchor=1 dealt=273 self=214 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
-[20:12:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true seq A15@7 C0@9 C21@24 C21@39 C21@54 C21@69 C21@84 C21@99 C21@114 C21@129 C21@144 C21@159 C21@174 C21@189 
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Removed 248 item(s) from 2 players
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[20:12:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[20:12:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[20:12:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Golden Apple]
-[20:12:39] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP ready. Look at a player and press the start key.
-[20:12:39] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP: locked on Dummy
-[20:12:42] [Render thread/INFO] (Minecraft) Loaded 1776 advancements
-[20:12:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT slot=5 held=6 minecraft:golden_apple using=true
-[20:12:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT after slot=5 held=6 minecraft:golden_apple using=false
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Killed 22 entities
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Successfully filled 12 block(s)
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Removed 263 item(s) from 2 players
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[20:12:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[20:12:48] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:12:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[20:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:51] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP ready. Look at a player and press the start key.
-[20:12:51] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP: locked on Dummy
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:53] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:53] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:12:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:55] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:55] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:12:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:12:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:12:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian -> ticks=200 sword=6 crystal=11 anchor=1 dealt=180 self=145 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
-[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian seq S0@2^ A9@8^ C17@18 C17@35 S0@48^ C14@53^ C17@69 S0@82^ C14@87^ C17@103 S0@117^ C14@122^ C17@138 S0@152^ C14@157^ C17@173 S0@187^ C14@192^ 
-[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian end player=(0.5, 101.0, 0.5) look=-90/9 slot=1 hp=20.0
-[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Removed 245 item(s) from 2 players
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[20:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[20:13:04] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1764 block(s)
-[20:13:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[20:13:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[20:13:07] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:07] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP ready. Look at a player and press the start key.
-[20:13:07] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP: locked on Dummy
-[20:13:07] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2000ms or 40 ticks behind
-[20:13:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:08] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[20:13:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:08] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:11] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:13:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone -> ticks=200 sword=5 crystal=12 anchor=1 dealt=247 self=27 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
-[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone seq A15@7 C2@15 C21@21 S0@33^ C17@37^ C21@44 C21@60 S0@72^ C21@82 C21@103 S0@115^ C21@126 S0@147^ C20@149^ C21@157 C21@174 S0@186^ C21@197 
-[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone end player=(0.08341140423498775, 100.0, 0.6388628652550041) look=-89/10 slot=1 hp=12.390238
-[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
-[20:13:20] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[20:13:20] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[20:13:20] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[20:13:20] [Server thread/INFO] (Minecraft) Stopping server
-[20:13:20] [Server thread/INFO] (Minecraft) Saving players
-[20:13:20] [Server thread/INFO] (Minecraft) Saving worlds
-[20:13:20] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[20:13:21] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[20:13:21] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[20:13:21] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[20:13:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[20:13:21] [Render thread/INFO] (Minecraft) Stopping!
-[20:13:21] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+[22:10:51] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Conical Gradient
+[22:10:51] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Diamond Gradient
+[22:10:51] [Render thread/INFO] (ShaderManager) [Aoba] Loaded built-in shader: Image
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing Renderers
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing Rotation Manager
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing Modules
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing GUI
+[22:10:51] [Render thread/INFO] (Minecraft) [STDOUT]: Initializing
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Loading Settings
+[22:10:51] [Render thread/INFO] (SettingManager) Loading global config.
+[22:10:51] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/globals.xml (No such file or directory)
+[22:10:51] [Render thread/INFO] (SettingManager) Loading config default.
+[22:10:51] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/default.xml (No such file or directory)
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing Alt Manager
+[22:10:51] [Render thread/ERROR] (AltManager) Alts file not found! Cannot load alts.
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Initializing Proxy Manager
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Registering Shutdown Hook
+[22:10:51] [Render thread/INFO] (AobaClient) [Aoba] Aoba-chan initialized and ready to play!
+[22:10:51] [Download-3/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[22:10:54] [Worker-Main-2/INFO] (Minecraft) Loaded 1866 advancements
+[22:10:55] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.queueLoadScreen(CreateWorldScreen.java:471)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createNewWorld(CreateWorldScreen.java:514)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$openFresh$0(CreateWorldScreen.java:302)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createWorldAndCleanup(CreateWorldScreen.java:504)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$onCreate$0(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.confirmWorldCreation(WorldOpenFlows.java:249)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.onCreate(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$init$0(CreateWorldScreen.java:435)
+	at knot//net.minecraft.client.gui.components.Button.onPress(Button.java:109)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.pressMatchingButton(ClientGameTestContextImpl.java:283)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.tryClickScreenButtonImpl(ClientGameTestContextImpl.java:256)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$clickScreenButton$0(ClientGameTestContextImpl.java:230)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTaskOnOtherThread$0(ThreadingImpl.java:210)
+	at knot//net.minecraft.client.Minecraft.postRunTasks(Minecraft.java:7808)
+	at knot//net.minecraft.client.Minecraft.handler$bja000$fabric-client-gametest-api-v1$postRunTasksHook(Minecraft.java:7760)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$bja000$fabric-client-gametest-api-v1$onRun(Minecraft.java:7728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[22:10:55] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@444bbcf5
+[22:10:55] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 1.058 ms
+[22:10:55] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[22:10:55] [Server thread/INFO] (Minecraft) Generating keypair
+[22:10:55] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[22:10:58] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[22:10:58] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:10:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:10:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:10:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:58] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Server thread/INFO] (Minecraft) Loading 47 chunks for player spawn...
+[22:10:59] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:10:59] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:10:59] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[22:11:00] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:00] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:01] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:01] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2096ms or 41 ticks behind
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:01] [Server thread/INFO] (Minecraft) Preparing spawn area: 39%
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:01] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Server thread/INFO] (Minecraft) Preparing spawn area: 92%
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Server thread/INFO] (Minecraft) Time elapsed: 6642 ms
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Server thread/INFO] (Minecraft) Player0[local:E:6089df74] logged in with entity id 34 at (9.5, 64.0, -0.5)
+[22:11:02] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[22:11:02] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[22:11:02] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[22:11:02] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[22:11:02] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:02] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:11:02] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[22:11:02] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[22:11:02] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[22:11:02] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:03] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[22:11:03] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:03] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[22:11:03] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@7fdc3be0
+[22:11:04] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule send_command_feedback is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule log_admin_commands is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule show_advancement_messages is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule advance_time is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Game rule natural_health_regeneration is now set to false
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:11:13] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[22:11:16] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[22:11:16] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 335 at (0.0, 0.0, 0.0)
+[22:11:16] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[22:11:16] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[22:11:16] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[22:11:21] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
+[22:11:21] [Server thread/INFO] (Minecraft) System chat: Unlocked 1745 recipe(s) for Player0
+[22:11:21] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Suit Up] to Player0
+[22:11:21] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Cover Me in Debris] to Player0
+[22:11:21] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Stone Age] to Player0
+[22:11:21] [Render thread/INFO] (Minecraft) Loaded 1749 advancements
+[22:11:22] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6588ms or 131 ticks behind
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Leatherworker'/24, l='ServerLevel[New World]', x=8.65, y=73.94, z=52.47] died, message: 'Leatherworker was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/93, l='ServerLevel[New World]', x=18.46, y=81.00, z=87.31] died, message: 'Villager was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Leatherworker'/94, l='ServerLevel[New World]', x=6.40, y=75.00, z=56.17] died, message: 'Leatherworker was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Leatherworker'/98, l='ServerLevel[New World]', x=5.77, y=74.00, z=53.39] died, message: 'Leatherworker was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/100, l='ServerLevel[New World]', x=38.48, y=77.00, z=64.90] died, message: 'Villager was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Nitwit'/162, l='ServerLevel[New World]', x=0.75, y=80.00, z=90.44] died, message: 'Nitwit was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/167, l='ServerLevel[New World]', x=28.50, y=80.00, z=69.81] died, message: 'Farmer was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/215, l='ServerLevel[New World]', x=13.28, y=93.00, z=96.37] died, message: 'Villager was killed'
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Killed 196 entities
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[22:11:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[22:11:32] [Render thread/INFO] (Minecraft) Villager Villager['Leatherworker'/24, l='ClientLevel', x=8.91, y=73.94, z=52.47] died, message: 'Leatherworker died'
+[22:11:32] [Render thread/INFO] (Minecraft) Villager Villager['Leatherworker'/94, l='ClientLevel', x=6.40, y=75.00, z=56.17] died, message: 'Leatherworker died'
+[22:11:32] [Render thread/INFO] (Minecraft) Villager Villager['Leatherworker'/98, l='ClientLevel', x=5.61, y=74.00, z=53.60] died, message: 'Leatherworker died'
+[22:11:32] [Render thread/INFO] (Minecraft) Villager Villager['Villager'/100, l='ClientLevel', x=38.48, y=77.10, z=64.77] died, message: 'Villager died'
+[22:11:32] [Render thread/INFO] (Minecraft) Villager Villager['Farmer'/167, l='ClientLevel', x=28.50, y=80.00, z=69.81] died, message: 'Farmer died'
+[22:11:33] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1323 block(s)
+[22:11:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[22:11:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:11:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[22:11:36] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:11:36] [Render thread/INFO] (Minecraft) Loaded 1754 advancements
+[22:11:36] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[22:11:36] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:11:37] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[22:11:39] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:11:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:51] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:11:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=0.0 -> ticks=400 hits=11 dealt=57 self=0 highest=20 pos=3, 102, 0 slot=0 held=1 minecraft:mace using=false
+[22:11:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=0.0 seq 6@36 6@71 5@108 5@144 5@181 5@218 5@253 5@287 5@324 5@359 4@394 
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Killed 347 entities
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Removed 52 item(s) from 2 players
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[22:11:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[22:11:58] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:11:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[22:11:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[22:12:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[22:12:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[22:12:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:12:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[22:12:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:01] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[22:12:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:02] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[22:12:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:03] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:12:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:14] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:12:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=5.0 -> ticks=400 hits=16 dealt=43 self=0 highest=9 pos=3, 109, 0 slot=0 held=1 minecraft:mace using=false
+[22:12:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=5.0 seq 3@23 2@45 3@69 3@93 3@117 3@141 3@165 3@189 3@213 3@237 3@261 3@285 3@309 3@333 3@357 3@381 
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Removed 57 item(s) from 2 players
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[22:12:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[22:12:23] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[22:12:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[22:12:25] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[22:12:25] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[22:12:25] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:12:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[22:12:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:26] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[22:12:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:27] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[22:12:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:28] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:12:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:39] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:12:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=7.0 -> ticks=400 hits=15 dealt=49 self=0 highest=11 pos=3, 111, 0 slot=0 held=1 minecraft:mace using=false
+[22:12:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=7.0 seq 3@24 3@50 3@76 3@102 3@128 3@154 3@180 3@205 3@224 3@250 3@276 3@302 3@328 3@354 3@380 
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Removed 58 item(s) from 2 players
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[22:12:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[22:12:48] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[22:12:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[22:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[22:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[22:12:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[22:12:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[22:12:51] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[22:12:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:51] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[22:12:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[22:12:52] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[22:12:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:53] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:12:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:12:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:03] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:13:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:13:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=10.0 -> ticks=400 hits=13 dealt=56 self=0 highest=14 pos=3, 114, 0 slot=0 held=1 minecraft:mace using=false
+[22:13:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE lightning=10.0 seq 4@28 4@58 4@87 4@110 4@140 4@169 4@199 4@229 4@259 4@289 4@319 4@349 4@379 
+[22:13:12] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[22:13:12] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[22:13:12] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[22:13:12] [Server thread/INFO] (Minecraft) Stopping server
+[22:13:12] [Server thread/INFO] (Minecraft) Saving players
+[22:13:12] [Server thread/INFO] (Minecraft) Saving worlds
+[22:13:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:13:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:13:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:13:13] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:13:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[22:13:13] [Render thread/INFO] (Minecraft) Stopping!
+[22:13:13] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -379,14 +380,13 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[20:13:21] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[20:13:21] [Render thread/INFO] (SettingManager) Saving global config.
-[20:13:21] [Render thread/INFO] (SettingManager) Saving config default.
-[20:13:21] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[20:13:21] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[20:13:21] [Thread-1/INFO] (SettingManager) Saving global config.
-2026-12-26T20:13:21.828244330Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
-[20:13:21] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
+[22:13:13] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[22:13:13] [Render thread/INFO] (SettingManager) Saving global config.
+[22:13:13] [Render thread/INFO] (SettingManager) Saving config default.
+[22:13:13] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[22:13:13] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[22:13:13] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-26T22:13:13.845713796Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 6s
+BUILD SUCCESSFUL in 3m 51s
 10 actionable tasks: 9 executed, 1 up-to-date
