@@ -234,6 +234,17 @@ public class CombatTest implements FabricClientGameTest {
 				now = context.computeOnClient(client -> client.player.getHealth());
 			}
 			self = now;
+			if (second == null && i % 5 == 4 && i < 90)
+				log(name + " t" + i + " " + context.computeOnClient(client -> {
+					StringBuilder out = new StringBuilder("player=" + client.player.position() + " look="
+							+ (int) client.player.getYRot() + "/" + (int) client.player.getXRot() + " dummy="
+							+ client.level.players().stream().filter(p -> p != client.player)
+									.map(p -> p.position().toString()).toList());
+					for (var e : client.level.entitiesForRendering())
+						if (e instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal)
+							out.append(" crystal").append(e.blockPosition().toShortString());
+					return out.toString();
+				}) + " have=" + context.computeOnClient(client -> count(client, first)));
 			if (second != null && i % 20 == 19)
 				log(name + " t" + i + " " + context.computeOnClient(CombatTest::scene));
 		}
