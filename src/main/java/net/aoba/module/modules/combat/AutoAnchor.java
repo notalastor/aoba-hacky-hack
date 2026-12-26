@@ -646,7 +646,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 						BlockPos neighbor = anchorPos.relative(d);
 						if (!MC.level.getBlockState(neighbor).isSolid()
 								|| !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite())
-								|| useRaycast.getValue() && !InteractionUtils.canSee(neighbor, d.getOpposite()))
+								|| useRaycast.getValue() && !(InteractionUtils.canSee(neighbor, d.getOpposite())
+										&& InteractionUtils.inReach(neighbor, d.getOpposite())))
 							continue;
 						if (d == Direction.DOWN) {
 							placementBlockPos = neighbor;

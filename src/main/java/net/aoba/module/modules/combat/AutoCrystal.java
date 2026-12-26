@@ -335,7 +335,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		// Rotate towards either attack target or placement.
 		Vec3 rotationGoal = null;
 		if (attackTarget != null) {
-			rotationGoal = attackTarget.position().add(0, attackTarget.getBoundingBox().getYsize() / 2.0, 0);
+			// The nearest part of the crystal: its middle can be out of reach when its side isn't.
+			AABB box = attackTarget.getBoundingBox().deflate(0.1);
+			Vec3 eye = MC.player.getEyePosition();
+			rotationGoal = new Vec3(Math.clamp(eye.x, box.minX, box.maxX), Math.clamp(eye.y, box.minY, box.maxY),
+					Math.clamp(eye.z, box.minZ, box.maxZ));
 		} else if (placeTarget != null) {
 			Direction face = placeTarget.placementFace();
 			rotationGoal = Vec3.atCenterOf(placeTarget.placementPos()).add(face.getStepX() * 0.5, face.getStepY() * 0.5,
@@ -594,7 +598,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		double reach = MC.player.entityInteractionRange();
 		AABB crystalBox = new AABB(explosion.x - 1, explosion.y, explosion.z - 1, explosion.x + 1, explosion.y + 2,
 				explosion.z + 1);
-		if (crystalBox.distanceToSqr(eye) > reach * reach)
+		if (crystalBox.distanceToSqr(eye) > (reach - 0.1) * (reach - 0.1))
 			return 0;
 
 		double damage = damageTo(player, explosion);
@@ -639,7 +643,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 					Direction face = side.getOpposite();
 					if (!MC.level.getBlockState(support).isSolid() || !InteractionUtils.isFacingPlayer(support, face)
 							|| useRaycast.getValue() && !InteractionUtils.canSee(support, face)
-							|| new AABB(support).distanceToSqr(eye) > reach * reach)
+							|| !InteractionUtils.inReach(support, face))
 						continue;
 					bestDamage = damage;
 					best = new BlockPlacement(pos, support, face);
@@ -799,7 +803,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 			// One we can't reach must not stop us placing others.
 			double reach = MC.player.entityInteractionRange();
-			if (crystal.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach)
+			if (crystal.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > (reach - 0.1) * (reach - 0.1))
 				continue;
 
 			// Skip if behind a wall.
