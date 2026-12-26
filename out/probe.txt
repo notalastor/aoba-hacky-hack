@@ -1,13 +1,24 @@
-[20:01:18] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[20:02:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:02:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false seq 
-[20:02:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:02:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true seq 
-[20:02:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:02:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false seq 
-[20:03:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:03:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true seq 
-[20:03:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:03:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false seq 
-[20:04:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
-[20:04:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true seq 
+[20:10:48] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[20:11:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false -> ticks=200 sword=0 crystal=0 anchor=0 dealt=0 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
+[20:11:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=false seq 
+[20:11:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true -> ticks=200 sword=1 crystal=1 anchor=0 dealt=5 self=2 cameraTurned=0 slot=8 held=0 minecraft:air using=false
+[20:11:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D stone dtap=true seq S0@1^ C5@9^ 
+[20:11:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false -> ticks=200 sword=0 crystal=14 anchor=0 dealt=301 self=237 cameraTurned=0 slot=1 held=50 minecraft:end_crystal using=false
+[20:11:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=false seq C21@4 C21@19 C21@34 C21@49 C21@64 C21@79 C21@94 C21@109 C21@124 C21@139 C21@154 C21@169 C21@184 C21@199 
+[20:12:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true -> ticks=200 sword=6 crystal=16 anchor=0 dealt=344 self=161 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
+[20:12:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D obsidian dtap=true seq S0@1^ C17@5^ C26@12 S0@32^ C17@36^ C26@43 C21@59 S0@70^ C17@74^ C26@81 C21@97 S0@108^ C17@112^ C26@119 C21@135 S0@146^ C17@150^ C26@157 C21@173 S0@184^ C17@188^ C26@195 
+[20:12:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false -> ticks=200 sword=0 crystal=13 anchor=1 dealt=294 self=215 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
+[20:12:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false seq A15@7 C21@18 C21@33 C21@48 C21@63 C21@78 C21@93 C21@108 C21@123 C21@138 C21@153 C21@168 C21@183 C21@198 
+[20:12:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true -> ticks=200 sword=0 crystal=13 anchor=1 dealt=273 self=214 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
+[20:12:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true seq A15@7 C0@9 C21@24 C21@39 C21@54 C21@69 C21@84 C21@99 C21@114 C21@129 C21@144 C21@159 C21@174 C21@189 
+[20:12:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT slot=5 held=6 minecraft:golden_apple using=true
+[20:12:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE EAT after slot=5 held=6 minecraft:golden_apple using=false
+[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian -> ticks=200 sword=6 crystal=11 anchor=1 dealt=180 self=145 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
+[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian seq S0@2^ A9@8^ C17@18 C17@35 S0@48^ C14@53^ C17@69 S0@82^ C14@87^ C17@103 S0@117^ C14@122^ C17@138 S0@152^ C14@157^ C17@173 S0@187^ C14@192^ 
+[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian end player=(0.5, 101.0, 0.5) look=-90/9 slot=1 hp=20.0
+[20:13:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone -> ticks=200 sword=5 crystal=12 anchor=1 dealt=247 self=27 cameraTurned=0 slot=1 held=46 minecraft:end_crystal using=false
+[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone seq A15@7 C2@15 C21@21 S0@33^ C17@37^ C21@44 C21@60 S0@72^ C21@82 C21@103 S0@115^ C21@126 S0@147^ C20@149^ C21@157 C21@174 S0@186^ C21@197 
+[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone end player=(0.08341140423498775, 100.0, 0.6388628652550041) look=-89/10 slot=1 hp=12.390238
+[20:13:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[20:13:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
