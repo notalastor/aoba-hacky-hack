@@ -8,6 +8,10 @@
 
 package net.aoba.module.modules.combat;
 
+import net.aoba.utils.player.CombatHand;
+import net.aoba.managers.rotation.goals.Goal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.tags.ItemTags;
 import java.util.ArrayList;
 import java.util.Set;
 import net.aoba.Aoba;
@@ -78,9 +82,9 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 			.displayName("Ignore NPCs").description("Attempts to ignore NPCs based on the entity UUID.")
 			.defaultValue(true).build();
 
-	private final RangeSetting attackDelay = RangeSetting.builder().id("killaura_attack_delay")
+	private final RangeSetting attackDelay = RangeSetting.builder().id("killaura_attack_delay_v2")
 			.displayName("Attack Delay").description("Random delay in milliseconds between attacks (min, max).")
-			.defaultValue(new Range(50f, 150f)).minValue(0f).maxValue(1000f).step(10f).build();
+			.defaultValue(new Range(0f, 50f)).minValue(0f).maxValue(1000f).step(10f).build();
 
 	private final BooleanSetting useRaycast = BooleanSetting.builder().id("killaura_use_raycast").displayName("Use Raycast")
 			.description(
@@ -92,8 +96,8 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 			.defaultValue(false).build();
 
 	private final EnumSetting<RotationMode> rotationMode = EnumSetting.<RotationMode>builder()
-			.id("killaura_rotation_mode").displayName("Rotation Mode")
-			.description("Controls how the player's view rotates.").defaultValue(RotationMode.NONE).build();
+			.id("killaura_rotation_mode_v2").displayName("Rotation Mode")
+			.description("Controls how the player's view rotates.").defaultValue(RotationMode.INSTANT).build();
 
 	private final FloatSetting maxRotation = FloatSetting.builder().id("killaura_max_rotation")
 			.displayName("Max Rotation").description("The max speed that KillAura will rotate").defaultValue(10.0f)
@@ -121,6 +125,15 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 			.description("Corrects movement to match spoofed rotation by using the server yaw for velocity.")
 			.defaultValue(false).build();
 
+	private final BooleanSetting autoWeapon = BooleanSetting.builder().id("killaura_auto_weapon")
+			.displayName("Auto Weapon").description("Holds your best sword, or axe, while there is something to hit.")
+			.defaultValue(true).build();
+
+	private final BooleanSetting timeCrits = BooleanSetting.builder().id("killaura_time_crits")
+			.displayName("Time Crits").description("While you jump, waits to hit on the way down for a critical.")
+			.defaultValue(true).build();
+
+	private Goal<?> aim;
 	private LivingEntity entityToAttack;
 	private float timeSinceAttackMs;
 	private float nextAttackDelayMs;
@@ -150,13 +163,16 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 		addSetting(pitchRandomness);
 		addSetting(fakeRotation);
 		addSetting(moveFix);
+		addSetting(autoWeapon);
+		addSetting(timeCrits);
 	}
 
 	@Override
 	public void onDisable() {
 		Aoba.getInstance().eventManager.RemoveListener(SubtickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
-		Aoba.getInstance().rotationManager.setGoal(null);
+		Aoba.getInstance().rotationManager.release(aim);
+		CombatHand.giveBack();
 		entityToAttack = null;
 	}
 
@@ -182,6 +198,10 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 
 		ArrayList<LivingEntity> hitList = new ArrayList<LivingEntity>();
 		entityToAttack = null;
+		if (CombatHand.busy() || !CombatHand.free(this)) {
+			Aoba.getInstance().rotationManager.release(aim);
+			return;
+		}
 
 		float radiusSqr = radius.getValueSqr();
 		Set<EntityType<?>> allowed = targetEntities.getValue();
@@ -195,6 +215,11 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 						continue;
 
 					if (playerPos.distanceToSqr(entity.getPosition(partialTick)) > radiusSqr)
+						continue;
+
+					// Further than the game lets us hit is not a target.
+					double reach = MC.player.entityInteractionRange();
+					if (living.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach)
 						continue;
 
 					if (!shouldTarget(living, partialTick))
@@ -227,15 +252,18 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 					.maxRotation(maxRotation.getValue()).pitchRandomness(pitchRandomness.getValue())
 					.yawRandomness(yawRandomness.getValue()).fakeRotation(fakeRotation.getValue())
 					.moveFix(moveFix.getValue()).bodyPart(bodyPart.getValue()).easingFunction(easingFunction.getValue()).build();
-			Aoba.getInstance().rotationManager.setGoal(rotation);
+			Aoba.getInstance().rotationManager.setGoal(aim = rotation);
 		} else {
-			Aoba.getInstance().rotationManager.setGoal(null);
+			Aoba.getInstance().rotationManager.release(aim);
 		}
 	}
 
 	@Override
 	public void onTick(TickEvent.Pre event) {
+		CombatHand.tick();
 		if (triggerOnClick.getValue() && !MC.options.keyAttack.isDown())
+			return;
+		if (CombatHand.busy() || !CombatHand.free(this))
 			return;
 
 		LivingEntity target = entityToAttack;
@@ -244,12 +272,29 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 		if (target.isRemoved() || !target.isAlive())
 			return;
 
+		if (autoWeapon.getValue()) {
+			int slot = weaponSlot();
+			if (slot >= 0 && slot != MC.player.getInventory().getSelectedSlot()) {
+				// The swing has to charge again after a change of weapon.
+				CombatHand.borrow(slot);
+				return;
+			}
+			CombatHand.keep();
+		}
+
+		// A hit while rising can't be a critical, so wait for the way down.
+		if (timeCrits.getValue() && !MC.player.onGround() && MC.player.getDeltaMovement().y > 0
+				&& !MC.player.isInWater() && !MC.player.getAbilities().flying && !MC.player.isFallFlying()
+				&& !MC.player.onClimbable())
+			return;
+
 		if (MC.player.getAttackStrengthScale(0) != 1 || timeSinceAttackMs < nextAttackDelayMs)
 			return;
 
 		boolean attacked = false;
 		if (useRaycast.getValue()) {
-			HitResult ray = InteractionUtils.raycastEntity(target, radius.getValue());
+			HitResult ray = InteractionUtils.raycastEntity(target,
+					Math.min(radius.getValue(), MC.player.entityInteractionRange()));
 
 			if (ray != null && ray.getType() == HitResult.Type.ENTITY) {
 				EntityHitResult entityResult = (EntityHitResult) ray;
@@ -271,6 +316,22 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 	@Override
 	public void onTick(Post event) {
 
+	}
+
+	/** The strongest sword in the hotbar, else the strongest axe, else -1. */
+	private int weaponSlot() {
+		int best = -1, bestScore = 0;
+		for (int slot = 0; slot < 9; slot++) {
+			ItemStack stack = MC.player.getInventory().getItem(slot);
+			// Durability rises with the material, netherite on top.
+			int score = stack.is(ItemTags.SWORDS) ? 100000 + stack.getMaxDamage()
+					: stack.is(ItemTags.AXES) ? stack.getMaxDamage() : 0;
+			if (score > bestScore) {
+				best = slot;
+				bestScore = score;
+			}
+		}
+		return best;
 	}
 
 	/**
