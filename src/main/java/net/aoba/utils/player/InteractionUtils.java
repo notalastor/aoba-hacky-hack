@@ -258,6 +258,14 @@ public class InteractionUtils {
 		return toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ() > 0;
 	}
 
+	/** Whether the middle of this face, where we aim, is close enough to click. */
+	public static boolean inReach(BlockPos pos, Direction face) {
+		Vec3 faceCenter = Vec3.atCenterOf(pos).add(face.getStepX() * 0.5, face.getStepY() * 0.5,
+				face.getStepZ() * 0.5);
+		double reach = MC.player.blockInteractionRange() - 0.05;
+		return faceCenter.distanceToSqr(MC.player.getEyePosition()) <= reach * reach;
+	}
+
 	/** Whether nothing stands between the eyes and this face, so a click on it can land. */
 	public static boolean canSee(BlockPos pos, Direction face) {
 		Vec3 faceCenter = Vec3.atCenterOf(pos).add(face.getStepX() * 0.49, face.getStepY() * 0.49,
