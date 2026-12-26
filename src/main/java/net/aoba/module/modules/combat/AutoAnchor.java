@@ -1,5 +1,6 @@
 package net.aoba.module.modules.combat;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -224,6 +225,13 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 	public void onTick(TickEvent.Pre event) {
 		long currentTime = System.currentTimeMillis();
 
+		// Where anchors work (the Nether) using one sets your spawn instead of exploding.
+		if (MC.level.environmentAttributes().getValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS,
+				MC.player.blockPosition())) {
+			Aoba.getInstance().rotationManager.setGoal(null);
+			return;
+		}
+
 		// Get all targets within the radius
 		double rangeSq = enemyRange.getValueSqr();
 		List<LivingEntity> targets = new ArrayList<>();
@@ -258,6 +266,9 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 
 		// Find a nearby anchor. If there is no anchor, try to place one.
 		BlockPos anchor = InteractionUtils.findNearestBlockOf(Blocks.RESPAWN_ANCHOR, radius.getValue());
+		// An anchor that can't hurt anyone is left alone, and a better one is placed.
+		if (anchor != null && autoActivate.getValue() && !willDamageAnyTarget(anchor, targets))
+			anchor = null;
 		if (anchor == null) {
 			BlockPlacement chosenPlacement = pickPlacement(targets);
 			boolean placeClickOk = !placeOnClick.getValue() || MC.options.keyUse.isDown();
@@ -305,17 +316,11 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			return;
 		}
 
-		// Skip the existing anchor entirely if it's too far from every target to deal
-		// real damage.
-		if (!willDamageAnyTarget(anchor, targets)) {
-			Aoba.getInstance().rotationManager.setGoal(null);
-			return;
-		}
-
 		// Place a shield if we're about to detonate and the path isn't already
 		// shielded.
 		int charge = MC.level.getBlockState(anchor).getValue(RespawnAnchorBlock.CHARGE);
-		boolean willDetonate = charge >= RespawnAnchorBlock.MAX_CHARGES;
+		// One charge already explodes as hard as four.
+		boolean willDetonate = charge > 0;
 		boolean placeClickOk = !placeOnClick.getValue() || MC.options.keyUse.isDown();
 		if (willDetonate && safeAnchor.getValue() && !isShielded(anchor) && placeClickOk) {
 			BlockPos shieldPos = findShieldPosition(anchor);
@@ -420,7 +425,6 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		double chosenDamage = 0;
 		double chosenDistanceSq = Double.MAX_VALUE;
 		double chosenHealth = Double.MAX_VALUE;
-		double maxSelfDamageAllowed = maxSelfDamage.getValue();
 		double minDamageRequired = minDamage.getValue();
 
 		for (LivingEntity target : targetsInRange) {
@@ -438,12 +442,6 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			double damage = DamageUtils.anchorDamage(target, explosionPos);
 			if (damage < minDamageRequired)
 				continue;
-
-			if (antiSuicide.getValue()) {
-				double selfDamage = DamageUtils.anchorDamage(MC.player, explosionPos);
-				if (selfDamage > maxSelfDamageAllowed)
-					continue;
-			}
 
 			// Get whether the placement is better than the previous.
 			boolean isPlacementBetter;
@@ -528,8 +526,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					// Check whether it is obstructed.
 					AABB anchorBox = new AABB(anchorPos);
 					boolean obstructed = false;
-					for (Player p : MC.level.players()) {
-						if (p.getBoundingBox().intersects(anchorBox)) {
+					for (Entity other : MC.level.getEntities((Entity) null, anchorBox)) {
+						if (other.blocksBuilding) {
 							obstructed = true;
 							break;
 						}
@@ -561,8 +559,17 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					if (!ignoreWalls.getValue() && InteractionUtils.isBehindWall(placementBlockPos))
 						continue;
 
-					// Calculate the explosion damage of the position.
+					Vec3 eye = MC.player.getEyePosition();
+					double reach = MC.player.blockInteractionRange();
+					if (new AABB(placementBlockPos).distanceToSqr(eye) > reach * reach)
+						continue;
+
+					// Calculate the explosion damage of the position. Spots that would hurt us too
+					// much are out, so the best of the safe ones wins.
 					Vec3 explosionPos = Vec3.atCenterOf(anchorPos);
+					if (antiSuicide.getValue()
+							&& DamageUtils.anchorDamage(MC.player, explosionPos) > maxSelfDamage.getValue())
+						continue;
 					double explosionDmg = DamageUtils.anchorDamage(target, explosionPos);
 					double distance = targetBlockPos.distSqr(anchorPos);
 
@@ -601,9 +608,19 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 						.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
 						.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
 
-		// Verify glowstone is in the hotbar.
-		FindItemResult glowstone = find(Items.GLOWSTONE);
-		if (!glowstone.found() || !glowstone.isHotbar()) {
+		// An empty anchor needs glowstone. A charged one is set off with anything else.
+		boolean charged = MC.level.getBlockState(anchorPos).getValue(RespawnAnchorBlock.CHARGE) > 0;
+		int slot = -1;
+		if (charged) {
+			for (int i = 0; i < 9 && slot < 0; i++)
+				if (!MC.player.getInventory().getItem(i).is(Items.GLOWSTONE))
+					slot = i;
+		} else {
+			FindItemResult glowstone = find(Items.GLOWSTONE);
+			if (glowstone.found() && glowstone.isHotbar())
+				slot = glowstone.slot();
+		}
+		if (slot < 0) {
 			Aoba.getInstance().rotationManager.setGoal(null);
 			return false;
 		}
@@ -621,7 +638,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 
 		// Swap only after we've confirmed we'll actually click.
 		if (autoSwitch.getValue())
-			swap(glowstone.slot(), false);
+			swap(slot, false);
 
 		SwingAnimation swingAnimation = MC.player.getMainHandItem().getInteractAnimation();
 		InteractionResult useResult = MC.gameMode.useItemOn(MC.player, InteractionHand.MAIN_HAND, hit);

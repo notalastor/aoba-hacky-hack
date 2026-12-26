@@ -64,7 +64,7 @@ public class InteractionUtils {
 	 */
 	public static BlockHitResult raycastBlock(BlockPos targetBlock, Direction face) {
 		BlockHitResult ray = raycastBlock(targetBlock);
-		if (ray.getDirection() != face)
+		if (ray == null || ray.getDirection() != face)
 			return null;
 		return ray;
 	}
