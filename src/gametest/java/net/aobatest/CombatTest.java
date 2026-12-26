@@ -570,9 +570,8 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String cfg : new String[] { "0 7 armor", "7 7 armor", "7 4.5 armor", "7 3 armor", "10 4.5 armor", "10 3 armor", "0 7 bare", "7 4.5 bare", "7 3 bare" }) {
+			for (String cfg : new String[] { "0 armor", "7 armor", "10 armor", "0 bare", "7 bare", "10 bare" }) {
 				float height = Float.parseFloat(cfg.split(" ")[0]);
-				net.aoba.module.modules.combat.AutoElytraMace.probeTrigger = Double.parseDouble(cfg.split(" ")[1]);
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 				kit("mace", "firework_rocket[fireworks={flight_duration:1}] 64", "netherite_chestplate");
 				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
