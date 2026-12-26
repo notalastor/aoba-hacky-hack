@@ -111,7 +111,8 @@ public class CombatTest implements FabricClientGameTest {
 	private float zombieHealth() {
 		return world.getServer().computeOnServer(server -> {
 			for (var e : server.overworld().getAllEntities())
-				if (e.getType() == EntityTypes.ZOMBIE && e instanceof LivingEntity living)
+				if (e.getType() == EntityTypes.ZOMBIE && e instanceof LivingEntity living && living.getMaxHealth() > 500
+					&& living.isAlive())
 					return living.getHealth();
 			return -1f;
 		});
