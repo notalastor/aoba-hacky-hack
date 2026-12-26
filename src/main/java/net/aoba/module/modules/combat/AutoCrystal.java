@@ -240,9 +240,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		boolean canAttack = !attackOnClick.getValue() || MC.options.keyAttack.isDown();
 		if (canAttack && attackTarget != null
 				&& (nextAttackDelayMs <= 0 || currentTime - lastAttackTime >= nextAttackDelayMs)) {
-			attackCrystal(attackTarget);
-			lastAttackTime = currentTime;
-			nextAttackDelayMs = (long) attackDelay.randomValue();
+			// The delay starts when it is really hit, not while the view is still turning.
+			if (attackCrystal(attackTarget)) {
+				lastAttackTime = currentTime;
+				nextAttackDelayMs = (long) attackDelay.randomValue();
+			}
 			return;
 		}
 
@@ -251,10 +253,10 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		boolean canPlace = !placeOnClick.getValue() || MC.options.keyUse.isDown();
 		if (canPlace && placeTarget != null
 				&& (nextPlaceDelayMs <= 0 || currentTime - lastPlaceTime >= nextPlaceDelayMs)) {
-			placeCrystal(placeTarget);
-			lastPlaceTime = currentTime;
-			nextPlaceDelayMs = (long) placeDelay.randomValue();
-			return;
+			if (placeCrystal(placeTarget)) {
+				lastPlaceTime = currentTime;
+				nextPlaceDelayMs = (long) placeDelay.randomValue();
+			}
 		}
 	}
 
@@ -285,14 +287,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			if (candidate.isEmpty())
 				continue;
 
-			// Calculate damage and skip if below minimum damage.
-			BlockPlacement placement = candidate.get();
-			double damage = DamageUtils.crystalDamage(player,
-					Vec3.atLowerCornerOf(placement.placementPos().offset(0, 1, 0)));
-			if (damage < minDamage.getValue())
-				continue;
-
-			return placement;
+			return candidate.get();
 		}
 		return null;
 	}
@@ -302,11 +297,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	 * 
 	 * @param placement Pre-computed placement (support block + click face).
 	 */
-	private void placeCrystal(BlockPlacement placement) {
+	private boolean placeCrystal(BlockPlacement placement) {
 		// Skip if there are no end crystal in the hotbar.
 		FindItemResult result = find(Items.END_CRYSTAL);
 		if (!result.found() || !result.isHotbar())
-			return;
+			return false;
 
 		BlockPos placePos = placement.placementPos();
 		Direction clickFace = placement.placementFace();
@@ -317,12 +312,13 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		// Check if raycast is over the placement position.
 		BlockHitResult hit;
 		if (useRaycast.getValue()) {
-			hit = InteractionUtils.raycastBlock(placePos, clickFace);
+			// A crystal goes on top whichever face is clicked.
+			hit = InteractionUtils.raycastBlock(placePos);
 		} else
 			hit = new BlockHitResult(hitPos, clickFace, placePos, false);
 
 		if (hit == null)
-			return;
+			return false;
 
 		// Swap to the end crystal if enabled.
 		if (autoSwitch.getValue())
@@ -340,6 +336,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		}
 
 		displayedBoxes.put(placePos, System.currentTimeMillis());
+		return true;
 	}
 
 	/**
@@ -367,70 +364,59 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	}
 
 	/**
-	 * Finds the best ender crystal placement position based from a player
-	 * 
+	 * The spot within reach where a crystal would hurt this player most, without hurting us too much.
+	 *
 	 * @param player Targetted player to place the crystal next.
 	 * @return Placement record (support block + click face) if a valid spot exists.
 	 */
 	private Optional<BlockPlacement> findPlacement(Player player) {
 		BlockPos playerPos = player.blockPosition();
+		Vec3 eye = MC.player.getEyePosition();
+		double reach = MC.player.blockInteractionRange();
 		double maxDamage = 0;
-		double minDistance = Double.MAX_VALUE;
-		BlockPos bestPos = null;
+		BlockPlacement best = null;
 
 		int placeExtent = placeRadius.getValue().intValue();
 		for (int x = -placeExtent; x <= placeExtent; x++) {
 			for (int y = -placeExtent; y <= placeExtent; y++) {
 				for (int z = -placeExtent; z <= placeExtent; z++) {
 					BlockPos pos = playerPos.offset(x, y, z);
-					BlockState blockState = MC.level.getBlockState(pos);
-					Block block = blockState.getBlock();
+					Block block = MC.level.getBlockState(pos).getBlock();
 					if (block != Blocks.OBSIDIAN && block != Blocks.BEDROCK)
 						continue;
-
-					// Ensure the block above is air
-					BlockPos abovePos = pos.above();
-					BlockState aboveBlockState = MC.level.getBlockState(abovePos);
-					if (!aboveBlockState.isAir())
+					if (new AABB(pos).distanceToSqr(eye) > reach * reach)
 						continue;
 
-					// Ensure there is air two blocks above the potential placement
-					BlockPos abovePos2 = pos.above(2);
-					BlockState aboveBlockState2 = MC.level.getBlockState(abovePos2);
-					if (!aboveBlockState2.isAir())
+					// The game wants air above and nothing standing in the two blocks there.
+					BlockPos above = pos.above();
+					if (!MC.level.getBlockState(above).isAir())
 						continue;
-
-					if (pos.getY() > playerPos.getY() + 1)
+					if (!MC.level.getEntities((Entity) null, new AABB(above).expandTowards(0, 1, 0)).isEmpty())
 						continue;
 
 					// Skip if the position is behind a wall.
 					if (!ignoreWalls.getValue() && InteractionUtils.isBehindWall(pos))
 						continue;
 
-					double damage = DamageUtils.crystalDamage(player, Vec3.atLowerCornerOf(pos));
-					double distance = playerPos.distSqr(pos);
+					// The crystal appears, and explodes, at the bottom centre of the block above.
+					Vec3 explosion = Vec3.atBottomCenterOf(above);
+					double damage = DamageUtils.crystalDamage(player, explosion);
+					if (damage < minDamage.getValue() || damage <= maxDamage)
+						continue;
+					if (antiSuicide.getValue()
+							&& DamageUtils.crystalDamage(MC.player, explosion) > maxSelfDamage.getValue())
+						continue;
 
-					if (pos.getY() == playerPos.getY()) {
-						damage *= 1.5;
-					}
-
-					if (damage > maxDamage || (damage == maxDamage && distance < minDistance)) {
-						maxDamage = damage;
-						minDistance = distance;
-						bestPos = pos;
-					}
+					Direction clickFace = InteractionUtils.getClosestDirection(pos);
+					if (clickFace == null)
+						continue;
+					maxDamage = damage;
+					best = new BlockPlacement(pos, pos, clickFace);
 				}
 			}
 		}
 
-		if (bestPos == null)
-			return Optional.empty();
-
-		Direction clickFace = InteractionUtils.getClosestDirection(bestPos);
-		if (clickFace == null)
-			return Optional.empty();
-
-		return Optional.of(new BlockPlacement(bestPos, bestPos, clickFace));
+		return Optional.ofNullable(best);
 	}
 
 	/**
@@ -455,6 +441,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			// Skip if beyond radius.
 			double crystalDistanceSq = MC.player.distanceToSqr(crystal);
 			if (crystalDistanceSq >= rangeSqr)
+				continue;
+
+			// One we can't reach must not stop us placing others.
+			double reach = MC.player.entityInteractionRange();
+			if (crystal.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach)
 				continue;
 
 			// Skip if behind a wall.
@@ -515,7 +506,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	 * 
 	 * @param target End Crystal target.
 	 */
-	private void attackCrystal(EndCrystal target) {
+	private boolean attackCrystal(EndCrystal target) {
 		// Verify our look direction actually intersects the chosen crystal.
 		if (useRaycast.getValue()) {
 			double reach = MC.player.entityInteractionRange();
@@ -526,10 +517,11 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			EntityHitResult hit = ProjectileUtil.getEntityHitResult(MC.player, eyePos, lookEnd, searchBox,
 					e -> e == target, eyePos.distanceToSqr(lookEnd));
 			if (hit == null || hit.getEntity() != target)
-				return;
+				return false;
 		}
 
 		InteractionUtils.attack(target);
+		return true;
 	}
 
 	@Override

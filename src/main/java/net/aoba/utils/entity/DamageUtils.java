@@ -8,6 +8,8 @@
 
 package net.aoba.utils.entity;
 
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.enchantment.Enchantments;
 import static net.aoba.AobaClient.MC;
 
 import java.util.function.BiFunction;
@@ -115,7 +117,18 @@ public class DamageUtils {
 	}
 
 	private static float protectionReduction(LivingEntity player, float damage, DamageSource source) {
-		return CombatRules.getDamageAfterMagicAbsorb(damage, /* protLevel */ 0);
+		// Protection counts once per level and Blast Protection twice; the game caps the sum.
+		int protection = 0;
+		for (EquipmentSlot slot : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
+				EquipmentSlot.FEET }) {
+			for (var entry : player.getItemBySlot(slot).getEnchantments().entrySet()) {
+				if (entry.getKey().is(Enchantments.PROTECTION))
+					protection += entry.getIntValue();
+				else if (entry.getKey().is(Enchantments.BLAST_PROTECTION))
+					protection += 2 * entry.getIntValue();
+			}
+		}
+		return CombatRules.getDamageAfterMagicAbsorb(damage, protection);
 	}
 
 	private static float resistanceReduction(LivingEntity player, float damage) {
