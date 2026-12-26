@@ -1,0 +1,302 @@
+package net.aobatest;
+
+import java.lang.reflect.Method;
+import java.util.Set;
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
+
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.aoba.Aoba;
+import net.aoba.managers.rotation.RotationMode;
+import net.aoba.module.Module;
+import net.aoba.settings.Setting;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+public class CombatTest implements FabricClientGameTest {
+	private ClientGameTestContext context;
+	private TestSingleplayerContext world;
+	private ServerPlayer dummy;
+
+	private static void log(String s) {
+		System.out.println("PROBE " + s);
+		System.out.flush();
+	}
+
+	private void cmd(String c) {
+		world.getServer().runCommand(c);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T> void set(Module module, String id, T value) {
+		for (Setting<?> s : module.getSettings())
+			if (s.ID.equals(id)) {
+				((Setting<T>) s).setValue(value);
+				return;
+			}
+		log("NO SETTING " + id);
+	}
+
+	private static void enable(Module module, boolean on) {
+		module.state.setValue(on);
+	}
+
+	private static int count(Minecraft client, net.minecraft.world.item.Item item) {
+		int n = 0;
+		for (int i = 0; i < 36; i++) {
+			ItemStack stack = client.player.getInventory().getItem(i);
+			if (stack.is(item))
+				n += stack.getCount();
+		}
+		return n;
+	}
+
+	/** Disables everything and rebuilds the arena. Player at x=0.5, facing east. */
+	private void reset(float yaw, float pitch) {
+		context.runOnClient(client -> {
+			var m = Aoba.getInstance().moduleManager;
+			for (Module module : new Module[] { m.killaura, m.autocrystal, m.autoanchor, m.triggerbot })
+				enable(module, false);
+			Aoba.getInstance().rotationManager.setGoal(null);
+		});
+		cmd("kill @e[type=!player]");
+		cmd("fill -10 101 -10 10 108 10 air");
+		cmd("fill -10 100 -10 10 100 10 obsidian");
+		cmd("tp @a[name=!Dummy] 0.5 101 0.5 " + yaw + " " + pitch);
+		cmd("effect give @a instant_health 1 10");
+		cmd("effect give @a saturation 1 10");
+		cmd("clear @a");
+		cmd("item replace entity @a[name=!Dummy] weapon.offhand with air");
+		cmd("tp Dummy 30.5 101 30.5");
+		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(8));
+		context.waitTicks(30);
+	}
+
+	private void placeDummy(double x, double z) {
+		cmd("tp Dummy " + x + " 101 " + z);
+		world.getServer().runOnServer(server -> {
+			dummy.setHealth(20);
+			dummy.invulnerableTime = 0;
+		});
+		context.waitTicks(20);
+	}
+
+	private void zombie(double x) {
+		cmd("summon zombie " + x + " 101 0.5 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:max_health\",base:1000}],Health:1000f}");
+		context.waitTicks(20);
+	}
+
+	private float zombieHealth() {
+		return world.getServer().computeOnServer(server -> {
+			for (var e : server.overworld().getAllEntities())
+				if (e.getType() == EntityTypes.ZOMBIE && e instanceof LivingEntity living)
+					return living.getHealth();
+			return -1f;
+		});
+	}
+
+	private void killAura(String name, float yaw, double distance, RotationMode mode, boolean raycast) {
+		reset(yaw, 10);
+		zombie(0.5 + distance);
+		float before = zombieHealth();
+		context.runOnClient(client -> {
+			Module m = Aoba.getInstance().moduleManager.killaura;
+			set(m, "killaura_target_entities", Set.of(EntityTypes.ZOMBIE));
+			set(m, "killaura_rotation_mode", mode);
+			set(m, "killaura_use_raycast", raycast);
+			enable(m, true);
+		});
+		int swings = 0;
+		boolean ready = true;
+		for (int i = 0; i < 100; i++) {
+			context.waitTicks(1);
+			boolean now = context.computeOnClient(client -> client.player.getAttackStrengthScale(0) == 1);
+			if (ready && !now)
+				swings++;
+			ready = now;
+		}
+		log(name + " dist=" + distance + " mode=" + mode + " raycast=" + raycast + " -> swings=" + swings
+				+ " damage=" + (before - zombieHealth()));
+	}
+
+	private void crystal(String name, RotationMode mode, boolean raycast, int ticks) {
+		reset(-90, 30);
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with end_crystal 64");
+		placeDummy(3.5, 0.5);
+		log(name + " start mode=" + mode + " raycast=" + raycast);
+		context.runOnClient(client -> {
+			Module m = Aoba.getInstance().moduleManager.autocrystal;
+			set(m, "autocrystal_rotation_mode", mode);
+			set(m, "autocrystal_use_raycast", raycast);
+			enable(m, true);
+		});
+		watch(name, ticks, Items.END_CRYSTAL, null);
+	}
+
+	private void anchor(String name, RotationMode mode, boolean raycast, int ticks) {
+		reset(-90, 30);
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with respawn_anchor 64");
+		cmd("item replace entity @a[name=!Dummy] hotbar.1 with glowstone 64");
+		placeDummy(3.5, 0.5);
+		log(name + " start mode=" + mode + " raycast=" + raycast);
+		context.runOnClient(client -> {
+			Module m = Aoba.getInstance().moduleManager.autoanchor;
+			set(m, "autoanchor_rotation_mode", mode);
+			set(m, "autoanchor_use_raycast", raycast);
+			enable(m, true);
+		});
+		watch(name, ticks, Items.RESPAWN_ANCHOR, Items.GLOWSTONE);
+	}
+
+	/** Watches the dummy's and the player's health tick by tick, healing the dummy after each hit. */
+	private void watch(String name, int ticks, net.minecraft.world.item.Item first, net.minecraft.world.item.Item second) {
+		int hits = 0, firstHit = -1;
+		float dealt = 0, taken = 0, biggest = 0;
+		float self = context.computeOnClient(client -> client.player.getHealth());
+		for (int i = 0; i < ticks; i++) {
+			context.waitTicks(1);
+			float hp = world.getServer().computeOnServer(server -> {
+				float h = dummy.getHealth();
+				if (h < 20) {
+					dummy.setHealth(20);
+					dummy.invulnerableTime = 0;
+				}
+				return h;
+			});
+			if (hp < 20) {
+				hits++;
+				dealt += 20 - hp;
+				biggest = Math.max(biggest, 20 - hp);
+				if (firstHit < 0)
+					firstHit = i;
+				world.getServer().runCommand("tp Dummy 3.5 101 0.5");
+			}
+			float now = context.computeOnClient(client -> client.player.getHealth());
+			if (now < self)
+				taken += self - now;
+			if (now < 12) {
+				cmd("effect give @a[name=!Dummy] instant_health 1 10");
+				context.waitTicks(1);
+				now = context.computeOnClient(client -> client.player.getHealth());
+			}
+			self = now;
+		}
+		String used = context.computeOnClient(client -> "used1=" + (64 - count(client, first))
+				+ (second == null ? "" : " used2=" + (64 - count(client, second))));
+		log(name + " -> ticks=" + ticks + " hits=" + hits + " firstHitTick=" + firstHit + " dealt=" + dealt
+				+ " biggest=" + biggest + " selfDamage=" + taken + " " + used);
+		context.takeScreenshot(name);
+	}
+
+	private void spawnDummy() {
+		dummy = world.getServer().computeOnServer(server -> {
+			CommonListenerCookie cookie = CommonListenerCookie
+					.createInitial(new GameProfile(UUID.randomUUID(), "Dummy"), false);
+			ServerPlayer p = new ServerPlayer(server, server.overworld(), cookie.gameProfile(),
+					cookie.clientInformation());
+			Connection connection = new Connection(PacketFlow.SERVERBOUND);
+			new EmbeddedChannel(connection);
+			server.getPlayerList().placeNewPlayer(connection, p, cookie);
+			for (Method method : p.connection.getClass().getMethods()) {
+				Class<?>[] types = method.getParameterTypes();
+				if (types.length == 1 && types[0].getSimpleName().contains("PlayerLoaded")) {
+					try {
+						var make = types[0].getDeclaredConstructors()[0];
+						make.setAccessible(true);
+						method.invoke(p.connection, make.newInstance(new Object[make.getParameterCount()]));
+						log("dummy marked loaded via " + method.getName());
+					} catch (ReflectiveOperationException e) {
+						log("loaded failed " + e);
+					}
+				}
+			}
+			return p;
+		});
+		context.waitTicks(100);
+	}
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		this.context = context;
+		context.getInput().resizeWindow(1280, 720);
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
+			this.world = world;
+			context.waitTicks(100);
+			cmd("difficulty normal");
+			cmd("time set midnight");
+			cmd("gamerule spawn_mobs false");
+			cmd("gamerule natural_health_regeneration false");
+			cmd("gamemode creative @a");
+			cmd("tp @a 0.5 101 0.5");
+			cmd("fill -10 100 -10 10 100 10 obsidian");
+			context.waitTicks(60);
+			cmd("gamemode survival @a");
+			spawnDummy();
+			cmd("gamemode survival Dummy");
+			placeDummy(3.5, 0.5);
+			cmd("damage Dummy 3");
+			context.waitTicks(5);
+			log("dummy check health=" + world.getServer().computeOnServer(server -> dummy.getHealth())
+					+ " seenByClient=" + context.computeOnClient(client -> client.level.players().size() + " npc="
+							+ client.level.players().stream().filter(p -> p != client.player)
+									.map(net.aoba.utils.entity.EntityUtils::isNPC).toList()));
+
+			killAura("K1-facing", -90, 2.5, RotationMode.NONE, true);
+			killAura("K2-turned-away", 90, 2.5, RotationMode.NONE, true);
+			killAura("K3-turned-away-instant", 90, 2.5, RotationMode.INSTANT, true);
+			killAura("K4-turned-away-smooth", 90, 2.5, RotationMode.SMOOTH, true);
+			killAura("K5-too-far", -90, 4.2, RotationMode.NONE, true);
+			killAura("K6-too-far-noraycast", -90, 4.2, RotationMode.NONE, false);
+
+			Scenarios.run(this);
+		}
+		log("done");
+	}
+
+	/** The crystal and anchor runs, in a separate step so a crash shows which one did it. */
+	static class Scenarios {
+		static void run(CombatTest t) {
+			t.crystal("C1-instant-noraycast", RotationMode.INSTANT, false, 200);
+			t.crystal("C2-none-noraycast", RotationMode.NONE, false, 200);
+			t.anchor("A1-instant-noraycast", RotationMode.INSTANT, false, 300);
+			t.extra();
+		}
+	}
+
+	private void extra() {
+		reset(-90, 30);
+		context.runOnClient(client -> {
+			try {
+				Aoba.getInstance().rotationManager.setGoal(null);
+				Aoba.getInstance().rotationManager.getViewVector();
+				log("X1 view vector with no goal: ok");
+			} catch (NullPointerException e) {
+				log("X1 view vector with no goal: NullPointerException");
+			}
+		});
+		// Defaults: rotation NONE, raycast on, looking at the sky.
+		reset(-90, -80);
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with end_crystal 64");
+		placeDummy(3.5, 0.5);
+		log("X2 AutoCrystal with default settings while looking at the sky...");
+		context.runOnClient(client -> {
+			Module m = Aoba.getInstance().moduleManager.autocrystal;
+			set(m, "autocrystal_rotation_mode", RotationMode.NONE);
+			set(m, "autocrystal_use_raycast", true);
+			enable(m, true);
+		});
+		context.waitTicks(100);
+		log("X2 survived");
+	}
+}

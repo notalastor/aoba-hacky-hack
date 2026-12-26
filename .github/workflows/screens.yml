@@ -16,28 +16,16 @@ jobs:
           distribution: 'microsoft'
       - name: display and software graphics
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1
-      - name: Baritone
-        run: |
-          mkdir -p libs
-          curl -sSfL -o libs/baritone.jar https://github.com/cabaletta/baritone/releases/download/v1.20.0/baritone-standalone-fabric-1.20.0.jar
       - name: run the game
         run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace > game.log 2>&1
-      - name: how text input is switched on
-        if: always()
-        run: |
-          for jar in $(find ~/.gradle . -name '*.jar' -path '*minecraft*'); do
-            unzip -l "$jar" | grep -q 'net/minecraft/client/gui/components/EditBox.class' && break
-          done
-          echo "$jar" > javap.txt
-          javap -c -p -classpath "$jar" net.minecraft.client.gui.components.EditBox | grep -A30 'void setFocused(boolean)' >> javap.txt || true
       - name: save results
         if: always()
         run: |
           rm -rf out; mkdir -p out
           find build . -name '*.png' -path '*screenshots*' -exec cp {} out/ \; || true
           tail -n 400 game.log > out/log.txt
+          grep -E 'error:|warning: \[removal\]|^e:' -A4 game.log | head -80 > out/compile.txt || true
           cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true
           grep PROBE game.log > out/probe.txt || true
-          cp javap.txt out/ || true
           git config user.name probe && git config user.email probe@users.noreply.github.com
           git add -f out && git commit -qm results && git push origin HEAD
