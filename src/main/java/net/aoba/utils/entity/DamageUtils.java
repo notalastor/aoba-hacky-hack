@@ -54,6 +54,12 @@ public class DamageUtils {
 		return explosionDamage(target, crystal, 12f, false, MC.level.damageSources().explosion(null));
 	}
 
+	/** Crystal damage with the target moved by {@code offset} from where it is now. */
+	public static float crystalDamage(LivingEntity target, Vec3 crystal, Vec3 offset) {
+		return explosionDamage(target, target.position().add(offset), target.getBoundingBox().move(offset), crystal,
+				12f, MC.level.damageSources().explosion(null), HIT_FACTORY);
+	}
+
 	public static float anchorDamage(LivingEntity target, Vec3 anchorPos) {
 		return explosionDamage(target, anchorPos, 10f, false,
 				MC.level.damageSources().badRespawnPointExplosion(anchorPos), ANCHOR_HIT_FACTORY);

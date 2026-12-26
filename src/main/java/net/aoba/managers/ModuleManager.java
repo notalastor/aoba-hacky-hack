@@ -30,6 +30,7 @@ import net.aoba.module.modules.combat.AntiInvis;
 import net.aoba.module.modules.combat.AntiKnockback;
 import net.aoba.module.modules.combat.AutoCooldown;
 import net.aoba.module.modules.combat.AutoAnchor;
+import net.aoba.module.modules.combat.AutoCPvP;
 import net.aoba.module.modules.combat.AutoRespawn;
 import net.aoba.module.modules.combat.AutoTotem;
 import net.aoba.module.modules.combat.BowAimbot;
@@ -118,6 +119,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public AutoCooldown autocooldown = new AutoCooldown();
 	public AutoAnchor autoanchor = new AutoAnchor();
 	public AutoCrystal autocrystal = new AutoCrystal();
+	public AutoCPvP autocpvp = new AutoCPvP();
 	public AutoEat autoeat = new AutoEat();
 	public AutoFarm autofarm = new AutoFarm();
 	public AutoFish autofish = new AutoFish();
