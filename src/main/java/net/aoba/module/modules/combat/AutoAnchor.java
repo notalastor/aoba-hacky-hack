@@ -273,10 +273,7 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		}
 
 		// Find a nearby anchor. If there is no anchor, try to place one.
-		BlockPos anchor = InteractionUtils.findNearestBlockOf(Blocks.RESPAWN_ANCHOR, radius.getValue());
-		// An anchor that can't hurt anyone is left alone, and a better one is placed.
-		if (anchor != null && autoActivate.getValue() && !willDamageAnyTarget(anchor, targets))
-			anchor = null;
+		BlockPos anchor = usableAnchor(targets);
 		if (anchor == null) {
 			BlockPlacement chosenPlacement = pickPlacement(targets);
 			boolean placeClickOk = !placeOnClick.getValue() || MC.options.keyUse.isDown();
@@ -546,7 +543,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 					for (Direction d : Direction.values()) {
 						BlockPos neighbor = anchorPos.relative(d);
 						if (!MC.level.getBlockState(neighbor).isSolid()
-								|| !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
+								|| !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite())
+								|| useRaycast.getValue() && !InteractionUtils.canSee(neighbor, d.getOpposite()))
 							continue;
 						if (d == Direction.DOWN) {
 							placementBlockPos = neighbor;
@@ -590,6 +588,30 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 		}
 
 		return Optional.ofNullable(best);
+	}
+
+	/**
+	 * The nearest anchor in reach that we can click and that would hurt a target. Others are left
+	 * alone and a new one is placed. With AutoActivate off any anchor will do.
+	 */
+	private BlockPos usableAnchor(List<LivingEntity> targets) {
+		BlockPos nearest = null;
+		double nearestDistance = radius.getValueSqr();
+		int extent = (int) Math.ceil(radius.getValue());
+		BlockPos center = MC.player.blockPosition();
+		for (BlockPos found : BlockPos.betweenClosed(center.offset(-extent, -extent, -extent),
+				center.offset(extent, extent, extent))) {
+			double distance = Vec3.atCenterOf(found).distanceToSqr(MC.player.position());
+			if (distance > nearestDistance || !MC.level.getBlockState(found).is(Blocks.RESPAWN_ANCHOR))
+				continue;
+			BlockPos pos = found.immutable();
+			if (autoActivate.getValue()
+					&& (InteractionUtils.getClosestDirection(pos) == null || !willDamageAnyTarget(pos, targets)))
+				continue;
+			nearest = pos;
+			nearestDistance = distance;
+		}
+		return nearest;
 	}
 
 	/** Where SafeAnchor will put its block for an anchor here, or null. */
@@ -712,7 +734,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			if (neighborState.is(Blocks.RESPAWN_ANCHOR))
 				continue;
 
-			if (neighborState.isSolid() && InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
+			if (neighborState.isSolid() && InteractionUtils.isFacingPlayer(neighbor, d.getOpposite())
+					&& (!useRaycast.getValue() || InteractionUtils.canSee(neighbor, d.getOpposite())))
 				return true;
 		}
 		return false;
@@ -763,7 +786,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			BlockState neighborState = MC.level.getBlockState(neighbor);
 			if (neighborState.is(Blocks.RESPAWN_ANCHOR))
 				continue;
-			if (!neighborState.isSolid() || !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite()))
+			if (!neighborState.isSolid() || !InteractionUtils.isFacingPlayer(neighbor, d.getOpposite())
+					|| useRaycast.getValue() && !InteractionUtils.canSee(neighbor, d.getOpposite()))
 				continue;
 			if (d == Direction.DOWN) {
 				placementPos = neighbor;

@@ -258,6 +258,15 @@ public class InteractionUtils {
 		return toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ() > 0;
 	}
 
+	/** Whether nothing stands between the eyes and this face, so a click on it can land. */
+	public static boolean canSee(BlockPos pos, Direction face) {
+		Vec3 faceCenter = Vec3.atCenterOf(pos).add(face.getStepX() * 0.49, face.getStepY() * 0.49,
+				face.getStepZ() * 0.49);
+		BlockHitResult ray = MC.level.clip(new ClipContext(MC.player.getEyePosition(), faceCenter,
+				ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, MC.player));
+		return ray.getType() == HitResult.Type.BLOCK && ray.getBlockPos().equals(pos) && ray.getDirection() == face;
+	}
+
 	public static BlockPos findNearestBlockOf(Block block, float radius) {
 		BlockPos playerPos = MC.player.blockPosition();
 		Vec3 playerCenter = MC.player.position();

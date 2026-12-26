@@ -399,6 +399,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 					BlockPos support = pos.relative(side);
 					Direction face = side.getOpposite();
 					if (!MC.level.getBlockState(support).isSolid() || !InteractionUtils.isFacingPlayer(support, face)
+							|| useRaycast.getValue() && !InteractionUtils.canSee(support, face)
 							|| new AABB(support).distanceToSqr(eye) > reach * reach)
 						continue;
 					bestDamage = damage;
