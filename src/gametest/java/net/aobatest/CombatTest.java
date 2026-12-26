@@ -87,6 +87,7 @@ public class CombatTest implements FabricClientGameTest {
 		cmd("effect give @a instant_health 1 10");
 		cmd("effect give @a saturation 1 10");
 		cmd("clear @a");
+		cmd("effect clear @a");
 		cmd("item replace entity @a[name=!Dummy] weapon.offhand with air");
 		cmd("tp Dummy 30.5 101 30.5");
 		context.runOnClient(client -> client.player.getInventory().setSelectedSlot(8));
@@ -154,8 +155,12 @@ public class CombatTest implements FabricClientGameTest {
 		watch(name, ticks, Items.END_CRYSTAL, null);
 	}
 
-	private void anchor(String name, RotationMode mode, boolean raycast, int ticks) {
+	private void anchor(String name, RotationMode mode, boolean raycast, int ticks, boolean nolimit) {
 		reset(-90, 30);
+		if (nolimit) {
+			armor("@a[name=!Dummy]");
+			cmd("effect give @a[name=!Dummy] resistance infinite 3");
+		}
 		cmd("item replace entity @a[name=!Dummy] hotbar.0 with respawn_anchor 64");
 		cmd("item replace entity @a[name=!Dummy] hotbar.1 with glowstone 64");
 		placeDummy(3.5, 0.5);
@@ -164,6 +169,7 @@ public class CombatTest implements FabricClientGameTest {
 			Module m = Aoba.getInstance().moduleManager.autoanchor;
 			set(m, "autoanchor_rotation_mode", mode);
 			set(m, "autoanchor_use_raycast", raycast);
+			set(m, "autoanchor_anti_suicide", !nolimit);
 			enable(m, true);
 		});
 		watch(name, ticks, Items.RESPAWN_ANCHOR, Items.GLOWSTONE);
@@ -269,19 +275,83 @@ public class CombatTest implements FabricClientGameTest {
 			killAura("K5-too-far", -90, 4.2, RotationMode.NONE, true);
 			killAura("K6-too-far-noraycast", -90, 4.2, RotationMode.NONE, false);
 
-			Scenarios.run(this);
+			reset(-90, 0);
+			zombie(3.0);
+			context.runOnClient(client -> {
+				Module m = Aoba.getInstance().moduleManager.triggerbot;
+				set(m, "triggerbot_target_entities", Set.of(EntityTypes.ZOMBIE));
+				enable(m, true);
+			});
+			float before = zombieHealth();
+			context.waitTicks(100);
+			log("T1 triggerbot damage=" + (before - zombieHealth()));
+
+			accuracy("D1-no-armor", false);
+			accuracy("D2-protection-netherite", true);
+			crystal("C1-instant", RotationMode.INSTANT, true, 200);
+			crystal("C2-none-noraycast", RotationMode.NONE, false, 200);
+			anchor("A1-instant", RotationMode.INSTANT, true, 300, false);
+			anchor("A2-armored-nolimit", RotationMode.INSTANT, true, 300, true);
+			extra();
+			nether();
 		}
 		log("done");
 	}
 
-	/** The crystal and anchor runs, in a separate step so a crash shows which one did it. */
-	static class Scenarios {
-		static void run(CombatTest t) {
-			t.crystal("C1-instant-noraycast", RotationMode.INSTANT, false, 200);
-			t.crystal("C2-none-noraycast", RotationMode.NONE, false, 200);
-			t.anchor("A1-instant-noraycast", RotationMode.INSTANT, false, 300);
-			t.extra();
+	private void armor(String who) {
+		String[] slots = { "head", "chest", "legs", "feet" };
+		String[] items = { "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots" };
+		for (int i = 0; i < 4; i++)
+			cmd("item replace entity " + who + " armor." + slots[i] + " with " + items[i] + "[enchantments={protection:4}]");
+	}
+
+	/** Predicted crystal damage against what the server really deals. */
+	private void accuracy(String name, boolean armored) {
+		for (double x : new double[] { 4.5, 6.5, 8.5 }) {
+			reset(-90, 0);
+			placeDummy(3.5, 0.5);
+			if (armored)
+				armor("Dummy");
+			cmd("tp @a[name=!Dummy] -9.5 101 0.5");
+			cmd("summon end_crystal " + x + " 101 0.5");
+			context.waitTicks(40);
+			double predicted = context.computeOnClient(client -> (double) net.aoba.utils.entity.DamageUtils.crystalDamage(
+					client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow(),
+					new net.minecraft.world.phys.Vec3(x, 101, 0.5)));
+			world.getServer().runOnServer(server -> {
+				dummy.setHealth(20);
+				vulnerable(dummy);
+			});
+			cmd("damage @e[type=end_crystal,limit=1] 1");
+			context.waitTicks(1);
+			float actual = 20 - world.getServer().computeOnServer(server -> dummy.getHealth());
+			log(name + " crystal " + (x - 3.5) + " blocks away: predicted=" + predicted + " actual=" + actual);
 		}
+		cmd("clear Dummy");
+	}
+
+	private void nether() {
+		reset(-90, 30);
+		cmd("execute in the_nether run forceload add -16 -16 16 16");
+		cmd("execute in the_nether run tp @a[name=!Dummy] 0.5 101 0.5 -90 30");
+		context.waitTicks(100);
+		cmd("execute in the_nether run fill -6 100 -6 6 100 6 obsidian");
+		cmd("execute in the_nether run fill -6 101 -6 6 104 6 air");
+		cmd("execute in the_nether run tp @a[name=!Dummy] 0.5 101 0.5 -90 30");
+		cmd("execute in the_nether run summon zombie 3.5 101 0.5 {NoAI:1b,PersistenceRequired:1b}");
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with respawn_anchor 64");
+		cmd("item replace entity @a[name=!Dummy] hotbar.1 with glowstone 64");
+		context.waitTicks(40);
+		context.runOnClient(client -> {
+			Module m = Aoba.getInstance().moduleManager.autoanchor;
+			set(m, "autoanchor_target_mobs", true);
+			set(m, "autoanchor_anti_suicide", false);
+			set(m, "autoanchor_rotation_mode", RotationMode.INSTANT);
+			enable(m, true);
+		});
+		context.waitTicks(100);
+		log("N1 nether: anchors used=" + context.computeOnClient(client -> (64 - count(client, Items.RESPAWN_ANCHOR))
+				+ " dimension=" + client.level.dimension()));
 	}
 
 	private void extra() {
