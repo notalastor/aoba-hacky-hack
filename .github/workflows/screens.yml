@@ -22,12 +22,7 @@ jobs:
         if: always()
         run: |
           rm -rf out; mkdir -p out
-          for s in s1 s2 s3 s4 s5; do
-            mkdir -p out/$s
-            for f in build/run/clientGameTest/screenshots/*${s}_[0-9]*.png; do
-              n=$(basename "$f" .png); ffmpeg -loglevel error -y -i "$f" -q:v 3 "out/$s/${n##*_}.jpg"
-            done
-          done
+          python3 .github/encode.py || true
           tail -n 400 game.log > out/log.txt
           grep -E 'error:|warning: \[removal\]|^e:' -A4 game.log | head -80 > out/compile.txt || true
           cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true
