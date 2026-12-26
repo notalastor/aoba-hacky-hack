@@ -221,7 +221,7 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void arena(float pitch) {
 		reset(-90, pitch);
-		cmd("fill -10 100 -10 10 100 10 " + floor);
+		cmd("fill -10 97 -10 10 100 10 " + floor);
 		placeDummy(3.5, 0.5);
 	}
 
@@ -536,10 +536,41 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			floor = "stone";
-			kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
-			crystalOn(true);
-			play("D stone dtap=false", 120);
+			for (String ground : new String[] { "stone", "obsidian" })
+				for (boolean dtap : new boolean[] { false, true }) {
+					floor = ground;
+					kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
+					context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", dtap));
+					crystalOn(true);
+					play("D " + ground + " dtap=" + dtap, 200);
+				}
+			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", false));
+			floor = "obsidian";
+			for (boolean both : new boolean[] { false, true }) {
+				kit("respawn_anchor 64", "glowstone 64", "end_crystal 64", "obsidian 64");
+				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", true));
+				anchorOn(true);
+				if (both)
+					crystalOn(true);
+				play("SA smart, crystal module on=" + both, 200);
+			}
+			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", false));
+			// eating with the auto mode on
+			kit("netherite_sword", "end_crystal 64", "obsidian 64", "respawn_anchor 64", "glowstone 64", "golden_apple 8");
+			context.runOnClient(client -> {
+				var auto = Aoba.getInstance().moduleManager.autocpvp;
+				enable(auto, true);
+				client.player.getInventory().setSelectedSlot(5);
+				auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
+			});
+			context.waitTicks(20);
+			context.runOnClient(client -> client.options.keyUse.setDown(true));
+			context.waitTicks(80);
+			context.runOnClient(client -> client.options.keyUse.setDown(false));
+			log("EAT " + hands());
+			context.waitTicks(30);
+			log("EAT after " + hands());
+			context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
 			for (String ground : new String[] { "obsidian", "stone" }) {
 				floor = ground;
 				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64", "respawn_anchor 64",

@@ -631,17 +631,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		int extent = (int) Math.ceil(reach);
 		BlockPlacement best = null;
 		double bestDamage = 0;
-		if (MC.player.tickCount % 20 == 0)
-			for (Player player : MC.level.players()) {
-				if (!isEnemy(player))
-					continue;
-				for (BlockPos p : new BlockPos[] { new BlockPos(2, 101, 0), new BlockPos(3, 101, -1), new BlockPos(2, 101, -1) })
-					System.out.println("PROBE PB " + p.toShortString() + " feet=" + player.blockPosition().toShortString()
-							+ " st=" + MC.level.getBlockState(p).getBlock() + " up=" + MC.level.getBlockState(p.above()).getBlock()
-							+ " ents=" + MC.level.getEntities((Entity) null, new AABB(p)).size() + "/" + MC.level.getEntities((Entity) null, new AABB(p.above()).expandTowards(0, 1, 0)).size()
-							+ " dmg=" + damageTo(player, Vec3.atBottomCenterOf(p.above())) + " val=" + crystalValue(player, p)
-							+ " see=" + InteractionUtils.canSee(p.below(), Direction.UP) + " in=" + InteractionUtils.inReach(p.below(), Direction.UP));
-			}
 		for (Player player : MC.level.players()) {
 			if (!isEnemy(player))
 				continue;
