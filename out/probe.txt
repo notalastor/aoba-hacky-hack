@@ -1,0 +1,5 @@
+[06:39:58] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[06:40:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE dummy check health=17.0 seenByClient=2 npc=[false]
+[06:40:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K1-facing dist=2.5 mode=NONE raycast=true -> swings=20 damage=9.400024
+[06:40:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K2-turned-away dist=2.5 mode=NONE raycast=true -> swings=0 damage=0.0
+[06:40:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K3-turned-away-instant dist=2.5 mode=INSTANT raycast=true -> swings=20 damage=9.400024
