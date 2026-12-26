@@ -412,6 +412,98 @@ public class CombatTest implements FabricClientGameTest {
 		context.runOnClient(client -> client.options.setCameraType(type));
 	}
 
+	/** A fresh arena, both sides in netherite, the player holding nothing in slot 9. */
+	private void kit(String... items) {
+		context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
+		arena(10);
+		armor("Dummy");
+		armor("@a[name=!Dummy]");
+		for (int i = 0; i < items.length; i++)
+			item(i, items[i]);
+		context.waitTicks(30);
+	}
+
+	private void look(float yaw, float pitch) {
+		cmd("tp @a[name=!Dummy] 0.5 101 0.5 " + yaw + " " + pitch);
+		context.waitTicks(5);
+	}
+
+	/**
+	 * Plays on and logs every hit. A dummy has no client to move it, so after a sword hit it is
+	 * walked along the arc a knocked-back player in netherite would fly.
+	 */
+	private void play(String name, int ticks) {
+		int swords = 0, crystals = 0, anchors = 0, flying = 0;
+		float dealt = 0, taken = 0;
+		double x = 3.5, y = 101, vx = 0, vy = 0;
+		float self = context.computeOnClient(client -> client.player.getHealth());
+		float yaw0 = context.computeOnClient(client -> client.player.getYRot());
+		float moved = 0;
+		StringBuilder line = new StringBuilder();
+		for (int i = 0; i < ticks; i++) {
+			context.waitTicks(1);
+			String hit = world.getServer().computeOnServer(server -> {
+				float h = dummy.getHealth();
+				if (h >= 1000)
+					return "";
+				dummy.setHealth(1000);
+				var source = dummy.getLastDamageSource();
+				return (1000 - h) + " " + (source == null ? "?" : source.getMsgId());
+			});
+			if (!hit.isEmpty()) {
+				float damage = Float.parseFloat(hit.split(" ")[0]);
+				String kind = hit.split(" ")[1];
+				dealt += damage;
+				char tag;
+				if (kind.equals("player")) {
+					swords++;
+					tag = 'S';
+					flying = 1;
+					vx = 0.35;
+					vy = 0.36;
+				} else if (kind.contains("badRespawn") || kind.contains("bad_respawn")) {
+					anchors++;
+					tag = 'A';
+				} else {
+					crystals++;
+					tag = 'C';
+				}
+				line.append(tag).append(Math.round(damage)).append("@").append(i).append(flying > 0 ? "^ " : " ");
+				if (flying == 0)
+					cmd("tp Dummy 3.5 101 0.5");
+			}
+			if (flying > 0) {
+				x += vx;
+				y += vy;
+				vx *= 0.91;
+				vy = (vy - 0.08) * 0.98;
+				if (y <= 101) {
+					x = 3.5;
+					y = 101;
+					flying = 0;
+				}
+				cmd("tp Dummy " + x + " " + y + " 0.5");
+			}
+			if (context.computeOnClient(client -> Math.abs(client.player.getX() - 0.5) > 0.6
+					|| Math.abs(client.player.getZ() - 0.5) > 0.6))
+				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
+			float yaw = context.computeOnClient(client -> client.player.getYRot());
+			moved = Math.max(moved, Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - yaw0)));
+			float now = context.computeOnClient(client -> client.player.getHealth());
+			if (now < self)
+				taken += self - now;
+			if (now < 12) {
+				heal();
+				context.waitTicks(1);
+				now = context.computeOnClient(client -> client.player.getHealth());
+			}
+			self = now;
+		}
+		log(name + " -> ticks=" + ticks + " sword=" + swords + " crystal=" + crystals + " anchor=" + anchors + " dealt="
+				+ Math.round(dealt) + " self=" + Math.round(taken) + " cameraTurned=" + Math.round(moved) + " " + hands());
+		log(name + " seq " + line);
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -444,68 +536,58 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			camera(CameraType.THIRD_PERSON_BACK);
-			arena(28);
-			armor("Dummy");
-			tough();
-			cmd("attribute @a[name=!Dummy,limit=1] minecraft:explosion_knockback_resistance base set 1");
-			item(0, "end_crystal 64");
-			crystalOn(true);
-			fight("s1", 140);
-
-			floor = "stone";
-			arena(28);
-			armor("Dummy");
-			tough();
-			item(0, "end_crystal 64");
-			item(1, "obsidian 64");
-			crystalOn(true);
-			fight("s2", 120);
-			floor = "obsidian";
-
-			arena(28);
-			item(0, "respawn_anchor 64");
-			item(1, "glowstone 64");
-			anchorOn(false);
-			fight("s3", 140);
-
-			camera(CameraType.FIRST_PERSON);
-			arena(15);
-			tough();
-			item(0, "golden_apple 8");
-			item(1, "end_crystal 64");
-			context.runOnClient(client -> client.player.getInventory().setSelectedSlot(0));
-			context.waitTicks(10);
-			context.getInput().holdKey(options -> options.keyUse);
-			context.waitTicks(3);
-			crystalOn(true);
-			show("Holding right click to eat, AutoCrystal is on");
-			for (int i = 0; i < 100; i++) {
-				context.waitTicks(1);
-				if (i % 20 == 0)
-					show("Holding right click to eat, AutoCrystal is on");
-				if (i == 70)
-					context.getInput().releaseKey(options -> options.keyUse);
-				if (context.computeOnClient(client -> client.player.getHealth()) < 12)
-					heal();
-				frame("s4", i);
+			// Free look: facing south, target to the east.
+			for (boolean free : new boolean[] { false, true }) {
+				kit("end_crystal 64");
+				look(0, 10);
+				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_free_look", free));
+				crystalOn(false);
+				play("F-crystal free=" + free, 100);
+				kit("respawn_anchor 64", "glowstone 64");
+				look(0, 10);
+				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_free_look", free));
+				anchorOn(false);
+				play("F-anchor free=" + free, 100);
 			}
 
-			camera(CameraType.THIRD_PERSON_BACK);
-			reset(-90, 20);
-			zombie(3.0);
-			item(3, "netherite_sword");
-			context.runOnClient(client -> {
-				Module m = Aoba.getInstance().moduleManager.killaura;
-				set(m, "killaura_target_entities", Set.of(EntityTypes.ZOMBIE));
-				enable(m, true);
-			});
-			float start = zombieHealth();
-			for (int i = 0; i < 100; i++) {
-				context.waitTicks(1);
-				if (i % 5 == 0)
-					show("Damage: " + Math.round(start - zombieHealth()));
-				frame("s5", i);
+			for (boolean dtap : new boolean[] { false, true }) {
+				floor = "stone";
+				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
+				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", dtap));
+				crystalOn(false);
+				play("D stone dtap=" + dtap, 200);
+				floor = "obsidian";
+				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
+				crystalOn(false);
+				play("D obsidian dtap=" + dtap, 200);
+			}
+			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", false));
+
+			for (boolean both : new boolean[] { false, true }) {
+				kit("respawn_anchor 64", "glowstone 64", "end_crystal 64", "obsidian 64");
+				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", true));
+				anchorOn(false);
+				if (both)
+					crystalOn(false);
+				play("SA smart, crystal module on=" + both, 200);
+			}
+			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", false));
+
+			for (String ground : new String[] { "obsidian", "stone" }) {
+				floor = ground;
+				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64", "respawn_anchor 64",
+						"glowstone 64");
+				look(-90, 10);
+				context.runOnClient(client -> {
+					var auto = Aoba.getInstance().moduleManager.autocpvp;
+					enable(auto, true);
+					auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
+				});
+				play("CPVP " + ground, 300);
+				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
+				context.waitTicks(5);
+				log("CPVP off -> crystal=" + context.computeOnClient(c -> Aoba.getInstance().moduleManager.autocrystal.state.getValue())
+						+ " anchor=" + context.computeOnClient(c -> Aoba.getInstance().moduleManager.autoanchor.state.getValue()));
 			}
 		}
 		log("done");
