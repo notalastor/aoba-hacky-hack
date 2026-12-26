@@ -1,0 +1,26 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:90: error: invulnerableTime has private access in Entity
+			dummy.invulnerableTime = 0;
+			     ^
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:173: error: invulnerableTime has private access in Entity
+					dummy.invulnerableTime = 0;
+					     ^
+2 errors
+
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:90: error: invulnerableTime has private access in Entity
+  			dummy.invulnerableTime = 0;
+  			     ^
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:173: error: invulnerableTime has private access in Entity
+  					dummy.invulnerableTime = 0;
+  					     ^
+  2 errors
+
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:90: error: invulnerableTime has private access in Entity
+			dummy.invulnerableTime = 0;
+			     ^
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:173: error: invulnerableTime has private access in Entity
+					dummy.invulnerableTime = 0;
+					     ^
+2 errors
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
