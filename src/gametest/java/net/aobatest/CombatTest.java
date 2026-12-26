@@ -141,8 +141,12 @@ public class CombatTest implements FabricClientGameTest {
 				+ " damage=" + (before - zombieHealth()));
 	}
 
-	private void crystal(String name, RotationMode mode, boolean raycast, int ticks) {
+	private void crystal(String name, RotationMode mode, boolean raycast, int ticks, boolean nolimit) {
 		reset(-90, 30);
+		if (nolimit) {
+			armor("@a[name=!Dummy]");
+			cmd("effect give @a[name=!Dummy] resistance infinite 3");
+		}
 		cmd("item replace entity @a[name=!Dummy] hotbar.0 with end_crystal 64");
 		placeDummy(3.5, 0.5);
 		log(name + " start mode=" + mode + " raycast=" + raycast);
@@ -150,6 +154,7 @@ public class CombatTest implements FabricClientGameTest {
 			Module m = Aoba.getInstance().moduleManager.autocrystal;
 			set(m, "autocrystal_rotation_mode", mode);
 			set(m, "autocrystal_use_raycast", raycast);
+			set(m, "autocrystal_anti_suicide", !nolimit);
 			enable(m, true);
 		});
 		watch(name, ticks, Items.END_CRYSTAL, null);
@@ -173,6 +178,23 @@ public class CombatTest implements FabricClientGameTest {
 			enable(m, true);
 		});
 		watch(name, ticks, Items.RESPAWN_ANCHOR, Items.GLOWSTONE);
+	}
+
+	private static String scene(Minecraft client) {
+		StringBuilder out = new StringBuilder("player=" + client.player.blockPosition().toShortString() + " look="
+				+ (int) client.player.getYRot() + "/" + (int) client.player.getXRot() + " slot="
+				+ client.player.getInventory().getSelectedSlot());
+		for (var pos : net.minecraft.core.BlockPos.betweenClosed(-6, 101, -6, 8, 104, 6)) {
+			var state = client.level.getBlockState(pos);
+			if (state.is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))
+				out.append(" anchor[").append(pos.toShortString()).append(" c=")
+						.append(state.getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)).append(']');
+			else if (state.is(net.minecraft.world.level.block.Blocks.GLOWSTONE))
+				out.append(" glow[").append(pos.toShortString()).append(']');
+		}
+		if (client.hitResult instanceof net.minecraft.world.phys.BlockHitResult b)
+			out.append(" aim=").append(b.getBlockPos().toShortString()).append('/').append(b.getDirection());
+		return out.toString();
 	}
 
 	/** Watches the dummy's and the player's health tick by tick, healing the dummy after each hit. */
@@ -207,6 +229,8 @@ public class CombatTest implements FabricClientGameTest {
 				now = context.computeOnClient(client -> client.player.getHealth());
 			}
 			self = now;
+			if (second != null && i % 20 == 19)
+				log(name + " t" + i + " " + context.computeOnClient(CombatTest::scene));
 		}
 		String used = context.computeOnClient(client -> "used1=" + (64 - count(client, first))
 				+ (second == null ? "" : " used2=" + (64 - count(client, second))));
@@ -292,8 +316,9 @@ public class CombatTest implements FabricClientGameTest {
 
 			accuracy("D1-no-armor", false);
 			accuracy("D2-protection-netherite", true);
-			crystal("C1-instant", RotationMode.INSTANT, true, 200);
-			crystal("C2-none-noraycast", RotationMode.NONE, false, 200);
+			crystal("C1-instant", RotationMode.INSTANT, true, 100, false);
+			crystal("C3-armored-nolimit", RotationMode.INSTANT, true, 200, true);
+			crystal("C4-armored-nolimit-noraycast", RotationMode.NONE, false, 200, true);
 			anchor("A1-instant", RotationMode.INSTANT, true, 300, false);
 			anchor("A2-armored-nolimit", RotationMode.INSTANT, true, 300, true);
 			extra();
@@ -307,6 +332,10 @@ public class CombatTest implements FabricClientGameTest {
 		String[] items = { "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots" };
 		for (int i = 0; i < 4; i++)
 			cmd("item replace entity " + who + " armor." + slots[i] + " with " + items[i] + "[enchantments={protection:4}]");
+		for (int i = 0; i < 3; i++) {
+			context.waitTicks(1);
+			world.getServer().runOnServer(server -> dummy.doTick());
+		}
 	}
 
 	/** Predicted crystal damage against what the server really deals. */
