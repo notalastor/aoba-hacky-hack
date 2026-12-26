@@ -608,6 +608,10 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 			if (autoActivate.getValue()
 					&& (InteractionUtils.getClosestDirection(pos) == null || !willDamageAnyTarget(pos, targets)))
 				continue;
+			// One we would refuse to set off must not hold everything else up.
+			if (autoActivate.getValue() && antiSuicide.getValue() && DamageUtils.anchorDamage(MC.player,
+					Vec3.atCenterOf(pos), plannedCover(pos)) > maxSelfDamage.getValue())
+				continue;
 			nearest = pos;
 			nearestDistance = distance;
 		}
