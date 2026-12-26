@@ -1,395 +1,394 @@
-	at org.gradle.internal.event.BroadcastDispatch$ActionInvocationHandler.dispatch(BroadcastDispatch.java:101)
-	at org.gradle.internal.event.BroadcastDispatch$ActionInvocationHandler.dispatch(BroadcastDispatch.java:89)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:44)
-	at org.gradle.internal.event.BroadcastDispatch$SingletonDispatch.dispatch(BroadcastDispatch.java:270)
-	at org.gradle.internal.event.BroadcastDispatch$SingletonDispatch.dispatch(BroadcastDispatch.java:172)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:84)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:70)
-	at org.gradle.internal.event.BroadcastDispatch$CompositeDispatch.dispatch(BroadcastDispatch.java:382)
-	at org.gradle.internal.event.BroadcastDispatch$CompositeDispatch.dispatch(BroadcastDispatch.java:274)
-	at org.gradle.internal.event.ListenerBroadcast.dispatch(ListenerBroadcast.java:160)
-	at org.gradle.internal.event.ListenerBroadcast.dispatch(ListenerBroadcast.java:37)
-	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
-	at jdk.proxy1/jdk.proxy1.$Proxy59.afterEvaluate(Unknown Source)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate$1.execute(LifecycleProjectEvaluator.java:247)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate$1.execute(LifecycleProjectEvaluator.java:244)
-	at org.gradle.api.internal.project.DefaultProject.stepEvaluationListener(DefaultProject.java:1577)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate.run(LifecycleProjectEvaluator.java:253)
-	... 164 more
-Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all files for configuration ':mainRuntimeDependencyResolve'.
-	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:61)
-	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$DefaultResolutionHost.consolidateFailures(DefaultConfiguration.java:1801)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionHost.rethrowFailuresAndReportProblems(ResolutionHost.java:75)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection.maybeThrowResolutionFailures(ResolutionBackedFileCollection.java:86)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection.visitContents(ResolutionBackedFileCollection.java:76)
-	at org.gradle.api.internal.file.AbstractFileCollection.visitStructure(AbstractFileCollection.java:358)
-	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.visitContents(DefaultConfiguration.java:529)
-	at org.gradle.api.internal.file.AbstractFileCollection.getFiles(AbstractFileCollection.java:123)
-	at org.gradle.api.internal.artifacts.configurations.DefaultLegacyConfiguration_Decorated.getFiles(Unknown Source)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.getModsFromConfiguration(DeobfSpecContext.java:157)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.create(DeobfSpecContext.java:73)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.create(DeobfSpecContext.java:63)
-	at net.fabricmc.loom.configuration.processors.MinecraftJarProcessorManager.create(MinecraftJarProcessorManager.java:74)
-	at net.fabricmc.loom.configuration.CompileConfiguration.lambda$run$1(CompileConfiguration.java:143)
-	... 193 more
-Cause 1: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:modmenu:21.0.0.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:modmenu:21.0.0.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/maven/modrinth/modmenu/21.0.0/modmenu-21.0.0.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/maven/modrinth/modmenu/21.0.0/modmenu-21.0.0.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 56 more
-Cause 2: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:sodium:mc26.3-0.9.2-fabric.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:sodium:mc26.3-0.9.2-fabric.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/maven/modrinth/sodium/mc26.3-0.9.2-fabric/sodium-mc26.3-0.9.2-fabric.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/maven/modrinth/sodium/mc26.3-0.9.2-fabric/sodium-mc26.3-0.9.2-fabric.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
-Cause 3: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-handler-proxy:4.2.15.Final.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-handler-proxy:4.2.15.Final.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.15.Final/netty-handler-proxy-4.2.15.Final.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.15.Final/netty-handler-proxy-4.2.15.Final.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
-Cause 4: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-codec-socks:4.2.15.Final.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-codec-socks:4.2.15.Final.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.15.Final/netty-codec-socks-4.2.15.Final.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.15.Final/netty-codec-socks-4.2.15.Final.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
+[19:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[19:33:50] [Server thread/INFO] (Minecraft) System chat: Removed 120 item(s) from 2 players
+[19:33:50] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[19:33:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[19:33:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[19:33:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:33:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[19:33:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
+[19:33:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1736 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=0 atk=false pend=1 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:33:56] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1743 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:33:56] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:33:56] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1750 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=3 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1757 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=3, 100, -2C pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:33:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1764 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=5 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1771 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:33:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:33:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1778 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=7 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1785 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:58] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:33:58] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:33:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1792 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:33:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1799 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=2 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:33:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:33:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1806 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:33:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:33:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1813 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=4 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1820 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=true pend=0 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:00] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:00] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1827 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=6 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1834 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1841 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=8 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1848 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=1 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1855 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:01] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1862 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=3 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1869 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=3, 100, -2C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:02] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[19:34:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1876 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=5 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1883 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1890 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=7 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1897 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:04] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:04] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1904 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1911 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=2 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1918 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1925 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=4 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=1932 f=true dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=true pend=0 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false -> ticks=200 sword=0 crystal=13 anchor=1 dealt=294 self=220 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
+[19:34:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=false seq A15@7 C21@18 C21@33 C21@48 C21@63 C21@78 C21@93 C21@108 C21@123 C21@138 C21@153 C21@168 C21@183 C21@198 
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Removed 248 item(s) from 2 players
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[19:34:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[19:34:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[19:34:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
+[19:34:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2030 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=true pend=0 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:10] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2037 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=6 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2044 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:11] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2051 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=8 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2058 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=1 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2065 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2072 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=3 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2079 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=3, 100, -2C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:13] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[19:34:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2086 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=5 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2093 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2100 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=7 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2107 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2114 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2121 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=2 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2128 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2135 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=4 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2142 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=true pend=0 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:16] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2149 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=6 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:17] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2156 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:17] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2163 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=8 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:17] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2170 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=1 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:18] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2177 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=true
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:18] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2184 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=3 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:18] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2191 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=3, 100, -2C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:19] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2198 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=5 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:19] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2205 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:19] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2212 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=7 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2219 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=0 hand=true place=2, 100, 0C pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2226 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=9 hand=true place=- pw=1 lim=1.7976931348623157E308 ray=false
+[19:34:20] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2233 f=false dt=-1 floor=Block{minecraft:obsidian} b=true slot=2 atk=false pend=2 hand=true place=- pw=0 lim=1.7976931348623157E308 ray=false
+[19:34:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true -> ticks=200 sword=0 crystal=13 anchor=1 dealt=273 self=214 cameraTurned=0 slot=2 held=50 minecraft:end_crystal using=false
+[19:34:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE SA smart, crystal module on=true seq A15@7 C0@9 C21@24 C21@39 C21@54 C21@69 C21@84 C21@99 C21@114 C21@129 C21@144 C21@159 C21@174 C21@189 
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Removed 248 item(s) from 2 players
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[19:34:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[19:34:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[19:34:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[19:34:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:25] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP ready. Look at a player and press the start key.
+[19:34:25] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP: locked on Dummy
+[19:34:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2338 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
+[19:34:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
+[19:34:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
+[19:34:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2359 f=false dt=8 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2366 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2380 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, 3C pw=0 lim=10.0 ray=false
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
+[19:34:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2401 f=false dt=8 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2408 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2422 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
+[19:34:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
+[19:34:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
+[19:34:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2443 f=false dt=8 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2450 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2464 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2471 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2485 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:35] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2012ms or 40 ticks behind
+[19:34:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2492 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2506 f=false dt=-1 floor=Block{minecraft:obsidian} b=false slot=0 atk=false pend=0 hand=true place=3, 100, -3C pw=0 lim=10.0 ray=false
+[19:34:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.850000, 101.360000, 0.500000
+[19:34:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.168500, 101.634400, 0.500000
+[19:34:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.458335, 101.824912, 0.500000
+[19:34:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.722085, 101.933214, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.962097, 101.960949, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.180508, 101.909730, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.379263, 101.781136, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.560129, 101.576713, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 5.724717, 101.297979, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian -> ticks=200 sword=4 crystal=0 anchor=10 dealt=114 self=2 cameraTurned=0 slot=0 held=1 minecraft:netherite_sword using=false
+[19:34:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian seq A15@7 S1@20^ A6@28^ A15@49 S1@62^ A6@70^ A15@91 S1@104^ A6@112^ A15@133 A15@154 A15@175 S1@188^ A6@196^ 
+[19:34:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP obsidian end player=(0.5, 101.0, 0.5) look=-89/9 slot=0 hp=18.171192 fire[-2, 101, -6] fire[0, 101, -6] fire[6, 101, -6] fire[-4, 101, -5] fire[-3, 101, -5] fire[-2, 101, -5] fire[-1, 101, -5] fire[3, 101, -5] fire[6, 101, -5] fire[8, 101, -5] fire[-5, 101, -4] fire[5, 101, -4] fire[8, 101, -4] fire[0, 101, -3] fire[1, 101, -3] fire[2, 101, -3] fire[7, 101, -3] fire[-5, 101, -2] fire[1, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[-4, 101, -1] fire[-2, 101, -1] fire[4, 101, -1] fire[8, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[3, 101, 0] fire[4, 101, 0] fire[8, 101, 0] fire[-5, 101, 1] fire[-3, 101, 1] fire[2, 101, 1] fire[7, 101, 1] fire[8, 101, 1] fire[-4, 101, 2] fire[1, 101, 2] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-3, 101, 3] fire[-2, 101, 3] fire[0, 101, 3] fire[6, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[-2, 101, 4] fire[-1, 101, 4] fire[4, 101, 4] fire[5, 101, 4] fire[6, 101, 4] fire[7, 101, 4] fire[0, 101, 5] fire[1, 101, 5] fire[5, 101, 5] fire[8, 101, 5] fire[-4, 101, 6] fire[2, 101, 6] fire[5, 101, 6] fire[6, 101, 6] fire[7, 101, 6]
+[19:34:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Killed Glowstone Dust
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Successfully filled 73 block(s)
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Removed 242 item(s) from 2 players
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[19:34:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[19:34:39] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[19:34:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[19:34:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[19:34:42] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:42] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP ready. Look at a player and press the start key.
+[19:34:42] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoCPvP: locked on Dummy
+[19:34:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[19:34:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2632 f=false dt=-1 floor=Block{minecraft:air} b=false slot=0 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2639 f=false dt=-1 floor=Block{minecraft:air} b=true slot=2 atk=false pend=0 hand=true place=2, 100, -3C pw=0 lim=10.0 ray=true
+[19:34:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2646 f=false dt=-1 floor=Block{minecraft:air} b=false slot=1 atk=false pend=3 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2653 f=false dt=-1 floor=Block{minecraft:air} b=false slot=1 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2667 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2674 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2688 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2695 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2702 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:46] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2709 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2716 f=false dt=-1 floor=Block{minecraft:air} b=true slot=8 atk=false pend=0 hand=true place=2, 100, -4B pw=0 lim=10.0 ray=false
+[19:34:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2723 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2730 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2744 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2751 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:49] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2765 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:49] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2772 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2779 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:50] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2786 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:50] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2793 f=false dt=-1 floor=Block{minecraft:air} b=true slot=8 atk=false pend=0 hand=true place=2, 100, -4B pw=0 lim=10.0 ray=false
+[19:34:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2800 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2807 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[19:34:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE DBG t=2821 f=false dt=-1 floor=Block{minecraft:air} b=false slot=8 atk=false pend=0 hand=true place=- pw=0 lim=10.0 ray=false
+[19:34:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone -> ticks=200 sword=0 crystal=0 anchor=1 dealt=15 self=0 cameraTurned=0 slot=8 held=0 minecraft:air using=false
+[19:34:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone seq A15@7 
+[19:34:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP stone end player=(0.5, 99.85489329934836, 0.5) look=-90/10 slot=8 hp=15.091193 fire[-1, 101, -6] fire[0, 101, -6] fire[1, 101, -6] fire[2, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[6, 101, -6] fire[4, 101, -5] fire[0, 101, -4] fire[8, 101, -4] fire[-4, 101, -3] fire[7, 101, -3] fire[-4, 101, -2] fire[-3, 101, -2] fire[-3, 101, 0] fire[-2, 101, 0] fire[8, 101, 0] fire[6, 101, 1] fire[-3, 101, 2] fire[-2, 101, 2] fire[-5, 101, 3] fire[-2, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-2, 101, 4] fire[-1, 101, 4] fire[0, 101, 4] fire[1, 101, 4] fire[3, 101, 4] fire[5, 101, 4] fire[8, 101, 4] fire[-4, 101, 5] fire[-3, 101, 5] fire[-1, 101, 5] fire[-3, 101, 6] fire[0, 101, 6]
+[19:34:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CPVP off -> crystal=false anchor=false
+[19:34:52] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[19:34:52] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[19:34:52] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[19:34:52] [Server thread/INFO] (Minecraft) Stopping server
+[19:34:52] [Server thread/INFO] (Minecraft) Saving players
+[19:34:52] [Server thread/INFO] (Minecraft) Saving worlds
+[19:34:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[19:34:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[19:34:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[19:34:53] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[19:34:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[19:34:53] [Render thread/INFO] (Minecraft) Stopping!
+[19:34:53] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[19:34:53] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[19:34:53] [Render thread/INFO] (SettingManager) Saving global config.
+[19:34:53] [Render thread/INFO] (SettingManager) Saving config default.
+[19:34:53] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[19:34:53] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[19:34:53] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-26T19:34:53.587536875Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -397,4 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 17s
+BUILD SUCCESSFUL in 4m 5s
+10 actionable tasks: 9 executed, 1 up-to-date
