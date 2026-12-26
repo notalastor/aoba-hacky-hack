@@ -1,369 +1,370 @@
-[22:21:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:25] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:21:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 7 armor -> ticks=400 hits=15 dealt=50 self=0 highest=11 pos=4, 101, 0 slot=0 held=1 minecraft:mace using=false
-[22:21:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 7 armor seq 3@24 3@50 3@76 3@102 3@128 3@154 3@180 3@206 3@232 3@258 3@284 3@310 3@336 3@362 3@388 
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Removed 58 item(s) from 2 players
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:21:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:21:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:21:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:21:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:21:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:21:38] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:21:38] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:21:38] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:21:39] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:21:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:41] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:21:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:21:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:52] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:21:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:21:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 4.5 armor -> ticks=400 hits=14 dealt=24 self=15 highest=15 pos=3, 101, 0 slot=0 held=1 minecraft:mace using=false
-[22:21:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 4.5 armor seq 0@23 0@50 0@87 5@123 0@148 0@174 5@210 0@235 3@260 0@285 3@310 0@335 4@363 3@389 
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Removed 56 item(s) from 2 players
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:21:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:22:00] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:22:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:22:02] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:22:02] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:22:02] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:03] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:22:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:03] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:22:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:04] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:22:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:05] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:22:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:06] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:22:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:16] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:22:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 3 armor -> ticks=400 hits=15 dealt=36 self=15 highest=15 pos=3, 102, 0 slot=0 held=1 minecraft:mace using=false
-[22:22:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 3 armor seq 0@23 0@48 0@75 5@111 0@136 3@161 0@186 4@214 3@240 3@266 3@292 3@318 3@344 3@370 3@396 
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Removed 58 item(s) from 2 players
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:22:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:22:25] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:22:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:22:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:22:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:22:27] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:28] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:22:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:29] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:22:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:29] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:22:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:31] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:22:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:22:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:42] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:22:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 4.5 armor -> ticks=400 hits=13 dealt=52 self=9 highest=14 pos=3, 101, 0 slot=0 held=1 minecraft:mace using=false
-[22:22:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 4.5 armor seq 0@27 4@61 4@89 4@119 4@149 4@179 4@209 4@249 4@279 4@309 4@339 4@369 4@399 
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Removed 59 item(s) from 2 players
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:22:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:22:51] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:22:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:22:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:22:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:22:54] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:54] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:22:54] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:22:54] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:22:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:56] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:22:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:22:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:22:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:08] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:23:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 3 armor -> ticks=400 hits=12 dealt=31 self=17 highest=16 pos=3, 109, 0 slot=0 held=1 minecraft:mace using=false
-[22:23:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 3 armor seq 0@27 0@58 4@94 4@124 4@154 4@184 4@214 0@243 4@274 4@304 0@332 0@375 
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Removed 59 item(s) from 2 players
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:23:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:23:16] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:19] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:23:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:20] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:23:22] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:23:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:32] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:23:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 0 7 bare -> ticks=400 hits=11 dealt=333 self=7 highest=20 pos=3, 104, 0 slot=0 held=1 minecraft:mace using=false
-[22:23:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 0 7 bare seq 34@36 30@71 30@106 30@141 30@176 30@211 30@246 30@281 30@316 30@351 30@386 
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Removed 47 item(s) from player Player0
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:23:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:23:41] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:23:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:23:42] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:23:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:23:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:23:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:23:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:44] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:23:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:23:45] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:23:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:23:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:49] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:23:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:23:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:23:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:00] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:24:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 4.5 bare -> ticks=400 hits=14 dealt=181 self=25 highest=11 pos=3, 103, 0 slot=0 held=1 minecraft:mace using=false
-[22:24:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 4.5 bare seq 2@23 2@50 2@77 1@108 23@140 2@165 2@191 24@219 24@245 24@271 24@297 24@323 24@349 2@374 
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Killed Firework Rocket
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Removed 53 item(s) from player Player0
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[22:24:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[22:24:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[22:24:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
-[22:24:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Air]
-[22:24:09] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:24:10] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
-[22:24:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[22:24:10] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
-[22:24:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:12] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:24:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:24:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:23] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
-[22:24:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:24:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[22:24:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 3 bare -> ticks=400 hits=15 dealt=203 self=22 highest=11 pos=3, 101, 0 slot=0 held=1 minecraft:mace using=false
-[22:24:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 7 3 bare seq 2@23 23@49 2@74 24@101 24@127 2@152 2@178 1@209 2@236 1@267 24@295 24@321 24@347 24@373 24@399 
-[22:24:30] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[22:24:30] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[22:24:31] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[22:24:31] [Server thread/INFO] (Minecraft) Stopping server
-[22:24:31] [Server thread/INFO] (Minecraft) Saving players
-[22:24:31] [Server thread/INFO] (Minecraft) Saving worlds
-[22:24:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[22:24:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[22:24:31] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[22:24:31] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[22:24:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[22:24:31] [Render thread/INFO] (Minecraft) Stopping!
-[22:24:31] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[22:33:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare -> ticks=400 hits=0 dealt=0 self=8000 highest=0 pos=0, 101, 0 slot=8 held=0 minecraft:air using=false
+[22:33:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare seq 
+[22:33:55] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[22:33:55] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[22:33:55] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[22:33:55] [Server thread/INFO] (Minecraft) Stopping server
+[22:33:55] [Server thread/INFO] (Minecraft) Saving players
+[22:33:55] [Server thread/INFO] (Minecraft) Saving worlds
+[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:33:55] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:33:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[22:33:56] [Render thread/INFO] (Minecraft) Stopping!
+[22:33:56] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -379,14 +380,13 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:24:31] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[22:24:31] [Render thread/INFO] (SettingManager) Saving global config.
-[22:24:31] [Render thread/INFO] (SettingManager) Saving config default.
-[22:24:31] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[22:24:31] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[22:24:31] [Thread-1/INFO] (SettingManager) Saving global config.
-[22:24:31] [Thread-1/INFO] (SettingManager) Saving config default.
-[22:24:31] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
+[22:33:56] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[22:33:56] [Render thread/INFO] (SettingManager) Saving global config.
+[22:33:56] [Render thread/INFO] (SettingManager) Saving config default.
+[22:33:56] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[22:33:56] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[22:33:56] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-26T22:33:56.303344615Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 18s
+BUILD SUCCESSFUL in 4m 20s
 10 actionable tasks: 9 executed, 1 up-to-date
