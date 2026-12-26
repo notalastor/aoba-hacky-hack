@@ -1,392 +1,392 @@
-[07:47:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t9 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t14 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t19 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t24 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t29 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t34 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t39 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t44 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t49 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t54 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t59 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t64 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t69 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t74 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t79 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t84 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant t89 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=64
-[07:47:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant dummy alive=true at (3.5, 101.0, 0.5)
-[07:47:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant -> ticks=100 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
-[07:47:20] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Removed 64 item(s) from player Player0
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:47:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Player0 has completed the challenge [Cover Me in Debris]
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[07:47:22] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has completed the challenge [Cover Me in Debris]
-[07:47:22] [Render thread/INFO] (Minecraft) Loaded 58 advancements
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[07:47:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit start mode=INSTANT raycast=true
-[07:47:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:23] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t4 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] have=63
-[07:47:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t9 player=(0.5, 101.0, 0.5) look=-90/39 dummy=[(3.5, 101.0, 0.5)] have=63
-[07:47:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t14 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] have=62
-[07:47:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t19 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=62
-[07:47:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t24 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=61
-[07:47:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t29 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=60
-[07:47:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t34 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] have=60
-[07:47:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t39 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=59
-[07:47:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t44 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=59
-[07:47:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t49 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=58
-[07:47:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t54 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=57
-[07:47:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t59 player=(-0.14755323131223608, 101.44611811738092, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=57
-[07:47:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t64 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=56
-[07:47:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t69 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=56
-[07:47:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t74 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=55
-[07:47:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t79 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=55
-[07:47:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t84 player=(0.5, 101.0, 0.5) look=-90/17 dummy=[(3.5, 101.0, 0.5)] have=54
-[07:47:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit t89 player=(0.5, 101.0, 0.5) look=-90/38 dummy=[(3.5, 101.0, 0.5)] have=54
-[07:47:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2018ms or 40 ticks behind
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit dummy alive=true at (3.5, 101.0, 0.5)
-[07:47:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit -> ticks=200 hits=14 firstHitTick=4 dealt=1047.0836 biggest=74.79169 selfDamage=47.38293 used1=23
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Removed 46 item(s) from player Player0
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:47:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[07:47:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast start mode=NONE raycast=false
-[07:47:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:38] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t4 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=63
-[07:47:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t9 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=63
-[07:47:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:39] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t14 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=62
-[07:47:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t19 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=62
-[07:47:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t24 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=61
-[07:47:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:39] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t29 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=61
-[07:47:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t34 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=60
-[07:47:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t39 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=60
-[07:47:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t44 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=59
-[07:47:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t49 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=58
-[07:47:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t54 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=58
-[07:47:41] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t59 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=57
-[07:47:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t64 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=57
-[07:47:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t69 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=56
-[07:47:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:42] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t74 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=57
-[07:47:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t79 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=56
-[07:47:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:42] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t84 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] have=56
-[07:47:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast t89 player=(0.5, 101.0, 0.5) look=-90/30 dummy=[(3.5, 101.0, 0.5)] crystal2, 101, 0 have=55
-[07:47:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:46] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:48] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[07:47:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast dummy alive=true at (3.5, 101.0, 0.5)
-[07:47:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast -> ticks=200 hits=16 firstHitTick=3 dealt=1196.667 biggest=74.79169 selfDamage=54.15192 used1=19
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Killed End Crystal
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Removed 48 item(s) from player Player0
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:47:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:47:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[07:47:50] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[07:47:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:47:50] [Render thread/INFO] (Minecraft) Loaded 59 advancements
-[07:47:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant start mode=INSTANT raycast=true
-[07:47:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t19 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t39 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t59 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t79 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t99 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t119 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t139 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:47:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t159 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t179 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t199 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t219 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t239 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t259 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t279 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t299 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
-[07:48:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant dummy alive=true at (3.5, 101.0, 0.5)
-[07:48:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant -> ticks=300 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0 used2=0
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Removed 128 item(s) from player Player0
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:48:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[07:48:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit start mode=INSTANT raycast=true
-[07:48:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t19 player=0, 101, 0 look=-90/39 slot=0 fire[-1, 101, -6] fire[0, 101, -6] fire[1, 101, -6] fire[2, 101, -6] fire[5, 101, -6] fire[-1, 101, -5] fire[0, 101, -5] fire[4, 101, -5] fire[6, 101, -5] fire[7, 101, -5] fire[-3, 101, -4] fire[-2, 101, -4] fire[0, 101, -4] fire[2, 101, -4] fire[6, 101, -4] fire[8, 101, -4] fire[2, 101, -3] fire[4, 101, -3] fire[7, 101, -3] fire[-1, 101, -2] fire[1, 101, -2] fire[2, 101, -2] fire[3, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[7, 101, -2] fire[-3, 101, -1] fire[5, 101, -1] fire[6, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-1, 101, 0] fire[0, 101, 0] fire[1, 101, 0] anchor[2, 101, 0 c=0] fire[3, 101, 0] fire[4, 101, 0] fire[6, 101, 0] fire[7, 101, 0] fire[-3, 101, 1] fire[1, 101, 1] fire[3, 101, 1] fire[5, 101, 1] fire[6, 101, 1] fire[-2, 101, 2] fire[0, 101, 2] fire[4, 101, 2] fire[5, 101, 2] fire[5, 101, 3] fire[6, 101, 3] fire[-1, 101, 4] fire[1, 101, 4] fire[3, 101, 5] fire[5, 101, 5] fire[-2, 101, 6] fire[3, 101, 6] fire[5, 101, 6] fire[6, 101, 6] aim=2, 101, 0/west
-[07:48:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:11] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:12] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2023ms or 40 ticks behind
-[07:48:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t39 player=0, 101, 0 look=-90/58 slot=1 fire[0, 101, -6] fire[2, 101, -6] fire[3, 101, -6] fire[-2, 101, -5] fire[1, 101, -5] fire[2, 101, -5] fire[6, 101, -5] fire[7, 101, -5] fire[-3, 101, -4] fire[-2, 101, -4] fire[2, 101, -4] fire[4, 101, -4] fire[6, 101, -4] fire[8, 101, -4] fire[-1, 101, -3] fire[1, 101, -3] fire[5, 101, -3] fire[-3, 101, -2] fire[2, 101, -2] fire[3, 101, -2] fire[6, 101, -2] fire[-4, 101, -1] fire[-1, 101, -1] fire[1, 101, -1] fire[3, 101, -1] fire[7, 101, -1] fire[-5, 101, 0] fire[-3, 101, 0] fire[-2, 101, 0] fire[0, 101, 0] fire[1, 101, 0] anchor[2, 101, 0 c=1] fire[6, 101, 0] fire[-3, 101, 1] fire[2, 101, 1] fire[3, 101, 1] fire[4, 101, 1] fire[5, 101, 1] fire[8, 101, 1] fire[-4, 101, 2] fire[-3, 101, 2] fire[-2, 101, 2] fire[0, 101, 2] fire[1, 101, 2] fire[2, 101, 2] fire[3, 101, 2] fire[1, 101, 3] fire[5, 101, 3] fire[6, 101, 3] fire[0, 101, 4] fire[2, 101, 4] fire[5, 101, 4] fire[-1, 101, 5] fire[-2, 101, 6] fire[0, 101, 6] fire[5, 101, 6] fire[6, 101, 6] aim=2, 101, 0/west
-[07:48:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t59 player=0, 101, 0 look=-90/17 slot=0 fire[-1, 101, -6] fire[3, 101, -6] fire[6, 101, -6] fire[1, 101, -5] fire[6, 101, -5] fire[0, 101, -4] fire[2, 101, -4] fire[5, 101, -4] fire[7, 101, -4] fire[8, 101, -4] fire[-1, 101, -3] fire[2, 101, -3] fire[3, 101, -3] fire[4, 101, -3] fire[8, 101, -3] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[1, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[7, 101, -2] fire[-4, 101, -1] fire[0, 101, -1] fire[-5, 101, 0] fire[-3, 101, 0] fire[-2, 101, 0] fire[0, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[8, 101, 0] fire[-2, 101, 1] fire[0, 101, 1] fire[1, 101, 1] fire[3, 101, 1] fire[-4, 101, 2] fire[0, 101, 2] fire[1, 101, 2] fire[2, 101, 2] fire[4, 101, 2] fire[5, 101, 2] fire[-3, 101, 3] fire[0, 101, 3] fire[4, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[-1, 101, 4] fire[1, 101, 4] fire[6, 101, 4] fire[-2, 101, 5] fire[2, 101, 5] fire[5, 101, 5] fire[6, 101, 5] fire[0, 101, 6] aim=2, 101, 0/up
-[07:48:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:14] [Render thread/INFO] (Minecraft) Loaded 61 advancements
-[07:48:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t79 player=0, 101, 0 look=-90/39 slot=0 fire[-1, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[-3, 101, -5] fire[3, 101, -5] fire[4, 101, -5] fire[5, 101, -5] fire[6, 101, -5] fire[-3, 101, -4] fire[1, 101, -4] fire[7, 101, -4] fire[8, 101, -4] fire[-4, 101, -3] fire[-1, 101, -3] fire[5, 101, -3] fire[-4, 101, -2] fire[-2, 101, -2] fire[0, 101, -2] fire[1, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[-1, 101, -1] fire[0, 101, -1] fire[1, 101, -1] fire[3, 101, -1] fire[5, 101, -1] fire[7, 101, -1] fire[-5, 101, 0] fire[-1, 101, 0] fire[1, 101, 0] fire[2, 101, 0] fire[3, 101, 0] fire[-4, 101, 1] fire[0, 101, 1] fire[1, 101, 1] fire[5, 101, 1] fire[8, 101, 1] fire[-4, 101, 2] fire[-2, 101, 2] fire[0, 101, 2] fire[5, 101, 2] fire[0, 101, 3] fire[2, 101, 3] fire[3, 101, 3] fire[8, 101, 3] fire[4, 101, 4] fire[8, 101, 4] fire[4, 101, 5] fire[5, 101, 5] fire[-2, 101, 6]
-[07:48:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:16] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t99 player=0, 101, 0 look=-90/39 slot=0 fire[-1, 101, -6] fire[0, 101, -6] fire[1, 101, -6] fire[2, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[-3, 101, -5] fire[1, 101, -5] fire[6, 101, -5] fire[-2, 101, -4] fire[1, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[-3, 101, -3] fire[-2, 101, -3] fire[3, 101, -3] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[0, 101, -2] fire[2, 101, -2] fire[4, 101, -2] fire[7, 101, -2] fire[-1, 101, -1] fire[0, 101, -1] fire[2, 101, -1] fire[4, 101, -1] fire[8, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-1, 101, 0] fire[1, 101, 0] anchor[2, 101, 0 c=0] fire[3, 101, 0] fire[5, 101, 0] fire[8, 101, 0] fire[1, 101, 1] fire[5, 101, 1] fire[6, 101, 1] fire[8, 101, 1] fire[-4, 101, 2] fire[-3, 101, 2] fire[-2, 101, 2] fire[0, 101, 2] fire[4, 101, 2] fire[7, 101, 2] fire[-2, 101, 3] fire[2, 101, 3] fire[4, 101, 3] fire[5, 101, 3] fire[2, 101, 4] fire[6, 101, 5] fire[3, 101, 6] fire[5, 101, 6] aim=2, 101, 0/west
-[07:48:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t119 player=0, 101, 0 look=-90/36 slot=1 fire[1, 101, -6] fire[2, 101, -6] fire[6, 101, -6] fire[-3, 101, -5] fire[4, 101, -5] fire[5, 101, -5] fire[6, 101, -5] fire[-2, 101, -4] fire[8, 101, -4] fire[-2, 101, -3] fire[1, 101, -3] fire[4, 101, -3] fire[-4, 101, -2] fire[-3, 101, -2] fire[-2, 101, -2] fire[2, 101, -2] fire[3, 101, -2] fire[6, 101, -2] fire[7, 101, -2] fire[8, 101, -2] fire[-3, 101, -1] fire[-1, 101, -1] fire[6, 101, -1] fire[8, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-2, 101, 0] fire[-1, 101, 0] anchor[2, 101, 0 c=1] fire[7, 101, 0] fire[0, 101, 1] fire[3, 101, 1] fire[7, 101, 1] fire[-1, 101, 2] fire[0, 101, 2] fire[5, 101, 2] fire[6, 101, 2] fire[7, 101, 2] fire[-4, 101, 3] fire[-2, 101, 3] fire[2, 101, 3] fire[3, 101, 3] fire[5, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[-2, 101, 4] fire[-1, 101, 4] fire[1, 101, 4] fire[2, 101, 4] fire[4, 101, 4] fire[6, 101, 4] fire[7, 101, 4] fire[-3, 101, 5] fire[-2, 101, 5] fire[-1, 101, 5] fire[1, 101, 5] aim=2, 101, 0/west
-[07:48:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t139 player=0, 101, 0 look=-90/58 slot=1 fire[-3, 101, -6] fire[0, 101, -6] fire[2, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[-3, 101, -5] fire[-2, 101, -5] fire[0, 101, -5] fire[5, 101, -5] fire[-3, 101, -4] fire[4, 101, -4] fire[4, 101, -3] fire[5, 101, -3] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[1, 101, -2] fire[6, 101, -2] fire[7, 101, -2] fire[8, 101, -2] fire[-4, 101, -1] fire[-1, 101, -1] fire[2, 101, -1] fire[6, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-3, 101, 0] fire[-1, 101, 0] fire[0, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[6, 101, 0] fire[7, 101, 0] fire[-3, 101, 1] fire[1, 101, 1] fire[6, 101, 1] fire[8, 101, 1] fire[1, 101, 2] fire[4, 101, 2] fire[5, 101, 2] fire[8, 101, 2] fire[3, 101, 3] fire[5, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[6, 101, 4] fire[-3, 101, 5] fire[-2, 101, 5] fire[-1, 101, 5] fire[0, 101, 5] fire[2, 101, 5] fire[6, 101, 5] fire[-2, 101, 6] fire[-1, 101, 6] fire[1, 101, 6] fire[6, 101, 6] aim=1, 101, 0/west
-[07:48:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t159 player=0, 101, 0 look=-90/58 slot=1 fire[-3, 101, -6] fire[1, 101, -6] fire[3, 101, -6] fire[-1, 101, -5] fire[2, 101, -5] fire[6, 101, -5] fire[8, 101, -5] fire[-4, 101, -4] fire[-3, 101, -4] fire[6, 101, -4] fire[7, 101, -4] fire[3, 101, -3] fire[5, 101, -3] fire[6, 101, -3] fire[-4, 101, -2] fire[-3, 101, -2] fire[3, 101, -2] fire[8, 101, -2] fire[-1, 101, -1] fire[2, 101, -1] fire[5, 101, -1] fire[6, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-3, 101, 0] fire[-2, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[4, 101, 0] fire[5, 101, 0] fire[7, 101, 0] fire[-2, 101, 1] fire[2, 101, 1] fire[3, 101, 1] fire[2, 101, 2] fire[4, 101, 2] fire[6, 101, 2] fire[-4, 101, 3] fire[1, 101, 3] fire[3, 101, 3] fire[6, 101, 3] fire[7, 101, 3] fire[8, 101, 3] fire[-3, 101, 4] fire[-1, 101, 4] fire[4, 101, 4] fire[5, 101, 4] fire[6, 101, 4] fire[7, 101, 4] fire[8, 101, 4] fire[-3, 101, 5] fire[-1, 101, 5] fire[2, 101, 5] fire[3, 101, 5] fire[7, 101, 5] fire[-2, 101, 6] fire[-1, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[4, 101, 6] fire[5, 101, 6] fire[6, 101, 6] aim=1, 101, 0/west
-[07:48:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t179 player=0, 101, 0 look=-90/17 slot=0 fire[-2, 101, -6] fire[-1, 101, -6] fire[2, 101, -6] fire[4, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[-4, 101, -5] fire[-1, 101, -5] fire[3, 101, -5] fire[5, 101, -5] fire[8, 101, -5] fire[-5, 101, -4] fire[-4, 101, -4] fire[2, 101, -4] fire[4, 101, -4] fire[5, 101, -3] fire[7, 101, -3] fire[8, 101, -3] fire[0, 101, -2] fire[1, 101, -2] fire[2, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[6, 101, -2] fire[7, 101, -2] fire[-1, 101, -1] fire[3, 101, -1] fire[8, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-1, 101, 0] fire[5, 101, 0] fire[6, 101, 0] fire[7, 101, 0] fire[1, 101, 1] fire[3, 101, 1] fire[5, 101, 1] fire[8, 101, 1] fire[0, 101, 2] fire[1, 101, 2] fire[2, 101, 2] fire[3, 101, 2] fire[6, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-3, 101, 3] fire[-1, 101, 3] fire[1, 101, 3] fire[3, 101, 3] fire[5, 101, 3] fire[7, 101, 3] fire[3, 101, 4] fire[4, 101, 4] fire[6, 101, 4] fire[8, 101, 4] fire[-3, 101, 5] fire[-2, 101, 5] fire[-1, 101, 5] fire[0, 101, 5] fire[2, 101, 5] fire[4, 101, 5] fire[-1, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[5, 101, 6] aim=2, 101, 0/up
-[07:48:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:23] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t199 player=0, 101, 0 look=-90/39 slot=0 fire[-2, 101, -6] fire[-1, 101, -6] fire[0, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[6, 101, -6] fire[-3, 101, -5] fire[1, 101, -5] fire[3, 101, -5] fire[4, 101, -5] fire[5, 101, -5] fire[8, 101, -5] fire[-5, 101, -4] fire[-3, 101, -4] fire[-2, 101, -4] fire[0, 101, -4] fire[1, 101, -4] fire[-2, 101, -3] fire[0, 101, -3] fire[4, 101, -3] fire[8, 101, -3] fire[-2, 101, -2] fire[-1, 101, -2] fire[2, 101, -2] fire[3, 101, -1] fire[6, 101, -1] fire[7, 101, -1] fire[-3, 101, 0] fire[-1, 101, 0] fire[0, 101, 0] anchor[2, 101, 0 c=0] fire[3, 101, 0] fire[7, 101, 0] fire[-1, 101, 1] fire[2, 101, 1] fire[5, 101, 1] fire[7, 101, 1] fire[-4, 101, 2] fire[-2, 101, 2] fire[-1, 101, 2] fire[0, 101, 2] fire[2, 101, 2] fire[3, 101, 2] fire[6, 101, 2] fire[-5, 101, 3] fire[3, 101, 3] fire[4, 101, 3] fire[-2, 101, 4] fire[-1, 101, 4] fire[-3, 101, 5] fire[0, 101, 5] fire[1, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[5, 101, 6] aim=2, 101, 0/west
-[07:48:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t219 player=0, 101, 0 look=-90/58 slot=1 fire[0, 101, -6] fire[3, 101, -6] fire[6, 101, -6] fire[-2, 101, -5] fire[-1, 101, -5] fire[1, 101, -5] fire[5, 101, -5] fire[-5, 101, -4] fire[7, 101, -4] fire[6, 101, -3] fire[4, 101, -2] fire[6, 101, -2] fire[8, 101, -2] fire[-1, 101, -1] fire[0, 101, -1] fire[1, 101, -1] fire[2, 101, -1] fire[7, 101, -1] fire[-2, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[6, 101, 0] fire[8, 101, 0] fire[-3, 101, 1] fire[-1, 101, 1] fire[4, 101, 1] fire[-4, 101, 2] fire[-2, 101, 2] fire[1, 101, 2] fire[2, 101, 2] fire[6, 101, 2] fire[7, 101, 2] fire[-5, 101, 3] fire[1, 101, 3] fire[2, 101, 3] fire[3, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[1, 101, 4] fire[-2, 101, 5] fire[1, 101, 5] fire[2, 101, 5] fire[3, 101, 5] fire[6, 101, 5] fire[7, 101, 5] fire[1, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[5, 101, 6] fire[7, 101, 6] aim=1, 101, 0/west
-[07:48:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t239 player=0, 101, 0 look=-90/58 slot=1 fire[-2, 101, -6] fire[-1, 101, -6] fire[1, 101, -6] fire[5, 101, -6] fire[6, 101, -6] fire[-3, 101, -5] fire[-2, 101, -5] fire[3, 101, -5] fire[4, 101, -5] fire[6, 101, -5] fire[7, 101, -5] fire[-5, 101, -4] fire[-2, 101, -4] fire[3, 101, -4] fire[-4, 101, -3] fire[1, 101, -3] fire[2, 101, -3] fire[-4, 101, -2] fire[-3, 101, -2] fire[-1, 101, -2] fire[1, 101, -2] fire[2, 101, -2] fire[7, 101, -2] fire[8, 101, -2] fire[-3, 101, -1] fire[-1, 101, -1] fire[1, 101, -1] fire[3, 101, -1] fire[4, 101, -1] fire[8, 101, -1] fire[-2, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[4, 101, 0] fire[5, 101, 0] fire[-3, 101, 1] fire[-1, 101, 1] fire[0, 101, 1] fire[2, 101, 1] fire[3, 101, 1] fire[6, 101, 1] fire[7, 101, 1] fire[-2, 101, 2] fire[-1, 101, 2] fire[3, 101, 2] fire[7, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-2, 101, 3] fire[1, 101, 3] fire[3, 101, 3] fire[6, 101, 3] fire[0, 101, 4] fire[2, 101, 4] fire[6, 101, 4] fire[2, 101, 5] fire[7, 101, 5] fire[0, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[5, 101, 6] fire[7, 101, 6] aim=1, 101, 0/west
-[07:48:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t259 player=0, 101, 0 look=-90/39 slot=0 fire[-2, 101, -6] fire[1, 101, -6] fire[-2, 101, -5] fire[0, 101, -5] fire[1, 101, -5] fire[3, 101, -5] fire[5, 101, -5] fire[-5, 101, -4] fire[-2, 101, -4] fire[-1, 101, -4] fire[1, 101, -4] fire[7, 101, -4] fire[-4, 101, -3] fire[0, 101, -3] fire[1, 101, -3] fire[2, 101, -3] fire[7, 101, -3] fire[8, 101, -3] fire[-4, 101, -2] fire[-3, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[0, 101, -2] fire[1, 101, -2] fire[2, 101, -2] fire[3, 101, -2] fire[5, 101, -2] fire[-4, 101, -1] fire[-2, 101, -1] fire[1, 101, -1] fire[3, 101, -1] fire[7, 101, -1] fire[8, 101, -1] fire[-5, 101, 0] fire[1, 101, 0] fire[2, 101, 0] fire[3, 101, 0] fire[7, 101, 0] fire[8, 101, 0] fire[-2, 101, 1] fire[2, 101, 1] fire[6, 101, 1] fire[-3, 101, 2] fire[-2, 101, 2] fire[0, 101, 2] fire[1, 101, 2] fire[3, 101, 2] fire[6, 101, 2] fire[7, 101, 2] fire[8, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-3, 101, 3] fire[-1, 101, 3] fire[0, 101, 3] fire[1, 101, 3] fire[3, 101, 3] fire[6, 101, 3] fire[8, 101, 3] fire[-4, 101, 4] fire[-3, 101, 4] fire[-1, 101, 4] fire[5, 101, 4] fire[6, 101, 4] fire[-4, 101, 5] fire[-1, 101, 5] fire[1, 101, 5] fire[6, 101, 5] fire[-2, 101, 6] fire[0, 101, 6] fire[1, 101, 6] fire[2, 101, 6] fire[3, 101, 6] fire[5, 101, 6]
-[07:48:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t279 player=0, 101, 0 look=-90/39 slot=0 fire[-2, 101, -6] fire[1, 101, -6] fire[4, 101, -6] fire[5, 101, -6] fire[-2, 101, -5] fire[1, 101, -5] fire[3, 101, -5] fire[-5, 101, -4] fire[-4, 101, -4] fire[-2, 101, -4] fire[4, 101, -4] fire[-2, 101, -3] fire[1, 101, -3] fire[2, 101, -3] fire[4, 101, -3] fire[6, 101, -3] fire[2, 101, -2] fire[-4, 101, -1] fire[-1, 101, -1] fire[0, 101, -1] fire[2, 101, -1] fire[4, 101, -1] fire[5, 101, -1] anchor[2, 101, 0 c=0] fire[4, 101, 0] fire[0, 101, 1] fire[2, 101, 1] fire[3, 101, 1] fire[5, 101, 1] fire[7, 101, 1] fire[-4, 101, 2] fire[1, 101, 2] fire[5, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-3, 101, 3] fire[-1, 101, 3] fire[2, 101, 3] fire[5, 101, 3] fire[8, 101, 3] fire[-3, 101, 4] fire[-1, 101, 4] fire[4, 101, 4] fire[7, 101, 4] fire[8, 101, 4] fire[-4, 101, 5] fire[-1, 101, 5] fire[1, 101, 5] fire[2, 101, 5] fire[4, 101, 5] fire[7, 101, 5] fire[-2, 101, 6] fire[-1, 101, 6] fire[5, 101, 6] fire[6, 101, 6] aim=2, 101, 0/west
-[07:48:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t299 player=0, 101, 0 look=-90/58 slot=1 fire[-2, 101, -6] fire[0, 101, -6] fire[1, 101, -6] fire[2, 101, -6] fire[4, 101, -6] fire[-2, 101, -5] fire[-1, 101, -5] fire[0, 101, -5] fire[1, 101, -5] fire[2, 101, -5] fire[5, 101, -5] fire[-5, 101, -4] fire[-3, 101, -4] fire[-2, 101, -4] fire[-1, 101, -4] fire[0, 101, -4] fire[1, 101, -4] fire[2, 101, -4] fire[4, 101, -4] fire[7, 101, -4] fire[2, 101, -3] fire[3, 101, -3] fire[7, 101, -3] fire[1, 101, -2] fire[2, 101, -2] fire[4, 101, -2] fire[5, 101, -2] fire[7, 101, -2] fire[8, 101, -2] fire[-4, 101, -1] fire[-2, 101, -1] fire[0, 101, -1] fire[1, 101, -1] fire[2, 101, -1] fire[3, 101, -1] fire[-5, 101, 0] fire[-4, 101, 0] fire[-3, 101, 0] fire[-2, 101, 0] fire[-1, 101, 0] glow[1, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[-3, 101, 1] fire[2, 101, 1] fire[5, 101, 1] fire[7, 101, 1] fire[0, 101, 2] fire[1, 101, 2] fire[2, 101, 2] fire[4, 101, 2] fire[6, 101, 2] fire[8, 101, 2] fire[-5, 101, 3] fire[-4, 101, 3] fire[-1, 101, 3] fire[7, 101, 3] fire[-2, 101, 4] fire[-1, 101, 4] fire[1, 101, 4] fire[2, 101, 4] fire[3, 101, 4] fire[8, 101, 4] fire[-4, 101, 5] fire[-3, 101, 5] fire[0, 101, 5] fire[5, 101, 5] fire[7, 101, 5] fire[-2, 101, 6] fire[-1, 101, 6] fire[1, 101, 6] fire[2, 101, 6] aim=1, 101, 0/west
-[07:48:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit dummy alive=true at (3.5, 101.0, 0.5)
-[07:48:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit -> ticks=300 hits=18 firstHitTick=15 dealt=1074.5662 biggest=59.69812 selfDamage=0.56967354 used1=19 used2=38
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Successfully filled 85 block(s)
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Removed 88 item(s) from player Player0
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:48:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:48:32] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
-[07:48:32] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 5592ms or 111 ticks behind
-[07:48:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X3 crystal + killaura together, damage=9.400024
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:48:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:48:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE X1 view vector with no goal: ok
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:48:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:48:41] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[07:48:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[07:48:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 AutoCrystal with default settings while looking at the sky...
-[07:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 survived
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Removed 64 item(s) from player Player0
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[07:48:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[07:48:49] [Server thread/INFO] (Minecraft) System chat: Marked 9 chunks in minecraft:the_nether from [-1, -1] to [1, 1] to be force loaded
-[07:48:50] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [We Need to Go Deeper]
-[07:48:50] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:50] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[07:48:50] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[07:48:50] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [We Need to Go Deeper]
-[07:48:50] [Render thread/INFO] (Minecraft) Loaded 85 advancements
-[07:48:50] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[07:48:50] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[07:48:50] [Render thread/INFO] (Minecraft) Loaded 85 advancements
-[07:48:52] [Server thread/INFO] (Minecraft) System chat: Player0 fell from a high place
-[07:48:52] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 fell from a high place
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: Successfully filled 169 block(s)
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[07:48:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[07:49:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE N1 nether: anchors used=0 dimension=ResourceKey[minecraft:dimension / minecraft:the_nether]
-[07:49:02] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[07:49:02] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[07:49:02] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[07:49:02] [Server thread/INFO] (Minecraft) Stopping server
-[07:49:02] [Server thread/INFO] (Minecraft) Saving players
-[07:49:02] [Server thread/INFO] (Minecraft) Saving worlds
-[07:49:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[07:49:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[07:49:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[07:49:03] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[07:49:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[07:49:03] [Render thread/INFO] (Minecraft) Stopping!
-[07:49:03] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
-
-com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
-	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
-	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
-	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
-	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
-	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
-	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
-	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
-	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
-	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zkm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:6228)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[07:49:04] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[07:49:04] [Render thread/INFO] (SettingManager) Saving global config.
-[07:49:04] [Render thread/INFO] (SettingManager) Saving config default.
-[07:49:04] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[07:49:04] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[07:49:04] [Thread-1/INFO] (SettingManager) Saving global config.
-2026-12-26T07:49:04.124616815Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[08:13:39] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@6c10cf7e
+[08:13:39] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 1.147 ms
+[08:13:39] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[08:13:39] [Server thread/INFO] (Minecraft) Generating keypair
+[08:13:40] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[08:13:42] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[08:13:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:42] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[08:13:42] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[08:13:42] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[08:13:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Loading 46 chunks for player spawn...
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:13:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 18%
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:45] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:45] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:45] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:45] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2043ms or 40 ticks behind
+[08:13:45] [Server thread/INFO] (Minecraft) Preparing spawn area: 45%
+[08:13:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Server thread/INFO] (Minecraft) Preparing spawn area: 56%
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Server thread/INFO] (Minecraft) Preparing spawn area: 56%
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:47] [Server thread/INFO] (Minecraft) Time elapsed: 6912 ms
+[08:13:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:47] [Server thread/INFO] (Minecraft) Player0[local:E:f4ebe892] logged in with entity id 3 at (42.5, 89.0, 124.5)
+[08:13:47] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[08:13:47] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[08:13:47] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[08:13:47] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:13:47] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[08:13:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:47] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:13:47] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:13:47] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[08:13:47] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[08:13:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:47] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[08:13:48] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:48] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[08:13:48] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:48] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:49] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:49] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:49] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@d57894d
+[08:13:49] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: Game rule natural_health_regeneration is now set to false
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:13:59] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[08:13:59] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[08:14:02] [Render thread/INFO] (Minecraft) Loaded 13 advancements
+[08:14:03] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[08:14:03] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 213 at (0.0, 0.0, 0.0)
+[08:14:03] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[08:14:03] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[08:14:03] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[08:14:03] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Killed 9 entities
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:14:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:14:09] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9018ms or 180 ticks behind
+[08:14:10] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Player0 has completed the challenge [Cover Me in Debris]
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:14:11] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has completed the challenge [Cover Me in Debris]
+[08:14:11] [Render thread/INFO] (Minecraft) Loaded 16 advancements
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:14:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:12] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[08:14:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:14:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:16] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:14:16] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:18] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:14:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:14:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:23] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:23] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S1 crystal -> ticks=200 hits=15 firstHitTick=5 dealt=1121.8752 selfDamage=50.767426 left=41
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Killed 24 entities
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Removed 45 item(s) from player Player0
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:14:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:14:25] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[08:14:26] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[08:14:27] [Render thread/INFO] (Minecraft) Loaded 17 advancements
+[08:14:27] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2791ms or 55 ticks behind
+[08:14:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:31] [Render thread/INFO] (Minecraft) Loaded 19 advancements
+[08:14:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S2 anchor -> ticks=200 hits=12 firstHitTick=16 dealt=716.37744 selfDamage=0.42279053 left=51
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Successfully filled 66 block(s)
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Removed 96 item(s) from player Player0
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:14:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:14:42] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:14:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [Ice Bucket Challenge]
+[08:14:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
+[08:14:43] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Ice Bucket Challenge]
+[08:14:43] [Render thread/INFO] (Minecraft) Loaded 30 advancements
+[08:14:46] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4093ms or 81 ticks behind
+[08:14:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S3 crystal on stone, obsidian in hotbar -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.144001 left=64
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Removed 132 item(s) from player Player0
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:14:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:14:55] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:14:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:14:56] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[08:14:56] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[08:15:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S4 anchor, no armor, self limit 4 -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=64
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Removed 128 item(s) from player Player0
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:15:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:15:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S5 offhand crystals -> ticks=100 hits=0 firstHitTick=-1 dealt=0.0 selfDamage=0.0 left=0
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Removed 68 item(s) from player Player0
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:15] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Golden Apple]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
+[08:15:16] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
+[08:15:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE V1 eating with auras on: apples=8 of 8 slot=2 held=50 minecraft:respawn_anchor using=false crystalsLeft=63
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Successfully filled 53 block(s)
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Removed 180 item(s) from player Player0
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:15:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[08:15:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[08:15:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[08:15:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[08:15:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[08:15:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[08:15:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE V2 after target leaves, started on slot 5: slot=0 held=63 minecraft:end_crystal using=false
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Removed 67 item(s) from player Player0
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:30] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:15:31] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 101, 0
+[08:15:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[08:15:31] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[08:15:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D3 behind glowstone, 3.0 blocks: predicted=56.0 actual=1.0
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[08:15:35] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 101, 0
+[08:15:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -9.500000, 101.000000, 0.500000
+[08:15:35] [Server thread/INFO] (Minecraft) System chat: Summoned new End Crystal
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Applied 1.0 damage to End Crystal
+[08:15:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D3 behind glowstone, 5.0 blocks: predicted=39.0 actual=6.4716797
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Killed Glowstone Dust
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:39] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[08:15:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[08:15:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K1 aura, sword in slot 3 dist=2.5 damage=9.400024 slot=8 held=0 minecraft:air using=false
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [Monster Hunter]
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[08:15:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:15:45] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Monster Hunter]
+[08:15:45] [Render thread/INFO] (Minecraft) Loaded 72 advancements
+[08:15:46] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[08:15:47] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[08:15:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K2 aura too far dist=4.2 damage=9.400024 slot=8 held=0 minecraft:air using=false
+[08:15:52] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[08:15:52] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[08:15:52] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[08:15:52] [Server thread/INFO] (Minecraft) Stopping server
+[08:15:52] [Server thread/INFO] (Minecraft) Saving players
+[08:15:52] [Server thread/INFO] (Minecraft) Saving worlds
+[08:15:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[08:15:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[08:15:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[08:15:53] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:15:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[08:15:53] [Render thread/INFO] (Minecraft) Stopping!
+[08:15:53] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[08:15:53] [Render thread/INFO] (SettingManager) Saving global config.
+[08:15:53] [Render thread/INFO] (SettingManager) Saving config default.
+[08:15:53] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[08:15:53] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[08:15:53] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-26T08:15:53.662102539Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 48s
+BUILD SUCCESSFUL in 3m 40s
 10 actionable tasks: 9 executed, 1 up-to-date
