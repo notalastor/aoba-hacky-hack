@@ -506,6 +506,7 @@ public class CombatTest implements FabricClientGameTest {
 
 	/** Counts smashes on a dummy that stays put, without holding the player in place. */
 	private void mace(String name, int ticks) {
+		log(name + " start hp=" + context.computeOnClient(client -> client.player.getHealth() + " screen=" + client.gui.screen()));
 		StringBuilder line = new StringBuilder();
 		float dealt = 0, taken = 0, self = 20;
 		int hits = 0;
