@@ -8,6 +8,8 @@
 
 package net.aoba.module.modules.combat;
 
+import net.aoba.utils.player.CombatHand;
+import net.aoba.managers.rotation.goals.Goal;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -61,16 +63,16 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			.displayName("Place Radius").description("Radius, in blocks, that you can place/attack a crystal.")
 			.defaultValue(5f).minValue(1f).maxValue(15f).step(1f).build();
 
-	private final RangeSetting attackDelay = RangeSetting.builder().id("autocrystal_attack_delay")
+	private final RangeSetting attackDelay = RangeSetting.builder().id("autocrystal_attack_delay_v2")
 			.displayName("Attack Delay").description("Random delay in milliseconds between attacks (min, max).")
-			.defaultValue(new Range(400f, 600f)).minValue(0f).maxValue(2000f).step(50f).build();
+			.defaultValue(new Range(0f, 50f)).minValue(0f).maxValue(2000f).step(50f).build();
 
 	private final BooleanSetting autoSwitch = BooleanSetting.builder().id("autocrystal_auto_switch")
 			.displayName("Auto Switch").description("Automatically switch to End Crystal.").defaultValue(true).build();
 
-	private final RangeSetting placeDelay = RangeSetting.builder().id("autocrystal_place_delay")
+	private final RangeSetting placeDelay = RangeSetting.builder().id("autocrystal_place_delay_v2")
 			.displayName("Place Delay").description("Random delay in milliseconds between placing crystals (min, max).")
-			.defaultValue(new Range(400f, 600f)).minValue(0f).maxValue(2000f).step(50f).build();
+			.defaultValue(new Range(50f, 100f)).minValue(0f).maxValue(2000f).step(50f).build();
 
 	private final BooleanSetting multiPlace = BooleanSetting.builder().id("autocrystal_multi_place")
 			.displayName("MultiPlace").description("Allows placing multiple crystals simultaneously.")
@@ -92,8 +94,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			.defaultValue(TargetPriority.CLOSEST).build();
 
 	private final EnumSetting<RotationMode> rotationMode = EnumSetting.<RotationMode>builder()
-			.id("autocrystal_rotation_mode").displayName("Rotation Mode")
-			.description("Controls how the player's view rotates.").defaultValue(RotationMode.NONE).build();
+			.id("autocrystal_rotation_mode_v2").displayName("Rotation Mode")
+			.description("Controls how the player's view rotates.").defaultValue(RotationMode.INSTANT).build();
 
 	private final BooleanSetting useRaycast = BooleanSetting.builder().id("autocrystal_use_raycast").displayName("Use Raycast")
 			.description(
@@ -148,10 +150,18 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 	private static final long BOX_DISPLAY_TIME_MS = 3000;
 
-	private long lastAttackTime;
-	private long lastPlaceTime;
-	private long nextAttackDelayMs;
-	private long nextPlaceDelayMs;
+	private final BooleanSetting placeObsidian = BooleanSetting.builder().id("autocrystal_place_obsidian")
+			.displayName("Place Obsidian").description("Puts down obsidian from the hotbar when there is none to use.")
+			.defaultValue(true).build();
+
+	/** Ticks to go before the next hit or placement. */
+	private int attackWait, placeWait;
+	/** Crystals already hit, by id, so none is hit twice while the server removes it. */
+	private final Map<Integer, Integer> attacked = new HashMap<>();
+	/** Where the last crystal was put, until it shows up. */
+	private BlockPos pending;
+	private int pendingTicks;
+	private Goal<?> aim;
 	private final Map<BlockPos, Long> displayedBoxes = new HashMap<>();
 
 	public AutoCrystal() {
@@ -182,25 +192,24 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		addSetting(pitchRandomness);
 		addSetting(fakeRotation);
 		addSetting(moveFix);
+		addSetting(placeObsidian);
 		addSetting(color);
-
-		lastAttackTime = 0;
-		lastPlaceTime = 0;
 	}
 
 	@Override
 	public void onDisable() {
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
-		Aoba.getInstance().rotationManager.setGoal(null);
+		Aoba.getInstance().rotationManager.release(aim);
+		CombatHand.giveBack();
 	}
 
 	@Override
 	public void onEnable() {
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(Render3DListener.class, this);
-		nextAttackDelayMs = (long) attackDelay.randomValue();
-		nextPlaceDelayMs = (long) placeDelay.randomValue();
+		attackWait = placeWait = pendingTicks = 0;
+		attacked.clear();
 	}
 
 	@Override
@@ -210,11 +219,32 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 	@Override
 	public void onTick(TickEvent.Pre event) {
-		long currentTime = System.currentTimeMillis();
+		if (attackWait > 0)
+			attackWait--;
+		if (placeWait > 0)
+			placeWait--;
+		int now = MC.player.tickCount;
+		attacked.values().removeIf(at -> now - at > 10 || now < at);
+		if (pendingTicks > 0)
+			pendingTicks = crystalAt(pending) ? 0 : pendingTicks - 1;
+
+		CombatHand.tick();
+		if (CombatHand.busy() || !CombatHand.free(this)) {
+			Aoba.getInstance().rotationManager.release(aim);
+			return;
+		}
 
 		// Find a target to attack first before finding a place target.
 		EndCrystal attackTarget = pickAttackTarget();
-		BlockPlacement placeTarget = (attackTarget == null) ? pickPlaceTarget() : null;
+		BlockPlacement placeTarget = null;
+		boolean base = false;
+		if (attackTarget == null && pendingTicks == 0 && crystalHand() != null) {
+			placeTarget = pickPlaceTarget();
+			if (placeTarget == null && placeObsidian.getValue()) {
+				placeTarget = pickBaseTarget();
+				base = placeTarget != null;
+			}
+		}
 
 		// Rotate towards either attack target or placement.
 		Vec3 rotationGoal = null;
@@ -228,22 +258,22 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 		// Set rotation goal.
 		if (rotationGoal != null) {
-			Aoba.getInstance().rotationManager.setGoal(Vec3dGoal.builder().goal(rotationGoal)
+			Aoba.getInstance().rotationManager.setGoal(aim = Vec3dGoal.builder().goal(rotationGoal)
 					.mode(rotationMode.getValue()).maxRotation(maxRotation.getValue())
 					.pitchRandomness(pitchRandomness.getValue()).yawRandomness(yawRandomness.getValue())
 					.fakeRotation(fakeRotation.getValue()).moveFix(moveFix.getValue()).easingFunction(easingFunction.getValue()).build());
 		} else {
-			Aoba.getInstance().rotationManager.setGoal(null);
+			Aoba.getInstance().rotationManager.release(aim);
 		}
 
 		// Attack the crystal if one is in range and the cooldown has elapsed.
 		boolean canAttack = !attackOnClick.getValue() || MC.options.keyAttack.isDown();
-		if (canAttack && attackTarget != null
-				&& (nextAttackDelayMs <= 0 || currentTime - lastAttackTime >= nextAttackDelayMs)) {
-			// The delay starts when it is really hit, not while the view is still turning.
-			if (attackCrystal(attackTarget)) {
-				lastAttackTime = currentTime;
-				nextAttackDelayMs = (long) attackDelay.randomValue();
+		if (canAttack && attackTarget != null) {
+			CombatHand.claim(this);
+			if (attackWait == 0 && attackCrystal(attackTarget)) {
+				attackWait = ticks(attackDelay);
+				attacked.put(attackTarget.getId(), now);
+				CombatHand.keep();
 			}
 			return;
 		}
@@ -251,13 +281,44 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		// Otherwise, place a new crystal if there's a valid spot and the cooldown has
 		// elapsed.
 		boolean canPlace = !placeOnClick.getValue() || MC.options.keyUse.isDown();
-		if (canPlace && placeTarget != null
-				&& (nextPlaceDelayMs <= 0 || currentTime - lastPlaceTime >= nextPlaceDelayMs)) {
-			if (placeCrystal(placeTarget)) {
-				lastPlaceTime = currentTime;
-				nextPlaceDelayMs = (long) placeDelay.randomValue();
+		if (canPlace && placeTarget != null) {
+			CombatHand.claim(this);
+			if (placeWait > 0)
+				return;
+			if (base) {
+				if (placeBase(placeTarget))
+					placeWait = ticks(placeDelay);
+			} else if (placeCrystal(placeTarget)) {
+				placeWait = ticks(placeDelay);
+				pending = placeTarget.placementPos();
+				pendingTicks = 10;
 			}
 		}
+	}
+
+	/** The game runs in ticks of 50 ms. */
+	private static int ticks(RangeSetting delay) {
+		return Math.round(delay.randomValue() / 50f);
+	}
+
+	private boolean crystalAt(BlockPos base) {
+		return !MC.level.getEntitiesOfClass(EndCrystal.class, new AABB(base.above())).isEmpty();
+	}
+
+	/** The hand a crystal can be placed from, or null if there is none to place. */
+	private InteractionHand crystalHand() {
+		if (MC.player.getOffhandItem().is(Items.END_CRYSTAL))
+			return InteractionHand.OFF_HAND;
+		FindItemResult result = find(Items.END_CRYSTAL);
+		if (!result.found() || !result.isHotbar())
+			return null;
+		return autoSwitch.getValue() || MC.player.getMainHandItem().is(Items.END_CRYSTAL) ? InteractionHand.MAIN_HAND
+				: null;
+	}
+
+	private boolean isEnemy(Player player) {
+		return player != MC.player && player.isAlive() && !player.isSpectator() && !player.isCreative()
+				&& MC.player.distanceToSqr(player) <= enemyRange.getValueSqr();
 	}
 
 	@Override
@@ -265,31 +326,106 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 
 	}
 
-	/**
-	 * Finds the best placement to place an end crystal based on the target
-	 * priority.
-	 * 
-	 * @return Placement record with the obsidian/bedrock support and the click
-	 *         face.
-	 */
+	/** The spot that hurts any enemy in range the most. */
 	private BlockPlacement pickPlaceTarget() {
-		// Skip if no end crystal is found in inventory.
-		FindItemResult result = find(Items.END_CRYSTAL);
-		if (!result.found() || !result.isHotbar())
-			return null;
-
-		for (Player player : Aoba.getInstance().entityManager.getPlayers()) {
-			if (player == MC.player || MC.player.distanceToSqr(player) > radius.getValueSqr())
+		BlockPlacement best = null;
+		double bestDamage = 0;
+		for (Player player : MC.level.players()) {
+			if (!isEnemy(player))
 				continue;
-
-			// Find ideal placement for the player.
 			Optional<BlockPlacement> candidate = findPlacement(player);
 			if (candidate.isEmpty())
 				continue;
-
-			return candidate.get();
+			double damage = DamageUtils.crystalDamage(player,
+					Vec3.atBottomCenterOf(candidate.get().placementPos().above()));
+			if (damage > bestDamage) {
+				bestDamage = damage;
+				best = candidate.get();
+			}
 		}
-		return null;
+		return best;
+	}
+
+	/** Whether a crystal on top of this block would be worth it, and how much it would hurt. */
+	private double crystalValue(Player player, BlockPos base) {
+		Vec3 eye = MC.player.getEyePosition();
+		BlockPos above = base.above();
+		if (!MC.level.getBlockState(above).isAir())
+			return 0;
+		if (!MC.level.getEntities((Entity) null, new AABB(above).expandTowards(0, 1, 0)).isEmpty())
+			return 0;
+
+		// The crystal appears, and explodes, at the bottom centre of the block above.
+		Vec3 explosion = Vec3.atBottomCenterOf(above);
+		// Blocks reach further than entities: don't place what we couldn't hit.
+		double reach = MC.player.entityInteractionRange();
+		AABB crystalBox = new AABB(explosion.x - 1, explosion.y, explosion.z - 1, explosion.x + 1, explosion.y + 2,
+				explosion.z + 1);
+		if (crystalBox.distanceToSqr(eye) > reach * reach)
+			return 0;
+
+		double damage = DamageUtils.crystalDamage(player, explosion);
+		if (damage < minDamage.getValue())
+			return 0;
+		if (antiSuicide.getValue() && DamageUtils.crystalDamage(MC.player, explosion) > maxSelfDamage.getValue())
+			return 0;
+		return damage;
+	}
+
+	/** Somewhere to put obsidian, on a block face we can see, level with the enemy or lower. */
+	private BlockPlacement pickBaseTarget() {
+		FindItemResult obsidian = find(Items.OBSIDIAN);
+		if (!obsidian.found() || !obsidian.isHotbar())
+			return null;
+
+		Vec3 eye = MC.player.getEyePosition();
+		double reach = MC.player.blockInteractionRange();
+		int extent = (int) Math.ceil(reach);
+		BlockPlacement best = null;
+		double bestDamage = 0;
+		for (Player player : MC.level.players()) {
+			if (!isEnemy(player))
+				continue;
+			BlockPos feet = player.blockPosition();
+			for (BlockPos found : BlockPos.betweenClosed(feet.offset(-extent, -2, -extent), feet.offset(extent, 0, extent))) {
+				BlockPos pos = found.immutable();
+				if (!MC.level.getBlockState(pos).canBeReplaced()
+						|| !MC.level.getEntities((Entity) null, new AABB(pos)).isEmpty())
+					continue;
+				double damage = crystalValue(player, pos);
+				if (damage <= bestDamage)
+					continue;
+				for (Direction side : Direction.values()) {
+					BlockPos support = pos.relative(side);
+					Direction face = side.getOpposite();
+					if (!MC.level.getBlockState(support).isSolid() || !InteractionUtils.isFacingPlayer(support, face)
+							|| new AABB(support).distanceToSqr(eye) > reach * reach)
+						continue;
+					bestDamage = damage;
+					best = new BlockPlacement(pos, support, face);
+					break;
+				}
+			}
+		}
+		return best;
+	}
+
+	private boolean placeBase(BlockPlacement placement) {
+		FindItemResult obsidian = find(Items.OBSIDIAN);
+		if (!obsidian.found() || !obsidian.isHotbar())
+			return false;
+		BlockPos support = placement.placementPos();
+		Direction face = placement.placementFace();
+		BlockHitResult hit = useRaycast.getValue() ? InteractionUtils.raycastBlock(support, face)
+				: new BlockHitResult(Vec3.atCenterOf(support).add(face.getStepX() * 0.5, face.getStepY() * 0.5,
+						face.getStepZ() * 0.5), face, support, false);
+		if (hit == null)
+			return false;
+		CombatHand.borrow(obsidian.slot());
+		boolean placed = InteractionUtils.interactBlock(hit, InteractionHand.MAIN_HAND);
+		if (placed)
+			displayedBoxes.put(placement.targetPos(), System.currentTimeMillis());
+		return placed;
 	}
 
 	/**
@@ -298,9 +434,8 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	 * @param placement Pre-computed placement (support block + click face).
 	 */
 	private boolean placeCrystal(BlockPlacement placement) {
-		// Skip if there are no end crystal in the hotbar.
-		FindItemResult result = find(Items.END_CRYSTAL);
-		if (!result.found() || !result.isHotbar())
+		InteractionHand hand = crystalHand();
+		if (hand == null)
 			return false;
 
 		BlockPos placePos = placement.placementPos();
@@ -309,30 +444,22 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		Vec3 hitPos = Vec3.atCenterOf(placePos).add(clickFace.getStepX() * 0.5, clickFace.getStepY() * 0.5,
 				clickFace.getStepZ() * 0.5);
 
-		// Check if raycast is over the placement position.
-		BlockHitResult hit;
-		if (useRaycast.getValue()) {
-			// A crystal goes on top whichever face is clicked.
-			hit = InteractionUtils.raycastBlock(placePos);
-		} else
-			hit = new BlockHitResult(hitPos, clickFace, placePos, false);
-
+		// A crystal goes on top whichever face is clicked.
+		BlockHitResult hit = useRaycast.getValue() ? InteractionUtils.raycastBlock(placePos)
+				: new BlockHitResult(hitPos, clickFace, placePos, false);
 		if (hit == null)
 			return false;
 
-		// Swap to the end crystal if enabled.
-		if (autoSwitch.getValue())
-			swap(result.slot(), false);
+		if (hand == InteractionHand.MAIN_HAND && !MC.player.getMainHandItem().is(Items.END_CRYSTAL))
+			CombatHand.borrow(find(Items.END_CRYSTAL).slot());
+		else
+			CombatHand.keep();
 
 		// Place the crystal
-		if (multiPlace.getValue() && !useRaycast.getValue()) {
+		if (multiPlace.getValue() && !useRaycast.getValue() && hand == InteractionHand.MAIN_HAND) {
 			performMultiPlace(placePos);
 		} else {
-			SwingAnimation swingAnimation = MC.player.getMainHandItem().getInteractAnimation();
-			InteractionResult useResult = MC.gameMode.useItemOn(MC.player, InteractionHand.MAIN_HAND, hit);
-			if (useResult instanceof InteractionResult.Success success
-					&& success.swingSource() == InteractionResult.SwingSource.PREDICTED)
-				MC.player.swing(InteractionHand.MAIN_HAND, swingAnimation, false);
+			InteractionUtils.interactBlock(hit, hand);
 		}
 
 		displayedBoxes.put(placePos, System.currentTimeMillis());
@@ -364,7 +491,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 	}
 
 	/**
-	 * The spot within reach where a crystal would hurt this player most, without hurting us too much.
+	 * The obsidian or bedrock within reach where a crystal would hurt this player most.
 	 *
 	 * @param player Targetted player to place the crystal next.
 	 * @return Placement record (support block + click face) if a valid spot exists.
@@ -387,31 +514,12 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 					if (new AABB(pos).distanceToSqr(eye) > reach * reach)
 						continue;
 
-					// The game wants air above and nothing standing in the two blocks there.
-					BlockPos above = pos.above();
-					if (!MC.level.getBlockState(above).isAir())
-						continue;
-					if (!MC.level.getEntities((Entity) null, new AABB(above).expandTowards(0, 1, 0)).isEmpty())
-						continue;
-
 					// Skip if the position is behind a wall.
 					if (!ignoreWalls.getValue() && InteractionUtils.isBehindWall(pos))
 						continue;
 
-					// The crystal appears, and explodes, at the bottom centre of the block above.
-					Vec3 explosion = Vec3.atBottomCenterOf(above);
-					// Blocks reach further than entities: don't place what we couldn't hit.
-					double hitReach = MC.player.entityInteractionRange();
-					AABB crystalBox = new AABB(explosion.x - 1, explosion.y, explosion.z - 1, explosion.x + 1,
-							explosion.y + 2, explosion.z + 1);
-					if (crystalBox.distanceToSqr(eye) > hitReach * hitReach)
-						continue;
-
-					double damage = DamageUtils.crystalDamage(player, explosion);
-					if (damage < minDamage.getValue() || damage <= maxDamage)
-						continue;
-					if (antiSuicide.getValue()
-							&& DamageUtils.crystalDamage(MC.player, explosion) > maxSelfDamage.getValue())
+					double damage = crystalValue(player, pos);
+					if (damage <= maxDamage)
 						continue;
 
 					Direction clickFace = InteractionUtils.getClosestDirection(pos);
@@ -442,7 +550,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		double chosenHealth = Double.MAX_VALUE;
 
 		for (Entity entity : Aoba.getInstance().entityManager.getEntities()) {
-			if (!(entity instanceof EndCrystal crystal))
+			if (!(entity instanceof EndCrystal crystal) || attacked.containsKey(entity.getId()))
 				continue;
 
 			// Skip if beyond radius.
@@ -465,7 +573,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 				continue;
 
 			for (Player player : MC.level.players()) {
-				if (player == MC.player)
+				if (!isEnemy(player))
 					continue;
 
 				// Skip if it does not meet the minimum crystal damage.
