@@ -1,370 +1,358 @@
-[14:56:35] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[14:56:35] [Render thread/INFO] (Minecraft) Loaded 2 advancements
-[14:56:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:35] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[14:56:35] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
-[14:56:35] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
-[14:56:35] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
-[14:56:35] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:35] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
-[14:56:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:36] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[14:56:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:36] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@56b709ff
-[14:56:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule send_command_feedback is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule log_admin_commands is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule show_advancement_messages is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule advance_time is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Game rule natural_health_regeneration is now set to false
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:56:45] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
-[14:56:49] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
-[14:56:49] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 278 at (0.0, 0.0, 0.0)
-[14:56:49] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
-[14:56:49] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[14:56:49] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
-[14:56:54] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
-[14:56:54] [Server thread/INFO] (Minecraft) System chat: Unlocked 1745 recipe(s) for Player0
-[14:56:54] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Suit Up] to Player0
-[14:56:54] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Cover Me in Debris] to Player0
-[14:56:54] [Server thread/INFO] (Minecraft) System chat: Granted the advancement [Stone Age] to Player0
-[14:56:54] [Render thread/INFO] (Minecraft) Loaded 1749 advancements
-[14:56:56] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 7063ms or 141 ticks behind
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/83, l='ServerLevel[New World]', x=88.73, y=100.00, z=13.27] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/105, l='ServerLevel[New World]', x=51.30, y=97.00, z=18.48] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/157, l='ServerLevel[New World]', x=80.53, y=100.00, z=6.10] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/161, l='ServerLevel[New World]', x=81.41, y=100.73, z=4.54] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/230, l='ServerLevel[New World]', x=100.28, y=90.00, z=-3.63] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/266, l='ServerLevel[New World]', x=116.28, y=97.00, z=-13.63] died, message: 'Villager was killed'
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Killed 164 entities
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[14:57:05] [Render thread/INFO] (Minecraft) Villager Villager['Villager'/105, l='ClientLevel', x=51.30, y=97.00, z=18.46] died, message: 'Villager died'
-[14:57:06] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:57:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Explosion Knockback Resistance for entity Player0 set to 1.0
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:08] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:09] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:10] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:10] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:11] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:11] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:12] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:13] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:13] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2309ms or 46 ticks behind
-[14:57:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:13] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:14] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:14] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:15] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:16] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:16] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:17] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:18] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:19] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:19] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:20] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:21] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:21] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:22] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:23] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:23] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:23] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:24] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:24] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:25] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:25] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:25] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:26] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:26] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:27] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:27] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:27] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:27] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:27] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
-[14:57:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:28] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:29] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:29] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:29] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:30] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:30] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:31] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6232ms or 124 ticks behind
-[14:57:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE s1 hits=32 damage=905.5596
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Killed 209 entities
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Removed 3 item(s) from 2 players
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[14:57:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[14:57:39] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
-[14:57:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Obsidian]
-[14:57:40] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:40] [Render thread/INFO] (Minecraft) Loaded 1754 advancements
-[14:57:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:41] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:41] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:42] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:43] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:44] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:44] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:57:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:45] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:46] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:47] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:47] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:48] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:49] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:50] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:50] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:51] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:52] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:52] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:52] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3381ms or 67 ticks behind
-[14:57:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:53] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:54] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:54] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:55] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:55] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:56] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:57] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:58] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:59] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:57:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:59] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:00] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:01] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:02] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:02] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE s2 hits=30 damage=212.78503
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Successfully filled 441 block(s)
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Removed 75 item(s) from 2 players
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[14:58:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[14:58:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:58:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Respawn Anchor]
-[14:58:06] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Glowstone]
-[14:58:06] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:07] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:58:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:08] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:09] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:10] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:11] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:12] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:12] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4728ms or 94 ticks behind
-[14:58:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:13] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:14] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:15] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:16] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:16] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:16] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[14:58:17] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:17] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:18] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:18] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:18] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:19] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:20] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:22] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6942ms or 138 ticks behind
-[14:58:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE s3 hits=16 damage=838.1616
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Successfully filled 73 block(s)
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Removed 44 item(s) from player Player0
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[14:58:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[14:58:38] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:58:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Golden Apple]
-[14:58:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
-[14:58:40] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:40] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:42] [Render thread/INFO] (Minecraft) Loaded 1776 advancements
-[14:58:43] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:47] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:50] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:53] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:58:53] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2040ms or 40 ticks behind
-[14:58:57] [Server thread/INFO] (Minecraft) System chat: Player0 was blown up by Player0
-[14:58:57] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 was blown up by Player0
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Killed 11 entities
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: No items were found on 2 players
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
-[14:58:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[14:58:59] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
-[14:59:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
-[14:59:00] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:01] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:02] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:03] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:03] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:04] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:05] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:06] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:07] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:07] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:08] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:09] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:10] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2007ms or 40 ticks behind
-[14:59:11] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:11] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:12] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:13] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:14] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:14] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:15] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
-[14:59:16] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[14:59:16] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[14:59:16] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[14:59:16] [Server thread/INFO] (Minecraft) Stopping server
-[14:59:16] [Server thread/INFO] (Minecraft) Saving players
-[14:59:16] [Server thread/INFO] (Minecraft) Saving worlds
-[14:59:16] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[14:59:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[14:59:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[14:59:17] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[14:59:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[14:59:17] [Render thread/INFO] (Minecraft) Stopping!
-[14:59:17] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+[15:09:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 67 1615
+[15:09:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[15:09:39] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:09:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 68 1618
+[15:09:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 69 1621
+[15:09:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 70 1624
+[15:09:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 71 1627
+[15:09:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 72 1630
+[15:09:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 73 1633
+[15:09:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 74 1636
+[15:09:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 75 1639
+[15:09:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 76 1642
+[15:09:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 77 1645
+[15:09:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 78 1648
+[15:09:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 79 1651
+[15:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 80 1654
+[15:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S3 80 player=(0.5, 101.0, 0.5) look=-89/36 slot=8 hp=16.0 fire[-2, 101, -6] fire[0, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[8, 101, -6] fire[-4, 101, -5] fire[2, 101, -5] fire[3, 101, -5] fire[6, 101, -5] fire[-2, 101, -4] fire[1, 101, -4] fire[3, 101, -4] fire[-3, 101, -3] fire[6, 101, -3] fire[8, 101, -3] fire[-5, 101, -2] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[3, 101, -2] fire[8, 101, -2] fire[1, 101, -1] fire[6, 101, -1] fire[7, 101, -1] fire[8, 101, -1] fire[-3, 101, 0] fire[-2, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[-3, 101, 1] fire[1, 101, 1] anchor[2, 101, 1 c=0] fire[3, 101, 1] fire[-5, 101, 2] fire[4, 101, 2] fire[-3, 101, 3] fire[0, 101, 3] fire[1, 101, 3] fire[2, 101, 3] fire[6, 101, 4] fire[7, 101, 4] fire[0, 101, 5] fire[1, 101, 5] fire[3, 101, 5] fire[8, 101, 5] fire[-4, 101, 6] fire[-2, 101, 6] fire[2, 101, 6] fire[5, 101, 6] fire=false
+[15:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 81 1657
+[15:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 82 1660
+[15:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 83 1663
+[15:09:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 84 1666
+[15:09:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 85 1669
+[15:09:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 86 1672
+[15:09:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 87 1675
+[15:09:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 88 1678
+[15:09:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 89 1681
+[15:09:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 90 1684
+[15:09:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 91 1687
+[15:09:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 92 1690
+[15:09:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 93 1693
+[15:09:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 94 1696
+[15:09:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 95 1699
+[15:09:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 96 1702
+[15:09:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 97 1705
+[15:09:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 98 1708
+[15:09:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 99 1711
+[15:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 100 1714
+[15:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S3 100 player=(0.5, 101.0, 0.5) look=-89/36 slot=8 hp=16.0 fire[-2, 101, -6] fire[0, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[8, 101, -6] fire[-4, 101, -5] fire[2, 101, -5] fire[3, 101, -5] fire[6, 101, -5] fire[-2, 101, -4] fire[1, 101, -4] fire[3, 101, -4] fire[-3, 101, -3] fire[6, 101, -3] fire[8, 101, -3] fire[-5, 101, -2] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[3, 101, -2] fire[8, 101, -2] fire[1, 101, -1] fire[6, 101, -1] fire[7, 101, -1] fire[8, 101, -1] fire[-3, 101, 0] fire[-2, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[-3, 101, 1] fire[1, 101, 1] anchor[2, 101, 1 c=0] fire[3, 101, 1] fire[-5, 101, 2] fire[4, 101, 2] fire[-3, 101, 3] fire[0, 101, 3] fire[1, 101, 3] fire[2, 101, 3] fire[6, 101, 4] fire[7, 101, 4] fire[0, 101, 5] fire[1, 101, 5] fire[3, 101, 5] fire[8, 101, 5] fire[-4, 101, 6] fire[-2, 101, 6] fire[2, 101, 6] fire[5, 101, 6] fire=false
+[15:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 101 1717
+[15:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 102 1720
+[15:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 103 1723
+[15:09:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 104 1726
+[15:09:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 105 1729
+[15:09:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 106 1732
+[15:09:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 107 1735
+[15:09:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 108 1738
+[15:09:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 109 1741
+[15:09:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 110 1744
+[15:09:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 111 1747
+[15:09:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 112 1750
+[15:09:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 113 1753
+[15:09:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 114 1756
+[15:09:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 115 1759
+[15:09:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 116 1762
+[15:09:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 117 1765
+[15:09:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 118 1768
+[15:09:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 119 1771
+[15:09:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 120 1774
+[15:09:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE S3 120 player=(0.5, 101.0, 0.5) look=-89/36 slot=8 hp=16.0 fire[-2, 101, -6] fire[0, 101, -6] fire[3, 101, -6] fire[4, 101, -6] fire[8, 101, -6] fire[-4, 101, -5] fire[2, 101, -5] fire[3, 101, -5] fire[6, 101, -5] fire[-2, 101, -4] fire[1, 101, -4] fire[3, 101, -4] fire[-3, 101, -3] fire[6, 101, -3] fire[8, 101, -3] fire[-5, 101, -2] fire[-4, 101, -2] fire[-2, 101, -2] fire[-1, 101, -2] fire[3, 101, -2] fire[8, 101, -2] fire[1, 101, -1] fire[6, 101, -1] fire[7, 101, -1] fire[8, 101, -1] fire[-3, 101, 0] fire[-2, 101, 0] anchor[2, 101, 0 c=1] fire[5, 101, 0] fire[-3, 101, 1] fire[1, 101, 1] anchor[2, 101, 1 c=0] fire[3, 101, 1] fire[-5, 101, 2] fire[4, 101, 2] fire[-3, 101, 3] fire[0, 101, 3] fire[1, 101, 3] fire[2, 101, 3] fire[6, 101, 4] fire[7, 101, 4] fire[0, 101, 5] fire[1, 101, 5] fire[3, 101, 5] fire[8, 101, 5] fire[-4, 101, 6] fire[-2, 101, 6] fire[2, 101, 6] fire[5, 101, 6] fire=false
+[15:09:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 121 1777
+[15:09:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 122 1780
+[15:09:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 123 1783
+[15:09:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 124 1786
+[15:09:54] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 11482ms or 229 ticks behind
+[15:09:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 125 1789
+[15:09:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 126 1792
+[15:09:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 127 1795
+[15:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 128 1798
+[15:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 129 1801
+[15:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 130 1804
+[15:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 131 1807
+[15:09:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 132 1810
+[15:09:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 133 1813
+[15:09:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 134 1816
+[15:09:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 135 1819
+[15:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 136 1822
+[15:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 137 1825
+[15:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 138 1828
+[15:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s3 139 1831
+[15:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE s3 hits=20 damage=838.1618
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Successfully filled 59 block(s)
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Removed 40 item(s) from player Player0
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[15:09:57] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[15:09:59] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[15:09:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Golden Apple]
+[15:10:00] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [End Crystal]
+[15:10:01] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:01] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 0 1900
+[15:10:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 1 1903
+[15:10:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 2 1906
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 3 1909
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 4 1912
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 5 1915
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 6 1918
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 7 1921
+[15:10:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 8 1924
+[15:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 9 1927
+[15:10:03] [Render thread/INFO] (Minecraft) Loaded 1776 advancements
+[15:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 10 1930
+[15:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 11 1933
+[15:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 12 1936
+[15:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 13 1939
+[15:10:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 14 1942
+[15:10:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 15 1945
+[15:10:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 16 1948
+[15:10:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 17 1951
+[15:10:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 18 1954
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 19 1957
+[15:10:05] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 20 1960
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 21 1963
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 22 1966
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 23 1969
+[15:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 24 1972
+[15:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 25 1975
+[15:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 26 1978
+[15:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 27 1981
+[15:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 28 1984
+[15:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 29 1987
+[15:10:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 30 1990
+[15:10:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 31 1993
+[15:10:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 32 1996
+[15:10:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 33 1999
+[15:10:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 34 2002
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 35 2005
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 36 2008
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 37 2011
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 38 2014
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 39 2017
+[15:10:08] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 40 2020
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 41 2023
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 42 2026
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 43 2029
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 44 2032
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 45 2035
+[15:10:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 46 2038
+[15:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 47 2041
+[15:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 48 2044
+[15:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 49 2047
+[15:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 50 2050
+[15:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 51 2053
+[15:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 52 2056
+[15:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 53 2059
+[15:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 54 2062
+[15:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 55 2065
+[15:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 56 2068
+[15:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 57 2071
+[15:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 58 2074
+[15:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 59 2077
+[15:10:12] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 60 2080
+[15:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 61 2083
+[15:10:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 62 2086
+[15:10:13] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3964ms or 79 ticks behind
+[15:10:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 63 2089
+[15:10:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 64 2092
+[15:10:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 65 2095
+[15:10:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 66 2098
+[15:10:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 67 2101
+[15:10:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 68 2104
+[15:10:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 69 2107
+[15:10:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 70 2110
+[15:10:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 71 2113
+[15:10:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 72 2116
+[15:10:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 73 2119
+[15:10:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 74 2122
+[15:10:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 75 2125
+[15:10:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 76 2128
+[15:10:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 77 2131
+[15:10:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 78 2134
+[15:10:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 79 2137
+[15:10:16] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 80 2140
+[15:10:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 81 2143
+[15:10:17] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[15:10:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 82 2146
+[15:10:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 83 2149
+[15:10:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 84 2152
+[15:10:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 85 2155
+[15:10:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 86 2158
+[15:10:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 87 2161
+[15:10:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 88 2164
+[15:10:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 89 2167
+[15:10:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 90 2170
+[15:10:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 91 2173
+[15:10:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[15:10:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 92 2176
+[15:10:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 93 2179
+[15:10:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 94 2182
+[15:10:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 95 2185
+[15:10:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 96 2188
+[15:10:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 97 2191
+[15:10:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 98 2194
+[15:10:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s4 99 2197
+[15:10:20] [Server thread/INFO] (Minecraft) System chat: Killed End Crystal
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Removed 52 item(s) from player Player0
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[15:10:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[15:10:22] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[15:10:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[15:10:23] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 0 2250
+[15:10:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 1 2253
+[15:10:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 2 2256
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 3 2259
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 4 2262
+[15:10:24] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 5 2265
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 6 2268
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 7 2271
+[15:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 8 2274
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 9 2277
+[15:10:25] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 10 2280
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 11 2282
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 12 2285
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 13 2288
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 14 2291
+[15:10:25] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 15 2294
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 16 2297
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 17 2300
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 18 2303
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 19 2306
+[15:10:26] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 20 2309
+[15:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 21 2312
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 22 2315
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 23 2318
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 24 2320
+[15:10:27] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 25 2323
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 26 2326
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 27 2329
+[15:10:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 28 2332
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 29 2335
+[15:10:28] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 30 2338
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 31 2341
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 32 2344
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 33 2347
+[15:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 34 2350
+[15:10:28] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 35 2353
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 36 2356
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 37 2359
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 38 2361
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 39 2364
+[15:10:29] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 40 2367
+[15:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 41 2370
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 42 2373
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 43 2376
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 44 2379
+[15:10:30] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 45 2382
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 46 2384
+[15:10:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 47 2386
+[15:10:30] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2886ms or 57 ticks behind
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 48 2389
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 49 2392
+[15:10:31] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 50 2395
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 51 2398
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 52 2401
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 53 2404
+[15:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 54 2407
+[15:10:32] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 55 2410
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 56 2412
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 57 2415
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 58 2418
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 59 2421
+[15:10:32] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 60 2424
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 61 2427
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 62 2430
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 63 2433
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 64 2436
+[15:10:33] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 65 2439
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 66 2442
+[15:10:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 67 2445
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 68 2448
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 69 2451
+[15:10:34] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 70 2453
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 71 2456
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 72 2459
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 73 2462
+[15:10:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 74 2465
+[15:10:35] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 75 2467
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 76 2470
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 77 2473
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 78 2476
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 79 2479
+[15:10:35] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 80 2482
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 81 2485
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 82 2488
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 83 2490
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 84 2493
+[15:10:36] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 85 2496
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 86 2499
+[15:10:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 87 2502
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 88 2505
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 89 2508
+[15:10:37] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 90 2511
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 91 2514
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 92 2517
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 93 2520
+[15:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 94 2523
+[15:10:38] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[15:10:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 95 2526
+[15:10:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 96 2529
+[15:10:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 97 2532
+[15:10:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 98 2534
+[15:10:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T s5 99 2537
+[15:10:38] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[15:10:38] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[15:10:38] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[15:10:39] [Server thread/INFO] (Minecraft) Stopping server
+[15:10:39] [Server thread/INFO] (Minecraft) Saving players
+[15:10:39] [Server thread/INFO] (Minecraft) Saving worlds
+[15:10:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[15:10:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[15:10:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[15:10:39] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[15:10:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[15:10:40] [Render thread/INFO] (Minecraft) Stopping!
+[15:10:40] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -380,13 +368,25 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[14:59:17] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[14:59:17] [Render thread/INFO] (SettingManager) Saving global config.
-[14:59:17] [Render thread/INFO] (SettingManager) Saving config default.
-[14:59:17] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[14:59:17] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[14:59:17] [Thread-1/INFO] (SettingManager) Saving global config.
-2026-12-26T14:59:17.540856894Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[15:10:40] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[15:10:40] [Render thread/INFO] (SettingManager) Saving global config.
+[15:10:40] [Render thread/INFO] (SettingManager) Saving config default.
+[15:10:40] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[15:10:40] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[15:10:40] [Thread-1/INFO] (SettingManager) Saving global config.
+[15:10:40] [Thread-1/INFO] (SettingManager) Saving config default.
+[15:10:40] [Thread-1/ERROR] (AobaClient) [Aoba] Error saving data
+
+java.lang.IllegalStateException: createSections called from wrong thread: Thread-1
+	at knot//net.minecraft.client.renderer.ViewArea.<init>(ViewArea.java:23)
+	at knot//net.caffeinemc.mods.sodium.client.util.IgnoringViewArea.<init>(IgnoringViewArea.java:13)
+	at knot//net.minecraft.client.renderer.LevelRenderer.handler$zfj000$sodium$replace(LevelRenderer.java:1489)
+	at knot//net.minecraft.client.renderer.LevelRenderer.invalidateCompiledGeometry(LevelRenderer.java)
+	at knot//net.aoba.module.modules.movement.Freecam.onDisable(Freecam.java:82)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at knot//net.aoba.AobaClient.endClient(AobaClient.java:185)
+	at knot//net.aoba.AobaClient.lambda$loadAssets$0(AobaClient.java:167)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 50s
+BUILD SUCCESSFUL in 4m 37s
 10 actionable tasks: 9 executed, 1 up-to-date
