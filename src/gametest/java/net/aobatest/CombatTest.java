@@ -570,10 +570,17 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (float height : new float[] { 0, 5, 7, 10 }) {
+			for (String cfg : new String[] { "0 7 armor", "7 7 armor", "7 4.5 armor", "7 3 armor", "10 4.5 armor", "10 3 armor", "0 7 bare", "7 4.5 bare", "7 3 bare" }) {
+				float height = Float.parseFloat(cfg.split(" ")[0]);
+				net.aoba.module.modules.combat.AutoElytraMace.probeTrigger = Double.parseDouble(cfg.split(" ")[1]);
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 				kit("mace", "firework_rocket[fireworks={flight_duration:1}] 64", "netherite_chestplate");
 				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+				if (cfg.endsWith("bare")) {
+					for (String slot : new String[] { "head", "chest", "legs", "feet" })
+						cmd("item replace entity Dummy armor." + slot + " with air");
+					world.getServer().runOnServer(server -> dummy.doTick());
+				}
 				look(-90, 10);
 				context.runOnClient(client -> {
 					var module = Aoba.getInstance().moduleManager.autoelytramace;
@@ -585,7 +592,7 @@ public class CombatTest implements FabricClientGameTest {
 				context.waitTicks(5);
 				look(-90, 10);
 				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
-				mace("MACE lightning=" + height, 400);
+				mace("MACE " + cfg, 400);
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 			}
 		}

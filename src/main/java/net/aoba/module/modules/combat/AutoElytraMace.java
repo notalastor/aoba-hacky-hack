@@ -110,6 +110,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	}
 
 	private static final double MIN_DROP = 3.0;
+	public static double probeTrigger = 7.0;
 	// Small tolerance on the reach test, enough for a fast target, tight enough to not swing at misses.
 	private static final double REACH_MARGIN = 0.15;
 	// Mace bonus is 4/block for the first 3, 2/block for the next 5, then 1/block. Past ~24 blocks of
@@ -360,7 +361,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			int ahead = Math.round(swapDelay.getValue());
 			double dist = MC.player.position().distanceTo(target.position());
 			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
-			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
+			boolean trigger = inReach(ahead) || (dist <= (quick ? probeTrigger : 7.0) && coming);
 			int spearSlot = spearDTap.getValue() && !quick ? findSpear() : -1;
 			if (spearSlot >= 0 && coming) {
 				// Start holding the spear's charge a bit out, it needs a moment to wind up. Hysteresis
