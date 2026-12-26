@@ -1,370 +1,370 @@
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:37] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:40] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:41] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:44] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:45] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:50] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:53] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:54] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[22:33:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare -> ticks=400 hits=0 dealt=0 self=8000 highest=0 pos=0, 101, 0 slot=8 held=0 minecraft:air using=false
-[22:33:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare seq 
-[22:33:55] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[22:33:55] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[22:33:55] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[22:33:55] [Server thread/INFO] (Minecraft) Stopping server
-[22:33:55] [Server thread/INFO] (Minecraft) Saving players
-[22:33:55] [Server thread/INFO] (Minecraft) Saving worlds
-[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[22:33:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[22:33:55] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[22:33:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[22:33:56] [Render thread/INFO] (Minecraft) Stopping!
-[22:33:56] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3142 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3143 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3144 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3145 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3146 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3147 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3148 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3149 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3150 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3151 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3152 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3153 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3154 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3155 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3156 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3157 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3158 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3159 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3160 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3161 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3162 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3163 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3164 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3165 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3166 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3167 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3168 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3169 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3170 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3171 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3172 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3173 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3174 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3175 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3176 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3177 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3178 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3179 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3180 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3181 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3182 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3183 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3184 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3185 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3186 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3187 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3188 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3189 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3190 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3191 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3192 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3193 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3194 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3195 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3196 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3197 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3198 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3199 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3200 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3201 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3202 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3203 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3204 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3205 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3206 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3207 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3208 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3209 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3210 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3211 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3212 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3213 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3214 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3215 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3216 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3217 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3218 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3219 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3220 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3221 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3222 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3223 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3224 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3225 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3226 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3227 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3228 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3229 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3230 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3231 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3232 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3233 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3234 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3235 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3236 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3237 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3238 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3239 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3240 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3241 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3242 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3243 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3244 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3245 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3246 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3247 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3248 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3249 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3250 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3251 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3252 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3253 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3254 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3255 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3256 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3257 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3258 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3259 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3260 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3261 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3262 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3263 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3264 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3265 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3266 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3267 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3268 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3269 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3270 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3271 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3272 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3273 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3274 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3275 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3276 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3277 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3278 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3279 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3280 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3281 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3282 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3283 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3284 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3285 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3286 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3287 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3288 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3289 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:37] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3290 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3291 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3292 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3293 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3294 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3295 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3296 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3297 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3298 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:37] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3299 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3300 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3301 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3302 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3303 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3304 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3305 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3306 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3307 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3308 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3309 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3310 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3311 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3312 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3313 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:38] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3314 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3315 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3316 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3317 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3318 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:38] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3319 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3320 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3321 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3322 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3323 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3324 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3325 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3326 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3327 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3328 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3329 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3330 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3331 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3332 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3333 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3334 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3335 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3336 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3337 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3338 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3339 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3340 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3341 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3342 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3343 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3344 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3345 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3346 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3347 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3348 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3349 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3350 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3351 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3352 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3353 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3354 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3355 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3356 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3357 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3358 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:40] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3359 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3360 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3361 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:41] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3362 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3363 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3364 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3365 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3366 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3367 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3368 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3369 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3370 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3371 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3372 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3373 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3374 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3375 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3376 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3377 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3378 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:41] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3379 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3380 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3381 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3382 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3383 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3384 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3385 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3386 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3387 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3388 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3389 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3390 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3391 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3392 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3393 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3394 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3395 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3396 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3397 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3398 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:42] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3399 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3400 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3401 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3402 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3403 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3404 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3405 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3406 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3407 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3408 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3409 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3410 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3411 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3412 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3413 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3414 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3415 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3416 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3417 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3418 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3419 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3420 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3421 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3422 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3423 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3424 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3425 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3426 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3427 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3428 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3429 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3430 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3431 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3432 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3433 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:44] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3434 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3435 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3436 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3437 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3438 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3439 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3440 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3441 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3442 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3443 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3444 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3445 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3446 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3447 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3448 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3449 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3450 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3451 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3452 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3453 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3454 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3455 STRIKE y=106.0 vy=-1.76 fly=false ely=false g=false d=5.0
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3456 STRIKE y=104.3 vy=-1.81 fly=false ely=false g=false d=3.3
+[22:43:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3457 CLIMB y=102.4 vy=-1.85 fly=false ely=false g=false d=1.4
+[22:43:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3458 CLIMB y=101.0 vy=0.01 fly=false ely=true g=true d=0.0
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3459 CLIMB y=101.4 vy=0.33 fly=false ely=true g=false d=0.4
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3460 CLIMB y=101.7 vy=0.25 fly=true ely=true g=false d=0.7
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3461 CLIMB y=101.8 vy=0.16 fly=true ely=true g=false d=0.8
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3462 CLIMB y=101.9 vy=0.89 fly=true ely=true g=false d=0.9
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3463 CLIMB y=102.7 vy=1.25 fly=true ely=true g=false d=1.7
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3464 CLIMB y=103.9 vy=1.42 fly=true ely=true g=false d=2.9
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3465 CLIMB y=105.2 vy=1.51 fly=true ely=true g=false d=4.2
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3466 CLIMB y=106.6 vy=1.55 fly=true ely=true g=false d=5.6
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3467 CLIMB y=108.0 vy=1.57 fly=true ely=true g=false d=7.0
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3468 CLIMB y=109.5 vy=1.58 fly=true ely=true g=false d=8.5
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3469 CLIMB y=110.9 vy=1.59 fly=true ely=true g=false d=9.9
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3470 CLIMB y=112.4 vy=1.59 fly=true ely=true g=false d=11.4
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3471 DIVE y=113.9 vy=1.59 fly=true ely=true g=false d=12.9
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3472 DIVE y=115.4 vy=-0.11 fly=true ely=true g=false d=14.4
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3473 DIVE y=115.2 vy=-0.94 fly=true ely=true g=false d=14.2
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3474 DIVE y=114.2 vy=-1.35 fly=true ely=true g=false d=13.2
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3475 DIVE y=112.8 vy=-1.55 fly=true ely=true g=false d=11.8
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3476 DIVE y=111.2 vy=-1.65 fly=true ely=true g=false d=10.2
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3477 DIVE y=109.5 vy=-1.7 fly=true ely=true g=false d=8.5
+[22:43:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=3478 DIVE y=107.7 vy=-1.72 fly=true ely=true g=false d=6.7
+[22:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare -> ticks=400 hits=16 dealt=461 self=0 highest=14 pos=3, 106, 0 slot=0 held=1 minecraft:mace using=false
+[22:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE 10 bare seq 28@21 28@42 29@66 29@90 29@114 29@138 29@162 29@186 29@210 29@234 29@258 29@282 29@306 29@330 29@354 29@378 
+[22:43:47] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[22:43:47] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[22:43:47] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[22:43:47] [Server thread/INFO] (Minecraft) Stopping server
+[22:43:47] [Server thread/INFO] (Minecraft) Saving players
+[22:43:47] [Server thread/INFO] (Minecraft) Saving worlds
+[22:43:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[22:43:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[22:43:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[22:43:48] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[22:43:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[22:43:48] [Render thread/INFO] (Minecraft) Stopping!
+[22:43:48] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
 com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
 	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
@@ -380,13 +380,13 @@ com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swa
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[22:33:56] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[22:33:56] [Render thread/INFO] (SettingManager) Saving global config.
-[22:33:56] [Render thread/INFO] (SettingManager) Saving config default.
-[22:33:56] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[22:33:56] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[22:33:56] [Thread-1/INFO] (SettingManager) Saving global config.
-2026-12-26T22:33:56.303344615Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[22:43:48] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[22:43:48] [Render thread/INFO] (SettingManager) Saving global config.
+[22:43:48] [Render thread/INFO] (SettingManager) Saving config default.
+[22:43:48] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[22:43:48] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[22:43:48] [Thread-1/INFO] (SettingManager) Saving global config.
+[22:43:48] [Thread-1/INFO] (SettingManager) Saving config default.
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 20s
+BUILD SUCCESSFUL in 4m 18s
 10 actionable tasks: 9 executed, 1 up-to-date
