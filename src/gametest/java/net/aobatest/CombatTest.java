@@ -541,7 +541,7 @@ public class CombatTest implements FabricClientGameTest {
 				kit("end_crystal 64");
 				look(0, 10);
 				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_free_look", free));
-				crystalOn(false);
+				crystalOn(true);
 				play("F-crystal free=" + free, 100);
 				kit("respawn_anchor 64", "glowstone 64");
 				look(0, 10);
@@ -554,11 +554,11 @@ public class CombatTest implements FabricClientGameTest {
 				floor = "stone";
 				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
 				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", dtap));
-				crystalOn(false);
+				crystalOn(true);
 				play("D stone dtap=" + dtap, 200);
 				floor = "obsidian";
 				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
-				crystalOn(false);
+				crystalOn(true);
 				play("D obsidian dtap=" + dtap, 200);
 			}
 			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", false));
@@ -566,9 +566,9 @@ public class CombatTest implements FabricClientGameTest {
 			for (boolean both : new boolean[] { false, true }) {
 				kit("respawn_anchor 64", "glowstone 64", "end_crystal 64", "obsidian 64");
 				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", true));
-				anchorOn(false);
+				anchorOn(true);
 				if (both)
-					crystalOn(false);
+					crystalOn(true);
 				play("SA smart, crystal module on=" + both, 200);
 			}
 			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", false));
@@ -584,6 +584,7 @@ public class CombatTest implements FabricClientGameTest {
 					auto.lock(client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow());
 				});
 				play("CPVP " + ground, 300);
+				log("CPVP " + ground + " end " + context.computeOnClient(client -> scene(client)));
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autocpvp, false));
 				context.waitTicks(5);
 				log("CPVP off -> crystal=" + context.computeOnClient(c -> Aoba.getInstance().moduleManager.autocrystal.state.getValue())
