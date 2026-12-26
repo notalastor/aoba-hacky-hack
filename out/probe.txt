@@ -1,32 +1,65 @@
-[07:08:06] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[07:08:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE dummy check health=997.0 seenByClient=2 npc=[false]
-[07:08:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K1-facing dist=2.5 mode=NONE raycast=true -> swings=20 damage=9.400024
-[07:08:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K2-turned-away dist=2.5 mode=NONE raycast=true -> swings=0 damage=0.0
-[07:08:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K3-turned-away-instant dist=2.5 mode=INSTANT raycast=true -> swings=20 damage=9.400024
-[07:08:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K4-turned-away-smooth dist=2.5 mode=SMOOTH raycast=true -> swings=16 damage=7.5200195
-[07:08:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K5-too-far dist=4.2 mode=NONE raycast=true -> swings=20 damage=9.400024
-[07:09:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K6-too-far-noraycast dist=4.2 mode=NONE raycast=false -> swings=20 damage=9.400024
-[07:09:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T1 triggerbot damage=6.6376343
-[07:09:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 1.0 blocks away: predicted=74.0 actual=74.79169
-[07:09:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 3.0 blocks away: predicted=56.0 actual=56.125
-[07:09:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 5.0 blocks away: predicted=39.0 actual=39.791687
-[07:09:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 1.0 blocks away: predicted=74.0 actual=26.924988
-[07:09:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 3.0 blocks away: predicted=56.0 actual=20.205017
-[07:09:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 5.0 blocks away: predicted=39.0 actual=14.325012
-[07:09:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant start mode=INSTANT raycast=true
-[07:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant dummy alive=true at (3.5, 101.0, 0.5)
-[07:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
-[07:09:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C2-none-noraycast start mode=NONE raycast=false
-[07:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C2-none-noraycast dummy alive=true at (3.5, 101.0, 0.5)
-[07:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C2-none-noraycast -> ticks=200 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
-[07:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant start mode=INSTANT raycast=true
-[07:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant dummy alive=true at (3.5, 101.0, 0.5)
-[07:10:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant -> ticks=300 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0 used2=0
-[07:10:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit start mode=INSTANT raycast=true
-[07:10:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit dummy alive=true at (3.5, 101.0, 0.5)
-[07:10:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit -> ticks=300 hits=1 firstHitTick=12 dealt=59.69812 biggest=59.69812 selfDamage=0.014976501 used1=2 used2=2
-[07:10:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE X1 view vector with no goal: ok
-[07:10:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 AutoCrystal with default settings while looking at the sky...
-[07:11:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 survived
-[07:11:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE N1 nether: anchors used=0 dimension=ResourceKey[minecraft:dimension / minecraft:the_nether]
-[07:11:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[07:17:51] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[07:17:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE dummy check health=997.0 seenByClient=2 npc=[false]
+[07:18:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K1-facing dist=2.5 mode=NONE raycast=true -> swings=20 damage=0.0
+[07:18:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K2-turned-away dist=2.5 mode=NONE raycast=true -> swings=0 damage=0.0
+[07:18:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K3-turned-away-instant dist=2.5 mode=INSTANT raycast=true -> swings=20 damage=0.0
+[07:18:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K4-turned-away-smooth dist=2.5 mode=SMOOTH raycast=true -> swings=15 damage=0.0
+[07:18:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K5-too-far dist=4.2 mode=NONE raycast=true -> swings=20 damage=0.0
+[07:18:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE K6-too-far-noraycast dist=4.2 mode=NONE raycast=false -> swings=20 damage=0.0
+[07:18:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE T1 triggerbot damage=0.0
+[07:18:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 1.0 blocks away: predicted=74.0 actual=74.79169
+[07:19:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 3.0 blocks away: predicted=56.0 actual=56.125
+[07:19:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D1-no-armor crystal 5.0 blocks away: predicted=39.0 actual=39.791687
+[07:19:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 1.0 blocks away: predicted=21.098880767822266 actual=21.495117
+[07:19:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 3.0 blocks away: predicted=13.063681602478027 actual=13.113037
+[07:19:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE D2-protection-netherite crystal 5.0 blocks away: predicted=7.188479900360107 actual=7.42511
+[07:19:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant start mode=INSTANT raycast=true
+[07:19:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant dummy alive=true at (3.5, 101.0, 0.5)
+[07:19:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C1-instant -> ticks=100 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0
+[07:19:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit start mode=INSTANT raycast=true
+[07:19:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit dummy alive=true at (3.5, 101.0, 0.5)
+[07:19:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C3-armored-nolimit -> ticks=200 hits=1 firstHitTick=4 dealt=74.79169 biggest=74.79169 selfDamage=3.3844948 used1=1
+[07:19:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast start mode=NONE raycast=false
+[07:19:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast dummy alive=true at (3.5, 101.0, 0.5)
+[07:19:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE C4-armored-nolimit-noraycast -> ticks=200 hits=1 firstHitTick=3 dealt=74.79169 biggest=74.79169 selfDamage=3.3844957 used1=1
+[07:19:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant start mode=INSTANT raycast=true
+[07:19:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t19 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:19:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t39 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:19:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t59 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:19:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t79 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t99 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t119 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t139 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t159 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t179 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t199 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t219 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t239 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t259 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t279 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant t299 player=0, 101, 0 look=-90/30 slot=8 aim=3, 101, 0/east
+[07:20:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant dummy alive=true at (3.5, 101.0, 0.5)
+[07:20:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A1-instant -> ticks=300 hits=0 firstHitTick=-1 dealt=0.0 biggest=0.0 selfDamage=0.0 used1=0 used2=0
+[07:20:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit start mode=INSTANT raycast=true
+[07:20:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t19 player=0, 101, 0 look=-90/36 slot=1 anchor[2, 101, 0 c=1] aim=2, 101, 0/west
+[07:20:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t39 player=0, 101, 0 look=-90/58 slot=1 glow[1, 101, 0] anchor[2, 101, 0 c=1] aim=1, 101, 0/west
+[07:20:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t59 player=0, 101, 0 look=-90/17 slot=1 glow[1, 101, 0] anchor[2, 101, 0 c=1] aim=1, 101, 0/west
+[07:20:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t79 player=0, 101, 0 look=-90/39 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t99 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t119 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t139 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t159 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t179 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t199 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t219 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t239 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t259 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t279 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit t299 player=0, 101, 0 look=-104/28 slot=0 anchor[2, 101, 0 c=0] aim=2, 101, 0/west
+[07:20:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit dummy alive=true at (3.5, 101.0, 0.5)
+[07:20:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE A2-armored-nolimit -> ticks=300 hits=5 firstHitTick=13 dealt=298.4906 biggest=59.69812 selfDamage=0.4043398 used1=6 used2=10
+[07:20:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE X1 view vector with no goal: ok
+[07:20:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 AutoCrystal with default settings while looking at the sky...
+[07:20:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE X2 survived
+[07:20:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE N1 nether: anchors used=0 dimension=ResourceKey[minecraft:dimension / minecraft:the_nether]
+[07:20:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
