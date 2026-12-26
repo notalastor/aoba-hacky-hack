@@ -37,7 +37,7 @@ public class AutoCPvP extends Module implements TickListener, KeyDownListener {
 	private final FloatSetting maxSelfDamage = FloatSetting.builder().id("autocpvp_max_self_damage")
 			.displayName("Max Self Damage")
 			.description("The most one blast may take off you during a fight. It never takes your last heart, and never more than it takes off them.")
-			.defaultValue(10f).minValue(2f).maxValue(20f).step(0.5f).build();
+			.defaultValue(12f).minValue(2f).maxValue(20f).step(0.5f).build();
 
 	private final FloatSetting lockRange = FloatSetting.builder().id("autocpvp_range").displayName("Lock Range")
 			.description("The lock is dropped if the target gets further away than this.").defaultValue(24f)
