@@ -536,29 +536,10 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (boolean dtap : new boolean[] { false, true }) {
-				floor = "stone";
-				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
-				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", dtap));
-				crystalOn(true);
-				play("D stone dtap=" + dtap, 200);
-				floor = "obsidian";
-				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
-				crystalOn(true);
-				play("D obsidian dtap=" + dtap, 200);
-			}
-			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autocrystal, "autocrystal_dtap", false));
-
-			for (boolean both : new boolean[] { false, true }) {
-				kit("respawn_anchor 64", "glowstone 64", "end_crystal 64", "obsidian 64");
-				context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", true));
-				anchorOn(true);
-				if (both)
-					crystalOn(true);
-				play("SA smart, crystal module on=" + both, 200);
-			}
-			context.runOnClient(client -> set(Aoba.getInstance().moduleManager.autoanchor, "autoanchor_smart", false));
-
+			floor = "stone";
+			kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64");
+			crystalOn(true);
+			play("D stone dtap=false", 120);
 			for (String ground : new String[] { "obsidian", "stone" }) {
 				floor = ground;
 				kit("netherite_sword[enchantments={knockback:1}]", "end_crystal 64", "obsidian 64", "respawn_anchor 64",

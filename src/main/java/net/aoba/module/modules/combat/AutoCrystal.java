@@ -332,11 +332,6 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 			}
 		}
 
-		if (now % 7 == 0)
-			System.out.println("PROBE DBG t=" + now + " f=" + followUp + " dt=" + dtapTicks + " floor=" + MC.level.getBlockState(new BlockPos(2, 100, 0)).getBlock() + " b=" + (pickBaseTarget() != null) + " slot=" + MC.player.getInventory().getSelectedSlot() + " atk=" + (attackTarget != null) + " pend=" + pendingTicks
-					+ " hand=" + (crystalHand() != null) + " place=" + (placeTarget == null ? "-" : placeTarget.placementPos().toShortString() + (base ? "B" : "C"))
-					+ " pw=" + placeWait + " lim=" + selfLimit() + " ray=" + (placeTarget != null && InteractionUtils.raycastBlock(placeTarget.placementPos()) != null));
-
 		// Rotate towards either attack target or placement.
 		Vec3 rotationGoal = null;
 		if (attackTarget != null) {
@@ -631,6 +626,17 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		int extent = (int) Math.ceil(reach);
 		BlockPlacement best = null;
 		double bestDamage = 0;
+		if (MC.player.tickCount % 20 == 0)
+			for (Player player : MC.level.players()) {
+				if (!isEnemy(player))
+					continue;
+				for (BlockPos p : new BlockPos[] { new BlockPos(2, 101, 0), new BlockPos(3, 101, -1), new BlockPos(2, 101, -1) })
+					System.out.println("PROBE PB " + p.toShortString() + " feet=" + player.blockPosition().toShortString()
+							+ " st=" + MC.level.getBlockState(p).getBlock() + " up=" + MC.level.getBlockState(p.above()).getBlock()
+							+ " ents=" + MC.level.getEntities((Entity) null, new AABB(p)).size() + "/" + MC.level.getEntities((Entity) null, new AABB(p.above()).expandTowards(0, 1, 0)).size()
+							+ " dmg=" + damageTo(player, Vec3.atBottomCenterOf(p.above())) + " val=" + crystalValue(player, p)
+							+ " see=" + InteractionUtils.canSee(p.below(), Direction.UP) + " in=" + InteractionUtils.inReach(p.below(), Direction.UP));
+			}
 		for (Player player : MC.level.players()) {
 			if (!isEnemy(player))
 				continue;
