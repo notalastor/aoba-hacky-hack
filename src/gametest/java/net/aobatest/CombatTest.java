@@ -97,7 +97,7 @@ public class CombatTest implements FabricClientGameTest {
 	private void placeDummy(double x, double z) {
 		cmd("tp Dummy " + x + " 101 " + z);
 		world.getServer().runOnServer(server -> {
-			dummy.setHealth(20);
+			dummy.setHealth(1000);
 			vulnerable(dummy);
 		});
 		context.waitTicks(20);
@@ -184,16 +184,16 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(1);
 			float hp = world.getServer().computeOnServer(server -> {
 				float h = dummy.getHealth();
-				if (h < 20) {
-					dummy.setHealth(20);
+				if (h < 1000) {
+					dummy.setHealth(1000);
 					vulnerable(dummy);
 				}
 				return h;
 			});
-			if (hp < 20) {
+			if (hp < 1000) {
 				hits++;
-				dealt += 20 - hp;
-				biggest = Math.max(biggest, 20 - hp);
+				dealt += 1000 - hp;
+				biggest = Math.max(biggest, 1000 - hp);
 				if (firstHit < 0)
 					firstHit = i;
 				world.getServer().runCommand("tp Dummy 3.5 101 0.5");
@@ -210,6 +210,8 @@ public class CombatTest implements FabricClientGameTest {
 		}
 		String used = context.computeOnClient(client -> "used1=" + (64 - count(client, first))
 				+ (second == null ? "" : " used2=" + (64 - count(client, second))));
+		log(name + " dummy alive=" + world.getServer().computeOnServer(server -> dummy.isAlive()) + " at "
+				+ world.getServer().computeOnServer(server -> dummy.position().toString()));
 		log(name + " -> ticks=" + ticks + " hits=" + hits + " firstHitTick=" + firstHit + " dealt=" + dealt
 				+ " biggest=" + biggest + " selfDamage=" + taken + " " + used);
 		context.takeScreenshot(name);
@@ -260,6 +262,8 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("gamemode survival @a");
 			spawnDummy();
 			cmd("gamemode survival Dummy");
+			cmd("attribute Dummy minecraft:max_health base set 1000");
+			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 			placeDummy(3.5, 0.5);
 			cmd("damage Dummy 3");
 			context.waitTicks(5);
@@ -319,12 +323,12 @@ public class CombatTest implements FabricClientGameTest {
 					client.level.players().stream().filter(p -> p != client.player).findFirst().orElseThrow(),
 					new net.minecraft.world.phys.Vec3(x, 101, 0.5)));
 			world.getServer().runOnServer(server -> {
-				dummy.setHealth(20);
+				dummy.setHealth(1000);
 				vulnerable(dummy);
 			});
 			cmd("damage @e[type=end_crystal,limit=1] 1");
 			context.waitTicks(1);
-			float actual = 20 - world.getServer().computeOnServer(server -> dummy.getHealth());
+			float actual = 1000 - world.getServer().computeOnServer(server -> dummy.getHealth());
 			log(name + " crystal " + (x - 3.5) + " blocks away: predicted=" + predicted + " actual=" + actual);
 		}
 		cmd("clear Dummy");
