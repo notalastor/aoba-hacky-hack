@@ -1,22 +1,21 @@
 ---- Minecraft Crash Report ----
-// Don't be sad, have a hug! <3
+// Who set us up the TNT?
 
-Time: 2026-12-26 06:40:32
+Time: 2026-12-26 06:49:53
 Description: Unexpected error
 
-java.lang.NullPointerException: Cannot invoke "net.aoba.managers.rotation.goals.Goal.isFakeRotation()" because "this.currentGoal" is null
-	at knot//net.aoba.managers.rotation.RotationManager.getViewVector(RotationManager.java:150)
-	at knot//net.aoba.utils.player.InteractionUtils.raycastEntity(InteractionUtils.java:79)
-	at knot//net.aoba.utils.player.InteractionUtils.raycastEntity(InteractionUtils.java:73)
-	at knot//net.aoba.module.modules.combat.KillAura.onTick(KillAura.java:252)
+java.lang.NullPointerException: Cannot invoke "net.minecraft.world.phys.BlockHitResult.getDirection()" because "ray" is null
+	at knot//net.aoba.utils.player.InteractionUtils.raycastBlock(InteractionUtils.java:67)
+	at knot//net.aoba.module.modules.combat.AutoCrystal.placeCrystal(AutoCrystal.java:320)
+	at knot//net.aoba.module.modules.combat.AutoCrystal.onTick(AutoCrystal.java:254)
 	at knot//net.aoba.event.events.TickEvent$Pre.Fire(TickEvent.java:23)
 	at knot//net.aoba.managers.EventManager.Fire(EventManager.java:63)
-	at knot//net.minecraft.client.Minecraft.handler$zdj000$aoba$onPreTick(Minecraft.java:3773)
+	at knot//net.minecraft.client.Minecraft.handler$zci000$aoba$onPreTick(Minecraft.java:3773)
 	at knot//net.minecraft.client.Minecraft.tick(Minecraft.java)
 	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1255)
 	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
 	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$zji000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zmf000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
 	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
@@ -31,26 +30,25 @@ A detailed walkthrough of the error, its code path and all known details is as f
 -- Head --
 Thread: Render thread
 Stacktrace:
-	at knot//net.aoba.managers.rotation.RotationManager.getViewVector(RotationManager.java:150)
-	at knot//net.aoba.utils.player.InteractionUtils.raycastEntity(InteractionUtils.java:79)
-	at knot//net.aoba.utils.player.InteractionUtils.raycastEntity(InteractionUtils.java:73)
-	at knot//net.aoba.module.modules.combat.KillAura.onTick(KillAura.java:252)
+	at knot//net.aoba.utils.player.InteractionUtils.raycastBlock(InteractionUtils.java:67)
+	at knot//net.aoba.module.modules.combat.AutoCrystal.placeCrystal(AutoCrystal.java:320)
+	at knot//net.aoba.module.modules.combat.AutoCrystal.onTick(AutoCrystal.java:254)
 	at knot//net.aoba.event.events.TickEvent$Pre.Fire(TickEvent.java:23)
 	at knot//net.aoba.managers.EventManager.Fire(EventManager.java:63)
-	at knot//net.minecraft.client.Minecraft.handler$zdj000$aoba$onPreTick(Minecraft.java:3773)
+	at knot//net.minecraft.client.Minecraft.handler$zci000$aoba$onPreTick(Minecraft.java:3773)
 
 -- Uptime --
 Details:
-	JVM uptime: 74.896s
-	Wall uptime: 67.435s
-	High-res time: 66.640s
-	Client ticks: 918 ticks / 45.900s
+	JVM uptime: 133.668s
+	Wall uptime: 126.757s
+	High-res time: 126.021s
+	Client ticks: 2213 ticks / 110.650s
 Stacktrace:
 	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2540)
 	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1011)
 	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:991)
 	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
-	at knot//net.minecraft.client.Minecraft.wrapMethod$zji000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zmf000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
 	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:292)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
@@ -64,14 +62,14 @@ Details:
 
 -- Affected level --
 Details:
-	All players: 2 total; LocalPlayer{name=Player0, id=27, pos=(0.5, 101.0, 0.5), mode=SURVIVAL, permission=none}, RemotePlayer{name=Dummy, id=326, pos=(30.5, 101.0, 30.5), mode=SURVIVAL, permission=none}
-	Chunk stats: 289, 242
+	All players: 2 total; LocalPlayer{name=Player0, id=6, pos=(0.5, 101.0, 0.5), mode=SURVIVAL, permission=none}, RemotePlayer{name=Dummy, id=199, pos=(3.5, 101.0, 0.5), mode=SURVIVAL, permission=none}
+	Chunk stats: 289, 188
 	Level dimension: minecraft:overworld
-	Level time: 824 game time, 18714 day time
-	Level spawn location: World: (192,75,-192), Section: (at 0,11,0 in 12,4,-12; chunk contains blocks 192,-64,-192 to 207,319,-177), Region: (0,-1; contains chunks 0,-32 to 31,-1, blocks 0,-64,-512 to 511,319,-1)
+	Level time: 2129 game time, 20020 day time
+	Level spawn location: World: (128,72,0), Section: (at 0,8,0 in 8,4,0; chunk contains blocks 128,-64,0 to 143,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
 	Server brand: fabric
 	Server type: Integrated singleplayer server
-	Tracked entity count: 4
+	Tracked entity count: 2
 	Client weather: Raining: false, thundering: false
 
 -- Last reload --
@@ -85,45 +83,40 @@ Details:
 Details:
 	Minecraft Version: 26.3
 	Minecraft Version ID: 26.3
-	Operating System: Linux (amd64) version 7.0.0-1018-aws
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
 	Java Version: 25.0.5.0.2, Microsoft
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Microsoft
-	Memory: 69495696 bytes (66 MiB) / 683671552 bytes (652 MiB) up to 4116709376 bytes (3926 MiB)
-	Memory (heap): init: 246MiB, used: 583MiB, committed: 652MiB, max: 3926MiB
-	Memory (non-heap): init: 007MiB, used: 247MiB, committed: 252MiB, max: 000MiB
+	Memory: 160298672 bytes (152 MiB) / 700448768 bytes (668 MiB) up to 4190109696 bytes (3996 MiB)
+	Memory (heap): init: 250MiB, used: 512MiB, committed: 668MiB, max: 3996MiB
+	Memory (non-heap): init: 007MiB, used: 233MiB, committed: 257MiB, max: 000MiB
 	CPUs: 4
-	Processor Vendor: GenuineIntel
-	Processor Name: Intel(R) Xeon(R) 6975P-C
-	Identifier: Intel64 Family 6 Model 173 Stepping 1
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD EPYC 9V45 96-Core Processor
+	Identifier: AuthenticAMD Family 26 Model 2 Stepping 1
 	Microarchitecture: unknown
 	Frequency (GHz): -0.00
 	Number of physical packages: 1
 	Number of physical CPUs: 2
 	Number of logical CPUs: 4
-	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
-	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 name: hyperv_drmdrmfb
+	Graphics card #0 vendor: unknown
 	Graphics card #0 VRAM (MiB): 0.00
-	Graphics card #0 deviceId: 0x7113
+	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
-	Graphics card #1 name: Device
-	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
-	Graphics card #1 VRAM (MiB): 4.00
-	Graphics card #1 deviceId: 0x1111
-	Graphics card #1 versionInfo: unknown
-	Virtual memory max (MiB): 10922.77
-	Virtual memory used (MiB): 4102.80
+	Virtual memory max (MiB): 11063.94
+	Virtual memory used (MiB): 4425.50
 	Swap memory total (MiB): 3072.00
 	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 88022.94, total: 147718.61
-	Space in storage for workdir (MiB): available: 88022.94, total: 147718.61
-	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1018-aws
+	Space in storage for java.io.tmpdir (MiB): available: 84615.14, total: 147718.61
+	Space in storage for workdir (MiB): available: 84615.14, total: 147718.61
+	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-1020-azure
 	Process Elevated: false
-	Process Loads: Uptime: 74s, user: 201s (270.56%), kernel: 4s (5.87%), total: 205s (276.43%)
-	Process Virtual Size (MiB): 9911.48
-	Process Resident Size (MiB): 2087.72
+	Process Loads: Uptime: 134s, user: 307s (229.51%), kernel: 9s (7.09%), total: 316s (236.60%)
+	Process Virtual Size (MiB): 10072.09
+	Process Resident Size (MiB): 2065.80
 	JVM Flags: 1 total; -XX:StackShadowPages=32
 	Debug Flags: 0 total; 
 	Fabric Mods: 
@@ -212,14 +205,14 @@ Details:
 	Locale: en
 	System encoding: UTF-8
 	File encoding: UTF-8
-	CPU: 4x Intel(R) Xeon(R) 6975P-C
+	CPU: 4x AMD EPYC 9V45 96-Core Processor
 	Server Running: true
-	Player Count: 2 / 8; [ServerPlayer['Player0'/27, l='ServerLevel[New World]', x=0.50, y=101.00, z=0.50], ServerPlayer['Dummy'/326, l='ServerLevel[New World]', x=30.50, y=101.00, z=30.50]]
+	Player Count: 2 / 8; [ServerPlayer['Player0'/6, l='ServerLevel[New World]', x=0.50, y=101.00, z=0.50], ServerPlayer['Dummy'/199, l='ServerLevel[New World]', x=3.50, y=101.00, z=0.50]]
 	Active Data Packs: vanilla, fabric-convention-tags-v2, fabric-gametest-api-v1
 	Available Data Packs: fabric-convention-tags-v2, fabric-gametest-api-v1, minecart_improvements, redstone_experiments, trade_rebalance, vanilla
 	Enabled Feature Flags: minecraft:vanilla
 	World Generation: Stable
-	World Seed: 9203773427421163949
+	World Seed: -360795164781113697
 	Suppressed Exceptions: ~~NONE~~
 	Type: Integrated Server
 	Is Modded: Definitely; Client brand changed to 'fabric'; Server brand changed to 'fabric'
