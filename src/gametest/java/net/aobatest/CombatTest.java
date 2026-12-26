@@ -189,6 +189,8 @@ public class CombatTest implements FabricClientGameTest {
 			if (state.is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))
 				out.append(" anchor[").append(pos.toShortString()).append(" c=")
 						.append(state.getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)).append(']');
+			else if (state.is(net.minecraft.world.level.block.Blocks.FIRE))
+				out.append(" fire[").append(pos.toShortString()).append(']');
 			else if (state.is(net.minecraft.world.level.block.Blocks.GLOWSTONE))
 				out.append(" glow[").append(pos.toShortString()).append(']');
 		}
@@ -219,6 +221,9 @@ public class CombatTest implements FabricClientGameTest {
 				if (firstHit < 0)
 					firstHit = i;
 				world.getServer().runCommand("tp Dummy 3.5 101 0.5");
+				// Explosions throw us around; go back to the same spot each time.
+				if (hits % 1 == 0)
+					world.getServer().runCommand("tp @a[name=!Dummy] 0.5 101 0.5");
 			}
 			float now = context.computeOnClient(client -> client.player.getHealth());
 			if (now < self)
@@ -321,6 +326,20 @@ public class CombatTest implements FabricClientGameTest {
 			crystal("C4-armored-nolimit-noraycast", RotationMode.NONE, false, 200, true);
 			anchor("A1-instant", RotationMode.INSTANT, true, 300, false);
 			anchor("A2-armored-nolimit", RotationMode.INSTANT, true, 300, true);
+			// Two combat modules at once used to clear each other's rotation.
+			reset(-90, 30);
+			zombie(3.0);
+			context.runOnClient(client -> {
+				var m = Aoba.getInstance().moduleManager;
+				set(m.autocrystal, "autocrystal_rotation_mode", RotationMode.INSTANT);
+				set(m.killaura, "killaura_target_entities", Set.of(EntityTypes.ZOMBIE));
+				set(m.killaura, "killaura_rotation_mode", RotationMode.INSTANT);
+				enable(m.autocrystal, true);
+				enable(m.killaura, true);
+			});
+			float start = zombieHealth();
+			context.waitTicks(100);
+			log("X3 crystal + killaura together, damage=" + (start - zombieHealth()));
 			extra();
 			nether();
 		}
