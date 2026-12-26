@@ -87,12 +87,6 @@ public class RotationManager implements TickListener, Render3DListener, SendPack
 		currentRotationGoalProgress = 0;
 	}
  
-	/** Drops a goal only if it is still the current one, so modules don't clear each other's. */
-	public void release(Goal<?> goal) {
-		if (goal != null && goal == currentGoal)
-			setGoal(null);
-	}
-
 	public Float getServerYaw() {
 		return serverYaw;
 	}

@@ -371,7 +371,7 @@ public class CombatTest implements FabricClientGameTest {
 
 			speed();
 
-			floor = "stone";
+			floor = "obsidian";
 			arena(30);
 			item(0, "respawn_anchor 64");
 			item(1, "glowstone 64");

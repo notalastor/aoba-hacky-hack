@@ -13,7 +13,6 @@ public final class Compat {
     public static void setScreen(Minecraft mc, Screen s) { mc.gui.setScreen(s); }
     public static void swing(Minecraft mc, InteractionHand hand) { mc.player.swing(hand, SwingAnimation.DEFAULT, true); }
     public static void tell(Minecraft mc, String text) {
-        System.out.println("PROBE chat: " + text);
         if (mc.player != null) mc.player.sendSystemMessage(Component.literal("[Lectern Roller] " + text));
     }
     /** Short text above the hotbar. */

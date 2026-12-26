@@ -8,7 +8,6 @@
 
 package net.aoba.module.modules.combat;
 
-import net.aoba.utils.player.CombatHand;
 import java.util.Set;
 
 import net.aoba.Aoba;
@@ -186,7 +185,7 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 
 		Entity target = pendingAttackTarget;
 		pendingAttackTarget = null;
-		if (target == null || CombatHand.busy())
+		if (target == null)
 			return;
 		if (target.isRemoved() || !target.isAlive())
 			return;

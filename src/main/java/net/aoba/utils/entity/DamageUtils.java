@@ -8,7 +8,6 @@
 
 package net.aoba.utils.entity;
 
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantments;
 import static net.aoba.AobaClient.MC;
@@ -31,24 +30,25 @@ import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.phys.Vec3;
 
 public class DamageUtils {
-	/** Any block in the way gives cover, soft ones too. */
-	public static final RaycastFactory HIT_FACTORY = (context, blockPos) -> MC.level.getBlockState(blockPos)
-			.getCollisionShape(MC.level, blockPos).clip(context.start(), context.end(), blockPos);
+	public static final RaycastFactory HIT_FACTORY = (context, blockPos) -> {
+		BlockState blockState = MC.level.getBlockState(blockPos);
+		if (blockState.getBlock().getExplosionResistance() < 600)
+			return null;
 
-	/** As above, except that the anchor itself is gone by the time it explodes. */
-	public static final RaycastFactory ANCHOR_HIT_FACTORY = (context, blockPos) -> blockPos
-			.equals(BlockPos.containing(context.end())) ? null : HIT_FACTORY.apply(context, blockPos);
+		return blockState.getCollisionShape(MC.level, blockPos)
+			.clip(context.start(), context.end(), blockPos);
+	};
 
-	/** Anchor damage as it would be once a block is standing at {@code cover}. */
-	public static float anchorDamage(LivingEntity target, Vec3 anchorPos, BlockPos cover) {
-		if (cover == null)
-			return anchorDamage(target, anchorPos);
-		return explosionDamage(target, anchorPos, 10f, false,
-				MC.level.damageSources().badRespawnPointExplosion(anchorPos),
-				(context, blockPos) -> blockPos.equals(cover)
-						? Shapes.block().clip(context.start(), context.end(), blockPos)
-						: ANCHOR_HIT_FACTORY.apply(context, blockPos));
-	}
+	public static final RaycastFactory ANCHOR_HIT_FACTORY = (context, blockPos) -> {
+		if (blockPos.equals(BlockPos.containing(context.end())))
+			return null;
+
+		BlockState blockState = MC.level.getBlockState(blockPos);
+		if (blockState.getBlock().getExplosionResistance() < 3)
+			return null;
+
+		return blockState.getCollisionShape(MC.level, blockPos).clip(context.start(), context.end(), blockPos);
+	};
 
 	public static float crystalDamage(LivingEntity target, Vec3 crystal) {
 		return explosionDamage(target, crystal, 12f, false, MC.level.damageSources().explosion(null));
