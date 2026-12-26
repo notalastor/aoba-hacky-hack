@@ -34,6 +34,11 @@ public class AutoCPvP extends Module implements TickListener, KeyDownListener {
 			.displayName("Smart Anchor").description("Open with an anchor, then chain crystals.").defaultValue(true)
 			.build();
 
+	private final FloatSetting maxSelfDamage = FloatSetting.builder().id("autocpvp_max_self_damage")
+			.displayName("Max Self Damage")
+			.description("The most one blast may take off you during a fight. It never takes your last heart, and never more than it takes off them.")
+			.defaultValue(10f).minValue(2f).maxValue(20f).step(0.5f).build();
+
 	private final FloatSetting lockRange = FloatSetting.builder().id("autocpvp_range").displayName("Lock Range")
 			.description("The lock is dropped if the target gets further away than this.").defaultValue(24f)
 			.minValue(8f).maxValue(64f).step(1f).build();
@@ -57,6 +62,7 @@ public class AutoCPvP extends Module implements TickListener, KeyDownListener {
 				"Look at a player and press the start key: anchors, crystals and d-taps them for you while your camera stays free. Uses your AutoCrystal and AutoAnchor settings. Hotbar: crystals, obsidian, anchors, glowstone, a sword.");
 		addSetting(dTapSetting);
 		addSetting(smartSetting);
+		addSetting(maxSelfDamage);
 		addSetting(lockRange);
 		addSetting(aimCone);
 		addSetting(startKey);
@@ -79,6 +85,10 @@ public class AutoCPvP extends Module implements TickListener, KeyDownListener {
 
 	boolean smartAnchor() {
 		return smartSetting.getValue();
+	}
+
+	double selfLimit() {
+		return Math.min(maxSelfDamage.getValue(), MC.player.getHealth() + MC.player.getAbsorptionAmount() - 2);
 	}
 
 	@Override
