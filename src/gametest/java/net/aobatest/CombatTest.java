@@ -34,6 +34,16 @@ public class CombatTest implements FabricClientGameTest {
 		System.out.flush();
 	}
 
+	private static void vulnerable(net.minecraft.world.entity.Entity e) {
+		try {
+			var field = net.minecraft.world.entity.Entity.class.getDeclaredField("invulnerableTime");
+			field.setAccessible(true);
+			field.setInt(e, 0);
+		} catch (ReflectiveOperationException x) {
+			throw new RuntimeException(x);
+		}
+	}
+
 	private void cmd(String c) {
 		world.getServer().runCommand(c);
 	}
@@ -87,7 +97,7 @@ public class CombatTest implements FabricClientGameTest {
 		cmd("tp Dummy " + x + " 101 " + z);
 		world.getServer().runOnServer(server -> {
 			dummy.setHealth(20);
-			dummy.invulnerableTime = 0;
+			vulnerable(dummy);
 		});
 		context.waitTicks(20);
 	}
@@ -170,7 +180,7 @@ public class CombatTest implements FabricClientGameTest {
 				float h = dummy.getHealth();
 				if (h < 20) {
 					dummy.setHealth(20);
-					dummy.invulnerableTime = 0;
+					vulnerable(dummy);
 				}
 				return h;
 			});
