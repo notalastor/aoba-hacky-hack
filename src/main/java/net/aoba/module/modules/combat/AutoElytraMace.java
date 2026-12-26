@@ -86,6 +86,16 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			.description("Wait for the current rocket boost to run out before using the next one.")
 			.defaultValue(true).build();
 
+	private final BooleanSetting lightning = BooleanSetting.builder().id("autoelytramace_lightning")
+			.displayName("Lightning")
+			.description("Short hops instead of high dives, smashing again as soon as possible. Weaker hits, many more of them. Turns off Spear D-Tap and Wait For Cooldown while on.")
+			.defaultValue(false).build();
+
+	private final FloatSetting lightningHeight = FloatSetting.builder().id("autoelytramace_lightning_height")
+			.displayName("Lightning Height")
+			.description("How high above the target each Lightning hop goes. Higher hits harder but slower.")
+			.defaultValue(7f).minValue(4f).maxValue(12f).step(1f).build();
+
 	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
 			.displayName("Start Key")
 			.description("Look at a player and press to start chaining smashes on them. Press again to release.")
@@ -133,6 +143,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		addSetting(autoStun);
 		addSetting(spearDTap);
 		addSetting(saveRockets);
+		addSetting(lightning);
+		addSetting(lightningHeight);
 		addSetting(startKey);
 		addSetting(stopKey);
 
@@ -286,8 +298,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			spearHit = true; // the spear landed on the target
 		rocketWait--;
 		openWait--;
-		float turn = speed.getValue() * 36f;
-		int rocketGap = Math.round(22 - 2 * speed.getValue());
+		boolean quick = lightning.getValue();
+		float turn = quick ? 360f : speed.getValue() * 36f;
+		int rocketGap = quick ? 2 : Math.round(22 - 2 * speed.getValue());
 		boolean elytraOn = MC.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA);
 		double y = MC.player.getY();
 
@@ -322,7 +335,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			steer(new Vec3(target.getX(), top + 4, target.getZ()), turn);
 			if (y >= top) {
 				// Only dive in when the mace will be recharged by the time we arrive.
-				if (!waitCooldown.getValue() || MC.player.getAttackStrengthScale(10) >= 0.95f)
+				if (quick || !waitCooldown.getValue() || MC.player.getAttackStrengthScale(10) >= 0.95f)
 					phase = Phase.DIVE;
 				else if (rocketWait <= 0 && (y < top + 1 || MC.player.getDeltaMovement().length() < 0.8)) {
 					useRocket(rocket); // circle above the target until the mace is ready
@@ -348,7 +361,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			double dist = MC.player.position().distanceTo(target.position());
 			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
 			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
-			int spearSlot = spearDTap.getValue() ? findSpear() : -1;
+			int spearSlot = spearDTap.getValue() && !quick ? findSpear() : -1;
 			if (spearSlot >= 0 && coming) {
 				// Start holding the spear's charge a bit out, it needs a moment to wind up. Hysteresis
 				// so a target that runs off does not make it flip-flop.
@@ -402,7 +415,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 					return;
 				}
 				// The spear/axe swap reset the mace's recharge, so skip that check then.
-				boolean cooled = dtap || stunned || !waitCooldown.getValue()
+				// The fall bonus is added in full however charged the mace is.
+				boolean cooled = quick || dtap || stunned || !waitCooldown.getValue()
 						|| MC.player.getAttackStrengthScale(0) >= 0.9f;
 				if (cooled)
 					InteractionUtils.attack(target);
@@ -415,6 +429,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	}
 
 	private double effectiveHeight() {
+		if (lightning.getValue())
+			return lightningHeight.getValue();
 		double h = climbHeight.getValue();
 		return spearDTap.getValue() ? Math.max(h, DTAP_MIN_HEIGHT) : h;
 	}
