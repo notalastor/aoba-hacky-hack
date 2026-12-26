@@ -200,6 +200,23 @@ public class CombatTest implements FabricClientGameTest {
 				+ " selfDamage=" + taken + count);
 	}
 
+	private static String scene(Minecraft client) {
+		StringBuilder out = new StringBuilder("player=" + client.player.position() + " look="
+				+ (int) client.player.getYRot() + "/" + (int) client.player.getXRot() + " slot="
+				+ client.player.getInventory().getSelectedSlot() + " hp=" + client.player.getHealth());
+		for (var pos : net.minecraft.core.BlockPos.betweenClosed(-6, 101, -6, 8, 104, 6)) {
+			var state = client.level.getBlockState(pos);
+			if (state.is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))
+				out.append(" anchor[").append(pos.toShortString()).append(" c=")
+						.append(state.getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)).append(']');
+			else if (state.is(net.minecraft.world.level.block.Blocks.GLOWSTONE))
+				out.append(" glow[").append(pos.toShortString()).append(']');
+			else if (state.is(net.minecraft.world.level.block.Blocks.FIRE))
+				out.append(" fire[").append(pos.toShortString()).append(']');
+		}
+		return out.toString();
+	}
+
 	private void arena(float pitch) {
 		reset(-90, pitch);
 		cmd("fill -10 100 -10 10 100 10 " + floor);
