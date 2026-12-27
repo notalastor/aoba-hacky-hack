@@ -1169,7 +1169,7 @@ public class CombatTest implements FabricClientGameTest {
 					on(mm.nomissdelay);
 				context.getInput().pressKey(o -> o.keyAttack);
 				context.waitTicks(2);
-				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
+				r("NoMissDelay on=" + with + " attackStrengthAfter=" + context.computeOnClient(c -> c.player.getAttackStrengthScale(0)));
 			});
 		for (boolean with : new boolean[] { false, true })
 			test("kbdisplacer " + with, () -> {
@@ -1245,7 +1245,7 @@ public class CombatTest implements FabricClientGameTest {
 				StringBuilder b = new StringBuilder();
 				for (var p : net.minecraft.core.BlockPos.betweenClosed(-4, 101, -4, 4, 102, 4))
 					if (server.overworld().getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign)
-						b.append("[").append(sign.getFrontText().getMessage(0, false).getString()).append("]");
+						b.append(sign.saveWithoutMetadata(server.registryAccess()));
 				return b.toString();
 			}));
 		});
