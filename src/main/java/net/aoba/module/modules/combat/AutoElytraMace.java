@@ -535,7 +535,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			climbed = false;
 
 		Vec3 above = new Vec3(target.getX(), top + 2, target.getZ());
-		steer(climbed ? aimPoint() : above, 360f);
+		steer(!climbed ? above : burning ? beside(aimPoint()) : aimPoint(), 360f);
 
 		// Rockets only when there is no speed to work with: the take-off, a bounce that
 		// failed, or a target that got far away.
@@ -588,6 +588,20 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// A player rarely runs one way for long, so only lead them a little.
 		int lead = Math.min(ticks, 10);
 		return Math.hypot(target.getX() + tx * lead - x, target.getZ() + tz * lead - z);
+	}
+
+	/**
+	 * A rocket goes off, and is gone, if it flies into the target. Dive just past
+	 * them instead, still well inside reach.
+	 */
+	private Vec3 beside(Vec3 point) {
+		double dx = MC.player.getX() - target.getX(), dz = MC.player.getZ() - target.getZ();
+		double flat = Math.hypot(dx, dz);
+		if (flat < 0.1) {
+			dx = flat = 1;
+			dz = 0;
+		}
+		return point.add(dx / flat * 1.4, 0, dz / flat * 1.4);
 	}
 
 	/** Is a rocket of ours still attached? It stays on us with the wings off too. */
