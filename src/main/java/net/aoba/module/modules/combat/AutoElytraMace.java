@@ -121,7 +121,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	// enough, ticks without wings, and ticks left to ride a Wind Burst.
 	private double fallPeak;
 	private boolean climbed;
-	private int falling, bounce;
+	private int falling, bounce, burnUntil;
 
 	private LivingEntity target;
 	private Phase phase = Phase.CLIMB;
@@ -444,6 +444,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		climbed = false;
 		falling = 0;
 		bounce = 0;
+		burnUntil = 0;
 	}
 
 	/**
@@ -469,6 +470,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		if (ground && bounce < 27)
 			bounce = 0; // the bounce is over, rockets are allowed again
 
+		// A rocket stays attached and pushes again every time the wings reopen.
+		boolean burning = MC.player.tickCount < burnUntil;
+
 		// Where the climb has to reach for there to be room to fall and still hit.
 		double top = target.getY() + need + 2;
 		if (y >= top)
@@ -485,7 +489,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			boolean missing = falling > delay && !inReach(3)
 					&& (fallMiss() > 2.5 || y < target.getY() + 0.5);
 			// (Right after a smash the client can still report being on the ground.)
-			if (ground && bounce < 27 || missing) {
+			if (ground && bounce < 27 || burning || missing) {
 				if (equipElytra())
 					falling = 0;
 				else
@@ -512,7 +516,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		}
 
 		// The bounce already leads back onto them: wings off, gliding only slows the fall.
-		if (bounce > 0 && !ground && fallMiss() < 1.5 && removeElytra()) {
+		if (!burning && bounce > 0 && !ground && fallMiss() < 1.5 && removeElytra()) {
 			MC.player.stopFallFlying();
 			falling = 0;
 			return;
@@ -535,9 +539,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// failed, or a target that got far away.
 		boolean stalled = !climbed && vy < 0.3;
 		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
-		if (bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
+		if (!burning && bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
+			var fw = MC.player.getInventory().getItem(rocket.slot()).get(DataComponents.FIREWORKS);
 			useRocket(rocket);
-			rocketWait = rocketDelay(rocket, 2);
+			// Shortest burn is 10 ticks per flight level plus 10, up to 11 more.
+			burnUntil = MC.player.tickCount + 10 * (1 + (fw == null ? 1 : fw.flightDuration())) + 4;
+			rocketWait = 2;
 		}
 	}
 
@@ -557,8 +564,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		fallPeak = MC.player.getY();
 		rocketWait = 0;
 		falling = 0;
-		// With Wind Burst the chestplate stays on: the burst gives the height by itself.
-		if (bounce == 0)
+		// Rocket still burning: wings on to ride it. Burnt out: the burst gives the height alone.
+		if (bounce == 0 || MC.player.tickCount < burnUntil)
 			equipElytra();
 	}
 
