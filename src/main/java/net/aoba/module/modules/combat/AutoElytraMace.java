@@ -459,7 +459,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		double vy = MC.player.getDeltaMovement().y;
 		boolean ground = MC.player.onGround();
 		double need = smashHeight.getValue();
-		int delay = Math.round(swapDelay.getValue());
+		// At least two ticks: with one, the server can still think we are gliding when the hit
+		// arrives, and then it is only a tap.
+		int delay = Math.max(2, Math.round(swapDelay.getValue()));
 
 		// The server forgets a fall while the elytra is gliding gently.
 		if (ground)
@@ -512,7 +514,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// The server wants a little more than the number itself.
 		double wanted = need + 0.1;
 		double strikeY = y + Math.min(0, vy) * delay;
-		if (!ground && bounce <= 21 && fallen + Math.max(0, -vy) * delay >= wanted && inReach(delay)
+		if (!ground && bounce <= 20 + delay && fallen + Math.max(0, -vy) * delay >= wanted && inReach(delay)
 				&& strikeY >= target.getY() + FLOOR_GAP) {
 			if (removeElytra()) {
 				MC.player.stopFallFlying();
