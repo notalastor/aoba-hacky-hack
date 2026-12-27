@@ -70,14 +70,6 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayerMixin {
 		}
 	}
 
-	// Player.tick() resets noPhysics every tick, so set it again right before movement.
-	@Inject(method = "aiStep", at = @At("HEAD"))
-	private void onAiStepNoclip(CallbackInfo ci) {
-		if (Aoba.getInstance().moduleManager.noclip.state.getValue()) {
-			((net.minecraft.client.player.LocalPlayer) (Object) this).noPhysics = true;
-		}
-	}
-
 	@Override
 	public void onGetStepHeight(CallbackInfoReturnable<Float> cir) {
 		Step stepHack = Aoba.getInstance().moduleManager.step;

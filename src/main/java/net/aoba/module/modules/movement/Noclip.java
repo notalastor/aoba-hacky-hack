@@ -31,7 +31,7 @@ public class Noclip extends Module implements TickListener {
 	public Noclip() {
 		super("Noclip");
 		setCategory(Category.of("Movement"));
-		setDescription("Fly through blocks. The server only accepts this in creative mode.");
+		setDescription("Fly through blocks. Works in singleplayer; multiplayer servers push you back.");
 
 		addSetting(flySpeed);
 		addSetting(speedMultiplier);
@@ -46,6 +46,17 @@ public class Noclip extends Module implements TickListener {
 		    AntiCheat.Negativity,
 		    AntiCheat.Karhu
 		);
+	}
+
+	/**
+	 * True for our own player, including its copy on the singleplayer server. Other servers check
+	 * collisions themselves, so they push the player back.
+	 */
+	public boolean appliesTo(net.minecraft.world.entity.Entity entity) {
+		if (!state.getValue() || MC.player == null)
+			return false;
+		return entity == MC.player || entity instanceof net.minecraft.server.level.ServerPlayer
+				&& MC.hasSingleplayerServer() && entity.getUUID().equals(MC.player.getUUID());
 	}
 
 	public void setSpeed(float speed) {
