@@ -571,7 +571,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String cfg : new String[] { "wind bare f3 h15", "wind bare f3 h20" }) {
+			for (String cfg : new String[] { "wind bare f3 h20", "wind armor f3 h20" }) {
 				// The test player sometimes loads in dead.
 				context.runOnClient(client -> {
 					if (client.player.getHealth() <= 0) {
