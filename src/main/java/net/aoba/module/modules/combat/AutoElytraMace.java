@@ -92,10 +92,10 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			.description("Very fast low hops: hit, the elytra and rocket drive you straight back, hit again. Lights a new rocket whenever the last one burns out. Best with Wind Burst.")
 			.defaultValue(false).build();
 
-	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height_v2")
+	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height_v3")
 			.displayName("Smash Height")
-			.description("Lightning: how low the hops are, in blocks. 2 is the lowest that stays reliable. Higher hits harder but slower.")
-			.defaultValue(2f).minValue(1.5f).maxValue(8f).step(0.5f).build();
+			.description("Lightning: blocks to fall before each strike. 1.5 is a hop to 3.5 blocks above their feet. Higher hits harder but slower.")
+			.defaultValue(1.5f).minValue(1.5f).maxValue(8f).step(0.5f).build();
 
 	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
 			.displayName("Start Key")
@@ -451,6 +451,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	 * Lightning: no high dives. Get just enough height, smash the moment the fall
 	 * counts, and let the elytra turn whatever speed is left back onto the target.
 	 */
+	/** Lightning never goes lower than this above the target's feet. */
+	private static final double FLOOR_GAP = 0.6;
+
 	private void runLightning(FindItemResult rocket, boolean elytraOn) {
 		double y = MC.player.getY();
 		double vy = MC.player.getDeltaMovement().y;
@@ -494,7 +497,10 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				return;
 			}
 			// Missed, or nothing to hit yet: wings back on to turn toward them.
-			if (ground && bounce < 27 || falling > delay && !inReach(3)) {
+			boolean landing = falling > delay && y + vy < target.getY() + FLOOR_GAP;
+			if (ground && bounce < 27 || falling > delay && !inReach(3) || landing) {
+				if (landing)
+					climbed = false;
 				if (equipElytra())
 					falling = 0;
 				else
@@ -511,7 +517,11 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 		// Commit as soon as the fall will count by the time we are on them.
 		// (Not right after a smash: the old falling speed is still there until the server answers.)
-		if (!ground && bounce < 27 && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
+		// The server wants a little more than the number itself.
+		double wanted = need + 0.1;
+		double strikeY = y + Math.min(0, vy) * delay;
+		if (!ground && bounce < 27 && fallen + Math.max(0, -vy) * delay >= wanted && inReach(delay)
+				&& strikeY >= target.getY() + FLOOR_GAP) {
 			if (removeElytra()) {
 				MC.player.stopFallFlying();
 				falling = 0;
@@ -527,8 +537,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				return;
 		}
 
-		// Below them and not touching: that pass is over.
-		if (y < target.getY() + 0.5 && !inReach(2))
+		// About to get too low without having struck: pull out and go up again.
+		if (climbed && y + vy * (delay + 1) < target.getY() + FLOOR_GAP)
 			climbed = false;
 
 		Vec3 above = new Vec3(target.getX(), top + 2, target.getZ());
@@ -557,6 +567,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		fallPeak = MC.player.getY();
 		rocketWait = 0;
 		falling = 0;
+		// The server stops the fall on a smash, but that answer takes a round trip, in which a
+		// fast dive would hit the floor. Stop it here the same way.
+		if (lightning.getValue()) {
+			Vec3 v = MC.player.getDeltaMovement();
+			MC.player.setDeltaMovement(v.x, 0.01, v.z);
+		}
 		// Wings straight back on: the rocket pushes again the moment they open.
 		if (equipElytra())
 			falling = 0;
