@@ -1,394 +1,261 @@
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=561 y=107.0 vy=-0.19 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.0 d=6.0 pitch=90 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=562 y=106.8 vy=-0.96 fly=true ely=true g=false climbed=true fall=0 d=5.8 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=562 y=106.8 vy=-0.96 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.3 d=5.8 pitch=77 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=563 y=105.8 vy=-1.02 fly=false ely=false g=false climbed=true fall=1 d=4.9 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=563 y=105.8 vy=-1.02 fly=false ely=false g=false cl=true burn=true rockets=1 b=21 fall=1.2 d=4.9 pitch=77 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=564 y=104.8 vy=-1.08 fly=false ely=false g=false climbed=true fall=2 d=3.9 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=564 y=104.8 vy=-1.08 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=2.2 d=3.9 pitch=83 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=565 y=103.7 vy=-1.13 fly=false ely=false g=false climbed=true fall=3 d=3.0 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=565 y=103.7 vy=-1.13 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=3.3 d=3.0 pitch=78 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=566 y=103.7 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=3.1 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=566 y=103.7 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=3.1 pitch=71 rk=62
-[14:57:00] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=567 y=103.7 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=567 y=103.7 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.1 pitch=-38 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=568 y=103.6 vy=0.7 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=568 y=103.6 vy=0.7 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.2 pitch=-57 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=569 y=104.3 vy=1.02 fly=true ely=true g=false climbed=false fall=-1 d=3.6 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=569 y=104.3 vy=1.02 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.6 pitch=-54 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=570 y=105.3 vy=1.16 fly=true ely=true g=false climbed=false fall=-1 d=4.4 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=570 y=105.3 vy=1.16 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.4 pitch=-51 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=571 y=106.4 vy=-0.32 fly=true ely=true g=false climbed=true fall=-1 d=5.4 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=571 y=106.4 vy=-0.32 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.4 pitch=90 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=572 y=106.0 vy=0.65 fly=true ely=true g=false climbed=true fall=0 d=5.0 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=572 y=106.0 vy=0.65 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=5.0 pitch=-90 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=573 y=106.5 vy=-0.55 fly=true ely=true g=false climbed=true fall=0 d=5.6 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=573 y=106.5 vy=-0.55 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.6 pitch=78 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=574 y=105.9 vy=-1.15 fly=true ely=true g=false climbed=true fall=1 d=5.0 rk=62
-[14:57:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=574 y=105.9 vy=-1.15 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=5.0 pitch=81 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=575 y=104.8 vy=-1.2 fly=false ely=false g=false climbed=true fall=2 d=4.0 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=575 y=104.8 vy=-1.2 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.8 d=4.0 pitch=81 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=576 y=103.6 vy=-1.26 fly=false ely=false g=false climbed=true fall=3 d=2.9 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=576 y=103.6 vy=-1.26 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=3.0 d=2.9 pitch=75 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=577 y=103.6 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=3.1 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=577 y=103.6 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=3.1 pitch=66 rk=62
-[14:57:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=578 y=103.5 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=578 y=103.5 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.1 pitch=-38 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=579 y=103.5 vy=0.68 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=579 y=103.5 vy=0.68 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.0 pitch=-55 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=580 y=104.1 vy=1.04 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=580 y=104.1 vy=1.04 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.4 pitch=-57 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=581 y=105.1 vy=1.24 fly=true ely=true g=false climbed=false fall=-1 d=4.2 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=581 y=105.1 vy=1.24 fly=true ely=true g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.2 pitch=-58 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=582 y=106.3 vy=1.14 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=582 y=106.3 vy=1.14 fly=true ely=true g=false cl=true burn=true rockets=0 b=24 fall=0.0 d=5.3 pitch=81 rk=62
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=583 y=107.3 vy=1.03 fly=true ely=true g=false climbed=true fall=-1 d=6.4 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=583 y=107.3 vy=1.03 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.0 d=6.4 pitch=90 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=584 y=108.2 vy=-0.38 fly=true ely=true g=false climbed=true fall=-1 d=7.4 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=584 y=108.2 vy=-0.38 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=7.4 pitch=85 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=585 y=107.8 vy=-1.07 fly=true ely=true g=false climbed=true fall=0 d=7.0 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=585 y=107.8 vy=-1.07 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.4 d=7.0 pitch=89 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=586 y=106.7 vy=-1.41 fly=true ely=true g=false climbed=true fall=2 d=6.0 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=586 y=106.7 vy=-1.41 fly=true ely=true g=false cl=true burn=true rockets=1 b=20 fall=1.6 d=6.0 pitch=86 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=587 y=105.3 vy=-1.46 fly=false ely=false g=false climbed=true fall=3 d=4.7 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=587 y=105.3 vy=-1.46 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=3.0 d=4.7 pitch=86 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=588 y=103.8 vy=-1.51 fly=false ely=false g=false climbed=true fall=4 d=3.4 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=588 y=103.8 vy=-1.51 fly=false ely=false g=false cl=true burn=true rockets=1 b=18 fall=4.5 d=3.4 pitch=69 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=589 y=103.8 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=3.4 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=589 y=103.8 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=3.4 pitch=61 rk=61
-[14:57:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=590 y=103.7 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.3 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=590 y=103.7 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.3 pitch=-29 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=591 y=103.7 vy=0.65 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=591 y=103.7 vy=0.65 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.2 pitch=-51 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=592 y=104.3 vy=0.99 fly=true ely=true g=false climbed=false fall=0 d=3.6 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=592 y=104.3 vy=0.99 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.6 pitch=-53 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=593 y=105.3 vy=1.18 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=593 y=105.3 vy=1.18 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.3 pitch=-54 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=594 y=106.4 vy=-0.31 fly=true ely=true g=false climbed=true fall=-1 d=5.4 rk=61
-[14:57:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=594 y=106.4 vy=-0.31 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.4 pitch=90 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=595 y=106.0 vy=0.66 fly=true ely=true g=false climbed=true fall=0 d=5.0 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=595 y=106.0 vy=0.66 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=5.0 pitch=-90 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=596 y=106.6 vy=-0.56 fly=true ely=true g=false climbed=true fall=0 d=5.6 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=596 y=106.6 vy=-0.56 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.6 pitch=81 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=597 y=105.9 vy=-1.16 fly=true ely=true g=false climbed=true fall=1 d=5.1 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=597 y=105.9 vy=-1.16 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=5.1 pitch=85 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=598 y=104.8 vy=-1.21 fly=false ely=false g=false climbed=true fall=2 d=4.0 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=598 y=104.8 vy=-1.21 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.8 d=4.0 pitch=85 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=599 y=103.6 vy=-1.27 fly=false ely=false g=false climbed=true fall=3 d=3.0 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=599 y=103.6 vy=-1.27 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=3.0 d=3.0 pitch=73 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=600 y=103.6 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=3.1 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=600 y=103.6 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=3.1 pitch=65 rk=61
-[14:57:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=601 y=103.5 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=601 y=103.5 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.1 pitch=-38 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=602 y=103.5 vy=0.68 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=602 y=103.5 vy=0.68 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.1 pitch=-55 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=603 y=104.1 vy=1.01 fly=true ely=true g=false climbed=false fall=-1 d=3.5 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=603 y=104.1 vy=1.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.5 pitch=-54 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=604 y=105.1 vy=1.18 fly=true ely=true g=false climbed=false fall=-1 d=4.2 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=604 y=105.1 vy=1.18 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.2 pitch=-53 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=605 y=106.2 vy=-0.31 fly=true ely=true g=false climbed=true fall=-1 d=5.2 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=605 y=106.2 vy=-0.31 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.2 pitch=90 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=606 y=105.8 vy=0.66 fly=true ely=true g=false climbed=true fall=0 d=4.8 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=606 y=105.8 vy=0.66 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=4.8 pitch=-90 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=607 y=106.4 vy=-0.53 fly=true ely=true g=false climbed=true fall=0 d=5.4 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=607 y=106.4 vy=-0.53 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.4 pitch=74 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=608 y=105.8 vy=-1.13 fly=true ely=true g=false climbed=true fall=1 d=4.8 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=608 y=105.8 vy=-1.13 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=4.8 pitch=78 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=609 y=104.7 vy=-1.18 fly=false ely=false g=false climbed=true fall=2 d=3.8 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=609 y=104.7 vy=-1.18 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.7 d=3.8 pitch=78 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=610 y=103.5 vy=-1.24 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=610 y=103.5 vy=-1.24 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.9 d=2.8 pitch=77 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=611 y=103.5 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.9 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=611 y=103.5 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.9 pitch=68 rk=61
-[14:57:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=612 y=103.4 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=612 y=103.4 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.0 pitch=-42 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=613 y=103.4 vy=0.7 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=613 y=103.4 vy=0.7 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.1 pitch=-57 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=614 y=104.0 vy=1.02 fly=true ely=true g=false climbed=false fall=-1 d=3.5 rk=61
-[14:57:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=614 y=104.0 vy=1.02 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.5 pitch=-53 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=615 y=105.0 vy=1.16 fly=true ely=true g=false climbed=false fall=-1 d=4.2 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=615 y=105.0 vy=1.16 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.2 pitch=-51 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=616 y=106.1 vy=-0.32 fly=true ely=true g=false climbed=true fall=-1 d=5.1 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=616 y=106.1 vy=-0.32 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.1 pitch=90 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=617 y=105.7 vy=0.65 fly=true ely=true g=false climbed=true fall=0 d=4.7 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=617 y=105.7 vy=0.65 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=4.7 pitch=-90 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=618 y=106.3 vy=-0.54 fly=true ely=true g=false climbed=true fall=0 d=5.3 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=618 y=106.3 vy=-0.54 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.3 pitch=75 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=619 y=105.7 vy=-1.13 fly=true ely=true g=false climbed=true fall=1 d=4.7 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=619 y=105.7 vy=-1.13 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=4.7 pitch=79 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=620 y=104.6 vy=-1.19 fly=false ely=false g=false climbed=true fall=2 d=3.7 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=620 y=104.6 vy=-1.19 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.7 d=3.7 pitch=79 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=621 y=103.4 vy=-1.24 fly=false ely=false g=false climbed=true fall=3 d=2.7 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=621 y=103.4 vy=-1.24 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.9 d=2.7 pitch=76 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=622 y=103.4 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.9 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=622 y=103.4 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.9 pitch=66 rk=61
-[14:57:03] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=623 y=103.3 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=623 y=103.3 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.0 pitch=-42 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=624 y=103.3 vy=0.7 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=624 y=103.3 vy=0.7 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.1 pitch=-56 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=625 y=103.9 vy=1.01 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=625 y=103.9 vy=1.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.4 pitch=-54 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=626 y=104.9 vy=1.16 fly=true ely=true g=false climbed=false fall=-1 d=4.1 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=626 y=104.9 vy=1.16 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.1 pitch=-51 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=627 y=106.0 vy=-0.32 fly=true ely=true g=false climbed=true fall=-1 d=5.0 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=627 y=106.0 vy=-0.32 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.0 pitch=90 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=628 y=105.6 vy=0.65 fly=true ely=true g=false climbed=true fall=0 d=4.6 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=628 y=105.6 vy=0.65 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=4.6 pitch=-90 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=629 y=106.2 vy=-0.52 fly=true ely=true g=false climbed=true fall=0 d=5.2 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=629 y=106.2 vy=-0.52 fly=true ely=true g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=5.2 pitch=71 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=630 y=105.6 vy=-0.59 fly=true ely=true g=false climbed=true fall=1 d=4.6 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=630 y=105.6 vy=-0.59 fly=true ely=true g=false cl=true burn=true rockets=0 b=21 fall=0.6 d=4.6 pitch=89 rk=61
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=631 y=105.0 vy=-0.65 fly=false ely=true g=false climbed=true fall=1 d=4.0 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=631 y=105.0 vy=-0.65 fly=false ely=true g=false cl=true burn=true rockets=1 b=20 fall=1.2 d=4.0 pitch=89 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=632 y=104.3 vy=-0.72 fly=false ely=true g=false climbed=true fall=2 d=3.4 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=632 y=104.3 vy=-0.72 fly=false ely=true g=false cl=true burn=true rockets=1 b=19 fall=1.8 d=3.4 pitch=89 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=633 y=103.6 vy=-0.78 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=633 y=103.6 vy=-0.78 fly=false ely=false g=false cl=true burn=true rockets=1 b=18 fall=2.5 d=2.8 pitch=89 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=634 y=102.8 vy=-0.85 fly=false ely=false g=false climbed=true fall=3 d=2.1 rk=60
-[14:57:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=634 y=102.8 vy=-0.85 fly=false ely=false g=false cl=true burn=true rockets=1 b=17 fall=3.3 d=2.1 pitch=75 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=635 y=102.9 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.2 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=635 y=102.9 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.2 pitch=67 rk=60
-[14:57:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=636 y=102.7 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=2.2 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=636 y=102.7 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=2.2 pitch=-58 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=637 y=102.7 vy=0.76 fly=true ely=true g=false climbed=false fall=0 d=2.2 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=637 y=102.7 vy=0.76 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.2 d=2.2 pitch=-68 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=638 y=103.4 vy=1.14 fly=true ely=true g=false climbed=false fall=-1 d=2.6 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=638 y=103.4 vy=1.14 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=2.6 pitch=-68 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=639 y=104.5 vy=1.34 fly=true ely=true g=false climbed=false fall=-1 d=3.6 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=639 y=104.5 vy=1.34 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=3.6 pitch=-68 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=640 y=105.7 vy=-0.23 fly=true ely=true g=false climbed=true fall=-1 d=4.7 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=640 y=105.7 vy=-0.23 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=4.7 pitch=90 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=641 y=105.4 vy=0.7 fly=true ely=true g=false climbed=true fall=0 d=4.4 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=641 y=105.4 vy=0.7 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.3 d=4.4 pitch=-90 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=642 y=106.0 vy=-0.5 fly=true ely=true g=false climbed=true fall=0 d=5.0 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=642 y=106.0 vy=-0.5 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.0 pitch=72 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=643 y=105.5 vy=-1.11 fly=true ely=true g=false climbed=true fall=1 d=4.5 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=643 y=105.5 vy=-1.11 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=4.5 pitch=76 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=644 y=104.4 vy=-1.16 fly=false ely=false g=false climbed=true fall=2 d=3.5 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=644 y=104.4 vy=-1.16 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.7 d=3.5 pitch=76 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=645 y=103.2 vy=-1.22 fly=false ely=false g=false climbed=true fall=3 d=2.5 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=645 y=103.2 vy=-1.22 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.8 d=2.5 pitch=77 rk=60
-[14:57:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=646 y=103.2 vy=0.01 fly=false ely=true g=false climbed=false fall=0 d=2.7 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=646 y=103.2 vy=0.01 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.7 pitch=67 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=647 y=103.2 vy=0.62 fly=true ely=true g=false climbed=false fall=0 d=2.9 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=647 y=103.2 vy=0.62 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.0 d=2.9 pitch=-47 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=648 y=103.8 vy=1.01 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=648 y=103.8 vy=1.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.0 d=3.1 pitch=-57 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=649 y=104.8 vy=1.22 fly=true ely=true g=false climbed=false fall=-1 d=3.9 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=649 y=104.8 vy=1.22 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.9 pitch=-58 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=650 y=105.9 vy=-0.29 fly=true ely=true g=false climbed=true fall=-1 d=4.9 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=650 y=105.9 vy=-0.29 fly=true ely=true g=false cl=true burn=true rockets=1 b=25 fall=0.0 d=4.9 pitch=90 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=651 y=105.6 vy=0.67 fly=true ely=true g=false climbed=true fall=0 d=4.6 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=651 y=105.6 vy=0.67 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.4 d=4.6 pitch=-90 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=652 y=106.1 vy=-0.56 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=652 y=106.1 vy=-0.56 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.0 d=5.1 pitch=90 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=653 y=105.5 vy=-1.14 fly=true ely=true g=false climbed=true fall=1 d=4.5 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=653 y=105.5 vy=-1.14 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.6 d=4.5 pitch=77 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=654 y=104.4 vy=-1.19 fly=false ely=false g=false climbed=true fall=2 d=3.4 rk=60
-[14:57:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=654 y=104.4 vy=-1.19 fly=false ely=false g=false cl=true burn=true rockets=1 b=21 fall=1.8 d=3.4 pitch=77 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=655 y=103.2 vy=-1.25 fly=false ely=false g=false climbed=true fall=3 d=2.3 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=655 y=103.2 vy=-1.25 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=3.0 d=2.3 pitch=82 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=656 y=103.2 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.4 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=656 y=103.2 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.4 pitch=74 rk=60
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=657 y=103.1 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=2.4 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=657 y=103.1 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=2.4 pitch=-60 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=658 y=103.0 vy=0.78 fly=true ely=true g=false climbed=false fall=0 d=2.5 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=658 y=103.0 vy=0.78 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=2.5 pitch=-69 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=659 y=103.8 vy=1.14 fly=true ely=true g=false climbed=false fall=-1 d=3.0 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=659 y=103.8 vy=1.14 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.0 pitch=-66 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=660 y=104.9 vy=1.31 fly=true ely=true g=false climbed=false fall=-1 d=3.9 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=660 y=104.9 vy=1.31 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=3.9 pitch=-63 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=661 y=106.1 vy=-0.25 fly=true ely=true g=false climbed=true fall=-1 d=5.1 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=661 y=106.1 vy=-0.25 fly=true ely=true g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.1 pitch=90 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=662 y=105.7 vy=-1.01 fly=true ely=true g=false climbed=true fall=0 d=4.7 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=662 y=105.7 vy=-1.01 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.3 d=4.7 pitch=87 rk=60
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=663 y=104.7 vy=-1.34 fly=true ely=true g=false climbed=true fall=1 d=3.7 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=663 y=104.7 vy=-1.34 fly=true ely=true g=false cl=true burn=true rockets=2 b=22 fall=1.4 d=3.7 pitch=73 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=664 y=103.3 vy=-1.39 fly=false ely=false g=false climbed=true fall=3 d=2.4 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=664 y=103.3 vy=-1.39 fly=false ely=false g=false cl=true burn=true rockets=2 b=21 fall=2.7 d=2.4 pitch=73 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=665 y=102.0 vy=-1.44 fly=false ely=false g=false climbed=true fall=4 d=1.3 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=665 y=102.0 vy=-1.44 fly=false ely=false g=false cl=true burn=true rockets=2 b=20 fall=4.1 d=1.3 pitch=79 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=666 y=102.0 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=1.5 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=666 y=102.0 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=2 b=29 fall=0.0 d=1.5 pitch=63 rk=59
-[14:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=667 y=101.9 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=1.6 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=667 y=101.9 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=2 b=28 fall=0.1 d=1.6 pitch=-69 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=668 y=101.8 vy=1.21 fly=true ely=true g=false climbed=false fall=0 d=1.8 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=668 y=101.8 vy=1.21 fly=true ely=true g=false cl=false burn=true rockets=2 b=27 fall=0.1 d=1.8 pitch=-73 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=669 y=103.0 vy=1.48 fly=true ely=true g=false climbed=false fall=-1 d=2.4 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=669 y=103.0 vy=1.48 fly=true ely=true g=false cl=false burn=true rockets=2 b=26 fall=0.0 d=2.4 pitch=-69 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=670 y=104.4 vy=1.53 fly=true ely=true g=false climbed=false fall=-1 d=3.5 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=670 y=104.4 vy=1.53 fly=true ely=true g=false cl=false burn=true rockets=2 b=25 fall=0.0 d=3.5 pitch=-66 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=671 y=105.9 vy=1.51 fly=true ely=true g=false climbed=false fall=-2 d=4.9 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=671 y=105.9 vy=1.51 fly=true ely=true g=false cl=false burn=true rockets=1 b=24 fall=0.0 d=4.9 pitch=-63 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=672 y=107.3 vy=-0.92 fly=true ely=true g=false climbed=true fall=-1 d=6.4 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=672 y=107.3 vy=-0.92 fly=true ely=true g=false cl=true burn=true rockets=2 b=23 fall=0.0 d=6.4 pitch=90 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=673 y=106.4 vy=-1.5 fly=true ely=true g=false climbed=true fall=1 d=5.4 rk=59
-[14:57:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=673 y=106.4 vy=-1.5 fly=true ely=true g=false cl=true burn=true rockets=2 b=22 fall=1.0 d=5.4 pitch=80 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=674 y=104.9 vy=-1.55 fly=false ely=false g=false climbed=true fall=2 d=3.9 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=674 y=104.9 vy=-1.55 fly=false ely=false g=false cl=true burn=true rockets=2 b=21 fall=2.5 d=3.9 pitch=80 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=675 y=103.3 vy=-1.6 fly=false ely=false g=false climbed=true fall=4 d=2.5 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=675 y=103.3 vy=-1.6 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=4.0 d=2.5 pitch=81 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=676 y=103.3 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.6 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=676 y=103.3 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.6 pitch=72 rk=59
-[14:57:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=677 y=103.2 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=677 y=103.2 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=2.6 pitch=-52 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=678 y=103.2 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=2.7 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=678 y=103.2 vy=0.75 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=2.7 pitch=-64 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=679 y=103.9 vy=1.1 fly=true ely=true g=false climbed=false fall=-1 d=3.2 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=679 y=103.9 vy=1.1 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.2 pitch=-62 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=680 y=105.0 vy=1.26 fly=true ely=true g=false climbed=false fall=-1 d=4.0 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=680 y=105.0 vy=1.26 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.0 pitch=-59 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=681 y=106.1 vy=-0.27 fly=true ely=true g=false climbed=true fall=-1 d=5.1 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=681 y=106.1 vy=-0.27 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.1 pitch=90 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=682 y=105.8 vy=0.68 fly=true ely=true g=false climbed=true fall=0 d=4.8 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=682 y=105.8 vy=0.68 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.3 d=4.8 pitch=-90 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=683 y=106.4 vy=-0.52 fly=true ely=true g=false climbed=true fall=0 d=5.4 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=683 y=106.4 vy=-0.52 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.4 pitch=74 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=684 y=105.8 vy=-1.12 fly=true ely=true g=false climbed=true fall=1 d=4.8 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=684 y=105.8 vy=-1.12 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=4.8 pitch=78 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=685 y=104.7 vy=-1.18 fly=false ely=false g=false climbed=true fall=2 d=3.8 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=685 y=104.7 vy=-1.18 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.7 d=3.8 pitch=78 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=686 y=103.5 vy=-1.24 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=686 y=103.5 vy=-1.24 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.9 d=2.8 pitch=77 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=687 y=103.5 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=687 y=103.5 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=3.0 pitch=68 rk=59
-[14:57:06] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=688 y=103.4 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=688 y=103.4 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.1 d=3.0 pitch=-41 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=689 y=103.4 vy=0.7 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=689 y=103.4 vy=0.7 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=3.1 pitch=-57 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=690 y=104.1 vy=1.01 fly=true ely=true g=false climbed=false fall=-1 d=3.5 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=690 y=104.1 vy=1.01 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=3.5 pitch=-53 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=691 y=105.1 vy=1.16 fly=true ely=true g=false climbed=false fall=-1 d=4.2 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=691 y=105.1 vy=1.16 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.0 d=4.2 pitch=-51 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=692 y=106.1 vy=-0.32 fly=true ely=true g=false climbed=true fall=-1 d=5.1 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=692 y=106.1 vy=-0.32 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.0 d=5.1 pitch=90 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=693 y=105.7 vy=0.65 fly=true ely=true g=false climbed=true fall=0 d=4.7 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=693 y=105.7 vy=0.65 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.4 d=4.7 pitch=-90 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=694 y=106.3 vy=-0.53 fly=true ely=true g=false climbed=true fall=0 d=5.3 rk=59
-[14:57:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=694 y=106.3 vy=-0.53 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=5.3 pitch=72 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=695 y=105.7 vy=-1.12 fly=true ely=true g=false climbed=true fall=1 d=4.7 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=695 y=105.7 vy=-1.12 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.6 d=4.7 pitch=76 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=696 y=104.6 vy=-1.17 fly=false ely=false g=false climbed=true fall=2 d=3.7 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=696 y=104.6 vy=-1.17 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.7 d=3.7 pitch=76 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=697 y=103.4 vy=-1.23 fly=false ely=false g=false climbed=true fall=3 d=2.7 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=697 y=103.4 vy=-1.23 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.9 d=2.7 pitch=79 rk=59
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=698 y=103.4 vy=0.01 fly=false ely=true g=false climbed=false fall=0 d=2.8 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=698 y=103.4 vy=0.01 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.8 pitch=70 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=699 y=103.4 vy=0.6 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=699 y=103.4 vy=0.6 fly=true ely=true g=false cl=false burn=true rockets=1 b=28 fall=0.0 d=3.0 pitch=-45 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=700 y=104.0 vy=1.0 fly=true ely=true g=false climbed=false fall=-1 d=3.3 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=700 y=104.0 vy=1.0 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.0 d=3.3 pitch=-57 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=701 y=105.0 vy=1.22 fly=true ely=true g=false climbed=false fall=-1 d=4.0 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=701 y=105.0 vy=1.22 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.0 d=4.0 pitch=-59 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=702 y=106.1 vy=-0.29 fly=true ely=true g=false climbed=true fall=-1 d=5.1 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=702 y=106.1 vy=-0.29 fly=true ely=true g=false cl=true burn=true rockets=1 b=25 fall=0.0 d=5.1 pitch=90 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=703 y=105.7 vy=0.67 fly=true ely=true g=false climbed=true fall=0 d=4.8 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=703 y=105.7 vy=0.67 fly=true ely=true g=false cl=true burn=true rockets=1 b=24 fall=0.4 d=4.8 pitch=-90 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=704 y=106.3 vy=-0.56 fly=true ely=true g=false climbed=true fall=0 d=5.4 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=704 y=106.3 vy=-0.56 fly=true ely=true g=false cl=true burn=true rockets=1 b=23 fall=0.0 d=5.4 pitch=90 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=705 y=105.7 vy=-1.15 fly=true ely=true g=false climbed=true fall=1 d=4.8 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=705 y=105.7 vy=-1.15 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.6 d=4.8 pitch=81 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=706 y=104.5 vy=-1.21 fly=false ely=false g=false climbed=true fall=2 d=3.7 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=706 y=104.5 vy=-1.21 fly=false ely=false g=false cl=true burn=true rockets=1 b=21 fall=1.8 d=3.7 pitch=81 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=707 y=103.3 vy=-1.26 fly=false ely=false g=false climbed=true fall=3 d=2.6 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=707 y=103.3 vy=-1.26 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=3.0 d=2.6 pitch=78 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=708 y=103.4 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.6 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=708 y=103.4 vy=-0.07 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=0.0 d=2.6 pitch=71 rk=59
-[14:57:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=709 y=103.2 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=709 y=103.2 vy=0.01 fly=true ely=true g=false cl=false burn=false rockets=0 b=28 fall=0.1 d=2.6 pitch=-52 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=710 y=103.2 vy=-0.04 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=710 y=103.2 vy=-0.04 fly=true ely=true g=false cl=false burn=true rockets=0 b=27 fall=0.1 d=2.6 pitch=-65 rk=59
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=711 y=103.1 vy=-0.08 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=711 y=103.1 vy=-0.08 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.2 d=2.6 pitch=-63 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=712 y=103.0 vy=0.69 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=712 y=103.0 vy=0.69 fly=true ely=true g=false cl=false burn=true rockets=1 b=25 fall=0.4 d=2.6 pitch=-62 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=713 y=103.6 vy=1.07 fly=true ely=true g=false climbed=false fall=0 d=3.0 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=713 y=103.6 vy=1.07 fly=true ely=true g=false cl=false burn=true rockets=1 b=24 fall=0.0 d=3.0 pitch=-62 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=714 y=104.7 vy=1.27 fly=true ely=true g=false climbed=false fall=-1 d=3.8 rk=58
-[14:57:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=714 y=104.7 vy=1.27 fly=true ely=true g=false cl=false burn=true rockets=1 b=23 fall=0.0 d=3.8 pitch=-61 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=715 y=105.9 vy=-0.25 fly=true ely=true g=false climbed=true fall=-1 d=4.9 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=715 y=105.9 vy=-0.25 fly=true ely=true g=false cl=true burn=true rockets=1 b=22 fall=0.0 d=4.9 pitch=79 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=716 y=105.5 vy=-0.98 fly=true ely=true g=false climbed=true fall=0 d=4.5 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=716 y=105.5 vy=-0.98 fly=true ely=true g=false cl=true burn=true rockets=1 b=21 fall=0.3 d=4.5 pitch=75 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=717 y=104.6 vy=-1.04 fly=false ely=false g=false climbed=true fall=1 d=3.6 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=717 y=104.6 vy=-1.04 fly=false ely=false g=false cl=true burn=true rockets=1 b=20 fall=1.3 d=3.6 pitch=75 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=718 y=103.5 vy=-1.1 fly=false ely=false g=false climbed=true fall=2 d=2.6 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=718 y=103.5 vy=-1.1 fly=false ely=false g=false cl=true burn=true rockets=1 b=19 fall=2.3 d=2.6 pitch=85 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=719 y=103.5 vy=-0.07 fly=false ely=true g=false climbed=false fall=0 d=2.6 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=719 y=103.5 vy=-0.07 fly=false ely=true g=false cl=false burn=false rockets=0 b=29 fall=0.0 d=2.6 pitch=81 rk=58
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=720 y=103.4 vy=0.01 fly=true ely=true g=false climbed=false fall=0 d=2.5 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=720 y=103.4 vy=0.01 fly=true ely=true g=false cl=false burn=true rockets=0 b=28 fall=0.1 d=2.5 pitch=-65 rk=58
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=721 y=103.4 vy=-0.03 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=57
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=721 y=103.4 vy=-0.03 fly=true ely=true g=false cl=false burn=true rockets=1 b=27 fall=0.1 d=2.6 pitch=-74 rk=57
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=722 y=103.3 vy=0.76 fly=true ely=true g=false climbed=false fall=0 d=2.6 rk=57
-[14:57:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=722 y=103.3 vy=0.76 fly=true ely=true g=false cl=false burn=true rockets=1 b=26 fall=0.2 d=2.6 pitch=-70 rk=57
-[14:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE plain bare f3 h15 -> ticks=200 hits=18 dealt=246 self=0 highest=7 pos=2, 104, 1 slot=0 held=1 minecraft:mace using=false
-[14:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE plain bare f3 h15 seq 11@11 13@22 14@32 14@43 14@54 16@66 14@77 13@88 13@99 14@112 13@122 14@133 15@143 16@153 13@164 13@174 14@185 11@196 
-[14:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE plain bare f3 h15 rocketsUsed=7
-[14:57:08] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[14:57:08] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[14:57:08] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
-[14:57:08] [Server thread/INFO] (Minecraft) Stopping server
-[14:57:08] [Server thread/INFO] (Minecraft) Saving players
-[14:57:08] [Server thread/INFO] (Minecraft) Saving worlds
-[14:57:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[14:57:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[14:57:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[14:57:09] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[14:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[14:57:09] [Render thread/INFO] (Minecraft) Stopping!
-[14:57:09] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+Downloading https://services.gradle.org/distributions/gradle-9.7.0-bin.zip
+..............10%..............20%...............30%..............40%..............50%...............60%..............70%..............80%...............90%..............100%
 
-com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
-	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
-	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
-	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
-	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
-	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
-	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
-	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
-	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
-	at knot//net.minecraft.client.main.Main.main(Main.java:296)
-	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
-	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[14:57:09] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
-[14:57:09] [Render thread/INFO] (SettingManager) Saving global config.
-[14:57:09] [Render thread/INFO] (SettingManager) Saving config default.
-[14:57:09] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
-[14:57:09] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[14:57:09] [Thread-1/INFO] (SettingManager) Saving global config.
-[14:57:09] [Thread-1/INFO] (SettingManager) Saving config default.
-[14:57:09] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
-[14:57:09] [Thread-1/ERROR] (AobaClient) [Aoba] Error saving data
+Welcome to Gradle 9.7.0!
 
-java.lang.IllegalStateException: createSections called from wrong thread: Thread-1
-	at knot//net.minecraft.client.renderer.ViewArea.<init>(ViewArea.java:23)
-	at knot//net.caffeinemc.mods.sodium.client.util.IgnoringViewArea.<init>(IgnoringViewArea.java:13)
-	at knot//net.minecraft.client.renderer.LevelRenderer.handler$zin000$sodium$replace(LevelRenderer.java:1989)
-	at knot//net.minecraft.client.renderer.LevelRenderer.invalidateCompiledGeometry(LevelRenderer.java)
-	at knot//net.aoba.module.modules.movement.Freecam.onDisable(Freecam.java:82)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at knot//net.aoba.AobaClient.endClient(AobaClient.java:185)
-	at knot//net.aoba.AobaClient.lambda$loadAssets$0(AobaClient.java:167)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
+Here are the highlights of this release:
+ - Isolated Projects graduates to incubating
+ - Broader Configuration Cache compatibility
+ - More source locations in problem reports
+
+For more details see https://docs.gradle.org/9.7.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.18.4
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processResources
+> Task :classes
+
+> Task :compileGametestJava FAILED
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:576: error: cannot find symbol
+					p.hurtMarked = true;
+					 ^
+  symbol:   variable hurtMarked
+  location: variable p of type ServerPlayer
+1 error
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:576: error: cannot find symbol
+  					p.hurtMarked = true;
+  					 ^
+    symbol:   variable hurtMarked
+    location: variable p of type ServerPlayer
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$0(DefaultBuildLifecycleController.java:323)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$0(StateTransitionController.java:235)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:235)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:576: error: cannot find symbol
+					p.hurtMarked = true;
+					 ^
+  symbol:   variable hurtMarked
+  location: variable p of type ServerPlayer
+1 error
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:49)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:38)
+	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:38)
+	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:46)
+	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:36)
+	at org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler.execute(DefaultToolchainJavaCompiler.java:57)
+	at org.gradle.api.tasks.compile.JavaCompile.lambda$createToolchainCompiler$0(JavaCompile.java:207)
+	at org.gradle.api.internal.tasks.compile.CleaningJavaCompiler.execute(CleaningJavaCompiler.java:53)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalCompilerFactory.lambda$createRebuildAllCompiler$0(IncrementalCompilerFactory.java:55)
+	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:70)
+	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:44)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:66)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:49)
+	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:225)
+	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:166)
+	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:151)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 61 more
+
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -396,5 +263,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 40s
-10 actionable tasks: 9 executed, 1 up-to-date
+BUILD FAILED in 49s
+3 actionable tasks: 3 executed
