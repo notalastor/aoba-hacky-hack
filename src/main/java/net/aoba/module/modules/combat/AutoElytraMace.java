@@ -322,11 +322,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			return;
 		}
 
-		if (quick && MC.player.tickCount % 1 == 0)
-			System.out.println("PROBE LT t=" + MC.player.tickCount + " " + phase + " y=" + Math.round(y * 10) / 10.0 + " vy="
-					+ Math.round(MC.player.getDeltaMovement().y * 100) / 100.0 + " fly=" + MC.player.isFallFlying() + " ely=" + elytraOn
-					+ " g=" + MC.player.onGround() + " d=" + Math.round(MC.player.distanceTo(target) * 10) / 10.0);
-
 		switch (phase) {
 		case CLIMB -> {
 			if (!elytraOn) {
@@ -462,6 +457,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		double need = smashHeight.getValue();
 		int delay = Math.round(swapDelay.getValue());
 
+		System.out.println("PROBE LT t=" + MC.player.tickCount + " y=" + Math.round(y * 10) / 10.0 + " vy=" + Math.round(vy * 100) / 100.0
+				+ " fly=" + MC.player.isFallFlying() + " ely=" + elytraOn + " g=" + ground + " climbed=" + climbed + " fall=" + Math.round(fallPeak - y)
+				+ " d=" + Math.round(MC.player.distanceTo(target) * 10) / 10.0 + " rk=" + MC.player.getInventory().countItem(Items.FIREWORK_ROCKET));
 		// The server forgets a fall while the elytra is gliding gently.
 		if (ground)
 			fallPeak = y;
