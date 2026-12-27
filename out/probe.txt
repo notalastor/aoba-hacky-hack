@@ -1,17 +1,9 @@
-[20:48:24] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[20:48:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip survival
-[20:48:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip survival hoverY=101.0 client=2.77,101.00,0.50 server=2.77,101.00,0.50 hp=20.0
-[20:48:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip creative
-[20:48:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip creative hoverY=101.0 client=2.77,101.00,0.50 server=2.77,101.00,0.50 hp=20.0
-[20:48:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip down
-[20:48:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip sinkIntoFloor client=0.50,97.00,0.50 server=0.50,97.00,0.50 hp=20.0
-[20:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip backUpAndOff client=0.50,101.00,0.50 server=0.50,101.00,0.50 hp=20.0
-[20:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak true
-[20:48:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=true ticksToBreakStone=7
-[20:48:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak false
-[20:48:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=false ticksToBreakStone=14
-[20:48:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer false
-[20:48:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=false zombie x=6.09164171905623 z=0.5
-[20:48:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer true
-[20:49:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=true zombie x=3.5261833592241536 z=3.0654583598320757
-[20:49:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[20:51:50] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[20:52:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip survival
+[20:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip survival hoverY=101.0 client=7.97,101.00,0.50 server=7.97,101.00,0.50 hp=20.0
+[20:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip creative
+[20:52:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip creative hoverY=101.0 client=7.97,101.00,0.50 server=7.97,101.00,0.50 hp=20.0
+[20:52:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip down
+[20:52:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip sinkIntoFloor client=0.50,97.00,0.50 server=0.50,97.00,0.50 hp=20.0
+[20:52:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip backUpAndOff client=0.50,101.00,0.50 server=0.50,101.00,0.50 hp=20.0
+[20:52:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
