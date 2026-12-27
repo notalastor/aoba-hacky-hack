@@ -571,7 +571,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String cfg : new String[] { "wind bare", "wind armor" }) {
+			for (String cfg : new String[] { "wind bare f1", "wind bare f3", "wind bare f3 relight" }) {
 				// The test player sometimes loads in dead.
 				context.runOnClient(client -> {
 					if (client.player.getHealth() <= 0) {
@@ -582,7 +582,7 @@ public class CombatTest implements FabricClientGameTest {
 				cmd("effect give @a instant_health 1 10");
 				context.waitTicks(60);
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
-				kit(cfg.startsWith("wind") ? "mace[enchantments={wind_burst:1}]" : "mace", "firework_rocket[fireworks={flight_duration:1}] 64", "netherite_chestplate");
+				kit(cfg.startsWith("wind") ? "mace[enchantments={wind_burst:1}]" : "mace", "firework_rocket[fireworks={flight_duration:" + (cfg.contains("f3") ? 3 : 1) + "}] 64", "netherite_chestplate");
 				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
 				if (cfg.endsWith("bare")) {
 					for (String slot : new String[] { "head", "chest", "legs", "feet" })
@@ -594,6 +594,7 @@ public class CombatTest implements FabricClientGameTest {
 				context.runOnClient(client -> {
 					var module = Aoba.getInstance().moduleManager.autoelytramace;
 					set(module, "autoelytramace_lightning", true);
+					set(module, "autoelytramace_relight", cfg.endsWith("relight"));
 					enable(module, true);
 				});
 				context.waitTicks(5);
