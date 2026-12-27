@@ -572,6 +572,14 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(200);
 
 			for (String cfg : new String[] { "wind bare", "plain bare", "wind armor" }) {
+				// The test player sometimes loads in dead.
+				context.runOnClient(client -> {
+					if (client.player.getHealth() <= 0) {
+						client.player.respawn();
+						client.gui.setScreen(null);
+					}
+				});
+				context.waitTicks(60);
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 				kit(cfg.startsWith("wind") ? "mace[enchantments={wind_burst:1}]" : "mace", "firework_rocket[fireworks={flight_duration:1}] 64", "netherite_chestplate");
 				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
