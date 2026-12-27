@@ -23,7 +23,7 @@ public class AutoRespawn extends Module implements PlayerDeathListener, TickList
 			.description("The delay between dying and automatically respawning.").defaultValue(0.0f).minValue(0.0f)
 			.maxValue(100.0f).step(1.0f).build();
 
-    private int tick;
+    private int tick = -1;
 
 	public AutoRespawn() {
 		super("AutoRespawn");
@@ -43,6 +43,8 @@ public class AutoRespawn extends Module implements PlayerDeathListener, TickList
 	@Override
 	public void onEnable() {
 		Aoba.getInstance().eventManager.AddListener(PlayerDeathListener.class, this);
+		tick = -1;
+		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 	}
 
 	@Override
@@ -52,32 +54,31 @@ public class AutoRespawn extends Module implements PlayerDeathListener, TickList
 
 	@Override
 	public void onPlayerDeath(PlayerDeathEvent readPacketEvent) {
-		if (respawnDelay.getValue() == 0.0f) {
-			respawn();
-		} else {
+		// This runs while the death screen is still being set up: respawning from here opened
+		// the screen again inside itself until the game crashed. Do it on a later tick.
+		if (tick < 0)
 			tick = 0;
-			Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
-		}
 		readPacketEvent.cancel();
 	}
 
 	@Override
 	public void onTick(TickEvent.Pre event) {
-
+		if (tick < 0)
+			return;
+		if (tick < respawnDelay.getValue()) {
+			tick++;
+		} else {
+			tick = -1;
+			respawn();
+		}
 	}
 
 	@Override
 	public void onTick(TickEvent.Post event) {
-		if (tick < respawnDelay.getValue()) {
-			tick++;
-		} else {
-			respawn();
-		}
 	}
 
 	private void respawn() {
 		MC.player.respawn();
 		MC.gui.setScreen(null);
-		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 	}
 }
