@@ -92,6 +92,11 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			.description("Smashes as soon as you have fallen far enough, then steers the elytra back onto the target. With Wind Burst on the mace the chain needs no more rockets.")
 			.defaultValue(false).build();
 
+	private final BooleanSetting rocketDive = BooleanSetting.builder().id("autoelytramace_rocket_dive")
+			.displayName("Rocket Dive")
+			.description("Lightning with Wind Burst: a rocket cuts each bounce short and drives you back down. Much faster, about one rocket per hit.")
+			.defaultValue(true).build();
+
 	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height")
 			.displayName("Smash Height")
 			.description("Lightning: blocks to fall before smashing. 2 is the soonest that counts as a smash. Higher hits harder but slower.")
@@ -152,6 +157,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		addSetting(saveRockets);
 		addSetting(lightning);
 		addSetting(smashHeight);
+		addSetting(rocketDive);
 		addSetting(startKey);
 		addSetting(stopKey);
 
@@ -466,6 +472,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			fallPeak = Math.max(fallPeak, y);
 		double fallen = fallPeak - y;
 		bounce--;
+		if (ground && bounce < 27)
+			bounce = 0; // the bounce is over, rockets are allowed again
 
 		// Where the climb has to reach for there to be room to fall and still hit.
 		double top = target.getY() + need + 2;
@@ -523,7 +531,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// failed, or a target that got far away.
 		boolean stalled = !climbed && vy < 0.3;
 		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
-		if (bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
+		// High enough after a Wind Burst bounce: don't float to the top of it, drive back down.
+		boolean cut = rocketDive.getValue() && bounce > 0 && climbed && vy > -0.3;
+		if (rocketWait <= 0 && (cut || bounce <= 0 && (stalled || far))) {
 			useRocket(rocket);
 			rocketWait = rocketDelay(rocket, 2);
 		}
