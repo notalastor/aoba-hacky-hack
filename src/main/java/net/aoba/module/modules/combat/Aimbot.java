@@ -87,10 +87,10 @@ public class Aimbot extends Module implements SubtickListener, Render3DListener 
 
 	private final EnumSetting<RotationMode> rotationMode = EnumSetting.<RotationMode>builder()
 			.id("aimbot_rotation_mode").displayName("Rotation Mode")
-			.description("Controls how the player's view rotates.").defaultValue(RotationMode.NONE).build();
+			.description("Controls how the player's view rotates.").defaultValue(RotationMode.SMOOTH).build();
 
 	private final FloatSetting maxRotation = FloatSetting.builder().id("aimbot_max_rotation")
-			.displayName("Max Rotation").description("The max speed that Aimbot will rotate").defaultValue(10.0f)
+			.displayName("Max Rotation").description("The max speed that Aimbot will rotate").defaultValue(20.0f)
 			.minValue(1.0f).maxValue(360.0f).build();
 
 	private final EnumSetting<EasingFunction> easingFunction = EnumSetting.<EasingFunction>builder()

@@ -8,14 +8,9 @@
 
 package net.aoba.module.modules.misc;
 
+import net.aoba.event.listeners.TickListener;
+import net.aoba.event.events.TickEvent;
 import net.aoba.Aoba;
-import net.aoba.AobaClient;
-import net.aoba.event.events.FoodLevelEvent;
-import net.aoba.event.events.ItemUsedEvent;
-import net.aoba.event.events.PlayerHealthEvent;
-import net.aoba.event.listeners.FoodLevelListener;
-import net.aoba.event.listeners.ItemUsedListener;
-import net.aoba.event.listeners.PlayerHealthListener;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.settings.types.BooleanSetting;
@@ -23,11 +18,9 @@ import net.aoba.settings.types.FloatSetting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-public class AutoEat extends Module implements FoodLevelListener, PlayerHealthListener, ItemUsedListener {
-	private ItemStack lastUsedItemStack = null;
+public class AutoEat extends Module implements TickListener {
 	private int previousSlot = -1;
 	private boolean isEating = false;
 
@@ -66,16 +59,14 @@ public class AutoEat extends Module implements FoodLevelListener, PlayerHealthLi
 
 	@Override
 	public void onDisable() {
-		Aoba.getInstance().eventManager.RemoveListener(FoodLevelListener.class, this);
-		Aoba.getInstance().eventManager.RemoveListener(PlayerHealthListener.class, this);
-		Aoba.getInstance().eventManager.RemoveListener(ItemUsedListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
+		if (MC.player != null)
+			stopEating();
 	}
 
 	@Override
 	public void onEnable() {
-		Aoba.getInstance().eventManager.AddListener(FoodLevelListener.class, this);
-		Aoba.getInstance().eventManager.AddListener(PlayerHealthListener.class, this);
-		Aoba.getInstance().eventManager.AddListener(ItemUsedListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 	}
 
 	@Override
@@ -105,103 +96,59 @@ public class AutoEat extends Module implements FoodLevelListener, PlayerHealthLi
 		return health <= healthSetting.getValue();
 	}
 
-	private boolean isCurrentlyHandEdible() {
-		Item item = MC.player.getInventory().getSelectedItem().getItem();
-		FoodProperties food = item.components().get(DataComponents.FOOD);
-		return food != null;
+	/** Hotbar slot of the best food, or -1. With full hunger only golden apples can be eaten. */
+	private int findFoodSlot() {
+		boolean hungry = MC.player.getFoodData().needsFood();
+		int best = -1;
+		int bestScore = -1;
+		for (int i = 0; i < 9; i++) {
+			Item item = MC.player.getInventory().getItem(i).getItem();
+			FoodProperties food = item.components().get(DataComponents.FOOD);
+			if (food == null || (!hungry && !food.canAlwaysEat()))
+				continue;
+			int score = food.nutrition();
+			if (item == Items.GOLDEN_APPLE || item == Items.ENCHANTED_GOLDEN_APPLE) {
+				// Keep golden apples for emergencies unless they are prioritized.
+				score = prioritizeGapples.getValue() ? (item == Items.ENCHANTED_GOLDEN_APPLE ? 101 : 100) : 0;
+			}
+			if (score > bestScore) {
+				best = i;
+				bestScore = score;
+			}
+		}
+		return best;
 	}
 
-	private void eatIfNecessary() {
-		if (MC.player == null)
+	private void stopEating() {
+		if (!isEating)
 			return;
+		isEating = false;
+		MC.options.keyUse.setDown(false);
+		if (swapBack.getValue() && previousSlot != -1)
+			MC.player.getInventory().setSelectedSlot(previousSlot);
+		previousSlot = -1;
+	}
 
-		if (shouldEat() || healthBelowThreshold()) {
-			// Eat what is in the current hand.
-			if (isCurrentlyHandEdible()) {
-				MC.options.keyUse.setDown(true);
-				isEating = true;
-			} else {
-				// Else find the hand to eat and start eating.
-				int foodSlot = -1;
-				FoodProperties bestFood = null;
-
-				for (int i = 0; i < 9; i++) {
-					Item item = MC.player.getInventory().getItem(i).getItem();
-					FoodProperties food = item.components().get(DataComponents.FOOD);
-					if (food == null)
-						continue;
-
-					if (prioritizeGapples.getValue()) {
-						if (item == Items.ENCHANTED_GOLDEN_APPLE) {
-							bestFood = food;
-							foodSlot = i;
-							break;
-						} else if (item == Items.GOLDEN_APPLE) {
-							bestFood = food;
-							foodSlot = i;
-						}
-					}
-
-					if (bestFood != null) {
-						if (food.nutrition() > bestFood.nutrition() && item != Items.GOLDEN_APPLE
-								&& item != Items.ENCHANTED_GOLDEN_APPLE) {
-							bestFood = food;
-							foodSlot = i;
-						}
-					} else {
-						bestFood = food;
-						foodSlot = i;
-					}
-				}
-
-				if (bestFood != null) {
-					if (swapBack.getValue()) {
-						previousSlot = MC.player.getInventory().getSelectedSlot();
-						AobaClient.LOGGER.info("[Aoba] Setting previous slot to: " + previousSlot);
-					}
-
-					lastUsedItemStack = MC.player.getInventory().getItem(foodSlot);
-					isEating = true;
-					AobaClient.LOGGER.info("[Aoba] Eating Slot: " + foodSlot);
-					MC.player.getInventory().setSelectedSlot(foodSlot);
-					MC.options.keyUse.setDown(true);
-				}
-			}
+	@Override
+	public void onTick(TickEvent.Pre event) {
+		if (MC.player == null || MC.gui.screen() != null)
+			return;
+		int slot = shouldEat() || healthBelowThreshold() ? findFoodSlot() : -1;
+		if (slot == -1) {
+			stopEating();
+			return;
 		}
-	}
-
-	@Override
-	public void onFoodLevelChanged(FoodLevelEvent readPacketEvent) {
-		eatIfNecessary();
-	}
-
-	@Override
-	public void onHealthChanged(PlayerHealthEvent readPacketEvent) {
-		eatIfNecessary();
-	}
-
-	@Override
-	public void onItemUsed(ItemUsedEvent.Pre event) {
-
-	}
-
-	@Override
-	public void onItemUsed(ItemUsedEvent.Post event) {
-		AobaClient.LOGGER.info("[Aoba] Item POST");
-		if (lastUsedItemStack != null && ItemStack.isSameItem(event.getItemStack(), lastUsedItemStack)) {
-			AobaClient.LOGGER.info("[Aoba] EATING Item was used");
-			boolean shouldContinueEating = shouldEat();
-			if (!shouldContinueEating) {
-				MC.options.keyUse.setDown(false);
-				lastUsedItemStack = null;
-				AobaClient.LOGGER.info("[Aoba]No longer eating : " + previousSlot);
-				isEating = false;
-				if (swapBack.getValue() && previousSlot != -1) {
-					AobaClient.LOGGER.info("[Aoba] Swapping back to : " + previousSlot);
-					MC.player.getInventory().setSelectedSlot(previousSlot);
-					previousSlot = -1;
-				}
-			}
+		if (!isEating) {
+			previousSlot = MC.player.getInventory().getSelectedSlot();
+			isEating = true;
 		}
+		// Don't switch away from food that is already being eaten.
+		if (!MC.player.isUsingItem())
+			MC.player.getInventory().setSelectedSlot(slot);
+		MC.options.keyUse.setDown(true);
+	}
+
+	@Override
+	public void onTick(TickEvent.Post event) {
 	}
 }

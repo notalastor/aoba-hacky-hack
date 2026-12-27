@@ -18,7 +18,6 @@ import net.aoba.module.Module;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.FloatSetting;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.world.phys.Vec3;
 
 public class Noclip extends Module implements TickListener {
@@ -29,38 +28,13 @@ public class Noclip extends Module implements TickListener {
 			.displayName("Speed Multiplier").description("Noclip speed multiplier.").defaultValue(1.5f).minValue(0.1f)
 			.maxValue(15f).step(0.1f).build();
 
-	private final BooleanSetting onGround = BooleanSetting.builder().id("noclip_onground")
-			.displayName("On Ground Packet").description("Whether to send the onground packet while moving.")
-			.defaultValue(true).build();
-
-	private final FloatSetting packetDistanceThreshold = FloatSetting.builder().id("noclip_packet_distance_threshold")
-			.displayName("Packet Distance Threshold").description("Distance threshold for sending packets.")
-			.defaultValue(10f).minValue(1f).maxValue(100f).step(1f).build();
-
-	private final FloatSetting packetCountOffset = FloatSetting.builder().id("noclip_packet_count_offset")
-			.displayName("Packet Count Offset").description("Offset for the number of packets required.")
-			.defaultValue(1f).minValue(1f).maxValue(10f).step(1f).build();
-
-	private final FloatSetting yawOffset = FloatSetting.builder().id("noclip_yaw_offset").displayName("Yaw Offset")
-			.description("Angle offset for right direction.").defaultValue(90f).minValue(0f).maxValue(360f).step(1f)
-			.build();
-
-	private final FloatSetting maxPackets = FloatSetting.builder().id("noclip_max_packets")
-			.displayName("Max Packets Per Update").description("The maximum amount of packets allowed every update.")
-			.defaultValue(5f).minValue(1f).maxValue(40f).step(1f).build();
-
 	public Noclip() {
 		super("Noclip");
 		setCategory(Category.of("Movement"));
-		setDescription("Allows the player to clip through blocks (Only work clientside).");
+		setDescription("Fly through blocks. The server only accepts this in creative mode.");
 
 		addSetting(flySpeed);
 		addSetting(speedMultiplier);
-		addSetting(onGround);
-		addSetting(packetDistanceThreshold);
-		addSetting(packetCountOffset);
-		addSetting(yawOffset);
-		addSetting(maxPackets);
 
 		setDetectable(
 		    AntiCheat.NoCheatPlus,
@@ -103,44 +77,30 @@ public class Noclip extends Module implements TickListener {
 	@Override
 	public void onTick(Pre event) {
 		LocalPlayer player = MC.player;
-
-		float speed = flySpeed.getDefaultValue();
-
+		double speed = flySpeed.getValue() * 0.2;
 		if (MC.options.keySprint.isDown()) {
 			speed *= speedMultiplier.getValue();
 		}
-
-		player.setDeltaMovement(new Vec3(0, 0, 0));
-
 		Vec3 forward = Vec3.directionFromRotation(0, player.getYRot());
-		Vec3 right = Vec3.directionFromRotation(0, player.getYRot() + yawOffset.getValue());
-
-		Vec3 vec = new Vec3(0, 0, 0);
-
-		if (MC.options.keyUp.isDown()) {
-			vec = vec.add(forward.scale(speed));
-		} else if (MC.options.keyDown.isDown()) {
-			vec = vec.subtract(forward.scale(speed));
-		}
-
-		if (MC.options.keyRight.isDown()) {
-			vec = vec.add(right.scale(speed));
-		} else if (MC.options.keyLeft.isDown()) {
-			vec = vec.subtract(right.scale(speed));
-		}
-
-		Vec3 newPos = player.position().add(vec);
-		int packetsRequired = (int) ((int) Math
-				.ceil(MC.player.position().distanceTo(newPos) / packetDistanceThreshold.getValue())
-				- packetCountOffset.getValue());
-		packetsRequired = Math.min(packetsRequired, maxPackets.getValue().intValue());
-
-		for (int i = 0; i < packetsRequired; i++) {
-			MC.player.connection.send(new ServerboundMovePlayerPacket.StatusOnly(onGround.getValue(), false));
-		}
-
-		MC.player.connection.send(
-				new ServerboundMovePlayerPacket.Pos(newPos.x, newPos.y, newPos.z, onGround.getValue(), false));
+		Vec3 right = Vec3.directionFromRotation(0, player.getYRot() + 90);
+		Vec3 dir = Vec3.ZERO;
+		if (MC.options.keyUp.isDown())
+			dir = dir.add(forward);
+		if (MC.options.keyDown.isDown())
+			dir = dir.subtract(forward);
+		if (MC.options.keyRight.isDown())
+			dir = dir.add(right);
+		if (MC.options.keyLeft.isDown())
+			dir = dir.subtract(right);
+		dir = dir.lengthSqr() > 0 ? dir.normalize().scale(speed) : Vec3.ZERO;
+		double y = 0;
+		if (MC.options.keyJump.isDown())
+			y = speed;
+		else if (MC.options.keyShift.isDown())
+			y = -speed;
+		// Hover: the velocity is replaced every tick, so gravity never builds up.
+		player.setDeltaMovement(dir.x, y, dir.z);
+		player.fallDistance = 0;
 	}
 
 	@Override

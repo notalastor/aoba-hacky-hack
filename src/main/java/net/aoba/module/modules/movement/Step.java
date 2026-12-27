@@ -52,7 +52,7 @@ public class Step extends Module {
 	public void onDisable() {
 		if (MC.player != null) {
 			AttributeInstance attribute = MC.player.getAttribute(Attributes.STEP_HEIGHT);
-			attribute.setBaseValue(0.5f);
+			attribute.setBaseValue(0.6f);
 		}
 	}
 

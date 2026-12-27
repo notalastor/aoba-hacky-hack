@@ -46,7 +46,7 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
 	private void onInit(CallbackInfo ci) {
 		AutoSign mod = Aoba.getInstance().moduleManager.autosign;
 		String[] newText = mod.getText();
-		if (newText != null) {
+		if (mod.state.getValue() && newText != null) {
 			System.arraycopy(newText, 0, messages, 0, 4);
 			onDone();
 		}

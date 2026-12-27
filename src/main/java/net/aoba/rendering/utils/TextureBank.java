@@ -15,7 +15,7 @@ public class TextureBank {
 	public static final Identifier mainmenu_logo = Identifier.fromNamespaceAndPath("aoba", "textures/mainmenu/aoba-name.png");
 	public static final Identifier aoba = Identifier.fromNamespaceAndPath("aoba", "textures/aoba.png");
 	public static final Identifier gear = Identifier.fromNamespaceAndPath("aoba", "textures/gear.png");
-	public static final Identifier mainmenu_panorama = Identifier.fromNamespaceAndPath("aoba", "textures/mainmenu/panorama");
+	public static final Identifier mainmenu_panorama = Identifier.withDefaultNamespace("textures/gui/title/background/panorama");
 	public static final Identifier combat = Identifier.fromNamespaceAndPath("aoba", "textures/combat.png");
 	public static final Identifier misc = Identifier.fromNamespaceAndPath("aoba", "textures/misc.png");
 	public static final Identifier movement = Identifier.fromNamespaceAndPath("aoba", "textures/movement.png");

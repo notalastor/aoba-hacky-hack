@@ -12,7 +12,6 @@ import net.aoba.event.events.ItemUsedEvent;
 import net.aoba.event.events.ReceivePacketEvent;
 import net.aoba.event.listeners.ItemUsedListener;
 import net.aoba.event.listeners.ReceivePacketListener;
-import net.aoba.mixin.interfaces.IClientboundBossEventPacket;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.settings.types.BooleanSetting;
@@ -31,6 +30,8 @@ public class AutoOminousBottle extends Module implements ReceivePacketListener, 
 			.description(
 					"Whether the player's slot will be switched back to their previous slot after drinking the potion.")
 			.defaultValue(true).build();
+
+	private final java.util.Set<java.util.UUID> raidBars = new java.util.HashSet<>();
 
 	public AutoOminousBottle() {
 		super("AutoOminous");
@@ -60,26 +61,38 @@ public class AutoOminousBottle extends Module implements ReceivePacketListener, 
 
 	@Override
 	public void onReceivePacket(ReceivePacketEvent e) {
-		// TODO: This will trigger on any boss bar...
-		// Figure out a way to make it only occur on Raids
-
 		Packet<?> packet = e.GetPacket();
-		if (packet instanceof ClientboundBossEventPacket bossPacket) {
-			IClientboundBossEventPacket iPacket = (IClientboundBossEventPacket) bossPacket;
-			ClientboundBossEventPacket.Operation action = iPacket.getAction();
-			if (action.getType() == ClientboundBossEventPacket.OperationType.REMOVE) {
-				FindItemResult result = findInHotbar(Items.OMINOUS_BOTTLE);
-				if (result.found()) {
-					if (swapBack.getValue()) {
-						previousSlot = MC.player.getInventory().getSelectedSlot();
-					}
-
-					int slot = result.slot();
-					MC.player.getInventory().setSelectedSlot(slot);
-					lastUsedItemStack = MC.player.getInventory().getItem(slot);
-					MC.options.keyUse.setDown(true);
-				}
+		if (!(packet instanceof ClientboundBossEventPacket bossPacket))
+			return;
+		bossPacket.dispatch(new ClientboundBossEventPacket.Handler() {
+			@Override
+			public void add(java.util.UUID id, net.minecraft.network.chat.Component name, float progress,
+					net.minecraft.world.BossEvent.BossBarColor color, net.minecraft.world.BossEvent.BossBarOverlay overlay,
+					boolean darkenScreen, boolean playMusic, boolean createWorldFog) {
+				if (name.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text
+						&& text.getKey().startsWith("event.minecraft.raid"))
+					raidBars.add(id);
 			}
+
+			@Override
+			public void remove(java.util.UUID id) {
+				if (raidBars.remove(id))
+					drink();
+			}
+		});
+	}
+
+	private void drink() {
+		FindItemResult result = findInHotbar(Items.OMINOUS_BOTTLE);
+		if (result.found()) {
+			if (swapBack.getValue()) {
+				previousSlot = MC.player.getInventory().getSelectedSlot();
+			}
+
+			int slot = result.slot();
+			MC.player.getInventory().setSelectedSlot(slot);
+			lastUsedItemStack = MC.player.getInventory().getItem(slot);
+			MC.options.keyUse.setDown(true);
 		}
 	}
 
