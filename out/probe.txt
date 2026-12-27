@@ -1,12 +1,12 @@
-[16:44:23] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[16:44:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tilebreaker
-[16:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R TileBreaker ran
-[16:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START esp
-[16:44:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ESP group drew
-[16:44:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START xray
-[16:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R XRay toggled
-[16:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fullbright-zoom
-[16:44:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Fullbright/Zoom gammaAfter=0.5 fov=70
-[16:44:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START others
-[16:44:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trajectory/POV/NoRender/FocusFps ran
-[16:44:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[20:21:03] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[20:21:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach
+[20:21:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=false zombieAt=3.0 crosshair=ENTITY damage=0.94000244
+[20:21:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach
+[20:21:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=true zombieAt=3.0 crosshair=ENTITY damage=0.94000244
+[20:21:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach
+[20:21:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=false zombieAt=4.5 crosshair=MISS damage=0.0
+[20:21:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach
+[20:21:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=true zombieAt=4.5 crosshair=ENTITY damage=0.94000244
+[20:21:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START surround
+[20:21:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Surround inventoryOnly survived, enabled=false
+[20:21:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
