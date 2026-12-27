@@ -476,6 +476,11 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 		// A rocket stays attached and pushes again every time the wings reopen.
 		boolean burning = burning();
+		System.out.println("PROBE LT t=" + MC.player.tickCount + " y=" + Math.round(y * 10) / 10.0 + " vy=" + Math.round(vy * 100) / 100.0
+				+ " fly=" + MC.player.isFallFlying() + " ely=" + elytraOn + " g=" + ground + " cl=" + climbed + " burn=" + burning
+				+ " rockets=" + MC.level.getEntitiesOfClass(FireworkRocketEntity.class, MC.player.getBoundingBox().inflate(2)).size() + " b=" + bounce
+				+ " fall=" + Math.round(fallen * 10) / 10.0 + " d=" + Math.round(MC.player.distanceTo(target) * 10) / 10.0
+				+ " pitch=" + Math.round(aimPitch) + " rk=" + MC.player.getInventory().countItem(Items.FIREWORK_ROCKET));
 
 		// Where the climb has to reach for there to be room to fall and still hit.
 		double top = target.getY() + need + 2;
