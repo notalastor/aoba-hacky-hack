@@ -55,6 +55,14 @@ public abstract class EntityMixin {
 		}
 	}
 
+	// No suffocation damage while noclipping inside a block.
+	@Inject(method = "isInWall", at = @At("HEAD"), cancellable = true)
+	private void onIsInWall(CallbackInfoReturnable<Boolean> cir) {
+		if (Aoba.getInstance().moduleManager.noclip.appliesTo((net.minecraft.world.entity.Entity) (Object) this)) {
+			cir.setReturnValue(false);
+		}
+	}
+
 	@Inject(at = { @At("HEAD") }, method = "maxUpStep()F", cancellable = true)
 	public void onGetStepHeight(CallbackInfoReturnable<Float> cir) {
     }

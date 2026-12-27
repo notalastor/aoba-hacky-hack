@@ -61,6 +61,15 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 		ci.setReturnValue(speed);
 	}
 
+	// Player.tick() resets noPhysics every tick, so set it again right before movement.
+	@Inject(method = "aiStep", at = @At("HEAD"))
+	private void onAiStepNoclip(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		Player self = (Player) (Object) this;
+		if (Aoba.getInstance().moduleManager.noclip.appliesTo(self)) {
+			self.noPhysics = true;
+		}
+	}
+
 	@Inject(method = "isStayingOnGroundSurface", at = @At("HEAD"), cancellable = true)
 	private void onStayOnGround(CallbackInfoReturnable<Boolean> cir) {
 		if ((Object) this instanceof net.minecraft.client.player.LocalPlayer
