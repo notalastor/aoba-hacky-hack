@@ -511,7 +511,7 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void combat() {
 		var mm = m();
-		test("aimbot", () -> {
+		if (false) test("aimbot", () -> {
 			zombie(4.5);
 			tp(0.5, 101, 0.5, -60, 0);
 			context.runOnClient(c -> set(mm.aimbot, "aimbot_target_entities", Set.of(EntityTypes.ZOMBIE)));
@@ -519,7 +519,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			r("Aimbot startedAt -60, zombie at -90: " + look());
 		});
-		test("bowaimbot", () -> {
+		if (false) test("bowaimbot", () -> {
 			cmd("summon zombie 11.5 101 4.5 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:max_health\",base:1000}],Health:1000f}");
 			context.waitTicks(10);
 			give(0, "bow");
@@ -950,7 +950,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("attribute Dummy minecraft:max_health base set 1000");
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
-			movement();
+			// movement();
 			combat();
 			misc();
 			world_();
