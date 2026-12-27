@@ -925,6 +925,365 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void sel(int slot) {
+		context.runOnClient(c -> c.player.getInventory().setSelectedSlot(slot));
+		context.waitTicks(3);
+	}
+
+	private int have(net.minecraft.world.item.Item item) {
+		return context.computeOnClient(c -> count(c, item));
+	}
+
+	private boolean clientBool(java.util.function.Function<Minecraft, Boolean> f) {
+		return context.computeOnClient(c -> f.apply(c));
+	}
+
+	private void fixed() {
+		var mm = m();
+		for (boolean with : new boolean[] { false, true })
+			test("fastbreak " + with, () -> {
+				cmd("setblock 2 102 0 stone");
+				give(0, "iron_pickaxe");
+				sel(0);
+				tp(0.5, 101, 0.5, -90, 3);
+				if (with) {
+					context.runOnClient(c -> set(mm.fastbreak, "fastbreak_multiplier", 1.4f));
+					on(mm.fastbreak);
+				}
+				keys(true, "attack");
+				int t = 0;
+				while (t < 60 && !block(2, 102, 0).equals("air")) {
+					context.waitTicks(1);
+					t++;
+				}
+				r("FastBreak on=" + with + " ticksToBreakStone=" + t);
+			});
+		for (int far : new int[] { 0, 40 })
+			test("autofarm " + far, () -> {
+				cmd("fill " + (far - 3) + " 100 -3 " + (far + 3) + " 100 3 farmland[moisture=7]");
+				cmd("fill " + (far - 3) + " 101 -3 " + (far + 3) + " 101 3 air");
+				cmd("setblock " + (far + 2) + " 101 0 wheat[age=7]");
+				tp(far + 0.5, 101, 0.5, -90, 0);
+				give(0, "wheat_seeds 8");
+				give(1, "bone_meal 64");
+				sel(5);
+				on(mm.autofarm);
+				context.waitTicks(100);
+				int planted = world.getServer().computeOnServer(server -> {
+					int n = 0;
+					for (var p : net.minecraft.core.BlockPos.betweenClosed(far - 3, 101, -3, far + 3, 101, 3))
+						if (server.overworld().getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.CropBlock)
+							n++;
+					return n;
+				});
+				r("AutoFarm x=" + far + " cropsNow=" + planted + " seeds=" + have(Items.WHEAT_SEEDS) + " wheatItems=" + have(Items.WHEAT) + " bonemeal=" + have(Items.BONE_MEAL) + " " + hands());
+				off(mm.autofarm);
+				cmd("fill " + (far - 3) + " 101 -3 " + (far + 3) + " 101 3 air");
+				cmd("fill " + (far - 3) + " 100 -3 " + (far + 3) + " 100 3 stone");
+			});
+		test("safewalk", () -> {
+			cmd("fill 3 90 -12 12 100 12 air");
+			on(mm.safewalk);
+			walk(30);
+			r("Safewalk " + at() + " (ledge at x=3)");
+		});
+		test("jetpack", () -> {
+			on(mm.jetpack);
+			keys(true, "jump");
+			context.waitTicks(20);
+			keys(false, "jump");
+			r("Jetpack upIn20t=" + (pos()[1] - 101));
+		});
+		for (String mode : new String[] { "survival", "creative" })
+			test("noclip " + mode, () -> {
+				cmd("gamemode " + mode + " @a[name=!Dummy]");
+				cmd("fill 3 101 -2 3 103 2 stone");
+				on(mm.noclip);
+				context.waitTicks(20);
+				double y = pos()[1];
+				keys(true, "w");
+				context.waitTicks(15);
+				keys(false, "w");
+				context.waitTicks(20);
+				r("Noclip " + mode + " hoverY=" + y + " " + at() + " hp=" + hp());
+			});
+		for (String kind : new String[] { "stone-pick", "iron-slow", "creative-mode" })
+			test("nuker " + kind, () -> {
+				cmd("fill -2 101 2 2 102 3 stone");
+				if (kind.equals("creative-mode"))
+					cmd("gamemode creative @a[name=!Dummy]");
+				give(0, kind.equals("iron-slow") ? "iron_pickaxe" : "netherite_pickaxe[enchantments={efficiency:5}]");
+				sel(0);
+				context.runOnClient(c -> set(mm.nuker, "nuker_creative", kind.equals("creative-mode")));
+				on(mm.nuker);
+				context.waitTicks(kind.equals("iron-slow") ? 260 : 60);
+				int left = world.getServer().computeOnServer(server -> {
+					int n = 0;
+					for (var p : net.minecraft.core.BlockPos.betweenClosed(-2, 101, 2, 2, 102, 3))
+						if (!server.overworld().getBlockState(p).isAir())
+							n++;
+					return n;
+				});
+				r("Nuker " + kind + " left=" + left + "/20 floor=" + block(0, 100, 0) + " y=" + pos()[1]);
+			});
+		test("autoeat hungry", () -> {
+			give(0, "bread 8");
+			sel(3);
+			cmd("effect give @a[name=!Dummy] hunger 6 255");
+			context.waitTicks(130);
+			int food = context.computeOnClient(c -> c.player.getFoodData().getFoodLevel());
+			on(mm.autoeat);
+			context.waitTicks(250);
+			r("AutoEat foodBefore=" + food + " after=" + context.computeOnClient(c -> c.player.getFoodData().getFoodLevel()) + " bread=" + have(Items.BREAD) + "/8 " + hands());
+		});
+		test("step", () -> {
+			on(mm.step);
+			off(mm.step);
+			r("Step attrAfterDisable=" + context.computeOnClient(c -> c.player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT)));
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("reversestep " + with, () -> {
+				cmd("fill -3 101 -2 1 103 2 stone");
+				tp(0.5, 104, 0.5, -90, 0);
+				if (with)
+					on(mm.reverseStep);
+				keys(true, "w");
+				int t = 0;
+				while (t < 40 && pos()[1] > 101.01) {
+					context.waitTicks(1);
+					t++;
+				}
+				r("ReverseStep on=" + with + " ticksToGround=" + t);
+			});
+		test("speed", () -> {
+			context.runOnClient(c -> c.options.fovEffectScale().set(0.5));
+			tp(-11.5, 101, 0.5, -90, 0);
+			double a = walk(30);
+			tp(-11.5, 101, 0.5, -90, 0);
+			on(mm.speed);
+			double b = walk(30);
+			off(mm.speed);
+			r("Speed off=" + a + " on=" + b + " fovScaleAfter=" + context.computeOnClient(c -> c.options.fovEffectScale().get()));
+		});
+		test("aimbot", () -> {
+			zombie(4.5);
+			tp(0.5, 101, 0.5, -60, 0);
+			context.runOnClient(c -> set(mm.aimbot, "aimbot_target_entities", Set.of(EntityTypes.ZOMBIE)));
+			on(mm.aimbot);
+			context.waitTicks(30);
+			r("Aimbot from -60 to " + look() + " (target -90)");
+		});
+		test("autofish", () -> {
+			cmd("fill 2 99 -3 9 100 3 water");
+			give(0, "fishing_rod");
+			sel(4);
+			tp(0.5, 101, 0.5, -90, 20);
+			on(mm.autofish);
+			context.waitTicks(30);
+			r("AutoFish bobbers=" + entities(EntityTypes.FISHING_BOBBER) + " " + hands());
+			sel(8);
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("fastplace " + with, () -> {
+				give(0, "snowball 16");
+				sel(0);
+				tp(0.5, 101, 0.5, -90, -30);
+				if (with)
+					on(mm.fastplace);
+				keys(true, "use");
+				context.waitTicks(20);
+				keys(false, "use");
+				context.waitTicks(3);
+				r("FastPlace on=" + with + " snowballsUsedIn20t=" + (16 - have(Items.SNOWBALL)));
+			});
+		for (String mode : new String[] { "Bounce" })
+			test("elytrafly " + mode, () -> {
+				cmd("fill -12 100 -3 150 100 3 stone");
+				cmd("fill -12 101 -3 150 104 3 air");
+				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+				context.runOnClient(c -> mode(mm.elytraFly, "elytrafly_mode", mode));
+				tp(-11.5, 101, 0.5, -90, 0);
+				on(mm.elytraFly);
+				keys(true, "w");
+				int gliding = 0;
+				for (int i = 0; i < 60; i++) {
+					context.waitTicks(1);
+					if (clientBool(c -> c.player.isFallFlying()))
+						gliding++;
+				}
+				r("ElytraFly " + mode + " distanceIn60t=" + (pos()[0] + 11.5) + " glidingTicks=" + gliding + " " + at());
+				keys(false, "w");
+				off(mm.elytraFly);
+				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
+				cmd("fill 13 100 -3 150 100 3 air");
+			});
+		test("elytratarget", () -> {
+			placeDummy(8.5, 8.5);
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(1, "firework_rocket 16");
+			sel(0);
+			cmd("tp @a[name=!Dummy] -8.5 125 -8.5 90 0");
+			context.waitTicks(6);
+			context.runOnClient(c -> {
+				c.player.startFallFlying();
+				c.player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(c.player, net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
+			});
+			on(mm.elytraTarget);
+			context.waitTicks(20);
+			r("ElytraTarget gliding=" + clientBool(c -> c.player.isFallFlying()) + " " + look() + " rocketsUsed=" + (16 - have(Items.FIREWORK_ROCKET)) + " " + at() + " " + hands());
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("antihunger " + with, () -> {
+				cmd("fill -12 100 -3 150 100 3 stone");
+				tp(-11.5, 101, 0.5, -90, 0);
+				if (with)
+					on(mm.antihunger);
+				on(mm.sprint);
+				float before = food();
+				keys(true, "w", "jump");
+				context.waitTicks(200);
+				keys(false, "w", "jump");
+				r("AntiHunger on=" + with + " foodPlusSatLost=" + (before - food()) + " distance=" + (pos()[0] + 11.5));
+				cmd("tp @a[name=!Dummy] 0.5 101 0.5");
+				cmd("fill 13 100 -3 150 100 3 air");
+			});
+		test("entitycontrol", () -> {
+			cmd("summon horse 0.5 101 0.5 {Tame:1b}");
+			context.waitTicks(10);
+			on(mm.entityControl);
+			cmd("ride @a[name=!Dummy] mount @e[type=horse,limit=1]");
+			context.waitTicks(10);
+			tpLook(-90);
+			double a = pos()[0];
+			keys(true, "w");
+			context.waitTicks(20);
+			keys(false, "w");
+			context.waitTicks(5);
+			r("EntityControl unsaddledHorseMoved=" + (pos()[0] - a) + " " + at());
+			cmd("ride @a[name=!Dummy] dismount");
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("nomissdelay " + with, () -> {
+				tp(0.5, 101, 0.5, -90, -40);
+				if (with)
+					on(mm.nomissdelay);
+				context.getInput().pressKey(o -> o.keyAttack);
+				context.waitTicks(2);
+				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
+			});
+		for (boolean with : new boolean[] { false, true })
+			test("kbdisplacer " + with, () -> {
+				cmd("summon zombie 2.5 101 0.5 {PersistenceRequired:1b,attributes:[{id:\"minecraft:movement_speed\",base:0},{id:\"minecraft:max_health\",base:1000}],Health:1000f}");
+				context.waitTicks(30);
+				if (with) {
+					context.runOnClient(c -> {
+						set(mm.knockbackDisplacer, "displacement_angle", 90f);
+						set(mm.knockbackDisplacer, "displacement_angle_random", 0f);
+					});
+					on(mm.knockbackDisplacer);
+				}
+				world.getServer().runOnServer(server -> player(server).setSprinting(true));
+				context.runOnClient(c -> {
+					c.player.setSprinting(true);
+					for (var e : c.level.entitiesForRendering())
+						if (e.getType() == EntityTypes.ZOMBIE)
+							c.gameMode.attack(c.player, e);
+				});
+				context.waitTicks(15);
+				r("KBDisplacer on=" + with + " zombie " + world.getServer().computeOnServer(server -> {
+					for (var e : server.overworld().getAllEntities())
+						if (e.getType() == EntityTypes.ZOMBIE)
+							return "x=" + e.getX() + " z=" + e.getZ();
+					return "none";
+				}));
+			});
+		test("randomplace", () -> {
+			give(0, "stone 64");
+			give(1, "dirt 64");
+			give(2, "cobblestone 64");
+			sel(0);
+			context.runOnClient(c -> set(mm.randomplace, "randomplace_allowed_slots", new java.util.ArrayList<>(java.util.List.of(true, true, true, false, false, false, false, false, false))));
+			on(mm.randomplace);
+			java.util.Set<Integer> seen = new java.util.HashSet<>();
+			for (int i = 0; i < 6; i++) {
+				tp(0.5, 101, 0.5, -90 + i * 40, 45);
+				context.getInput().pressKey(o -> o.keyUse);
+				context.waitTicks(6);
+				seen.add(context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+			}
+			r("RandomPlace slotsSeen=" + seen);
+			// Used to hang the game: allowed slots with no block in them.
+			give(3, "apple");
+			context.runOnClient(c -> {
+				set(mm.randomplace, "randomplace_must_hold_block", false);
+				set(mm.randomplace, "randomplace_allowed_slots", new java.util.ArrayList<>(java.util.List.of(false, false, false, true, false, false, false, false, false)));
+			});
+			sel(3);
+			tp(0.5, 101, 0.5, -90, 45);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(10);
+			r("RandomPlace noBlockInAllowedSlots survived");
+		});
+		test("autosign", () -> {
+			give(0, "oak_sign 4");
+			sel(0);
+			on(mm.autosign);
+			tp(0.5, 101, 0.5, -90, 45);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(10);
+			context.getInput().typeChars("hello");
+			context.waitTicks(3);
+			context.runOnClient(c -> {
+				if (c.gui.screen() != null)
+					c.gui.screen().onClose();
+			});
+			context.waitTicks(10);
+			tp(0.5, 101, 0.5, 0, 45);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(15);
+			r("AutoSign secondSignScreen=" + context.computeOnClient(c -> String.valueOf(c.gui.screen())) + " signsLeft=" + have(Items.OAK_SIGN) + " texts=" + world.getServer().computeOnServer(server -> {
+				StringBuilder b = new StringBuilder();
+				for (var p : net.minecraft.core.BlockPos.betweenClosed(-4, 101, -4, 4, 102, 4))
+					if (server.overworld().getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign)
+						b.append("[").append(sign.getFrontText().getMessage(0, false).getString()).append("]");
+				return b.toString();
+			}));
+		});
+		test("autoominous", () -> {
+			give(2, "ominous_bottle 4");
+			sel(0);
+			on(mm.autoOminousBottle);
+			cmd("bossbar add probe:other \"boss\"");
+			cmd("bossbar set probe:other players @a[name=!Dummy]");
+			context.waitTicks(5);
+			cmd("bossbar remove probe:other");
+			context.waitTicks(60);
+			int a = have(Items.OMINOUS_BOTTLE);
+			cmd("bossbar add probe:raid {translate:\"event.minecraft.raid\"}");
+			cmd("bossbar set probe:raid players @a[name=!Dummy]");
+			context.waitTicks(5);
+			cmd("bossbar remove probe:raid");
+			context.waitTicks(80);
+			r("AutoOminous afterOtherBar=" + a + "/4 afterRaidBar=" + have(Items.OMINOUS_BOTTLE) + " " + hands());
+		});
+	}
+
+	private float food() {
+		context.waitTicks(3);
+		return world.getServer().computeOnServer(server -> {
+			var f = player(server).getFoodData();
+			return f.getFoodLevel() + f.getSaturationLevel();
+		});
+	}
+
+	private void tpLook(float yaw) {
+		context.runOnClient(c -> {
+			c.player.setYRot(yaw);
+			c.player.setXRot(0);
+		});
+		context.waitTicks(3);
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
@@ -951,26 +1310,10 @@ public class CombatTest implements FabricClientGameTest {
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			for (double d : new double[] { 3.0, 4.5 })
-				for (boolean with : new boolean[] { false, true })
-					test("reach", () -> {
-						zombie(0.5 + d);
-						if (with)
-							on(m().reach);
-						float before = zombieHealth();
-						String aim = context.computeOnClient(c -> String.valueOf(c.hitResult.getType()));
-						context.getInput().pressKey(o -> o.keyAttack);
-						context.waitTicks(5);
-						r("Reach on=" + with + " zombieAt=" + d + " crosshair=" + aim + " damage=" + (before - zombieHealth()));
-					});
-			test("surround", () -> {
-				cmd("item replace entity @a[name=!Dummy] inventory.11 with obsidian 64");
-				context.waitTicks(5);
-				on(m().surround);
-				context.waitTicks(15);
-				r("Surround inventoryOnly survived, enabled=" + m().surround.state.getValue());
-			});
+			fixed();
 		}
+		context.waitTicks(60);
+		shot("audit_title");
 		log("done");
 	}
 }
