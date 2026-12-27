@@ -1,395 +1,394 @@
-	at org.gradle.internal.event.BroadcastDispatch$ActionInvocationHandler.dispatch(BroadcastDispatch.java:101)
-	at org.gradle.internal.event.BroadcastDispatch$ActionInvocationHandler.dispatch(BroadcastDispatch.java:89)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:44)
-	at org.gradle.internal.event.BroadcastDispatch$SingletonDispatch.dispatch(BroadcastDispatch.java:270)
-	at org.gradle.internal.event.BroadcastDispatch$SingletonDispatch.dispatch(BroadcastDispatch.java:172)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:84)
-	at org.gradle.internal.event.AbstractBroadcastDispatch.dispatch(AbstractBroadcastDispatch.java:70)
-	at org.gradle.internal.event.BroadcastDispatch$CompositeDispatch.dispatch(BroadcastDispatch.java:382)
-	at org.gradle.internal.event.BroadcastDispatch$CompositeDispatch.dispatch(BroadcastDispatch.java:274)
-	at org.gradle.internal.event.ListenerBroadcast.dispatch(ListenerBroadcast.java:160)
-	at org.gradle.internal.event.ListenerBroadcast.dispatch(ListenerBroadcast.java:37)
-	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
-	at jdk.proxy1/jdk.proxy1.$Proxy59.afterEvaluate(Unknown Source)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate$1.execute(LifecycleProjectEvaluator.java:247)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate$1.execute(LifecycleProjectEvaluator.java:244)
-	at org.gradle.api.internal.project.DefaultProject.stepEvaluationListener(DefaultProject.java:1577)
-	at org.gradle.configuration.project.LifecycleProjectEvaluator$NotifyAfterEvaluate.run(LifecycleProjectEvaluator.java:253)
-	... 164 more
-Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all files for configuration ':mainRuntimeDependencyResolve'.
-	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:61)
-	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration$DefaultResolutionHost.consolidateFailures(DefaultConfiguration.java:1801)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionHost.rethrowFailuresAndReportProblems(ResolutionHost.java:75)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection.maybeThrowResolutionFailures(ResolutionBackedFileCollection.java:86)
-	at org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection.visitContents(ResolutionBackedFileCollection.java:76)
-	at org.gradle.api.internal.file.AbstractFileCollection.visitStructure(AbstractFileCollection.java:358)
-	at org.gradle.api.internal.artifacts.configurations.DefaultConfiguration.visitContents(DefaultConfiguration.java:529)
-	at org.gradle.api.internal.file.AbstractFileCollection.getFiles(AbstractFileCollection.java:123)
-	at org.gradle.api.internal.artifacts.configurations.DefaultLegacyConfiguration_Decorated.getFiles(Unknown Source)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.getModsFromConfiguration(DeobfSpecContext.java:157)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.create(DeobfSpecContext.java:73)
-	at net.fabricmc.loom.configuration.processors.speccontext.DeobfSpecContext.create(DeobfSpecContext.java:63)
-	at net.fabricmc.loom.configuration.processors.MinecraftJarProcessorManager.create(MinecraftJarProcessorManager.java:74)
-	at net.fabricmc.loom.configuration.CompileConfiguration.lambda$run$1(CompileConfiguration.java:143)
-	... 193 more
-Cause 1: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:modmenu:21.0.0.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:modmenu:21.0.0.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/maven/modrinth/modmenu/21.0.0/modmenu-21.0.0.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/maven/modrinth/modmenu/21.0.0/modmenu-21.0.0.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 56 more
-Cause 2: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:sodium:mc26.3-0.9.2-fabric.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve maven.modrinth:sodium:mc26.3-0.9.2-fabric.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/maven/modrinth/sodium/mc26.3-0.9.2-fabric/sodium-mc26.3-0.9.2-fabric.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/maven/modrinth/sodium/mc26.3-0.9.2-fabric/sodium-mc26.3-0.9.2-fabric.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
-Cause 3: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-handler-proxy:4.2.15.Final.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-handler-proxy:4.2.15.Final.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.15.Final/netty-handler-proxy-4.2.15.Final.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.15.Final/netty-handler-proxy-4.2.15.Final.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
-Cause 4: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-codec-socks:4.2.15.Final.
-Required by:
-    root project 'aoba-hacky-hack'
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve io.netty:netty-codec-socks:4.2.15.Final.
-Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.15.Final/netty-codec-socks-4.2.15.Final.pom'.
-	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
-	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:154)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadStaticResource(DefaultExternalResourceArtifactResolver.java:94)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.resolveArtifact(DefaultExternalResourceArtifactResolver.java:60)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.parseMetaDataFromArtifact(AbstractRepositoryMetadataSource.java:79)
-	at org.gradle.api.internal.artifacts.repositories.metadata.AbstractRepositoryMetadataSource.create(AbstractRepositoryMetadataSource.java:69)
-	at org.gradle.api.internal.artifacts.repositories.metadata.DefaultMavenPomMetadataSource.create(DefaultMavenPomMetadataSource.java:40)
-	at org.gradle.api.internal.artifacts.repositories.metadata.RedirectingGradleMetadataModuleMetadataSource.create(RedirectingGradleMetadataModuleMetadataSource.java:51)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver.resolveStaticDependency(ExternalResourceResolver.java:248)
-	at org.gradle.api.internal.artifacts.repositories.resolver.MavenResolver.doResolveComponentMetaData(MavenResolver.java:111)
-	at org.gradle.api.internal.artifacts.repositories.resolver.ExternalResourceResolver$RemoteRepositoryAccess.resolveComponentMetaData(ExternalResourceResolver.java:447)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaDataAndCache(CachingModuleComponentRepository.java:403)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.CachingModuleComponentRepository$ResolveAndCacheRepositoryAccess.resolveComponentMetaData(CachingModuleComponentRepository.java:397)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$resolveComponentMetaData$0(ErrorHandlingModuleComponentRepository.java:162)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.lambda$tryResolveAndMaybeDisable$0(ErrorHandlingModuleComponentRepository.java:236)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:252)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.tryResolveAndMaybeDisable(ErrorHandlingModuleComponentRepository.java:235)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.performOperationWithRetries(ErrorHandlingModuleComponentRepository.java:215)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess.resolveComponentMetaData(ErrorHandlingModuleComponentRepository.java:161)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.lambda$resolveComponentMetaData$0(FilteredModuleComponentRepository.java:116)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.whenModulePresent(FilteredModuleComponentRepository.java:143)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.FilteredModuleComponentRepository$FilteringAccess.resolveComponentMetaData(FilteredModuleComponentRepository.java:115)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.process(ComponentMetaDataResolveState.java:70)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.ComponentMetaDataResolveState.resolve(ComponentMetaDataResolveState.java:62)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:163)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.findBestMatch(RepositoryChainComponentMetaDataResolver.java:142)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolveModule(RepositoryChainComponentMetaDataResolver.java:112)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.lambda$createValueContainerFor$0(RepositoryChainComponentMetaDataResolver.java:82)
-	at org.gradle.internal.model.CalculatedValueContainerFactory$SupplierBackedCalculator.calculateValue(CalculatedValueContainerFactory.java:69)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.lambda$attachValue$0(CalculatedValueContainer.java:227)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.model.CalculatedValueContainer$CalculationState.attachValue(CalculatedValueContainer.java:222)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:195)
-	at org.gradle.internal.model.CalculatedValueContainer.finalizeIfNotAlready(CalculatedValueContainer.java:186)
-	at org.gradle.api.internal.artifacts.ivyservice.ivyresolve.RepositoryChainComponentMetaDataResolver.resolve(RepositoryChainComponentMetaDataResolver.java:74)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.ComponentResolversChain$ComponentMetaDataResolverChain.resolve(ComponentResolversChain.java:91)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.resolve(ComponentState.java:221)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.ComponentState.getMetadataOrNull(ComponentState.java:148)
-	at org.gradle.api.internal.artifacts.ivyservice.resolveengine.graph.builder.DownloadMetadataOperation.run(DownloadMetadataOperation.java:31)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.lambda$executeInParallel$0(DefaultBuildOperationExecutor.java:106)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperation(DefaultBuildOperationQueue.java:416)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.doRunBatch(DefaultBuildOperationQueue.java:407)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.withProjectLockChangePolicy(DefaultBuildOperationQueue.java:211)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue.access$900(DefaultBuildOperationQueue.java:38)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.executePendingWork(DefaultBuildOperationQueue.java:378)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runBatch(DefaultBuildOperationQueue.java:340)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.lambda$runOperations$0(DefaultBuildOperationQueue.java:269)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.runOperations(DefaultBuildOperationQueue.java:266)
-	at org.gradle.internal.operations.DefaultBuildOperationQueue$WorkerRunnable.run(DefaultBuildOperationQueue.java:259)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.15.Final/netty-codec-socks-4.2.15.Final.pom'. Received status code 429 from server: Too Many Requests
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.processResponse(ApacheCommonsHttpClient.java:274)
-	at org.gradle.internal.resource.transport.http.ApacheCommonsHttpClient.performGet(ApacheCommonsHttpClient.java:118)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:49)
-	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
-	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
-	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$0(DefaultCacheAwareExternalResourceAccessor.java:86)
-	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
-	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
-	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
-	... 59 more
+[07:17:43] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1086 y=107.7 vy=0.45 fly=false ely=false g=false climbed=true fall=-1 d=6.7 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1087 y=108.1 vy=0.37 fly=false ely=false g=false climbed=true fall=0 d=7.2 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1088 y=108.5 vy=0.28 fly=false ely=false g=false climbed=true fall=0 d=7.5 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1089 y=108.8 vy=0.2 fly=false ely=false g=false climbed=true fall=0 d=7.8 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1090 y=109.0 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.0 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1091 y=109.1 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1092 y=109.1 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.2 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1093 y=109.1 vy=-0.12 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1094 y=109.0 vy=-0.2 fly=false ely=false g=false climbed=true fall=0 d=8.0 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1095 y=108.8 vy=-0.27 fly=false ely=false g=false climbed=true fall=0 d=7.8 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1096 y=108.5 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=7.5 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1097 y=108.2 vy=-0.42 fly=false ely=false g=false climbed=true fall=1 d=7.2 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1098 y=107.7 vy=-0.49 fly=false ely=false g=false climbed=true fall=1 d=6.8 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1099 y=107.2 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.3 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1100 y=106.7 vy=-0.62 fly=false ely=false g=false climbed=true fall=2 d=5.7 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1101 y=106.1 vy=-0.69 fly=false ely=false g=false climbed=true fall=3 d=5.1 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1102 y=105.4 vy=-0.75 fly=false ely=false g=false climbed=true fall=4 d=4.4 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1103 y=104.6 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=3.7 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1104 y=103.8 vy=-0.88 fly=false ely=false g=false climbed=true fall=5 d=2.9 rk=62
+[07:17:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1105 y=102.9 vy=-0.94 fly=false ely=false g=false climbed=false fall=1 d=2.1 rk=62
+[07:17:45] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1106 y=102.0 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1107 y=103.2 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1108 y=104.3 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.4 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1109 y=105.3 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.4 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1110 y=106.2 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1111 y=107.0 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.1 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1112 y=107.7 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1113 y=108.4 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.4 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1114 y=108.9 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.9 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1115 y=109.3 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1116 y=109.7 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1117 y=110.0 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1118 y=110.2 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1119 y=110.3 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1120 y=110.3 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1121 y=110.2 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1122 y=110.1 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1123 y=109.9 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=62
+[07:17:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1124 y=109.6 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1125 y=109.3 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.3 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1126 y=108.8 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.9 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1127 y=108.3 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.4 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1128 y=107.8 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.8 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1129 y=107.2 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.2 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1130 y=106.5 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.5 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1131 y=105.7 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.8 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1132 y=104.9 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.0 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1133 y=104.0 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.1 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1134 y=103.0 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.2 rk=62
+[07:17:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1135 y=102.0 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1136 y=103.2 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1137 y=104.3 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1138 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.4 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1139 y=106.3 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.3 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1140 y=107.1 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.1 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1141 y=107.8 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1142 y=108.4 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1143 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.0 rk=62
+[07:17:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1144 y=109.4 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1145 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1146 y=110.0 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1147 y=110.2 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1148 y=110.3 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1149 y=110.3 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1150 y=110.3 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1151 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1152 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1153 y=109.7 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1154 y=109.3 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1155 y=108.9 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.9 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1156 y=108.4 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.4 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1157 y=107.8 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.9 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1158 y=107.2 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1159 y=106.5 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1160 y=105.7 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.8 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1161 y=104.9 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.0 rk=62
+[07:17:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1162 y=104.0 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1163 y=103.1 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=62
+[07:17:48] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1164 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1165 y=103.3 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1166 y=104.4 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1167 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1168 y=106.3 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1169 y=107.1 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1170 y=107.8 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1171 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1172 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.0 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1173 y=109.4 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1174 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1175 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1176 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1177 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1178 y=110.4 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1179 y=110.3 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1180 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1181 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1182 y=109.7 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=62
+[07:17:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1183 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1184 y=108.9 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1185 y=108.4 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1186 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.9 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1187 y=107.2 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1188 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1189 y=105.8 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=62
+[07:17:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1190 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=62
+[07:17:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 -> ticks=200 hits=7 dealt=14 self=1 highest=9 pos=2, 104, 0 slot=0 held=1 minecraft:mace using=false
+[07:17:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 seq 0@11 2@58 0@83 2@86 3@114 3@143 3@172 
+[07:17:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 rocketsUsed=2
+[07:17:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to 2 targets
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Removed 72 item(s) from 2 players
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Removed every effect from 2 targets
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[07:17:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:17:53] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:17:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Helmet]
+[07:17:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Chestplate]
+[07:17:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Leggings]
+[07:17:54] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Dummy with [Netherite Boots]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Helmet]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Leggings]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[07:17:55] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Chestplate]
+[07:17:56] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[07:17:56] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:17:57] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to 2 targets
+[07:17:57] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[07:17:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:17:57] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1352 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=3.0 rk=64
+[07:17:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind armor f3 start hp=20.0 screen=null
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1353 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=64
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1354 y=101.7 vy=0.27 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1355 y=101.9 vy=0.2 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1356 y=102.0 vy=0.14 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1357 y=102.1 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1358 y=102.8 vy=1.07 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=63
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1359 y=103.9 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=63
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1360 y=105.1 vy=1.32 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=63
+[07:17:57] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1361 y=106.3 vy=-0.2 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1362 y=106.0 vy=-0.99 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1363 y=105.0 vy=-1.37 fly=true ely=true g=false climbed=true fall=1 d=4.1 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1364 y=103.6 vy=-1.42 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1365 y=102.2 vy=-1.47 fly=false ely=true g=false climbed=false fall=1 d=1.5 rk=63
+[07:17:58] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[07:17:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1366 y=101.0 vy=1.21 fly=false ely=false g=true climbed=false fall=3 d=0.9 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1367 y=102.2 vy=1.11 fly=false ely=true g=false climbed=false fall=-1 d=1.5 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1368 y=103.2 vy=1.33 fly=true ely=true g=false climbed=false fall=-1 d=2.4 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1369 y=104.5 vy=1.25 fly=true ely=true g=false climbed=false fall=-1 d=3.5 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1370 y=105.7 vy=1.18 fly=true ely=true g=false climbed=false fall=-1 d=4.7 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1371 y=106.7 vy=1.08 fly=true ely=true g=false climbed=true fall=-1 d=5.7 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1372 y=107.7 vy=0.98 fly=true ely=true g=false climbed=true fall=-1 d=6.7 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1373 y=108.6 vy=0.88 fly=true ely=true g=false climbed=true fall=-1 d=7.6 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1374 y=109.4 vy=0.79 fly=true ely=true g=false climbed=true fall=-1 d=8.4 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1375 y=110.1 vy=0.69 fly=true ely=true g=false climbed=true fall=-1 d=9.1 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1376 y=110.7 vy=0.6 fly=true ely=true g=false climbed=true fall=-1 d=9.7 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1377 y=111.2 vy=0.51 fly=true ely=true g=false climbed=true fall=-1 d=10.2 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1378 y=111.6 vy=0.42 fly=true ely=true g=false climbed=true fall=0 d=10.6 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1379 y=111.9 vy=0.33 fly=true ely=true g=false climbed=true fall=0 d=11.0 rk=63
+[07:17:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1380 y=112.2 vy=0.25 fly=true ely=true g=false climbed=true fall=0 d=11.2 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1381 y=112.4 vy=0.17 fly=true ely=true g=false climbed=true fall=0 d=11.4 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1382 y=112.4 vy=0.09 fly=true ely=true g=false climbed=true fall=0 d=11.5 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1383 y=112.5 vy=0.01 fly=true ely=true g=false climbed=true fall=0 d=11.5 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1384 y=112.4 vy=-0.07 fly=true ely=true g=false climbed=true fall=0 d=11.4 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1385 y=112.2 vy=-0.15 fly=true ely=true g=false climbed=true fall=0 d=11.3 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1386 y=112.0 vy=-0.22 fly=true ely=true g=false climbed=true fall=0 d=11.0 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1387 y=111.7 vy=-0.3 fly=true ely=true g=false climbed=true fall=1 d=10.7 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1388 y=111.3 vy=-0.37 fly=true ely=true g=false climbed=true fall=1 d=10.4 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1389 y=110.9 vy=-0.44 fly=true ely=true g=false climbed=true fall=1 d=9.9 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1390 y=110.4 vy=-0.51 fly=true ely=true g=false climbed=true fall=2 d=9.4 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1391 y=109.8 vy=-0.58 fly=true ely=true g=false climbed=true fall=2 d=8.9 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1392 y=109.2 vy=-0.64 fly=true ely=true g=false climbed=true fall=3 d=8.2 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1393 y=108.5 vy=-0.71 fly=true ely=true g=false climbed=true fall=3 d=7.5 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1394 y=107.7 vy=-0.77 fly=true ely=true g=false climbed=true fall=4 d=6.7 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1395 y=106.9 vy=-0.83 fly=true ely=true g=false climbed=true fall=5 d=5.9 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1396 y=106.0 vy=-0.89 fly=true ely=true g=false climbed=true fall=6 d=5.0 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1397 y=105.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=7 d=4.2 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1398 y=104.1 vy=-1.01 fly=false ely=true g=false climbed=true fall=8 d=3.2 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1399 y=103.1 vy=-1.07 fly=false ely=false g=false climbed=true fall=9 d=2.3 rk=63
+[07:17:59] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1400 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=1 d=1.3 rk=63
+[07:17:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1401 y=103.3 vy=1.11 fly=false ely=false g=false climbed=false fall=0 d=2.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1402 y=104.4 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=3.5 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1403 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1404 y=106.3 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1405 y=107.1 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1406 y=107.8 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1407 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1408 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.0 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1409 y=109.4 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1410 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1411 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1412 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1413 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1414 y=110.4 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1415 y=110.3 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1416 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1417 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1418 y=109.7 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1419 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1420 y=108.9 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
+[07:18:00] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1421 y=108.4 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1422 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.9 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1423 y=107.2 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1424 y=106.5 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1425 y=105.8 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1426 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.0 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1427 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1428 y=103.1 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
+[07:18:01] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1429 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1430 y=103.3 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1431 y=104.4 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1432 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1433 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1434 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1435 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1436 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1437 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1438 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
+[07:18:01] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1439 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1440 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1441 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1442 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1443 y=110.4 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1444 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1445 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1446 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1447 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1448 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1449 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1450 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1451 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1452 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1453 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1454 y=105.8 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1455 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1456 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1457 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
+[07:18:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1458 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
+[07:18:02] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1459 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1460 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1461 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1462 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1463 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1464 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1465 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1466 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1467 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1468 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1469 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1470 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1471 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1472 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1473 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1474 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1475 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1476 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1477 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1478 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1479 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
+[07:18:03] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1480 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1481 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1482 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1483 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1484 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1485 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1486 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:18:04] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1487 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.5 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1488 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.6 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1489 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1490 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1491 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1492 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1493 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1494 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1495 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1496 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1497 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1498 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1499 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:04] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1500 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1501 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1502 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1503 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1504 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1505 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1506 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1507 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1508 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1509 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1510 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1511 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1512 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1513 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1514 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1515 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:18:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1516 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.5 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1517 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.6 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1518 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.7 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1519 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=63
+[07:18:05] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1520 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.6 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1521 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1522 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1523 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1524 y=109.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1525 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1526 y=110.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1527 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1528 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1529 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1530 y=110.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1531 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1532 y=110.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1533 y=110.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1534 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1535 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.6 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1536 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.2 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1537 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.7 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1538 y=108.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1539 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.5 rk=63
+[07:18:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1540 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.8 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1541 y=106.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1542 y=105.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1543 y=104.3 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.4 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1544 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
+[07:18:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.500000, 101.000000, 0.500000
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1545 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.5 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1546 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.6 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1547 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.7 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1548 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1549 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.6 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1550 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1551 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
+[07:18:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1552 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
+[07:18:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind armor f3 -> ticks=200 hits=7 dealt=27 self=0 highest=11 pos=2, 109, 0 slot=0 held=1 minecraft:mace using=false
+[07:18:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind armor f3 seq 1@12 9@46 3@75 3@104 3@133 3@162 3@191 
+[07:18:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind armor f3 rocketsUsed=1
+[07:18:07] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[07:18:07] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[07:18:07] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[07:18:07] [Server thread/INFO] (Minecraft) Stopping server
+[07:18:07] [Server thread/INFO] (Minecraft) Saving players
+[07:18:07] [Server thread/INFO] (Minecraft) Saving worlds
+[07:18:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[07:18:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[07:18:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[07:18:09] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[07:18:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[07:18:09] [Render thread/INFO] (Minecraft) Stopping!
+[07:18:09] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[07:18:09] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[07:18:09] [Render thread/INFO] (SettingManager) Saving global config.
+[07:18:09] [Render thread/INFO] (SettingManager) Saving config default.
+[07:18:09] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[07:18:09] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[07:18:09] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-27T07:18:09.661374569Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -397,4 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 20s
+BUILD SUCCESSFUL in 2m 59s
+10 actionable tasks: 9 executed, 1 up-to-date
