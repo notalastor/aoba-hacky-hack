@@ -1,0 +1,74 @@
+[16:35:34] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[16:35:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START criticals false
+[16:35:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Criticals on=false swordDamage=7.8720093
+[16:35:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START criticals true
+[16:35:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Criticals on=true swordDamage=11.807983
+[16:35:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach false
+[16:35:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=false hitAt5blocks damage=0.0
+[16:35:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reach true
+[16:35:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Reach on=true hitAt5blocks damage=0.94000244
+[16:35:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antiknockback false
+[16:36:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiKnockback on=false pushed=4.64928196929857 tntPushed=3.0554951382418496
+[16:36:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antiknockback true
+[16:36:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiKnockback on=true pushed=0.0 tntPushed=0.0
+[16:36:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autorespawn
+[16:36:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoRespawn hp=20.0 screen=null
+[16:36:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autocooldown
+[16:36:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoCooldown bowHeld100t arrowsUsed=4
+[16:36:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START shieldbreaker false
+[16:36:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ShieldBreaker on=false wasBlocking=true shieldOnCooldown=false hp=1000.0 slot=0 held=1 minecraft:netherite_sword using=false
+[16:36:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START shieldbreaker true
+[16:36:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ShieldBreaker on=true wasBlocking=true shieldOnCooldown=true hp=1000.0 slot=0 held=1 minecraft:netherite_sword using=false
+[16:36:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antiinvis
+[16:36:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiInvis hidden off=true on=false
+[16:36:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytratarget
+[16:36:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ElytraTarget gliding=false look=-36/1 (dummy at yaw -45) rocketsUsed=0 slot=8 held=0 minecraft:air using=false
+[16:36:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START anticactus false
+[16:36:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiCactus on=false hp=19.0
+[16:36:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START anticactus true
+[16:36:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiCactus on=true hp=20.0
+[16:36:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger false
+[16:36:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=false sprintJumpExhaustion=20 sat=20.0
+[16:36:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger true
+[16:36:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=true sprintJumpExhaustion=20 sat=20.0
+[16:36:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoeat
+[16:37:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoEat bread left=5/8 food=16 slot=0 held=5 minecraft:bread using=true
+[16:37:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoeat-enabled-while-hungry
+[16:37:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoEat enabledWhenHungry food=2 breadLeft=8/8
+[16:37:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoshear
+[16:37:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoShear sheared=true slot=0 held=1 minecraft:shears using=false
+[16:37:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autobreed
+[16:37:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoBreed cows=3 (started 2) wheatLeft=14
+[16:37:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START expthrower
+[16:37:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R EXPThrower thrown=32 in60t look=-90/0 slot=8 held=0 minecraft:air using=false
+[16:37:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace false
+[16:37:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=false placedIn20t=3
+[16:37:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace true
+[16:37:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=true placedIn20t=3
+[16:37:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak false
+[16:37:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=false ticksToBreakStone=9
+[16:37:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak true
+[16:37:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=true ticksToBreakStone=42
+[16:37:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START xcarry
+[16:37:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R XCarry craftSlot=4 minecraft:stick
+[16:37:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fakeplayer
+[16:37:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FakePlayer players on=3 off=2
+[16:37:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofish
+[16:37:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFish bobbersAfterEnable=0 slot=0 held=1 minecraft:fishing_rod using=false
+[16:37:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START airplace
+[16:37:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AirPlace blocksPlacedInAir=1
+[16:37:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofarm at 0
+[16:37:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFarm playerAtX=0 ripeWheatNow=wheat seeds=16 otherPlanted=air
+[16:37:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofarm at 40
+[16:38:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFarm playerAtX=40 ripeWheatNow=wheat seeds=16 otherPlanted=air
+[16:38:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autotool
+[16:38:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoTool slotWhileMining=3 (pick in 3) slotAfter=0 block=air
+[16:38:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker survival
+[16:38:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker survival wallBlocksLeft=28/30 floorBelow=stone client=0.50,101.00,0.50 server=0.50,101.00,0.50
+[16:38:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker creative
+[16:38:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker creative wallBlocksLeft=0/30 floorBelow=air client=0.50,45.54,0.50 server=0.50,45.77,0.50
+[16:38:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START scaffold
+[16:38:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Scaffold walkOut client=8.01,101.00,0.50 server=7.98,101.00,0.50 used=6
+[16:38:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START surround slot 0
+[16:38:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Surround obsidianInSlot=0 placed=obsidian,obsidian,obsidian,obsidian enabled=true
+[16:38:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START surround slot 20
