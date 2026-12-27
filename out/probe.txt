@@ -1,412 +1,814 @@
-[07:27:43] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[07:28:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=629 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=3.0 rk=64
-[07:28:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 start hp=20.0 screen=null
-[07:28:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=630 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=64
-[07:28:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=631 y=101.7 vy=0.27 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
-[07:28:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=632 y=101.9 vy=0.2 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=633 y=102.0 vy=0.14 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=634 y=102.1 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=635 y=102.8 vy=1.07 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=636 y=103.9 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=637 y=105.1 vy=1.32 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=638 y=106.3 vy=-0.2 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=639 y=106.0 vy=-0.99 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=640 y=105.0 vy=-1.37 fly=true ely=true g=false climbed=true fall=1 d=4.1 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=641 y=103.6 vy=-1.42 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=642 y=102.2 vy=-1.47 fly=false ely=true g=false climbed=false fall=1 d=1.5 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=643 y=101.0 vy=1.21 fly=true ely=true g=true climbed=false fall=3 d=0.9 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=644 y=102.1 vy=1.11 fly=false ely=true g=false climbed=false fall=-1 d=1.4 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=645 y=103.2 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.4 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=646 y=104.2 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.3 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=647 y=105.2 vy=0.82 fly=false ely=false g=false climbed=false fall=-1 d=4.2 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=648 y=106.0 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.0 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=649 y=106.7 vy=0.63 fly=false ely=false g=false climbed=true fall=-1 d=5.7 rk=63
-[07:28:07] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=650 y=107.3 vy=0.54 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=651 y=107.9 vy=0.45 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=652 y=108.3 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.3 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=653 y=108.7 vy=0.28 fly=false ely=false g=false climbed=true fall=0 d=7.7 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=654 y=109.0 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.0 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=655 y=109.2 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.2 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=656 y=109.3 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=657 y=109.3 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=658 y=109.2 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=659 y=109.1 vy=-0.2 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=660 y=108.9 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=7.9 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=661 y=108.6 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=662 y=108.3 vy=-0.42 fly=false ely=false g=false climbed=true fall=1 d=7.3 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=663 y=107.9 vy=-0.49 fly=false ely=false g=false climbed=true fall=1 d=6.9 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=664 y=107.4 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.4 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=665 y=106.8 vy=-0.63 fly=false ely=false g=false climbed=true fall=2 d=5.8 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=666 y=106.2 vy=-0.69 fly=false ely=false g=false climbed=true fall=3 d=5.2 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=667 y=105.5 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.5 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=668 y=104.7 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=3.8 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=669 y=103.9 vy=-0.88 fly=false ely=false g=false climbed=true fall=5 d=3.0 rk=63
-[07:28:08] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=670 y=103.0 vy=-0.94 fly=false ely=false g=false climbed=false fall=1 d=2.1 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=671 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.2 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=672 y=103.3 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=673 y=104.4 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=674 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=675 y=106.3 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=676 y=107.1 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=677 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=678 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=679 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.0 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=680 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=681 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=682 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=683 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=684 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=685 y=110.4 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=686 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=687 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=688 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=689 y=109.7 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=63
-[07:28:09] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=690 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=691 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=692 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=693 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.9 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=694 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=695 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=696 y=105.8 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.8 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=697 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.0 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=698 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.1 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=699 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.2 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=700 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.2 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=701 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=702 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=703 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=704 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=705 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=706 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=707 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=708 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
-[07:28:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=709 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=710 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=711 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=712 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=713 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=714 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=715 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=716 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=717 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=718 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=719 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=720 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=721 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=722 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=723 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=724 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=725 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=726 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=727 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
-[07:28:11] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=728 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.2 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=729 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=730 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=731 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=732 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=733 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=734 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=735 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=736 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=737 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=738 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=739 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=740 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=741 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=742 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=743 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=744 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=745 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=746 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=747 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
-[07:28:12] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=748 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=749 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=750 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=751 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=752 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=753 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=754 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=755 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=756 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=757 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=758 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=759 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=760 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=761 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=762 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=763 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=764 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=765 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=766 y=109.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=767 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
-[07:28:13] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=768 y=110.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=769 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=770 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=771 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=772 y=110.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=773 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=774 y=110.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=775 y=110.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=776 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=777 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=778 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=779 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=780 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=781 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=782 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=783 y=106.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=784 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=785 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=786 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=787 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
-[07:28:14] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=788 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=789 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=790 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=791 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=792 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=793 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=794 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=795 y=109.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=796 y=109.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=797 y=110.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=798 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=799 y=110.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=800 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=801 y=110.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=802 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=803 y=110.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=804 y=110.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=805 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=806 y=109.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.6 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=807 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.2 rk=63
-[07:28:15] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=808 y=108.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.7 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=809 y=108.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=810 y=107.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.5 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=811 y=106.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.8 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=812 y=106.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=813 y=105.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=814 y=104.3 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=815 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=816 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=817 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.6 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=818 y=104.7 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.7 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=819 y=105.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=820 y=106.6 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.6 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=821 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=822 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=823 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=824 y=109.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.3 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=825 y=109.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=826 y=110.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=827 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
-[07:28:16] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=828 y=110.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
-[07:28:17] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=829 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
-[07:28:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 -> ticks=200 hits=7 dealt=152 self=0 highest=10 pos=3, 110, 0 slot=0 held=1 minecraft:mace using=false
-[07:28:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 seq 12@12 21@40 24@69 24@98 24@127 24@156 24@185 
-[07:28:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 rocketsUsed=1
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=991 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=3.0 rk=64
-[07:28:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 start hp=20.0 screen=null
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=992 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=64
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=993 y=101.7 vy=0.27 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=994 y=101.9 vy=0.2 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=995 y=102.0 vy=0.14 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=996 y=102.1 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=997 y=102.8 vy=1.07 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=998 y=103.9 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=999 y=105.1 vy=1.32 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1000 y=106.3 vy=-0.2 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1001 y=106.0 vy=-0.99 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1002 y=105.0 vy=-1.37 fly=true ely=true g=false climbed=true fall=1 d=4.1 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1003 y=103.6 vy=-1.42 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1004 y=102.2 vy=-1.47 fly=false ely=true g=false climbed=false fall=1 d=1.5 rk=63
-[07:28:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1005 y=101.0 vy=0.82 fly=true ely=true g=true climbed=false fall=3 d=0.9 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1006 y=101.8 vy=0.42 fly=true ely=true g=false climbed=false fall=-1 d=1.0 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1007 y=102.2 vy=0.33 fly=false ely=false g=false climbed=false fall=0 d=1.3 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1008 y=102.5 vy=0.25 fly=false ely=false g=false climbed=false fall=0 d=1.6 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1009 y=102.8 vy=0.16 fly=false ely=false g=false climbed=false fall=0 d=1.8 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1010 y=102.9 vy=0.08 fly=false ely=false g=false climbed=false fall=0 d=2.0 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1011 y=103.0 vy=0.0 fly=false ely=false g=false climbed=false fall=0 d=2.1 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1012 y=103.0 vy=-0.08 fly=false ely=false g=false climbed=false fall=0 d=2.1 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1013 y=102.9 vy=-0.15 fly=false ely=false g=false climbed=false fall=0 d=2.0 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1014 y=102.8 vy=-0.23 fly=false ely=false g=false climbed=false fall=0 d=1.9 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1015 y=102.5 vy=-0.3 fly=false ely=false g=false climbed=false fall=0 d=1.7 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1016 y=102.2 vy=-0.37 fly=false ely=false g=false climbed=false fall=1 d=1.4 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1017 y=101.9 vy=-0.44 fly=false ely=false g=false climbed=false fall=1 d=1.1 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1018 y=101.4 vy=-0.51 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1019 y=101.0 vy=-0.08 fly=false ely=false g=true climbed=false fall=2 d=0.8 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1020 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=0.8 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1021 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=0.9 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1022 y=101.7 vy=0.25 fly=true ely=true g=false climbed=false fall=0 d=1.1 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1023 y=101.8 vy=0.17 fly=true ely=true g=false climbed=false fall=0 d=1.2 rk=63
-[07:28:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1024 y=101.9 vy=0.09 fly=true ely=true g=false climbed=false fall=0 d=1.2 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1025 y=101.9 vy=0.84 fly=true ely=true g=false climbed=false fall=0 d=1.3 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1026 y=102.7 vy=1.22 fly=true ely=true g=false climbed=false fall=-1 d=1.8 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1027 y=103.9 vy=1.41 fly=true ely=true g=false climbed=false fall=-1 d=2.9 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1028 y=105.2 vy=1.51 fly=true ely=true g=false climbed=false fall=-1 d=4.2 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1029 y=106.6 vy=-0.15 fly=true ely=true g=false climbed=true fall=-1 d=5.6 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1030 y=106.4 vy=-0.96 fly=true ely=true g=false climbed=true fall=0 d=5.4 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1031 y=105.3 vy=-1.36 fly=true ely=true g=false climbed=true fall=1 d=4.4 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1032 y=104.0 vy=-1.41 fly=false ely=false g=false climbed=true fall=3 d=3.0 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1033 y=102.6 vy=-1.46 fly=false ely=true g=false climbed=false fall=1 d=1.6 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1034 y=101.1 vy=1.21 fly=false ely=false g=false climbed=false fall=3 d=0.3 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1035 y=102.3 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.4 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1036 y=103.4 vy=1.21 fly=false ely=false g=false climbed=false fall=-1 d=2.4 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1037 y=104.6 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=3.7 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1038 y=105.8 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=4.8 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1039 y=106.8 vy=0.91 fly=false ely=false g=false climbed=true fall=-1 d=5.8 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1040 y=107.7 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=6.7 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1041 y=108.5 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1042 y=109.2 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1043 y=109.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=8.8 rk=62
-[07:28:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1044 y=110.4 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=9.4 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1045 y=110.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=9.8 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1046 y=111.2 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=10.2 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1047 y=111.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=10.4 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1048 y=111.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=10.6 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1049 y=111.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=10.7 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1050 y=111.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=10.8 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1051 y=111.7 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=10.7 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1052 y=111.6 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=10.6 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1053 y=111.4 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=10.4 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1054 y=111.1 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=10.1 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1055 y=110.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=9.7 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1056 y=110.3 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=9.3 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1057 y=109.8 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=8.8 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1058 y=109.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=8.3 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1059 y=108.6 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=7.6 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1060 y=107.9 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=6.9 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1061 y=107.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=6.2 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1062 y=106.3 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=5.4 rk=62
-[07:28:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1063 y=105.4 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=4.5 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1064 y=104.5 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=3.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1065 y=103.5 vy=-1.06 fly=false ely=false g=false climbed=true fall=8 d=2.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1066 y=102.4 vy=-1.12 fly=false ely=false g=false climbed=false fall=1 d=1.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1067 y=101.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1068 y=102.5 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.7 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1069 y=103.6 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.7 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1070 y=104.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.7 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1071 y=105.5 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1072 y=106.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1073 y=107.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.1 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1074 y=107.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.7 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1075 y=108.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.3 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1076 y=108.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.7 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1077 y=109.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1078 y=109.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1079 y=109.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1080 y=109.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1081 y=109.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1082 y=109.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
-[07:28:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1083 y=109.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1084 y=109.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.2 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1085 y=108.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1086 y=108.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=7.6 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1087 y=108.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.2 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1088 y=107.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.7 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1089 y=107.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.1 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1090 y=106.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=5.5 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1091 y=105.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.8 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1092 y=105.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1093 y=104.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=3.3 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1094 y=103.3 vy=-0.95 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1095 y=102.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.5 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1096 y=103.6 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.7 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1097 y=104.7 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.7 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1098 y=105.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1099 y=106.6 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.6 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1100 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1101 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.2 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1102 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.8 rk=62
-[07:28:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1103 y=109.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.3 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1104 y=109.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1105 y=110.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1106 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1107 y=110.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1108 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1109 y=110.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1110 y=110.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1111 y=110.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1112 y=110.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1113 y=110.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=9.0 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1114 y=109.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1115 y=109.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.2 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1116 y=108.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.8 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1117 y=108.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.2 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1118 y=107.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.6 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1119 y=106.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.9 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1120 y=106.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.1 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1121 y=105.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.3 rk=62
-[07:28:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1122 y=104.4 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.4 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1123 y=103.4 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=2.5 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1124 y=102.4 vy=-1.06 fly=false ely=false g=false climbed=false fall=1 d=1.6 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1125 y=101.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1126 y=102.5 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.7 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1127 y=103.7 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.8 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1128 y=104.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.7 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1129 y=105.6 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1130 y=106.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1131 y=107.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.1 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1132 y=107.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1133 y=108.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.3 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1134 y=108.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.7 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1135 y=109.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1136 y=109.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1137 y=109.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1138 y=109.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1139 y=109.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1140 y=109.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1141 y=109.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
-[07:28:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1142 y=109.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1143 y=109.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1144 y=108.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1145 y=108.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.2 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1146 y=107.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.7 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1147 y=107.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.2 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1148 y=106.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=5.6 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1149 y=105.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.9 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1150 y=105.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1151 y=104.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=3.3 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1152 y=103.3 vy=-0.95 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1153 y=102.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.6 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1154 y=103.6 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.7 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1155 y=104.7 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.8 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1156 y=105.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.8 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1157 y=106.6 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.7 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1158 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.5 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1159 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.2 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1160 y=108.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.8 rk=62
-[07:28:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1161 y=109.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.3 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1162 y=109.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1163 y=110.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1164 y=110.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1165 y=110.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1166 y=110.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1167 y=110.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1168 y=110.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1169 y=110.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1170 y=110.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1171 y=110.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=9.1 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1172 y=109.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1173 y=109.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.3 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1174 y=108.8 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.8 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1175 y=108.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.2 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1176 y=107.6 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.6 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1177 y=106.9 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.9 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1178 y=106.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.2 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1179 y=105.3 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.3 rk=62
-[07:28:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1180 y=104.4 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.5 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1181 y=103.4 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=2.6 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1182 y=102.4 vy=-1.06 fly=false ely=false g=false climbed=false fall=1 d=1.6 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1183 y=101.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1184 y=102.6 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.8 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1185 y=103.7 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.8 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1186 y=104.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.8 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1187 y=105.6 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1188 y=106.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1189 y=107.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1190 y=107.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
-[07:28:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1191 y=108.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.3 rk=62
-[07:28:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 -> ticks=200 hits=8 dealt=175 self=1 highest=11 pos=2, 108, 0 slot=0 held=1 minecraft:mace using=false
-[07:28:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 seq 2@11 12@41 1@43 42@74 21@102 39@132 21@160 39@190 
-[07:28:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 rocketsUsed=2
-[07:28:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[07:31:00] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=629 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=3.0 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=629 y=101.0 vy=-0.08 fly=false ely=true g=true cl=false burn=false rockets=0 b=0 fall=0.0 d=3.0 pitch=10 rk=64
+[07:31:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 start hp=20.0 screen=null
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=630 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=630 y=101.4 vy=0.33 fly=false ely=true g=false cl=false burn=false rockets=0 b=-1 fall=0.0 d=3.0 pitch=10 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=631 y=101.7 vy=0.27 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=631 y=101.7 vy=0.27 fly=true ely=true g=false cl=false burn=false rockets=0 b=-2 fall=0.0 d=3.1 pitch=-53 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=632 y=101.9 vy=0.2 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=632 y=101.9 vy=0.2 fly=true ely=true g=false cl=false burn=true rockets=0 b=-3 fall=0.0 d=3.1 pitch=-59 rk=64
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=633 y=102.0 vy=0.14 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=633 y=102.0 vy=0.14 fly=true ely=true g=false cl=false burn=true rockets=1 b=-4 fall=0.0 d=3.2 pitch=-57 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=634 y=102.1 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=634 y=102.1 vy=0.75 fly=true ely=true g=false cl=false burn=true rockets=1 b=-5 fall=0.0 d=3.2 pitch=-57 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=635 y=102.8 vy=1.07 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=635 y=102.8 vy=1.07 fly=true ely=true g=false cl=false burn=true rockets=1 b=-6 fall=0.0 d=3.1 pitch=-56 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=636 y=103.9 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=636 y=103.9 vy=1.23 fly=true ely=true g=false cl=false burn=true rockets=1 b=-7 fall=0.0 d=3.4 pitch=-56 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=637 y=105.1 vy=1.32 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=637 y=105.1 vy=1.32 fly=true ely=true g=false cl=false burn=true rockets=1 b=-8 fall=0.0 d=4.3 pitch=-55 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=638 y=106.3 vy=-0.2 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=638 y=106.3 vy=-0.2 fly=true ely=true g=false cl=true burn=true rockets=1 b=-9 fall=0.0 d=5.3 pitch=73 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=639 y=106.0 vy=-0.99 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=639 y=106.0 vy=-0.99 fly=true ely=true g=false cl=true burn=true rockets=1 b=-10 fall=0.3 d=5.1 pitch=87 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=640 y=105.0 vy=-1.37 fly=true ely=true g=false climbed=true fall=1 d=4.1 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=640 y=105.0 vy=-1.37 fly=true ely=true g=false cl=true burn=true rockets=1 b=-11 fall=1.3 d=4.1 pitch=85 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=641 y=103.6 vy=-1.42 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=641 y=103.6 vy=-1.42 fly=false ely=false g=false cl=true burn=true rockets=1 b=-12 fall=2.7 d=2.8 pitch=85 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=642 y=102.2 vy=-1.47 fly=false ely=true g=false climbed=false fall=1 d=1.5 rk=63
+[07:31:25] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=642 y=102.2 vy=-1.47 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=1.4 d=1.5 pitch=77 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=643 y=101.0 vy=1.21 fly=true ely=true g=true climbed=false fall=3 d=0.9 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=643 y=101.0 vy=1.21 fly=true ely=true g=true cl=false burn=false rockets=0 b=28 fall=0.0 d=0.9 pitch=-75 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=644 y=102.1 vy=1.11 fly=false ely=true g=false climbed=false fall=-1 d=1.4 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=644 y=102.1 vy=1.11 fly=false ely=true g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=1.4 pitch=-78 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=645 y=103.2 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.4 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=645 y=103.2 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=2.4 pitch=-78 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=646 y=104.2 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.3 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=646 y=104.2 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=3.3 pitch=74 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=647 y=105.2 vy=0.82 fly=false ely=false g=false climbed=false fall=-1 d=4.2 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=647 y=105.2 vy=0.82 fly=false ely=false g=false cl=false burn=false rockets=0 b=24 fall=0.0 d=4.2 pitch=78 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=648 y=106.0 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.0 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=648 y=106.0 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=5.0 pitch=81 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=649 y=106.7 vy=0.63 fly=false ely=false g=false climbed=true fall=-1 d=5.7 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=649 y=106.7 vy=0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=5.7 pitch=82 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=650 y=107.3 vy=0.54 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=650 y=107.3 vy=0.54 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=6.4 pitch=83 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=651 y=107.9 vy=0.45 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=651 y=107.9 vy=0.45 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=6.9 pitch=84 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=652 y=108.3 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.3 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=652 y=108.3 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=7.3 pitch=85 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=653 y=108.7 vy=0.28 fly=false ely=false g=false climbed=true fall=0 d=7.7 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=653 y=108.7 vy=0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=7.7 pitch=85 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=654 y=109.0 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.0 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=654 y=109.0 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=8.0 pitch=85 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=655 y=109.2 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.2 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=655 y=109.2 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=8.2 pitch=86 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=656 y=109.3 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=656 y=109.3 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=8.3 pitch=86 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=657 y=109.3 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
+[07:31:26] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=657 y=109.3 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=8.3 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=658 y=109.2 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=658 y=109.2 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.0 d=8.3 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=659 y=109.1 vy=-0.2 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=659 y=109.1 vy=-0.2 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=8.1 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=660 y=108.9 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=7.9 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=660 y=108.9 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=7.9 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=661 y=108.6 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=661 y=108.6 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=7.7 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=662 y=108.3 vy=-0.42 fly=false ely=false g=false climbed=true fall=1 d=7.3 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=662 y=108.3 vy=-0.42 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=7.3 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=663 y=107.9 vy=-0.49 fly=false ely=false g=false climbed=true fall=1 d=6.9 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=663 y=107.9 vy=-0.49 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.4 d=6.9 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=664 y=107.4 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.4 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=664 y=107.4 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=6.4 pitch=86 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=665 y=106.8 vy=-0.63 fly=false ely=false g=false climbed=true fall=2 d=5.8 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=665 y=106.8 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=5.8 pitch=85 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=666 y=106.2 vy=-0.69 fly=false ely=false g=false climbed=true fall=3 d=5.2 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=666 y=106.2 vy=-0.69 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=5.2 pitch=85 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=667 y=105.5 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.5 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=667 y=105.5 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=4.5 pitch=85 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=668 y=104.7 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=3.8 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=668 y=104.7 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.5 d=3.8 pitch=84 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=669 y=103.9 vy=-0.88 fly=false ely=false g=false climbed=true fall=5 d=3.0 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=669 y=103.9 vy=-0.88 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=3.0 pitch=83 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=670 y=103.0 vy=-0.94 fly=false ely=false g=false climbed=false fall=1 d=2.1 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=670 y=103.0 vy=-0.94 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.1 pitch=82 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=671 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.2 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=671 y=102.1 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=1.8 d=1.2 pitch=79 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=672 y=103.3 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=672 y=103.3 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.6 d=2.4 pitch=74 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=673 y=104.4 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=673 y=104.4 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.5 pitch=80 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=674 y=105.4 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
+[07:31:27] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=674 y=105.4 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.5 pitch=83 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=675 y=106.3 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=675 y=106.3 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.4 pitch=84 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=676 y=107.1 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=676 y=107.1 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.2 pitch=85 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=677 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=677 y=107.9 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=6.9 pitch=86 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=678 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=678 y=108.5 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.5 pitch=86 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=679 y=109.0 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.0 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=679 y=109.0 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.0 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=680 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=680 y=109.5 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.5 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=681 y=109.8 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=681 y=109.8 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.8 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=682 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=682 y=110.1 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.1 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=683 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=683 y=110.3 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.3 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=684 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=684 y=110.4 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.4 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=685 y=110.4 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=685 y=110.4 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.4 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=686 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=686 y=110.4 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.4 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=687 y=110.2 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=687 y=110.2 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.2 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=688 y=110.0 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=688 y=110.0 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.0 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=689 y=109.7 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=689 y=109.7 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=8.7 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=690 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=690 y=109.4 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.4 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=691 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=691 y=109.0 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.0 pitch=87 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=692 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
+[07:31:28] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=692 y=108.5 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.5 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=693 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.9 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=693 y=107.9 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=6.9 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=694 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=694 y=107.3 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.3 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=695 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=695 y=106.6 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.6 pitch=86 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=696 y=105.8 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.8 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=696 y=105.8 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=4.8 pitch=86 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=697 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.0 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=697 y=105.0 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.0 pitch=85 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=698 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.1 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=698 y=104.1 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.1 pitch=85 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=699 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.2 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=699 y=103.2 vy=-1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.2 pitch=83 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=700 y=102.1 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.2 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=700 y=102.1 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.0 d=1.2 pitch=81 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=701 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=701 y=103.4 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.7 d=2.4 pitch=76 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=702 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=702 y=104.5 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.5 pitch=82 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=703 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=703 y=105.5 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.5 pitch=84 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=704 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=704 y=106.4 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.4 pitch=85 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=705 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=705 y=107.2 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.2 pitch=86 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=706 y=107.9 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.9 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=706 y=107.9 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=6.9 pitch=86 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=707 y=108.5 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=707 y=108.5 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.5 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=708 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=708 y=109.1 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.1 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=709 y=109.5 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=709 y=109.5 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.5 pitch=87 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=710 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
+[07:31:29] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=710 y=109.9 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.9 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=711 y=110.1 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=711 y=110.1 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.1 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=712 y=110.3 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=712 y=110.3 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.3 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=713 y=110.4 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=713 y=110.4 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.4 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=714 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=714 y=110.5 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=715 y=110.4 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=715 y=110.4 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.4 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=716 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=716 y=110.3 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.3 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=717 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=717 y=110.1 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.1 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=718 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=718 y=109.8 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=8.8 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=719 y=109.4 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.4 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=719 y=109.4 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.4 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=720 y=109.0 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=720 y=109.0 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.0 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=721 y=108.5 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.5 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=721 y=108.5 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.5 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=722 y=107.9 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=722 y=107.9 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.0 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=723 y=107.3 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.3 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=723 y=107.3 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.3 pitch=87 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=724 y=106.6 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.6 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=724 y=106.6 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.6 pitch=86 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=725 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=725 y=105.9 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=4.9 pitch=86 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=726 y=105.0 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=726 y=105.0 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.1 pitch=85 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=727 y=104.1 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=727 y=104.1 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.2 pitch=85 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=728 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.2 rk=63
+[07:31:30] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=728 y=103.2 vy=-1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.2 pitch=83 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=729 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=729 y=102.2 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.0 d=1.3 pitch=81 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=730 y=103.4 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=730 y=103.4 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.7 d=2.4 pitch=77 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=731 y=104.5 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=731 y=104.5 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.5 pitch=82 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=732 y=105.5 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=732 y=105.5 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.5 pitch=84 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=733 y=106.4 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=733 y=106.4 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.4 pitch=85 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=734 y=107.2 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=734 y=107.2 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.3 pitch=86 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=735 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=735 y=108.0 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.0 pitch=86 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=736 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=736 y=108.6 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.6 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=737 y=109.1 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.1 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=737 y=109.1 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.1 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=738 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=738 y=109.6 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.6 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=739 y=109.9 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.9 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=739 y=109.9 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.9 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=740 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=740 y=110.2 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.2 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=741 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=741 y=110.4 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.4 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=742 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=742 y=110.5 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=743 y=110.5 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=743 y=110.5 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=744 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=744 y=110.5 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.5 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=745 y=110.3 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=745 y=110.3 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.3 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=746 y=110.1 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=746 y=110.1 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.1 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=747 y=109.8 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=747 y=109.8 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=8.8 pitch=87 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=748 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
+[07:31:31] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=748 y=109.5 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.5 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=749 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=749 y=109.1 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.1 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=750 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=750 y=108.6 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.6 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=751 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.0 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=751 y=108.0 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.0 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=752 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=752 y=107.4 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.4 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=753 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=753 y=106.7 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.7 pitch=86 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=754 y=105.9 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.9 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=754 y=105.9 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=4.9 pitch=86 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=755 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=755 y=105.1 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.1 pitch=85 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=756 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.2 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=756 y=104.2 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.2 pitch=85 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=757 y=103.2 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=757 y=103.2 vy=-1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.3 pitch=83 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=758 y=102.2 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.3 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=758 y=102.2 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.0 d=1.3 pitch=81 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=759 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=759 y=103.5 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.7 d=2.5 pitch=77 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=760 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=760 y=104.6 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.6 pitch=82 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=761 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=761 y=105.6 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.6 pitch=84 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=762 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=762 y=106.5 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.5 pitch=85 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=763 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.3 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=763 y=107.3 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.3 pitch=86 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=764 y=108.0 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.0 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=764 y=108.0 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.0 pitch=86 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=765 y=108.6 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.6 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=765 y=108.6 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.6 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=766 y=109.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=766 y=109.2 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.2 pitch=87 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=767 y=109.6 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=63
+[07:31:32] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=767 y=109.6 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.6 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=768 y=110.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=768 y=110.0 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=9.0 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=769 y=110.2 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=769 y=110.2 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.2 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=770 y=110.4 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=770 y=110.4 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.4 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=771 y=110.5 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=771 y=110.5 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=772 y=110.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=772 y=110.6 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.6 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=773 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=773 y=110.5 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.5 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=774 y=110.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=774 y=110.4 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.4 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=775 y=110.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=775 y=110.2 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.2 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=776 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=776 y=109.9 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=8.9 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=777 y=109.5 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.5 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=777 y=109.5 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.5 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=778 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=778 y=109.1 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.1 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=779 y=108.6 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.6 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=779 y=108.6 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.6 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=780 y=108.0 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=780 y=108.0 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.1 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=781 y=107.4 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.4 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=781 y=107.4 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.4 pitch=87 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=782 y=106.7 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.7 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=782 y=106.7 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.7 pitch=86 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=783 y=106.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=783 y=106.0 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=5.0 pitch=86 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=784 y=105.1 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=784 y=105.1 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.2 pitch=85 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=785 y=104.2 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=785 y=104.2 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.3 pitch=85 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=786 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.3 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=786 y=103.3 vy=-1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.3 pitch=83 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=787 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
+[07:31:33] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=787 y=102.3 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.0 d=1.4 pitch=81 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=788 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=788 y=103.5 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.7 d=2.5 pitch=77 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=789 y=104.6 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.6 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=789 y=104.6 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.6 pitch=82 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=790 y=105.6 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=790 y=105.6 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.6 pitch=84 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=791 y=106.5 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=791 y=106.5 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.5 pitch=85 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=792 y=107.3 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=792 y=107.3 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.4 pitch=86 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=793 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=793 y=108.1 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.1 pitch=86 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=794 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=794 y=108.7 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.7 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=795 y=109.2 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.2 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=795 y=109.2 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.2 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=796 y=109.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=796 y=109.7 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.7 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=797 y=110.0 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.0 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=797 y=110.0 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=9.0 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=798 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=798 y=110.3 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.3 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=799 y=110.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=799 y=110.5 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=800 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=800 y=110.6 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.6 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=801 y=110.6 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=801 y=110.6 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.6 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=802 y=110.5 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=802 y=110.5 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.6 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=803 y=110.4 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=803 y=110.4 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.4 pitch=87 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=804 y=110.2 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=63
+[07:31:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=804 y=110.2 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.2 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=805 y=109.9 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.9 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=805 y=109.9 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=8.9 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=806 y=109.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.6 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=806 y=109.6 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.6 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=807 y=109.1 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.2 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=807 y=109.1 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.2 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=808 y=108.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.7 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=808 y=108.7 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.7 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=809 y=108.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.1 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=809 y=108.1 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.1 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=810 y=107.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.5 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=810 y=107.5 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.5 pitch=87 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=811 y=106.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.8 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=811 y=106.8 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.8 pitch=86 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=812 y=106.0 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.0 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=812 y=106.0 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=5.0 pitch=86 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=813 y=105.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=813 y=105.2 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.2 pitch=85 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=814 y=104.3 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.3 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=814 y=104.3 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.3 pitch=85 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=815 y=103.3 vy=-1.01 fly=false ely=false g=false climbed=false fall=1 d=2.4 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=815 y=103.3 vy=-1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.4 pitch=84 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=816 y=102.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.4 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=816 y=102.3 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.0 d=1.4 pitch=82 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=817 y=103.5 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.6 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=817 y=103.5 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.7 d=2.6 pitch=78 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=818 y=104.7 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.7 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=818 y=104.7 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.7 pitch=82 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=819 y=105.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=819 y=105.7 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.7 pitch=84 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=820 y=106.6 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.6 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=820 y=106.6 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.6 pitch=85 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=821 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.4 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=821 y=107.4 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.4 pitch=86 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=822 y=108.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.1 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=822 y=108.1 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.1 pitch=86 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=823 y=108.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.7 rk=63
+[07:31:35] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=823 y=108.7 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.7 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=824 y=109.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.3 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=824 y=109.3 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.3 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=825 y=109.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=825 y=109.7 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.7 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=826 y=110.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.1 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=826 y=110.1 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=9.1 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=827 y=110.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=827 y=110.3 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.3 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=828 y=110.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=828 y=110.5 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.5 pitch=87 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=829 y=110.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=63
+[07:31:36] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=829 y=110.6 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.6 pitch=87 rk=63
+[07:31:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 -> ticks=200 hits=7 dealt=152 self=0 highest=10 pos=3, 110, 0 slot=0 held=1 minecraft:mace using=false
+[07:31:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 seq 12@12 21@40 24@69 24@98 24@127 24@156 24@185 
+[07:31:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f1 rocketsUsed=1
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=991 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=3.0 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=991 y=101.0 vy=-0.08 fly=false ely=true g=true cl=false burn=false rockets=0 b=0 fall=0.0 d=3.0 pitch=10 rk=64
+[07:31:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 start hp=20.0 screen=null
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=992 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=3.0 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=992 y=101.4 vy=0.33 fly=false ely=true g=false cl=false burn=false rockets=0 b=-1 fall=0.0 d=3.0 pitch=10 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=993 y=101.7 vy=0.27 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=993 y=101.7 vy=0.27 fly=true ely=true g=false cl=false burn=false rockets=0 b=-2 fall=0.0 d=3.1 pitch=-53 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=994 y=101.9 vy=0.2 fly=true ely=true g=false climbed=false fall=0 d=3.1 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=994 y=101.9 vy=0.2 fly=true ely=true g=false cl=false burn=true rockets=0 b=-3 fall=0.0 d=3.1 pitch=-59 rk=64
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=995 y=102.0 vy=0.14 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=995 y=102.0 vy=0.14 fly=true ely=true g=false cl=false burn=true rockets=1 b=-4 fall=0.0 d=3.2 pitch=-57 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=996 y=102.1 vy=0.75 fly=true ely=true g=false climbed=false fall=0 d=3.2 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=996 y=102.1 vy=0.75 fly=true ely=true g=false cl=false burn=true rockets=1 b=-5 fall=0.0 d=3.2 pitch=-57 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=997 y=102.8 vy=1.07 fly=true ely=true g=false climbed=false fall=-1 d=3.1 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=997 y=102.8 vy=1.07 fly=true ely=true g=false cl=false burn=true rockets=1 b=-6 fall=0.0 d=3.1 pitch=-56 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=998 y=103.9 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=3.4 rk=63
+[07:31:44] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=998 y=103.9 vy=1.23 fly=true ely=true g=false cl=false burn=true rockets=1 b=-7 fall=0.0 d=3.4 pitch=-56 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=999 y=105.1 vy=1.32 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=999 y=105.1 vy=1.32 fly=true ely=true g=false cl=false burn=true rockets=1 b=-8 fall=0.0 d=4.3 pitch=-55 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1000 y=106.3 vy=-0.2 fly=true ely=true g=false climbed=true fall=-1 d=5.3 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1000 y=106.3 vy=-0.2 fly=true ely=true g=false cl=true burn=true rockets=1 b=-9 fall=0.0 d=5.3 pitch=73 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1001 y=106.0 vy=-0.99 fly=true ely=true g=false climbed=true fall=0 d=5.1 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1001 y=106.0 vy=-0.99 fly=true ely=true g=false cl=true burn=true rockets=1 b=-10 fall=0.3 d=5.1 pitch=87 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1002 y=105.0 vy=-1.37 fly=true ely=true g=false climbed=true fall=1 d=4.1 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1002 y=105.0 vy=-1.37 fly=true ely=true g=false cl=true burn=true rockets=1 b=-11 fall=1.3 d=4.1 pitch=85 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1003 y=103.6 vy=-1.42 fly=false ely=false g=false climbed=true fall=3 d=2.8 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1003 y=103.6 vy=-1.42 fly=false ely=false g=false cl=true burn=true rockets=1 b=-12 fall=2.7 d=2.8 pitch=85 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1004 y=102.2 vy=-1.47 fly=false ely=true g=false climbed=false fall=1 d=1.5 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1004 y=102.2 vy=-1.47 fly=false ely=true g=false cl=false burn=true rockets=1 b=29 fall=1.4 d=1.5 pitch=77 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1005 y=101.0 vy=0.82 fly=true ely=true g=true climbed=false fall=3 d=0.9 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1005 y=101.0 vy=0.82 fly=true ely=true g=true cl=false burn=false rockets=0 b=28 fall=0.0 d=0.9 pitch=-75 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1006 y=101.8 vy=-0.89 fly=true ely=true g=false climbed=false fall=-1 d=1.0 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1006 y=101.8 vy=-0.89 fly=true ely=true g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=1.0 pitch=-81 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1007 y=101.0 vy=-0.08 fly=false ely=false g=true climbed=false fall=1 d=0.6 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1007 y=101.0 vy=-0.08 fly=false ely=false g=true cl=false burn=false rockets=0 b=0 fall=0.0 d=0.6 pitch=-81 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1008 y=101.0 vy=-0.08 fly=false ely=true g=true climbed=false fall=0 d=0.5 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1008 y=101.0 vy=-0.08 fly=false ely=true g=true cl=false burn=false rockets=0 b=0 fall=0.0 d=0.5 pitch=50 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1009 y=101.4 vy=0.33 fly=false ely=true g=false climbed=false fall=0 d=0.7 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1009 y=101.4 vy=0.33 fly=false ely=true g=false cl=false burn=false rockets=0 b=-1 fall=0.0 d=0.7 pitch=50 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1010 y=101.7 vy=0.25 fly=true ely=true g=false climbed=false fall=0 d=0.9 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1010 y=101.7 vy=0.25 fly=true ely=true g=false cl=false burn=false rockets=0 b=-2 fall=0.0 d=0.9 pitch=-82 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1011 y=101.9 vy=0.18 fly=true ely=true g=false climbed=false fall=0 d=1.1 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1011 y=101.9 vy=0.18 fly=true ely=true g=false cl=false burn=true rockets=0 b=-3 fall=0.0 d=1.1 pitch=-84 rk=63
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1012 y=102.0 vy=0.11 fly=true ely=true g=false climbed=false fall=0 d=1.2 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1012 y=102.0 vy=0.11 fly=true ely=true g=false cl=false burn=true rockets=1 b=-4 fall=0.0 d=1.2 pitch=-83 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1013 y=102.0 vy=0.86 fly=true ely=true g=false climbed=false fall=0 d=1.2 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1013 y=102.0 vy=0.86 fly=true ely=true g=false cl=false burn=true rockets=1 b=-5 fall=0.0 d=1.2 pitch=-82 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1014 y=102.8 vy=1.23 fly=true ely=true g=false climbed=false fall=-1 d=1.9 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1014 y=102.8 vy=1.23 fly=true ely=true g=false cl=false burn=true rockets=1 b=-6 fall=0.0 d=1.9 pitch=-81 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1015 y=103.9 vy=1.41 fly=true ely=true g=false climbed=false fall=-1 d=2.9 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1015 y=103.9 vy=1.41 fly=true ely=true g=false cl=false burn=true rockets=1 b=-7 fall=0.0 d=2.9 pitch=-81 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1016 y=105.2 vy=1.51 fly=true ely=true g=false climbed=false fall=-1 d=4.3 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1016 y=105.2 vy=1.51 fly=true ely=true g=false cl=false burn=true rockets=1 b=-8 fall=0.0 d=4.3 pitch=-81 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1017 y=106.6 vy=-0.15 fly=true ely=true g=false climbed=true fall=-1 d=5.6 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1017 y=106.6 vy=-0.15 fly=true ely=true g=false cl=true burn=true rockets=1 b=-9 fall=0.0 d=5.6 pitch=86 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1018 y=106.4 vy=-0.96 fly=true ely=true g=false climbed=true fall=0 d=5.4 rk=62
+[07:31:45] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1018 y=106.4 vy=-0.96 fly=true ely=true g=false cl=true burn=true rockets=1 b=-10 fall=0.2 d=5.4 pitch=90 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1019 y=105.4 vy=-1.36 fly=true ely=true g=false climbed=true fall=1 d=4.4 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1019 y=105.4 vy=-1.36 fly=true ely=true g=false cl=true burn=true rockets=1 b=-11 fall=1.2 d=4.4 pitch=88 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1020 y=104.0 vy=-1.41 fly=false ely=false g=false climbed=true fall=3 d=3.0 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1020 y=104.0 vy=-1.41 fly=false ely=false g=false cl=true burn=true rockets=1 b=-12 fall=2.6 d=3.0 pitch=88 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1021 y=102.6 vy=-1.46 fly=false ely=true g=false climbed=false fall=1 d=1.6 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1021 y=102.6 vy=-1.46 fly=false ely=true g=false cl=false burn=false rockets=0 b=29 fall=1.4 d=1.6 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1022 y=101.2 vy=1.21 fly=false ely=false g=false climbed=false fall=3 d=0.3 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1022 y=101.2 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.9 d=0.3 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1023 y=102.4 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.4 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1023 y=102.4 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.0 d=1.4 pitch=76 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1024 y=103.5 vy=1.21 fly=false ely=false g=false climbed=false fall=-1 d=2.5 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1024 y=103.5 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=0.0 d=2.5 pitch=84 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1025 y=104.7 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=3.7 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1025 y=104.7 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=3.7 pitch=86 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1026 y=105.8 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=4.8 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1026 y=105.8 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=4.8 pitch=86 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1027 y=106.8 vy=0.91 fly=false ely=false g=false climbed=true fall=-1 d=5.8 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1027 y=106.8 vy=0.91 fly=false ely=false g=false cl=true burn=false rockets=0 b=25 fall=0.0 d=5.8 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1028 y=107.7 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=6.7 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1028 y=107.7 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=6.7 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1029 y=108.5 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=7.5 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1029 y=108.5 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=7.5 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1030 y=109.2 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=8.3 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1030 y=109.2 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=8.3 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1031 y=109.9 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=8.9 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1031 y=109.9 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=8.9 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1032 y=110.4 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=9.4 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1032 y=110.4 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=9.4 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1033 y=110.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=9.9 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1033 y=110.8 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=9.9 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1034 y=111.2 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=10.2 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1034 y=111.2 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=10.2 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1035 y=111.5 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=10.5 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1035 y=111.5 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=10.5 pitch=87 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1036 y=111.7 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=10.7 rk=62
+[07:31:46] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1036 y=111.7 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=10.7 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1037 y=111.8 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=10.8 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1037 y=111.8 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=10.8 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1038 y=111.8 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=10.8 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1038 y=111.8 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=10.8 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1039 y=111.7 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=10.8 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1039 y=111.7 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=10.8 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1040 y=111.6 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=10.6 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1040 y=111.6 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=10.6 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1041 y=111.4 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=10.4 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1041 y=111.4 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=10.4 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1042 y=111.1 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=10.1 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1042 y=111.1 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=10.1 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1043 y=110.8 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=9.8 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1043 y=110.8 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=9.8 pitch=87 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1044 y=110.3 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=9.4 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1044 y=110.3 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=9.4 pitch=86 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1045 y=109.8 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=8.9 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1045 y=109.8 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=8.9 pitch=86 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1046 y=109.3 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=8.3 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1046 y=109.3 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=8.3 pitch=86 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1047 y=108.7 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=7.7 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1047 y=108.7 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=7.7 pitch=86 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1048 y=108.0 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=7.0 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1048 y=108.0 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=7.0 pitch=85 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1049 y=107.2 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=6.2 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1049 y=107.2 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=6.2 pitch=85 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1050 y=106.4 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=5.4 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1050 y=106.4 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=5.4 pitch=84 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1051 y=105.5 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=4.5 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1051 y=105.5 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=4.5 pitch=83 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1052 y=104.5 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=3.6 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1052 y=104.5 vy=-1.01 fly=false ely=false g=false cl=true burn=false rockets=0 b=0 fall=7.3 d=3.6 pitch=82 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1053 y=103.5 vy=-1.06 fly=false ely=false g=false climbed=true fall=8 d=2.6 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1053 y=103.5 vy=-1.06 fly=false ely=false g=false cl=true burn=false rockets=0 b=-1 fall=8.3 d=2.6 pitch=81 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1054 y=102.5 vy=-1.12 fly=false ely=false g=false climbed=false fall=1 d=1.6 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1054 y=102.5 vy=-1.12 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=1.1 d=1.6 pitch=78 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1055 y=101.3 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
+[07:31:47] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1055 y=101.3 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.2 d=0.8 pitch=72 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1056 y=102.6 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1056 y=102.6 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.0 d=1.7 pitch=56 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1057 y=103.7 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.8 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1057 y=103.7 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=0.0 d=2.8 pitch=73 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1058 y=104.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1058 y=104.7 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=3.7 pitch=78 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1059 y=105.6 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.6 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1059 y=105.6 vy=0.81 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=4.6 pitch=81 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1060 y=106.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.4 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1060 y=106.4 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=25 fall=0.0 d=5.4 pitch=82 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1061 y=107.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1061 y=107.1 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=6.2 pitch=83 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1062 y=107.7 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1062 y=107.7 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.8 pitch=84 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1063 y=108.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.3 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1063 y=108.3 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.3 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1064 y=108.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1064 y=108.7 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.7 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1065 y=109.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1065 y=109.1 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.1 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1066 y=109.3 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1066 y=109.3 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.4 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1067 y=109.5 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1067 y=109.5 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.6 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1068 y=109.6 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1068 y=109.6 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=8.7 pitch=86 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1069 y=109.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1069 y=109.7 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=8.7 pitch=86 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1070 y=109.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1070 y=109.6 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.1 d=8.6 pitch=86 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1071 y=109.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1071 y=109.5 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.2 d=8.5 pitch=86 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1072 y=109.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1072 y=109.3 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.4 d=8.3 pitch=86 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1073 y=109.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.0 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1073 y=109.0 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.7 d=8.0 pitch=85 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1074 y=108.6 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=62
+[07:31:48] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1074 y=108.6 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=1.0 d=7.7 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1075 y=108.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.2 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1075 y=108.2 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=1.5 d=7.2 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1076 y=107.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.7 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1076 y=107.7 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.9 d=6.7 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1077 y=107.1 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.2 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1077 y=107.1 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=2.5 d=6.2 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1078 y=106.5 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=5.6 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1078 y=106.5 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=3.1 d=5.6 pitch=84 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1079 y=105.8 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.9 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1079 y=105.8 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=3.8 d=4.9 pitch=83 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1080 y=105.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.1 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1080 y=105.1 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=4.6 d=4.1 pitch=83 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1081 y=104.2 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=3.3 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1081 y=104.2 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=5.4 d=3.3 pitch=82 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1082 y=103.3 vy=-0.95 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1082 y=103.3 vy=-0.95 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.5 pitch=80 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1083 y=102.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.6 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1083 y=102.4 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=1.8 d=1.6 pitch=77 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1084 y=103.6 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.7 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1084 y=103.6 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.6 d=2.7 pitch=71 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1085 y=104.7 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.8 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1085 y=104.7 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.8 pitch=78 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1086 y=105.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.8 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1086 y=105.7 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.8 pitch=81 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1087 y=106.6 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.7 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1087 y=106.6 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.7 pitch=83 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1088 y=107.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.5 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1088 y=107.4 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.5 pitch=84 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1089 y=108.2 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.2 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1089 y=108.2 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.2 pitch=84 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1090 y=108.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.8 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1090 y=108.8 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.8 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1091 y=109.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.4 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1091 y=109.3 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.4 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1092 y=109.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1092 y=109.8 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.8 pitch=85 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1093 y=110.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=62
+[07:31:49] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1093 y=110.1 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=9.2 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1094 y=110.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1094 y=110.4 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.4 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1095 y=110.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1095 y=110.6 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.6 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1096 y=110.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1096 y=110.7 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.7 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1097 y=110.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1097 y=110.7 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.7 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1098 y=110.7 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1098 y=110.7 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.7 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1099 y=110.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1099 y=110.5 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.6 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1100 y=110.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.3 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1100 y=110.3 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.3 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1101 y=110.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=9.1 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1101 y=110.0 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=9.1 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1102 y=109.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.7 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1102 y=109.7 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.7 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1103 y=109.3 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.3 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1103 y=109.3 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.3 pitch=86 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1104 y=108.8 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.8 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1104 y=108.8 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.8 pitch=85 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1105 y=108.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.2 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1105 y=108.2 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.2 pitch=85 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1106 y=107.6 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.6 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1106 y=107.6 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.6 pitch=85 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1107 y=106.9 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=5.9 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1107 y=106.9 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=5.9 pitch=84 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1108 y=106.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.2 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1108 y=106.1 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=5.2 pitch=84 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1109 y=105.3 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.3 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1109 y=105.3 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.3 pitch=83 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1110 y=104.4 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.5 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1110 y=104.4 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.5 pitch=82 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1111 y=103.5 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=2.6 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1111 y=103.5 vy=-1.01 fly=false ely=false g=false cl=true burn=false rockets=0 b=0 fall=7.3 d=2.6 pitch=80 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1112 y=102.5 vy=-1.06 fly=false ely=false g=false climbed=false fall=1 d=1.6 rk=62
+[07:31:50] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1112 y=102.5 vy=-1.06 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=1.0 d=1.6 pitch=77 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1113 y=101.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1113 y=101.4 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.1 d=0.8 pitch=72 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1114 y=102.6 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.7 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1114 y=102.6 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.0 d=1.7 pitch=57 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1115 y=103.7 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.8 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1115 y=103.7 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=0.0 d=2.8 pitch=73 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1116 y=104.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.8 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1116 y=104.7 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=3.8 pitch=78 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1117 y=105.6 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1117 y=105.6 vy=0.81 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=4.7 pitch=81 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1118 y=106.4 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1118 y=106.4 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=25 fall=0.0 d=5.5 pitch=82 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1119 y=107.1 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1119 y=107.1 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=6.2 pitch=83 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1120 y=107.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1120 y=107.8 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.8 pitch=84 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1121 y=108.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.3 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1121 y=108.3 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.3 pitch=85 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1122 y=108.7 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.8 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1122 y=108.7 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.8 pitch=85 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1123 y=109.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.1 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1123 y=109.1 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.1 pitch=85 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1124 y=109.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1124 y=109.4 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.4 pitch=85 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1125 y=109.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1125 y=109.6 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.6 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1126 y=109.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1126 y=109.7 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=8.7 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1127 y=109.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1127 y=109.7 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=8.7 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1128 y=109.6 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1128 y=109.6 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.1 d=8.7 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1129 y=109.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=8.5 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1129 y=109.5 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.2 d=8.5 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1130 y=109.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.3 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1130 y=109.3 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.4 d=8.3 pitch=86 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1131 y=109.0 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=62
+[07:31:51] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1131 y=109.0 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.7 d=8.1 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1132 y=108.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1132 y=108.7 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=1.0 d=7.7 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1133 y=108.2 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.3 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1133 y=108.2 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=1.5 d=7.3 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1134 y=107.7 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=6.8 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1134 y=107.7 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.9 d=6.8 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1135 y=107.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=6.2 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1135 y=107.2 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=2.5 d=6.2 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1136 y=106.6 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=5.6 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1136 y=106.6 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=3.1 d=5.6 pitch=84 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1137 y=105.9 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=4.9 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1137 y=105.9 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=3.8 d=4.9 pitch=84 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1138 y=105.1 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=4.2 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1138 y=105.1 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=4.6 d=4.2 pitch=83 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1139 y=104.3 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=3.3 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1139 y=104.3 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=5.4 d=3.3 pitch=82 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1140 y=103.4 vy=-0.95 fly=false ely=false g=false climbed=false fall=1 d=2.5 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1140 y=103.4 vy=-0.95 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.9 d=2.5 pitch=80 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1141 y=102.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=1.6 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1141 y=102.4 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=1.8 d=1.6 pitch=77 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1142 y=103.6 vy=1.11 fly=false ely=false g=false climbed=false fall=1 d=2.7 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1142 y=103.6 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.6 d=2.7 pitch=72 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1143 y=104.8 vy=1.01 fly=false ely=false g=false climbed=false fall=0 d=3.8 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1143 y=104.8 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=3.8 pitch=78 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1144 y=105.8 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=4.8 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1144 y=105.8 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=25 fall=0.0 d=4.8 pitch=81 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1145 y=106.7 vy=0.81 fly=false ely=false g=false climbed=true fall=-1 d=5.7 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1145 y=106.7 vy=0.81 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=5.7 pitch=83 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1146 y=107.5 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=6.5 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1146 y=107.5 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.5 pitch=84 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1147 y=108.2 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=7.2 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1147 y=108.2 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.2 pitch=84 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1148 y=108.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=7.9 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1148 y=108.8 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.9 pitch=85 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1149 y=109.4 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=8.4 rk=62
+[07:31:52] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1149 y=109.4 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.4 pitch=85 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1150 y=109.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1150 y=109.8 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.8 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1151 y=110.2 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=9.2 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1151 y=110.2 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=9.2 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1152 y=110.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=9.5 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1152 y=110.4 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=9.5 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1153 y=110.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1153 y=110.6 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=9.6 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1154 y=110.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=9.8 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1154 y=110.7 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.0 d=9.8 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1155 y=110.8 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=9.8 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1155 y=110.8 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.0 d=9.8 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1156 y=110.7 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=9.7 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1156 y=110.7 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.1 d=9.7 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1157 y=110.6 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=9.6 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1157 y=110.6 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.2 d=9.6 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1158 y=110.4 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=9.4 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1158 y=110.4 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=0.4 d=9.4 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1159 y=110.1 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=9.1 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1159 y=110.1 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=0.7 d=9.1 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1160 y=109.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=8.8 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1160 y=109.7 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=9 fall=1.0 d=8.8 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1161 y=109.3 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=8.3 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1161 y=109.3 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=8 fall=1.5 d=8.3 pitch=86 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1162 y=108.8 vy=-0.56 fly=false ely=false g=false climbed=true fall=2 d=7.8 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1162 y=108.8 vy=-0.56 fly=false ely=false g=false cl=true burn=false rockets=0 b=7 fall=1.9 d=7.8 pitch=85 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1163 y=108.2 vy=-0.63 fly=false ely=false g=false climbed=true fall=3 d=7.3 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1163 y=108.2 vy=-0.63 fly=false ely=false g=false cl=true burn=false rockets=0 b=6 fall=2.5 d=7.3 pitch=85 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1164 y=107.6 vy=-0.7 fly=false ely=false g=false climbed=true fall=3 d=6.6 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1164 y=107.6 vy=-0.7 fly=false ely=false g=false cl=true burn=false rockets=0 b=5 fall=3.1 d=6.6 pitch=85 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1165 y=106.9 vy=-0.76 fly=false ely=false g=false climbed=true fall=4 d=6.0 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1165 y=106.9 vy=-0.76 fly=false ely=false g=false cl=true burn=false rockets=0 b=4 fall=3.8 d=6.0 pitch=84 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1166 y=106.2 vy=-0.82 fly=false ely=false g=false climbed=true fall=5 d=5.2 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1166 y=106.2 vy=-0.82 fly=false ely=false g=false cl=true burn=false rockets=0 b=3 fall=4.6 d=5.2 pitch=84 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1167 y=105.3 vy=-0.89 fly=false ely=false g=false climbed=true fall=5 d=4.4 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1167 y=105.3 vy=-0.89 fly=false ely=false g=false cl=true burn=false rockets=0 b=2 fall=5.4 d=4.4 pitch=83 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1168 y=104.4 vy=-0.95 fly=false ely=false g=false climbed=true fall=6 d=3.5 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1168 y=104.4 vy=-0.95 fly=false ely=false g=false cl=true burn=false rockets=0 b=1 fall=6.3 d=3.5 pitch=82 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1169 y=103.5 vy=-1.01 fly=false ely=false g=false climbed=true fall=7 d=2.6 rk=62
+[07:31:53] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1169 y=103.5 vy=-1.01 fly=false ely=false g=false cl=true burn=false rockets=0 b=0 fall=7.3 d=2.6 pitch=80 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1170 y=102.5 vy=-1.06 fly=false ely=false g=false climbed=false fall=1 d=1.7 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1170 y=102.5 vy=-1.06 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=1.0 d=1.7 pitch=77 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1171 y=101.4 vy=1.21 fly=false ely=false g=false climbed=false fall=2 d=0.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1171 y=101.4 vy=1.21 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=2.1 d=0.8 pitch=72 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1172 y=102.6 vy=1.11 fly=false ely=false g=false climbed=false fall=-1 d=1.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1172 y=102.6 vy=1.11 fly=false ely=false g=false cl=false burn=false rockets=0 b=29 fall=0.0 d=1.8 pitch=58 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1173 y=103.7 vy=1.01 fly=false ely=false g=false climbed=false fall=-1 d=2.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1173 y=103.7 vy=1.01 fly=false ely=false g=false cl=false burn=false rockets=0 b=28 fall=0.0 d=2.8 pitch=73 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1174 y=104.7 vy=0.91 fly=false ely=false g=false climbed=false fall=-1 d=3.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1174 y=104.7 vy=0.91 fly=false ely=false g=false cl=false burn=false rockets=0 b=27 fall=0.0 d=3.8 pitch=78 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1175 y=105.7 vy=0.81 fly=false ely=false g=false climbed=false fall=-1 d=4.7 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1175 y=105.7 vy=0.81 fly=false ely=false g=false cl=false burn=false rockets=0 b=26 fall=0.0 d=4.7 pitch=81 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1176 y=106.5 vy=0.72 fly=false ely=false g=false climbed=true fall=-1 d=5.5 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1176 y=106.5 vy=0.72 fly=false ely=false g=false cl=true burn=false rockets=0 b=25 fall=0.0 d=5.5 pitch=82 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1177 y=107.2 vy=0.62 fly=false ely=false g=false climbed=true fall=-1 d=6.2 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1177 y=107.2 vy=0.62 fly=false ely=false g=false cl=true burn=false rockets=0 b=24 fall=0.0 d=6.2 pitch=83 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1178 y=107.8 vy=0.53 fly=false ely=false g=false climbed=true fall=-1 d=6.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1178 y=107.8 vy=0.53 fly=false ely=false g=false cl=true burn=false rockets=0 b=23 fall=0.0 d=6.8 pitch=84 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1179 y=108.3 vy=0.44 fly=false ely=false g=false climbed=true fall=-1 d=7.4 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1179 y=108.3 vy=0.44 fly=false ely=false g=false cl=true burn=false rockets=0 b=22 fall=0.0 d=7.4 pitch=85 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1180 y=108.8 vy=0.36 fly=false ely=false g=false climbed=true fall=0 d=7.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1180 y=108.8 vy=0.36 fly=false ely=false g=false cl=true burn=false rockets=0 b=21 fall=0.0 d=7.8 pitch=85 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1181 y=109.1 vy=0.27 fly=false ely=false g=false climbed=true fall=0 d=8.2 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1181 y=109.1 vy=0.27 fly=false ely=false g=false cl=true burn=false rockets=0 b=20 fall=0.0 d=8.2 pitch=85 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1182 y=109.4 vy=0.19 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1182 y=109.4 vy=0.19 fly=false ely=false g=false cl=true burn=false rockets=0 b=19 fall=0.0 d=8.4 pitch=85 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1183 y=109.6 vy=0.11 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1183 y=109.6 vy=0.11 fly=false ely=false g=false cl=true burn=false rockets=0 b=18 fall=0.0 d=8.6 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1184 y=109.7 vy=0.03 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1184 y=109.7 vy=0.03 fly=false ely=false g=false cl=true burn=false rockets=0 b=17 fall=0.0 d=8.7 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1185 y=109.7 vy=-0.05 fly=false ely=false g=false climbed=true fall=0 d=8.8 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1185 y=109.7 vy=-0.05 fly=false ely=false g=false cl=true burn=false rockets=0 b=16 fall=0.0 d=8.8 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1186 y=109.7 vy=-0.13 fly=false ely=false g=false climbed=true fall=0 d=8.7 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1186 y=109.7 vy=-0.13 fly=false ely=false g=false cl=true burn=false rockets=0 b=15 fall=0.1 d=8.7 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1187 y=109.5 vy=-0.21 fly=false ely=false g=false climbed=true fall=0 d=8.6 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1187 y=109.5 vy=-0.21 fly=false ely=false g=false cl=true burn=false rockets=0 b=14 fall=0.2 d=8.6 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1188 y=109.3 vy=-0.28 fly=false ely=false g=false climbed=true fall=0 d=8.4 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1188 y=109.3 vy=-0.28 fly=false ely=false g=false cl=true burn=false rockets=0 b=13 fall=0.4 d=8.4 pitch=86 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1189 y=109.1 vy=-0.35 fly=false ely=false g=false climbed=true fall=1 d=8.1 rk=62
+[07:31:54] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1189 y=109.1 vy=-0.35 fly=false ely=false g=false cl=true burn=false rockets=0 b=12 fall=0.7 d=8.1 pitch=85 rk=62
+[07:31:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1190 y=108.7 vy=-0.43 fly=false ely=false g=false climbed=true fall=1 d=7.7 rk=62
+[07:31:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1190 y=108.7 vy=-0.43 fly=false ely=false g=false cl=true burn=false rockets=0 b=11 fall=1.0 d=7.7 pitch=85 rk=62
+[07:31:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE OLD t=1191 y=108.3 vy=-0.5 fly=false ely=false g=false climbed=true fall=1 d=7.3 rk=62
+[07:31:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE LT t=1191 y=108.3 vy=-0.5 fly=false ely=false g=false cl=true burn=false rockets=0 b=10 fall=1.5 d=7.3 pitch=85 rk=62
+[07:31:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 -> ticks=200 hits=8 dealt=175 self=1 highest=11 pos=2, 107, 0 slot=0 held=1 minecraft:mace using=false
+[07:31:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 seq 2@11 12@29 1@31 42@62 21@90 39@120 21@148 39@178 
+[07:31:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE MACE wind bare f3 rocketsUsed=2
+[07:31:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
