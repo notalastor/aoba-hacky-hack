@@ -487,9 +487,9 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			}
 			// Plain free fall is the fastest way down. Wings only when it would miss.
 			boolean missing = falling > delay && !inReach(3)
-					&& (fallMiss() > 2.5 || y < target.getY() + 0.5);
+					&& (burning || fallMiss() > 2.5 || y < target.getY() + 0.5);
 			// (Right after a smash the client can still report being on the ground.)
-			if (ground && bounce < 27 || burning || missing) {
+			if (ground && bounce < 27 || missing) {
 				if (equipElytra())
 					falling = 0;
 				else
