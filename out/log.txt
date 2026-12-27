@@ -1,245 +1,394 @@
-Downloading https://services.gradle.org/distributions/gradle-9.7.0-bin.zip
-..............10%..............20%..............30%...............40%..............50%...............60%..............70%..............80%...............90%..............100%
+[20:43:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:43:29] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:43:29] [Server thread/INFO] (Minecraft) System chat: Successfully filled 20 block(s)
+[20:43:29] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Iron Pickaxe]
+[20:43:33] [Render thread/INFO] (Minecraft) Loaded 35 advancements
+[20:43:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker iron-slow left=3/20 floor=stone y=101.0
+[20:43:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker creative-mode
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Killed 10 entities
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Successfully filled 3 block(s)
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Removed 5 item(s) from player Player0
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:43:42] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:43:43] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:43:43] [Server thread/INFO] (Minecraft) System chat: Successfully filled 20 block(s)
+[20:43:43] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[20:43:43] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Pickaxe]
+[20:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker creative-mode left=0/20 floor=stone y=101.0
+[20:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoeat hungry
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:43:47] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:43:48] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:43:48] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Bread]
+[20:43:48] [Server thread/INFO] (Minecraft) System chat: Applied effect Hunger to Player0
+[20:43:57] [Render thread/INFO] (Minecraft) Loaded 53 advancements
+[20:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoEat foodBefore=2 after=20 bread=4/8 slot=3 held=0 minecraft:air using=false
+[20:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START step
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Removed 4 item(s) from player Player0
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:08] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Step attrAfterDisable=0.6000000238418579
+[20:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reversestep false
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:09] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:10] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:10] [Server thread/INFO] (Minecraft) System chat: Successfully filled 75 block(s)
+[20:44:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 104.000000, 0.500000
+[20:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=false ticksToGround=19
+[20:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reversestep true
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Successfully filled 75 block(s)
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:13] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:13] [Server thread/INFO] (Minecraft) System chat: Successfully filled 75 block(s)
+[20:44:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 104.000000, 0.500000
+[20:44:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=true ticksToGround=13
+[20:44:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speed
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Successfully filled 75 block(s)
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:14] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:15] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -11.500000, 101.000000, 0.500000
+[20:44:17] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -11.500000, 101.000000, 0.500000
+[20:44:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Speed off=6.433516354908591 on=9.650274772030047 fovScaleAfter=0.5000000000000001
+[20:44:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START aimbot
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:21] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:21] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[20:44:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Aimbot from -60 to look=-89/0 (target -90)
+[20:44:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofish
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:25] [Server thread/INFO] (Minecraft) System chat: Killed Rotten Flesh
+[20:44:25] [Server thread/INFO] (Minecraft) System chat: Successfully filled 112 block(s)
+[20:44:25] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Fishing Rod]
+[20:44:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFish bobbers=1 slot=0 held=1 minecraft:fishing_rod using=false
+[20:44:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace false
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Successfully filled 112 block(s)
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:29] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:29] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Snowball]
+[20:44:29] [Render thread/INFO] (Minecraft) Loaded 55 advancements
+[20:44:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=false snowballsUsedIn20t=5
+[20:44:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace true
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Killed 5 entities
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Removed 11 item(s) from player Player0
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:31] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:32] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:32] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Snowball]
+[20:44:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=true snowballsUsedIn20t=16
+[20:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytrafly Bounce
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Killed 16 entities
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:35] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:35] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:35] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[20:44:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -11.500000, 101.000000, 0.500000
+[20:44:35] [Render thread/INFO] (Minecraft) Loaded 60 advancements
+[20:44:36] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[20:44:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ElytraFly Bounce distanceIn60t=28.71746015610916 glidingTicks=50 client=17.22,99.94,0.50 server=16.59,100.45,0.50
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytratarget
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:39] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:40] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:40] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 8.500000, 101.000000, 8.500000
+[20:44:41] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[20:44:41] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[20:44:41] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -8.500000, 125.000000, -8.500000
+[20:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ElytraTarget gliding=true look=-44/41 rocketsUsed=1 client=-2.94,112.29,-1.51 server=-3.88,113.33,-2.48 slot=0 held=0 minecraft:air using=false
+[20:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger false
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Removed 16 item(s) from player Player0
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:43] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:44] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:44] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:44] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -11.500000, 101.000000, 0.500000
+[20:44:50] [Server thread/INFO] (Minecraft) System chat: Player0 fell from a high place
+[20:44:50] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 fell from a high place
+[20:44:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=false foodPlusSatLost=1.0 distance=36.167181453297225
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger true
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:44:55] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:44:57] [Server thread/INFO] (Minecraft) System chat: Killed 18 entities
+[20:44:57] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:44:57] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -11.500000, 101.000000, 0.500000
+[20:45:03] [Server thread/INFO] (Minecraft) System chat: Player0 fell from a high place
+[20:45:03] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 fell from a high place
+[20:45:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=true foodPlusSatLost=0.0 distance=36.13478052218371
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: That position is not loaded
+[20:45:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START entitycontrol
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:07] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:09] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:09] [Server thread/INFO] (Minecraft) System chat: Summoned new Horse
+[20:45:10] [Server thread/INFO] (Minecraft) System chat: Only one entity is allowed, but the provided selector allows more than one
+[20:45:10] [Server thread/INFO] (Minecraft) System chat: ride @a[name=!Dummy] mount @e[type=horse,limit=1]<--[HERE]
+[20:45:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R EntityControl unsaddledHorseMoved=4.199999988079071 client=74.70,70.00,-108.50 server=74.70,70.00,-108.50
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Only one entity is allowed, but the provided selector allows more than one
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: ride @a[name=!Dummy] dismount<--[HERE]
+[20:45:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nomissdelay false
+[20:45:12] [Server thread/INFO] (Minecraft) Villager Villager['Nitwit'/460, l='ServerLevel[New World]', x=87.28, y=79.00, z=-220.63] died, message: 'Nitwit was killed'
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Killed 33 entities
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:12] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R NoMissDelay on=false attackStrengthAfter=0.6
+[20:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nomissdelay true
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R NoMissDelay on=true attackStrengthAfter=1.0
+[20:45:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer false
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:17] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:17] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[20:45:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=false zombie x=6.09164171905623 z=0.5
+[20:45:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer true
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:19] [Render thread/INFO] (Minecraft) Loaded 102 advancements
+[20:45:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:20] [Server thread/INFO] (Minecraft) System chat: Summoned new Zombie
+[20:45:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=true zombie x=6.09164171905623 z=0.5
+[20:45:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START randomplace
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Killed Zombie
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:24] [Server thread/INFO] (Minecraft) System chat: Killed Rotten Flesh
+[20:45:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Stone]
+[20:45:24] [Render thread/INFO] (Minecraft) Loaded 120 advancements
+[20:45:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Dirt]
+[20:45:24] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Cobblestone]
+[20:45:24] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:25] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:26] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:27] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R RandomPlace slotsSeen=[0, 1, 2]
+[20:45:29] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Apple]
+[20:45:29] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R RandomPlace noBlockInAllowedSlots survived
+[20:45:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autosign
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Killed Experience Orb
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Successfully filled 6 block(s)
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Removed 187 item(s) from player Player0
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:31] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:31] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Oak Sign]
+[20:45:32] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rPlace down a sign to set text!
+[20:45:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:33] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rSign text set!
+[20:45:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoSign secondSignScreen=null signsLeft=2 texts={back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},components:{},front_text:{color:"black",has_glowing_text:0b,messages:["hello","","",""]},is_waxed:0b}{back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},components:{},front_text:{color:"black",has_glowing_text:0b,messages:["hello","","",""]},is_waxed:0b}
+[20:45:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoominous
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Successfully filled 2 block(s)
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Removed 2 item(s) from player Player0
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[20:45:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[20:45:36] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[20:45:36] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Ominous Bottle]
+[20:45:36] [Server thread/INFO] (Minecraft) System chat: Created custom bossbar [boss]
+[20:45:36] [Server thread/INFO] (Minecraft) System chat: Custom bossbar [boss] now has 1 player(s): Player0
+[20:45:36] [Server thread/INFO] (Minecraft) System chat: Removed custom bossbar [boss]
+[20:45:39] [Server thread/INFO] (Minecraft) System chat: Created custom bossbar [Raid]
+[20:45:39] [Server thread/INFO] (Minecraft) System chat: Custom bossbar [Raid] now has 1 player(s): Player0
+[20:45:40] [Server thread/INFO] (Minecraft) System chat: Removed custom bossbar [Raid]
+[20:45:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoOminous afterOtherBar=4/4 afterRaidBar=3 slot=0 held=0 minecraft:air using=false
+[20:45:44] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[20:45:44] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[20:45:44] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[20:45:44] [Server thread/INFO] (Minecraft) Stopping server
+[20:45:44] [Server thread/INFO] (Minecraft) Saving players
+[20:45:44] [Server thread/INFO] (Minecraft) Saving worlds
+[20:45:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[20:45:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[20:45:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[20:45:45] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[20:45:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[20:45:48] [Render thread/INFO] (Minecraft) Stopping!
+[20:45:48] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
 
-Welcome to Gradle 9.7.0!
-
-Here are the highlights of this release:
- - Isolated Projects graduates to incubating
- - Broader Configuration Cache compatibility
- - More source locations in problem reports
-
-For more details see https://docs.gradle.org/9.7.0/release-notes.html
-
-Starting a Gradle Daemon (subsequent builds will be faster)
-
-> Configure project :
-Fabric Loom: 1.18.4
-
-> Task :compileJava
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :processResources
-> Task :classes
-
-> Task :compileGametestJava FAILED
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1172: error: cannot find symbol
-				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
-				                                                                      ^
-  symbol:   variable swinging
-  location: variable player of type LocalPlayer
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1248: error: cannot find symbol
-						b.append("[").append(sign.getFrontText().getMessage(0, false).getString()).append("]");
-						                         ^
-  symbol:   method getFrontText()
-  location: variable sign of type SignBlockEntity
-2 errors
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[20:45:48] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[20:45:48] [Render thread/INFO] (SettingManager) Saving global config.
+[20:45:48] [Render thread/INFO] (SettingManager) Saving config default.
+[20:45:48] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[20:45:48] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[20:45:48] [Thread-1/INFO] (SettingManager) Saving global config.
+2026-12-27T20:45:48.778633919Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[20:45:48] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
 
 [Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1172: error: cannot find symbol
-  				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
-  				                                                                      ^
-    symbol:   variable swinging
-    location: variable player of type LocalPlayer
-  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1248: error: cannot find symbol
-  						b.append("[").append(sign.getFrontText().getMessage(0, false).getString()).append("]");
-  						                         ^
-    symbol:   method getFrontText()
-    location: variable sign of type SignBlockEntity
-  2 errors
-
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
-	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
-	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1172: error: cannot find symbol
-				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
-				                                                                      ^
-  symbol:   variable swinging
-  location: variable player of type LocalPlayer
-/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1248: error: cannot find symbol
-						b.append("[").append(sign.getFrontText().getMessage(0, false).getString()).append("]");
-						                         ^
-  symbol:   method getFrontText()
-  location: variable sign of type SignBlockEntity
-2 errors
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:49)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:46)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:36)
-	at org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler.execute(DefaultToolchainJavaCompiler.java:57)
-	at org.gradle.api.tasks.compile.JavaCompile.lambda$createToolchainCompiler$0(JavaCompile.java:207)
-	at org.gradle.api.internal.tasks.compile.CleaningJavaCompiler.execute(CleaningJavaCompiler.java:53)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalCompilerFactory.lambda$createRebuildAllCompiler$0(IncrementalCompilerFactory.java:55)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:70)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:44)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:66)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:49)
-	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:225)
-	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:166)
-	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:151)
-	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
-	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
-	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
-	at org.gradle.internal.Either$Right.fold(Either.java:176)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
-
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -247,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 43s
-3 actionable tasks: 3 executed
+BUILD SUCCESSFUL in 4m 30s
+10 actionable tasks: 9 executed, 1 up-to-date
