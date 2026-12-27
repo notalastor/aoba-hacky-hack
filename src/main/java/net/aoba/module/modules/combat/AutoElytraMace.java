@@ -27,6 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -88,13 +89,13 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 	private final BooleanSetting lightning = BooleanSetting.builder().id("autoelytramace_lightning")
 			.displayName("Lightning")
-			.description("Short hops instead of high dives, smashing again as soon as possible. Weaker hits, many more of them. Turns off Spear D-Tap and Wait For Cooldown while on.")
+			.description("Smashes as soon as you have fallen far enough, then steers the elytra back onto the target. With Wind Burst on the mace the chain needs no more rockets.")
 			.defaultValue(false).build();
 
-	private final FloatSetting lightningHeight = FloatSetting.builder().id("autoelytramace_lightning_height")
-			.displayName("Lightning Height")
-			.description("How high above the target each Lightning hop goes. Higher hits harder but slower.")
-			.defaultValue(7f).minValue(4f).maxValue(12f).step(1f).build();
+	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height")
+			.displayName("Smash Height")
+			.description("Lightning: blocks to fall before smashing. 2 is the soonest that counts as a smash. Higher hits harder but slower.")
+			.defaultValue(2f).minValue(2f).maxValue(8f).step(1f).build();
 
 	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
 			.displayName("Start Key")
@@ -115,6 +116,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	// Mace bonus is 4/block for the first 3, 2/block for the next 5, then 1/block. Past ~24 blocks of
 	// height the extra damage per block is small, but speed for the spear charge keeps building.
 	private static final double DTAP_MIN_HEIGHT = 20.0;
+
+	// Lightning's state: the height the current fall started at, whether this pass is high
+	// enough, ticks without wings, and ticks left to ride a Wind Burst.
+	private double fallPeak;
+	private boolean climbed;
+	private int falling, bounce;
 
 	private LivingEntity target;
 	private Phase phase = Phase.CLIMB;
@@ -144,7 +151,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		addSetting(spearDTap);
 		addSetting(saveRockets);
 		addSetting(lightning);
-		addSetting(lightningHeight);
+		addSetting(smashHeight);
 		addSetting(startKey);
 		addSetting(stopKey);
 
@@ -200,6 +207,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			}
 			target = found;
 			phase = Phase.CLIMB;
+			resetChain();
 			rocketWait = 0;
 			swapWait = 0;
 			peakY = MC.player.getY();
@@ -298,11 +306,15 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			spearHit = true; // the spear landed on the target
 		rocketWait--;
 		openWait--;
-		boolean quick = lightning.getValue();
-		float turn = quick ? 360f : speed.getValue() * 36f;
-		int rocketGap = quick ? 2 : Math.round(22 - 2 * speed.getValue());
+		float turn = speed.getValue() * 36f;
+		int rocketGap = Math.round(22 - 2 * speed.getValue());
 		boolean elytraOn = MC.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA);
 		double y = MC.player.getY();
+
+		if (lightning.getValue()) {
+			runLightning(rocket, elytraOn);
+			return;
+		}
 
 		// Let an armor swap reach the server before doing anything that depends on it.
 		if (--swapWait > 0) {
@@ -328,16 +340,14 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			}
 			if (!MC.player.isFallFlying()) {
 				reopenElytra();
-				// Lightning fires its rocket on the very tick the elytra opens.
-				if (!quick || !MC.player.isFallFlying())
-					return;
+				return;
 			}
 			peakY = Math.max(peakY, y);
 			double top = target.getY() + effectiveHeight();
 			steer(new Vec3(target.getX(), top + 4, target.getZ()), turn);
 			if (y >= top) {
 				// Only dive in when the mace will be recharged by the time we arrive.
-				if (quick || !waitCooldown.getValue() || MC.player.getAttackStrengthScale(10) >= 0.95f)
+				if (!waitCooldown.getValue() || MC.player.getAttackStrengthScale(10) >= 0.95f)
 					phase = Phase.DIVE;
 				else if (rocketWait <= 0 && (y < top + 1 || MC.player.getDeltaMovement().length() < 0.8)) {
 					useRocket(rocket); // circle above the target until the mace is ready
@@ -363,7 +373,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			double dist = MC.player.position().distanceTo(target.position());
 			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
 			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
-			int spearSlot = spearDTap.getValue() && !quick ? findSpear() : -1;
+			int spearSlot = spearDTap.getValue() ? findSpear() : -1;
 			if (spearSlot >= 0 && coming) {
 				// Start holding the spear's charge a bit out, it needs a moment to wind up. Hysteresis
 				// so a target that runs off does not make it flip-flop.
@@ -417,8 +427,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 					return;
 				}
 				// The spear/axe swap reset the mace's recharge, so skip that check then.
-				// The fall bonus is added in full however charged the mace is.
-				boolean cooled = quick || dtap || stunned || !waitCooldown.getValue()
+				boolean cooled = dtap || stunned || !waitCooldown.getValue()
 						|| MC.player.getAttackStrengthScale(0) >= 0.9f;
 				if (cooled)
 					InteractionUtils.attack(target);
@@ -430,9 +439,123 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		}
 	}
 
+	private void resetChain() {
+		fallPeak = MC.player.getY();
+		climbed = false;
+		falling = 0;
+		bounce = 0;
+	}
+
+	/**
+	 * Lightning: no high dives. Get just enough height, smash the moment the fall
+	 * counts, and let the elytra turn whatever speed is left back onto the target.
+	 */
+	private void runLightning(FindItemResult rocket, boolean elytraOn) {
+		double y = MC.player.getY();
+		double vy = MC.player.getDeltaMovement().y;
+		boolean ground = MC.player.onGround();
+		double need = smashHeight.getValue();
+		int delay = Math.round(swapDelay.getValue());
+
+		// The server forgets a fall while the elytra is gliding gently.
+		if (ground)
+			fallPeak = y;
+		else if (MC.player.isFallFlying() && vy > -0.5)
+			fallPeak = Math.min(Math.max(fallPeak, y), y + 1);
+		else
+			fallPeak = Math.max(fallPeak, y);
+		double fallen = fallPeak - y;
+		bounce--;
+
+		// Where the climb has to reach for there to be room to fall and still hit.
+		double top = target.getY() + need + 2;
+		if (y >= top)
+			climbed = true;
+
+		if (!elytraOn) {
+			falling++;
+			steer(aimPoint(), 360f);
+			if (falling >= delay && fallen >= need && inReach(0)) {
+				smash();
+				return;
+			}
+			// Missed, or nothing to hit yet: wings back on to turn toward them.
+			if (ground || falling > delay && !inReach(3)) {
+				if (equipElytra())
+					falling = 0;
+				else
+					stop("No elytra on you or in your inventory.");
+			}
+			return;
+		}
+
+		ItemStack chest = MC.player.getItemBySlot(EquipmentSlot.CHEST);
+		if (chest.getMaxDamage() - chest.getDamageValue() <= 10) {
+			stop("Elytra nearly broken.");
+			return;
+		}
+
+		// Commit as soon as the fall will count by the time we are on them.
+		if (!ground && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
+			if (removeElytra()) {
+				MC.player.stopFallFlying();
+				falling = 0;
+			} else {
+				stop("Free one inventory slot, or put a chestplate in your hotbar.");
+			}
+			return;
+		}
+
+		if (!MC.player.isFallFlying()) {
+			reopenElytra();
+			if (!MC.player.isFallFlying())
+				return;
+		}
+
+		// Below them and not touching: that pass is over.
+		if (y < target.getY() + 0.5 && !inReach(2))
+			climbed = false;
+
+		Vec3 above = new Vec3(target.getX(), top + 2, target.getZ());
+		steer(climbed ? aimPoint() : above, 360f);
+
+		// Rockets only when there is no speed to work with: the take-off, a bounce that
+		// failed, or a target that got far away.
+		boolean stalled = !climbed && vy < 0.3;
+		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
+		if (bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
+			useRocket(rocket);
+			rocketWait = rocketDelay(rocket, 2);
+		}
+	}
+
+	private void smash() {
+		int axe = findAxe();
+		if (autoStun.getValue() && !stunned && axe >= 0 && target.isBlocking()) {
+			swap(axe, false);
+			InteractionUtils.attack(target);
+			stunned = true;
+			return;
+		}
+		// Wind Burst throws us back up: give that a chance before any rocket.
+		bounce = hasWindBurst() ? 30 : 0;
+		InteractionUtils.attack(target);
+		stunned = false;
+		climbed = false;
+		fallPeak = MC.player.getY();
+		rocketWait = 0;
+		if (equipElytra())
+			falling = 0;
+	}
+
+	private boolean hasWindBurst() {
+		for (var entry : MC.player.getMainHandItem().getEnchantments().entrySet())
+			if (entry.getKey().is(Enchantments.WIND_BURST))
+				return true;
+		return false;
+	}
+
 	private double effectiveHeight() {
-		if (lightning.getValue())
-			return lightningHeight.getValue();
 		double h = climbHeight.getValue();
 		return spearDTap.getValue() ? Math.max(h, DTAP_MIN_HEIGHT) : h;
 	}
