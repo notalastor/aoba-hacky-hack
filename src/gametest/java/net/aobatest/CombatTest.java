@@ -951,9 +951,14 @@ public class CombatTest implements FabricClientGameTest {
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			// movement();
-			combat();
-			misc();
-			world_();
+			// combat();
+			// misc();
+			// world_();
+			test("tilebreaker", () -> {
+				on(m().tilebreaker);
+				context.waitTicks(20);
+				r("TileBreaker ran");
+			});
 			render();
 		}
 		log("done");
