@@ -110,7 +110,8 @@ public class Jetpack extends Module implements TickListener {
 							player.getY() + 0.5f, player.getZ() + rightThrusterZ, rightThrusterX, -0.5f,
 							rightThrusterZ);
 				}
-				playerSpeed = playerSpeed.add(0, speed / 20.0f, 0);
+				// Beat gravity (0.08/tick) and climb up to "speed" blocks per tick.
+				playerSpeed = new Vec3(playerSpeed.x, Math.min(playerSpeed.y + 0.08 + speed * 0.3, speed), playerSpeed.z);
 			}
 			player.setDeltaMovement(playerSpeed);
 		}

@@ -18,6 +18,7 @@
 
 package net.aoba.mixin;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -45,24 +46,26 @@ public abstract class PlayerMixin extends LivingEntityMixin {
 
 	}
 
-	@Inject(method = "getDestroySpeed", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
 	public void onGetBlockBreakingSpeed(BlockState blockState, CallbackInfoReturnable<Float> ci) {
-		AobaClient aoba = Aoba.getInstance();
-		FastBreak fastBreak = aoba.moduleManager.fastbreak;
+		FastBreak fastBreak = Aoba.getInstance().moduleManager.fastbreak;
+		if (!fastBreak.state.getValue())
+			return;
+		// Scale the vanilla speed so the held tool and enchantments still count.
+		float speed = ci.getReturnValueF() * fastBreak.getMultiplier();
+		if (fastBreak.shouldIgnoreWater() && isEyeInFluid(FluidTags.WATER)) {
+			double submerged = ((Player) (Object) this).getAttributeValue(Attributes.SUBMERGED_MINING_SPEED);
+			if (submerged > 0)
+				speed /= (float) submerged;
+		}
+		ci.setReturnValue(speed);
+	}
 
-		// If fast break is enabled.
-		if (fastBreak.state.getValue()) {
-			// Multiply the break speed and override the return value.
-			// float speed = inventory.getBlockBreakingSpeed(blockState);
-			float speed = fastBreak.getMultiplier();
-
-			if (!fastBreak.shouldIgnoreWater()) {
-				if (isEyeInFluid(FluidTags.WATER) || isEyeInFluid(FluidTags.LAVA) || !onGround()) {
-					// speed /= 5.0F;
-				}
-			}
-
-			ci.setReturnValue(speed);
+	@Inject(method = "isStayingOnGroundSurface", at = @At("HEAD"), cancellable = true)
+	private void onStayOnGround(CallbackInfoReturnable<Boolean> cir) {
+		if ((Object) this instanceof net.minecraft.client.player.LocalPlayer
+				&& Aoba.getInstance().moduleManager.safewalk.state.getValue()) {
+			cir.setReturnValue(true);
 		}
 	}
 

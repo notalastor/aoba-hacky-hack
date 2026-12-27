@@ -61,8 +61,12 @@ public class AutoFish extends Module implements ReceivePacketListener {
 					return;
 
 				toggle();
+				return;
 			}
 		}
+		// Cast straight away instead of waiting for a bite that can't happen.
+		if (MC.player.fishing == null && MC.player.getMainHandItem().is(Items.FISHING_ROD))
+			MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
 	}
 
 	@Override
@@ -94,7 +98,10 @@ public class AutoFish extends Module implements ReceivePacketListener {
 		Packet<?> packet = readPacketEvent.GetPacket();
 
 		if (packet instanceof ClientboundSoundPacket soundPacket) {
-            if (soundPacket.getSound().value().equals(SoundEvents.FISHING_BOBBER_SPLASH)) {
+            if (soundPacket.getSound().value().equals(SoundEvents.FISHING_BOBBER_SPLASH)
+					// Ignore other people's bobbers.
+					&& MC.player != null && MC.player.fishing != null && MC.player.fishing.distanceToSqr(
+							soundPacket.getX(), soundPacket.getY(), soundPacket.getZ()) < 4) {
 				castRod(2);
 			}
 		}

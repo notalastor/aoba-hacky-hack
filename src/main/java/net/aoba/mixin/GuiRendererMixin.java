@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 @Mixin(GuiRenderer.class)
 public class GuiRendererMixin {
 	@Unique
-	private final CubeMap aoba$cubeMap = new CubeMap(Identifier.fromNamespaceAndPath("aoba", "textures/mainmenu/panorama"));
+	private final CubeMap aoba$cubeMap = new CubeMap(Identifier.withDefaultNamespace("textures/gui/title/background/panorama"));
 
 	@Inject(method = "render", at = @At("TAIL"))
 	private void onRenderTail(CallbackInfo ci) {

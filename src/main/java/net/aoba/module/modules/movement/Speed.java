@@ -22,7 +22,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public class Speed extends Module implements TickListener {
 
 	private final FloatSetting speedSetting = FloatSetting.builder().id("speed_setting").displayName("Speed")
-			.description("Speed.").defaultValue(0.1f).minValue(0.1f).maxValue(6f).step(0.1f).build();
+			.description("Speed.").defaultValue(0.15f).minValue(0.1f).maxValue(6f).step(0.01f).build();
+
+	private double previousFovScale = 1.0;
 
 	public Speed() {
 		super("Speed");
@@ -52,7 +54,7 @@ public class Speed extends Module implements TickListener {
 
 	@Override
 	public void onDisable() {
-		MC.options.fovEffectScale().set(Math.min(1.0, Math.max(0.0, 1.0)));
+		MC.options.fovEffectScale().set(previousFovScale);
 		if (MC.player != null) {
 			AttributeInstance attribute = MC.player.getAttribute(Attributes.MOVEMENT_SPEED);
 			attribute.setBaseValue(0.1);
@@ -62,7 +64,8 @@ public class Speed extends Module implements TickListener {
 
 	@Override
 	public void onEnable() {
-		MC.options.fovEffectScale().set(Math.min(1.0, Math.max(0.0, 0.0)));
+		previousFovScale = MC.options.fovEffectScale().get();
+		MC.options.fovEffectScale().set(0.0);
 		AttributeInstance attribute = MC.player.getAttribute(Attributes.MOVEMENT_SPEED);
 		attribute.setBaseValue(speedSetting.getValue());
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);

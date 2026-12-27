@@ -50,6 +50,14 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode {
 		ensureHasSentCarriedItem();
 	}
 
+	@Inject(method = "stopDestroyBlock", at = @At("HEAD"), cancellable = true)
+	private void onStopDestroyBlock(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (Aoba.getInstance() != null && Aoba.getInstance().moduleManager != null
+				&& Aoba.getInstance().moduleManager.nuker.isMining()) {
+			ci.cancel();
+		}
+	}
+
 	@Inject(method = "useItemOn", at = @At("RETURN"))
 	private void beforeBlockPlace(LocalPlayer player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
 		if (Aoba.getInstance() != null && Aoba.getInstance().moduleManager != null) {
@@ -60,11 +68,13 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode {
 						.filter(b -> b)
 						.count();
 				if (module.allowed_slots.getValueAt(currentSlot) && (player.getMainHandItem().getItem() instanceof BlockItem || !module.must_hold_block.getValue()) && nr_of_as > 0) {
-					int newSlot;
-					do {
-						newSlot = random.nextInt(9);
-					} while (!module.allowed_slots.getValueAt(newSlot) || !(player.getInventory().getItem(newSlot).getItem() instanceof BlockItem));
-					player.getInventory().setSelectedSlot(newSlot);
+					java.util.List<Integer> choices = new java.util.ArrayList<>();
+					for (int i = 0; i < 9; i++) {
+						if (module.allowed_slots.getValueAt(i) && player.getInventory().getItem(i).getItem() instanceof BlockItem)
+							choices.add(i);
+					}
+					if (!choices.isEmpty())
+						player.getInventory().setSelectedSlot(choices.get(random.nextInt(choices.size())));
 				}
 			}
 		}

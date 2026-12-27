@@ -33,7 +33,6 @@ import net.aoba.mixin.interfaces.ICamera;
 import net.aoba.module.modules.combat.AntiKnockback;
 import net.aoba.module.modules.movement.Fly;
 import net.aoba.module.modules.movement.HighJump;
-import net.aoba.module.modules.movement.Noclip;
 import net.aoba.module.modules.movement.Step;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -68,9 +67,14 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayerMixin {
 		if (Aoba.getInstance().moduleManager.fly.state.getValue()) {
 			Fly fly = Aoba.getInstance().moduleManager.fly;
 			cir.setReturnValue((float) fly.getSpeed());
-		} else if (Aoba.getInstance().moduleManager.noclip.state.getValue()) {
-			Noclip noclip = Aoba.getInstance().moduleManager.noclip;
-			cir.setReturnValue(noclip.getSpeed());
+		}
+	}
+
+	// Player.tick() resets noPhysics every tick, so set it again right before movement.
+	@Inject(method = "aiStep", at = @At("HEAD"))
+	private void onAiStepNoclip(CallbackInfo ci) {
+		if (Aoba.getInstance().moduleManager.noclip.state.getValue()) {
+			((net.minecraft.client.player.LocalPlayer) (Object) this).noPhysics = true;
 		}
 	}
 
