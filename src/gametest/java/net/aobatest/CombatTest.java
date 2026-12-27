@@ -950,16 +950,26 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("attribute Dummy minecraft:max_health base set 1000");
 			world.getServer().runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
-			// movement();
-			// combat();
-			// misc();
-			// world_();
-			test("tilebreaker", () -> {
-				on(m().tilebreaker);
-				context.waitTicks(20);
-				r("TileBreaker ran");
+			cmd("time set midnight");
+			for (double d : new double[] { 3.0, 4.5 })
+				for (boolean with : new boolean[] { false, true })
+					test("reach", () -> {
+						zombie(0.5 + d);
+						if (with)
+							on(m().reach);
+						float before = zombieHealth();
+						String aim = context.computeOnClient(c -> String.valueOf(c.hitResult.getType()));
+						context.getInput().pressKey(o -> o.keyAttack);
+						context.waitTicks(5);
+						r("Reach on=" + with + " zombieAt=" + d + " crosshair=" + aim + " damage=" + (before - zombieHealth()));
+					});
+			test("surround", () -> {
+				cmd("item replace entity @a[name=!Dummy] inventory.11 with obsidian 64");
+				context.waitTicks(5);
+				on(m().surround);
+				context.waitTicks(15);
+				r("Surround inventoryOnly survived, enabled=" + m().surround.state.getValue());
 			});
-			render();
 		}
 		log("done");
 	}
