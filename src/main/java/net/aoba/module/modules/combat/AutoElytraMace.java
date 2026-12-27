@@ -28,7 +28,6 @@ import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -90,13 +89,13 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 	private final BooleanSetting lightning = BooleanSetting.builder().id("autoelytramace_lightning")
 			.displayName("Lightning")
-			.description("Smashes as soon as you have fallen far enough, then steers the elytra back onto the target. With Wind Burst on the mace the chain needs no more rockets.")
+			.description("Very fast low hops: hit, the elytra and rocket drive you straight back, hit again. Lights a new rocket whenever the last one burns out. Best with Wind Burst.")
 			.defaultValue(false).build();
 
-	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height")
+	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height_v2")
 			.displayName("Smash Height")
-			.description("Lightning: blocks to fall before smashing. 2 is the soonest that counts as a smash. Higher hits harder but slower.")
-			.defaultValue(2f).minValue(2f).maxValue(8f).step(1f).build();
+			.description("Lightning: how low the hops are, in blocks. 1.5 is the soonest that counts as a smash. Higher hits harder but slower.")
+			.defaultValue(1.5f).minValue(1.5f).maxValue(8f).step(0.5f).build();
 
 	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
 			.displayName("Start Key")
@@ -475,7 +474,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		boolean burning = burning();
 
 		// Where the climb has to reach for there to be room to fall and still hit.
-		double top = target.getY() + need + 2;
+		double top = target.getY() + need + 0.5;
 		if (y >= top)
 			climbed = true;
 
@@ -486,11 +485,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				smash();
 				return;
 			}
-			// Plain free fall is the fastest way down. Wings only when it would miss.
-			boolean missing = falling > delay && !inReach(3)
-					&& (burning || fallMiss() > 2.5 || y < target.getY() + 0.5);
-			// (Right after a smash the client can still report being on the ground.)
-			if (ground && bounce < 27 || missing) {
+			// Missed, or nothing to hit yet: wings back on to turn toward them.
+			if (ground && bounce < 27 || falling > delay && !inReach(3)) {
 				if (equipElytra())
 					falling = 0;
 				else
@@ -507,20 +503,13 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 		// Commit as soon as the fall will count by the time we are on them.
 		// (Not right after a smash: the old falling speed is still there until the server answers.)
-		if (!ground && bounce < 25 && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
+		if (!ground && bounce < 27 && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
 			if (removeElytra()) {
 				MC.player.stopFallFlying();
 				falling = 0;
 			} else {
 				stop("Free one inventory slot, or put a chestplate in your hotbar.");
 			}
-			return;
-		}
-
-		// The bounce already leads back onto them: wings off, gliding only slows the fall.
-		if (!burning && bounce > 0 && !ground && fallMiss() < 1.5 && removeElytra()) {
-			MC.player.stopFallFlying();
-			falling = 0;
 			return;
 		}
 
@@ -537,11 +526,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		Vec3 above = new Vec3(target.getX(), top + 2, target.getZ());
 		steer(!climbed ? above : burning ? beside(aimPoint()) : aimPoint(), 360f);
 
-		// Rockets only when there is no speed to work with: the take-off, a bounce that
-		// failed, or a target that got far away.
-		boolean stalled = !climbed && vy < 0.3;
-		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
-		if (!burning && bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
+		// Always have a rocket burning: it is what turns each hop straight back down.
+		if (!burning && rocketWait <= 0) {
 			useRocket(rocket);
 			burnUntil = MC.player.tickCount + 4; // until the rocket shows up
 			rocketWait = 2;
@@ -556,38 +542,16 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			stunned = true;
 			return;
 		}
-		// Wind Burst throws us back up: give that a chance before any rocket.
-		bounce = hasWindBurst() ? 30 : 0;
+		bounce = 30;
 		InteractionUtils.attack(target);
 		stunned = false;
 		climbed = false;
 		fallPeak = MC.player.getY();
 		rocketWait = 0;
 		falling = 0;
-		// Rocket still burning: wings on to ride it. Burnt out: the burst gives the height alone.
-		if (bounce == 0 || burning())
-			equipElytra();
-	}
-
-	/** How far sideways from the target a fall with no wings would come down. */
-	private double fallMiss() {
-		Vec3 pos = MC.player.position();
-		Vec3 vel = MC.player.getDeltaMovement();
-		double x = pos.x, y = pos.y, z = pos.z, vx = vel.x, vy = vel.y, vz = vel.z;
-		double tx = target.getX() - target.xo, tz = target.getZ() - target.zo;
-		int ticks = 0;
-		while (ticks < 60 && (vy > 0 || y > target.getY() + 2.5)) {
-			x += vx;
-			y += vy;
-			z += vz;
-			vx *= 0.91;
-			vz *= 0.91;
-			vy = (vy - 0.08) * 0.98;
-			ticks++;
-		}
-		// A player rarely runs one way for long, so only lead them a little.
-		int lead = Math.min(ticks, 10);
-		return Math.hypot(target.getX() + tx * lead - x, target.getZ() + tz * lead - z);
+		// Wings straight back on: the rocket pushes again the moment they open.
+		if (equipElytra())
+			falling = 0;
 	}
 
 	/**
@@ -608,13 +572,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	private boolean burning() {
 		return MC.player.tickCount < burnUntil || !MC.level.getEntitiesOfClass(FireworkRocketEntity.class,
 				MC.player.getBoundingBox().inflate(2)).isEmpty();
-	}
-
-	private boolean hasWindBurst() {
-		for (var entry : MC.player.getMainHandItem().getEnchantments().entrySet())
-			if (entry.getKey().is(Enchantments.WIND_BURST))
-				return true;
-		return false;
 	}
 
 	private double effectiveHeight() {
