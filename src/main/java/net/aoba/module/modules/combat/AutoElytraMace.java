@@ -94,8 +94,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height_v2")
 			.displayName("Smash Height")
-			.description("Lightning: how low the hops are, in blocks. 1.5 is the soonest that counts as a smash. Higher hits harder but slower.")
-			.defaultValue(1.5f).minValue(1.5f).maxValue(8f).step(0.5f).build();
+			.description("Lightning: how low the hops are, in blocks. 2 is the lowest that stays reliable. Higher hits harder but slower.")
+			.defaultValue(2f).minValue(1.5f).maxValue(8f).step(0.5f).build();
 
 	private final KeybindSetting startKey = KeybindSetting.builder().id("autoelytramace_start")
 			.displayName("Start Key")
@@ -482,7 +482,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				+ " pitch=" + Math.round(aimPitch) + " rk=" + MC.player.getInventory().countItem(Items.FIREWORK_ROCKET));
 
 		// Where the climb has to reach for there to be room to fall and still hit.
-		double top = target.getY() + need + 0.5;
+		double top = target.getY() + need + 2;
 		if (y >= top)
 			climbed = true;
 
