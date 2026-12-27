@@ -572,8 +572,8 @@ public class CombatTest implements FabricClientGameTest {
 					on(mm.antiknockback);
 				world.getServer().runOnServer(server -> {
 					var p = player(server);
-					p.push(0.9, 0.4, 0);
-					p.hurtMarked = true;
+					p.setDeltaMovement(0.9, 0.4, 0);
+					p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
 				});
 				context.waitTicks(20);
 				double a = pos()[0] - 0.5;
