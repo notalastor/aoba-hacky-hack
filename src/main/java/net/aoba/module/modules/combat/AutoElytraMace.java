@@ -92,11 +92,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			.description("Smashes as soon as you have fallen far enough, then steers the elytra back onto the target. With Wind Burst on the mace the chain needs no more rockets.")
 			.defaultValue(false).build();
 
-	private final BooleanSetting rocketDive = BooleanSetting.builder().id("autoelytramace_rocket_dive")
-			.displayName("Rocket Dive")
-			.description("Lightning with Wind Burst: a rocket cuts each bounce short and drives you back down. Much faster, about one rocket per hit.")
-			.defaultValue(true).build();
-
 	private final FloatSetting smashHeight = FloatSetting.builder().id("autoelytramace_smash_height")
 			.displayName("Smash Height")
 			.description("Lightning: blocks to fall before smashing. 2 is the soonest that counts as a smash. Higher hits harder but slower.")
@@ -157,7 +152,6 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		addSetting(saveRockets);
 		addSetting(lightning);
 		addSetting(smashHeight);
-		addSetting(rocketDive);
 		addSetting(startKey);
 		addSetting(stopKey);
 
@@ -487,8 +481,11 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				smash();
 				return;
 			}
-			// Missed, or nothing to hit yet: wings back on to turn toward them.
-			if (ground || falling > delay && !inReach(3)) {
+			// Plain free fall is the fastest way down. Wings only when it would miss.
+			boolean missing = falling > delay && !inReach(3)
+					&& (fallMiss() > 2.5 || y < target.getY() + 0.5);
+			// (Right after a smash the client can still report being on the ground.)
+			if (ground && bounce < 27 || missing) {
 				if (equipElytra())
 					falling = 0;
 				else
@@ -514,6 +511,13 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			return;
 		}
 
+		// The bounce already leads back onto them: wings off, gliding only slows the fall.
+		if (bounce > 0 && !ground && fallMiss() < 1.5 && removeElytra()) {
+			MC.player.stopFallFlying();
+			falling = 0;
+			return;
+		}
+
 		if (!MC.player.isFallFlying()) {
 			reopenElytra();
 			if (!MC.player.isFallFlying())
@@ -531,9 +535,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// failed, or a target that got far away.
 		boolean stalled = !climbed && vy < 0.3;
 		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
-		// High enough after a Wind Burst bounce: don't float to the top of it, drive back down.
-		boolean cut = rocketDive.getValue() && bounce > 0 && climbed && vy > -0.3;
-		if (rocketWait <= 0 && (cut || bounce <= 0 && (stalled || far))) {
+		if (bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
 			useRocket(rocket);
 			rocketWait = rocketDelay(rocket, 2);
 		}
@@ -554,8 +556,31 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		climbed = false;
 		fallPeak = MC.player.getY();
 		rocketWait = 0;
-		if (equipElytra())
-			falling = 0;
+		falling = 0;
+		// With Wind Burst the chestplate stays on: the burst gives the height by itself.
+		if (bounce == 0)
+			equipElytra();
+	}
+
+	/** How far sideways from the target a fall with no wings would come down. */
+	private double fallMiss() {
+		Vec3 pos = MC.player.position();
+		Vec3 vel = MC.player.getDeltaMovement();
+		double x = pos.x, y = pos.y, z = pos.z, vx = vel.x, vy = vel.y, vz = vel.z;
+		double tx = target.getX() - target.xo, tz = target.getZ() - target.zo;
+		int ticks = 0;
+		while (ticks < 60 && (vy > 0 || y > target.getY() + 2.5)) {
+			x += vx;
+			y += vy;
+			z += vz;
+			vx *= 0.91;
+			vz *= 0.91;
+			vy = (vy - 0.08) * 0.98;
+			ticks++;
+		}
+		// A player rarely runs one way for long, so only lead them a little.
+		int lead = Math.min(ticks, 10);
+		return Math.hypot(target.getX() + tx * lead - x, target.getZ() + tz * lead - z);
 	}
 
 	private boolean hasWindBurst() {
