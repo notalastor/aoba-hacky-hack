@@ -571,7 +571,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String cfg : new String[] { "wind bare f1", "wind bare f3", "wind bare f3 relight" }) {
+			for (String cfg : new String[] { "wind bare f1", "wind bare f3", "wind armor f3" }) {
 				// The test player sometimes loads in dead.
 				context.runOnClient(client -> {
 					if (client.player.getHealth() <= 0) {
@@ -594,7 +594,6 @@ public class CombatTest implements FabricClientGameTest {
 				context.runOnClient(client -> {
 					var module = Aoba.getInstance().moduleManager.autoelytramace;
 					set(module, "autoelytramace_lightning", true);
-					set(module, "autoelytramace_relight", cfg.endsWith("relight"));
 					enable(module, true);
 				});
 				context.waitTicks(5);
