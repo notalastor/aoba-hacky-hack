@@ -94,7 +94,8 @@ public class Surround extends Module implements TickListener {
 
 	private int getBlockInventorySlot() {
 		HashSet<Block> availableBlocks = blocks.getValue();
-		for (int i = 0; i < 36; i++) {
+		// Hotbar only: any other slot cannot be selected, and asking to crashed the game.
+		for (int i = 0; i < 9; i++) {
 			ItemStack stack = MC.player.getInventory().getItem(i);
 			if (stack != null && availableBlocks.contains(Block.byItem(stack.getItem()))) {
 				return i;
