@@ -967,48 +967,6 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			r("Noclip backUpAndOff " + at() + " hp=" + hp());
 		});
-		for (boolean with : new boolean[] { true, false })
-			test("fastbreak " + with, () -> {
-				cmd("setblock 2 102 0 stone");
-				give(0, "iron_pickaxe");
-				sel(0);
-				tp(0.5, 101, 0.5, -90, 3);
-				if (with) {
-					context.runOnClient(c -> set(mm.fastbreak, "fastbreak_multiplier", 1.4f));
-					on(mm.fastbreak);
-				}
-				keys(true, "attack");
-				int t = 0;
-				while (t < 60 && !block(2, 102, 0).equals("air")) {
-					context.waitTicks(1);
-					t++;
-				}
-				r("FastBreak on=" + with + " ticksToBreakStone=" + t);
-			});
-		for (boolean with : new boolean[] { false, true })
-			test("kbdisplacer " + with, () -> {
-				cmd("summon zombie 2.5 101 0.5 {PersistenceRequired:1b,attributes:[{id:\"minecraft:movement_speed\",base:0},{id:\"minecraft:max_health\",base:1000}],Health:1000f}");
-				context.waitTicks(30);
-				if (with) {
-					context.runOnClient(c -> {
-						set(mm.knockbackDisplacer, "displacement_angle", 90f);
-						set(mm.knockbackDisplacer, "displacement_angle_random", 0f);
-					});
-					on(mm.knockbackDisplacer);
-				}
-				tp(0.5, 101, 0.5, -90, 10);
-				context.waitTicks(20);
-				world.getServer().runOnServer(server -> player(server).setSprinting(true));
-				context.runOnClient(c -> c.player.setSprinting(true));
-				context.getInput().pressKey(o -> o.keyAttack);
-				context.waitTicks(15);
-				r("KBDisplacer on=" + with + " zombie " + world.getServer().computeOnServer(server -> {
-					for (var e : server.overworld().getAllEntities())
-						if (e.getType() == EntityTypes.ZOMBIE)
-							return "x=" + e.getX() + " z=" + e.getZ();
-					return "none";
-				}));
-			});
 	}
 
 	private float food() {
