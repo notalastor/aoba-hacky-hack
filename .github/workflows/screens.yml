@@ -28,4 +28,5 @@ jobs:
           cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true
           grep PROBE game.log > out/probe.txt || true
           git config user.name probe && git config user.email probe@users.noreply.github.com
+          cp -r build/run/clientGameTest/screenshots/audit_* out/ 2>/dev/null || cp $(find build -name "audit_*.png") out/ || true
           git add -f out && git commit -qm results && git push origin HEAD
