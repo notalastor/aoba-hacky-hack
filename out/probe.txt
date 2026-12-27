@@ -1,67 +1,17 @@
-[20:42:41] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[20:42:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak false
-[20:42:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=false ticksToBreakStone=9
-[20:42:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak true
-[20:42:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=true ticksToBreakStone=12
-[20:42:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofarm 0
-[20:43:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFarm x=0 cropsNow=0 seeds=0 wheatItems=0 bonemeal=47 slot=5 held=0 minecraft:air using=false
-[20:43:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofarm 40
-[20:43:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFarm x=40 cropsNow=1 seeds=0 wheatItems=1 bonemeal=45 slot=5 held=0 minecraft:air using=false
-[20:43:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START safewalk
-[20:43:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Safewalk client=3.29,101.00,0.50 server=3.29,101.00,0.50 (ledge at x=3)
-[20:43:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START jetpack
-[20:43:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Jetpack upIn20t=9.919999986886978
-[20:43:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip survival
-[20:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip survival hoverY=101.0 client=2.49,101.00,0.50 server=2.49,101.00,0.50 hp=20.0
-[20:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip creative
-[20:43:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip creative hoverY=101.0 client=2.49,101.00,0.50 server=2.49,101.00,0.50 hp=20.0
-[20:43:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker stone-pick
-[20:43:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker stone-pick left=14/20 floor=stone y=101.0
-[20:43:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker iron-slow
-[20:43:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker iron-slow left=3/20 floor=stone y=101.0
-[20:43:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nuker creative-mode
-[20:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Nuker creative-mode left=0/20 floor=stone y=101.0
-[20:43:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoeat hungry
-[20:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoEat foodBefore=2 after=20 bread=4/8 slot=3 held=0 minecraft:air using=false
-[20:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START step
-[20:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Step attrAfterDisable=0.6000000238418579
-[20:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reversestep false
-[20:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=false ticksToGround=19
-[20:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reversestep true
-[20:44:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=true ticksToGround=13
-[20:44:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speed
-[20:44:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Speed off=6.433516354908591 on=9.650274772030047 fovScaleAfter=0.5000000000000001
-[20:44:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START aimbot
-[20:44:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Aimbot from -60 to look=-89/0 (target -90)
-[20:44:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autofish
-[20:44:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoFish bobbers=1 slot=0 held=1 minecraft:fishing_rod using=false
-[20:44:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace false
-[20:44:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=false snowballsUsedIn20t=5
-[20:44:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace true
-[20:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=true snowballsUsedIn20t=16
-[20:44:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytrafly Bounce
-[20:44:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ElytraFly Bounce distanceIn60t=28.71746015610916 glidingTicks=50 client=17.22,99.94,0.50 server=16.59,100.45,0.50
-[20:44:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytratarget
-[20:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ElytraTarget gliding=true look=-44/41 rocketsUsed=1 client=-2.94,112.29,-1.51 server=-3.88,113.33,-2.48 slot=0 held=0 minecraft:air using=false
-[20:44:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger false
-[20:44:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=false foodPlusSatLost=1.0 distance=36.167181453297225
-[20:44:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger true
-[20:45:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=true foodPlusSatLost=0.0 distance=36.13478052218371
-[20:45:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START entitycontrol
-[20:45:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R EntityControl unsaddledHorseMoved=4.199999988079071 client=74.70,70.00,-108.50 server=74.70,70.00,-108.50
-[20:45:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nomissdelay false
-[20:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R NoMissDelay on=false attackStrengthAfter=0.6
-[20:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START nomissdelay true
-[20:45:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R NoMissDelay on=true attackStrengthAfter=1.0
-[20:45:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer false
-[20:45:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=false zombie x=6.09164171905623 z=0.5
-[20:45:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer true
-[20:45:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=true zombie x=6.09164171905623 z=0.5
-[20:45:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START randomplace
-[20:45:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R RandomPlace slotsSeen=[0, 1, 2]
-[20:45:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R RandomPlace noBlockInAllowedSlots survived
-[20:45:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autosign
-[20:45:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoSign secondSignScreen=null signsLeft=2 texts={back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},components:{},front_text:{color:"black",has_glowing_text:0b,messages:["hello","","",""]},is_waxed:0b}{back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},components:{},front_text:{color:"black",has_glowing_text:0b,messages:["hello","","",""]},is_waxed:0b}
-[20:45:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoominous
-[20:45:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoOminous afterOtherBar=4/4 afterRaidBar=3 slot=0 held=0 minecraft:air using=false
-[20:45:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[20:48:24] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[20:48:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip survival
+[20:48:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip survival hoverY=101.0 client=2.77,101.00,0.50 server=2.77,101.00,0.50 hp=20.0
+[20:48:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip creative
+[20:48:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip creative hoverY=101.0 client=2.77,101.00,0.50 server=2.77,101.00,0.50 hp=20.0
+[20:48:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START noclip down
+[20:48:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip sinkIntoFloor client=0.50,97.00,0.50 server=0.50,97.00,0.50 hp=20.0
+[20:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Noclip backUpAndOff client=0.50,101.00,0.50 server=0.50,101.00,0.50 hp=20.0
+[20:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak true
+[20:48:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=true ticksToBreakStone=7
+[20:48:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastbreak false
+[20:48:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastBreak on=false ticksToBreakStone=14
+[20:48:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer false
+[20:48:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=false zombie x=6.09164171905623 z=0.5
+[20:48:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kbdisplacer true
+[20:49:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R KBDisplacer on=true zombie x=3.5261833592241536 z=3.0654583598320757
+[20:49:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
