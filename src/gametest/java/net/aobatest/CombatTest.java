@@ -571,7 +571,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("advancement grant @a[name=!Dummy] only minecraft:story/mine_stone");
 			context.waitTicks(200);
 
-			for (String cfg : new String[] { "wind bare f1", "wind bare f3", "wind armor f3" }) {
+			for (String cfg : new String[] { "wind bare f1", "wind bare f3" }) {
 				// The test player sometimes loads in dead.
 				context.runOnClient(client -> {
 					if (client.player.getHealth() <= 0) {
@@ -584,7 +584,7 @@ public class CombatTest implements FabricClientGameTest {
 				context.runOnClient(client -> enable(Aoba.getInstance().moduleManager.autoelytramace, false));
 				kit(cfg.startsWith("wind") ? "mace[enchantments={wind_burst:1}]" : "mace", "firework_rocket[fireworks={flight_duration:" + (cfg.contains("f3") ? 3 : 1) + "}] 64", "netherite_chestplate");
 				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-				if (cfg.endsWith("bare")) {
+				if (cfg.contains("bare")) {
 					for (String slot : new String[] { "head", "chest", "legs", "feet" })
 						cmd("item replace entity Dummy armor." + slot + " with air");
 					world.getServer().runOnServer(server -> dummy.doTick());

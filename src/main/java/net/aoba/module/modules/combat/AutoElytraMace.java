@@ -458,7 +458,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		double need = smashHeight.getValue();
 		int delay = Math.round(swapDelay.getValue());
 
-		System.out.println("PROBE LT t=" + MC.player.tickCount + " y=" + Math.round(y * 10) / 10.0 + " vy=" + Math.round(vy * 100) / 100.0
+		System.out.println("PROBE OLD t=" + MC.player.tickCount + " y=" + Math.round(y * 10) / 10.0 + " vy=" + Math.round(vy * 100) / 100.0
 				+ " fly=" + MC.player.isFallFlying() + " ely=" + elytraOn + " g=" + ground + " climbed=" + climbed + " fall=" + Math.round(fallPeak - y)
 				+ " d=" + Math.round(MC.player.distanceTo(target) * 10) / 10.0 + " rk=" + MC.player.getInventory().countItem(Items.FIREWORK_ROCKET));
 		// The server forgets a fall while the elytra is gliding gently.
@@ -475,6 +475,10 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 		// A rocket stays attached and pushes again every time the wings reopen.
 		boolean burning = MC.player.tickCount < burnUntil;
+		System.out.println("PROBE LT t=" + MC.player.tickCount + " y=" + Math.round(y * 10) / 10.0 + " vy=" + Math.round(vy * 100) / 100.0
+				+ " fly=" + MC.player.isFallFlying() + " ely=" + elytraOn + " g=" + ground + " cl=" + climbed + " burn=" + burning + " b=" + bounce
+				+ " fall=" + Math.round(fallen * 10) / 10.0 + " d=" + Math.round(MC.player.distanceTo(target) * 10) / 10.0
+				+ " pitch=" + Math.round(aimPitch) + " rk=" + MC.player.getInventory().countItem(Items.FIREWORK_ROCKET));
 
 		// Where the climb has to reach for there to be room to fall and still hit.
 		double top = target.getY() + need + 2;
