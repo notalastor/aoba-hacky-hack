@@ -24,6 +24,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -471,7 +472,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			bounce = 0; // the bounce is over, rockets are allowed again
 
 		// A rocket stays attached and pushes again every time the wings reopen.
-		boolean burning = MC.player.tickCount < burnUntil;
+		boolean burning = burning();
 
 		// Where the climb has to reach for there to be room to fall and still hit.
 		double top = target.getY() + need + 2;
@@ -505,7 +506,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		}
 
 		// Commit as soon as the fall will count by the time we are on them.
-		if (!ground && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
+		// (Not right after a smash: the old falling speed is still there until the server answers.)
+		if (!ground && bounce < 25 && fallen + Math.max(0, -vy) * delay >= need && inReach(delay)) {
 			if (removeElytra()) {
 				MC.player.stopFallFlying();
 				falling = 0;
@@ -540,10 +542,8 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		boolean stalled = !climbed && vy < 0.3;
 		boolean far = MC.player.distanceTo(target) > 16 && MC.player.getDeltaMovement().length() < 1;
 		if (!burning && bounce <= 0 && rocketWait <= 0 && (stalled || far)) {
-			var fw = MC.player.getInventory().getItem(rocket.slot()).get(DataComponents.FIREWORKS);
 			useRocket(rocket);
-			// Shortest burn is 10 ticks per flight level plus 10, up to 11 more.
-			burnUntil = MC.player.tickCount + 10 * (1 + (fw == null ? 1 : fw.flightDuration())) + 4;
+			burnUntil = MC.player.tickCount + 4; // until the rocket shows up
 			rocketWait = 2;
 		}
 	}
@@ -565,7 +565,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		rocketWait = 0;
 		falling = 0;
 		// Rocket still burning: wings on to ride it. Burnt out: the burst gives the height alone.
-		if (bounce == 0 || MC.player.tickCount < burnUntil)
+		if (bounce == 0 || burning())
 			equipElytra();
 	}
 
@@ -588,6 +588,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// A player rarely runs one way for long, so only lead them a little.
 		int lead = Math.min(ticks, 10);
 		return Math.hypot(target.getX() + tx * lead - x, target.getZ() + tz * lead - z);
+	}
+
+	/** Is a rocket of ours still attached? It stays on us with the wings off too. */
+	private boolean burning() {
+		return MC.player.tickCount < burnUntil || !MC.level.getEntitiesOfClass(FireworkRocketEntity.class,
+				MC.player.getBoundingBox().inflate(2)).isEmpty();
 	}
 
 	private boolean hasWindBurst() {
