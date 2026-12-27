@@ -512,7 +512,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		// The server wants a little more than the number itself.
 		double wanted = need + 0.1;
 		double strikeY = y + Math.min(0, vy) * delay;
-		if (!ground && bounce < 27 && fallen + Math.max(0, -vy) * delay >= wanted && inReach(delay)
+		if (!ground && bounce <= 21 && fallen + Math.max(0, -vy) * delay >= wanted && inReach(delay)
 				&& strikeY >= target.getY() + FLOOR_GAP) {
 			if (removeElytra()) {
 				MC.player.stopFallFlying();
@@ -534,7 +534,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			climbed = false;
 
 		Vec3 above = new Vec3(target.getX(), top + 2, target.getZ());
-		steer(!climbed ? above : burning ? beside(aimPoint()) : aimPoint(), 360f);
+		// A target shrugs off a hit within half a second of the last one. If we are back up
+		// sooner, hang there: with a rocket, looking straight down and up by turns stays put.
+		if (climbed && burning && bounce > 23)
+			steer(new Vec3(MC.player.getX(), y + (vy > 0 ? -10 : 10), MC.player.getZ()), 360f);
+		else
+			steer(!climbed ? above : burning ? beside(aimPoint()) : aimPoint(), 360f);
 
 		// Always have a rocket burning: it is what turns each hop straight back down.
 		if (!burning && rocketWait <= 0) {
