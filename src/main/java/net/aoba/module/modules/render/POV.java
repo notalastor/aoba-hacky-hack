@@ -25,7 +25,7 @@ public class POV extends Module implements TickListener {
 	private String povString = null;
 	private Entity povEntity = null;
 
-	private final boolean fakePlayerSpawned = false;
+	private static final int STAND_IN_ID = -3;
 
 	public POV() {
 		super("POV");
@@ -36,10 +36,7 @@ public class POV extends Module implements TickListener {
 	@Override
 	public void onDisable() {
 		Minecraft.getInstance().setCameraEntity(MC.player);
-		if (fakePlayer != null) {
-			fakePlayer.despawn();
-			MC.level.removeEntity(-3, null);
-		}
+		removeStandIn();
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 	}
 
@@ -78,27 +75,30 @@ public class POV extends Module implements TickListener {
 				povEntity = entity;
 			}
 		}
-		if (Minecraft.getInstance().getCameraEntity() == povEntity) {
-			if (!fakePlayerSpawned) {
-				fakePlayer = new FakePlayerEntity();
-				fakePlayer.restoreFrom(player);
-				fakePlayer.yHeadRot = player.yHeadRot;
-				MC.level.addEntity(fakePlayer);
-			}
-			fakePlayer.restoreFrom(player);
-			fakePlayer.yHeadRot = player.yHeadRot;
-		} else {
-			if (fakePlayer != null) {
-				fakePlayer.despawn();
-				MC.level.removeEntity(-3, null);
-			}
-
-			if (povEntity == null) {
-				Minecraft.getInstance().setCameraEntity(MC.player);
-			} else {
-				Minecraft.getInstance().setCameraEntity(povEntity);
-			}
+		if (povEntity == null) {
+			// Nobody to watch (or they left): look through our own eyes again.
+			Minecraft.getInstance().setCameraEntity(player);
+			removeStandIn();
+			return;
 		}
+		Minecraft.getInstance().setCameraEntity(povEntity);
+		// One stand-in so you can still see where your own body is.
+		if (fakePlayer == null || fakePlayer.isRemoved()) {
+			fakePlayer = new FakePlayerEntity();
+			fakePlayer.setId(STAND_IN_ID);
+			MC.level.addEntity(fakePlayer);
+		}
+		fakePlayer.restoreFrom(player);
+		fakePlayer.setId(STAND_IN_ID);
+		fakePlayer.yHeadRot = player.yHeadRot;
+	}
+
+	private void removeStandIn() {
+		if (fakePlayer == null)
+			return;
+		if (MC.level != null)
+			MC.level.removeEntity(STAND_IN_ID, Entity.RemovalReason.DISCARDED);
+		fakePlayer = null;
 	}
 
 	@Override
