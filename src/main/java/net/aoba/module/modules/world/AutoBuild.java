@@ -343,14 +343,23 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		// Sand and gravel only once there is something under them.
 		if (goal.getBlock() instanceof FallingBlock && MC.level.getBlockState(pos.below()).canBeReplaced())
 			return null;
-		for (Direction side : Direction.values()) {
-			// A half-built double slab is clicked on itself.
-			BlockPos support = doubleSlabPending(now, goal) ? pos : pos.relative(side);
-			Direction face = side.getOpposite();
+		// A half-built double slab can also be finished by clicking the slab itself.
+		boolean half = doubleSlabPending(now, goal);
+		for (int i = 0; i < (half ? 12 : 6); i++) {
+			Direction face = Direction.values()[i % 6].getOpposite();
+			BlockPos support = i < 6 ? pos.relative(Direction.values()[i]) : pos;
 			BlockState supportState = MC.level.getBlockState(support);
-			if (support != pos && supportState.canBeReplaced())
+			if (i < 6 && supportState.canBeReplaced())
 				continue;
 			Vec3 middle = Vec3.atCenterOf(support).add(face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
+			// The face of a half slab is not on the edge of the block.
+			var shape = supportState.getShape(MC.level, support);
+			if (!shape.isEmpty()) {
+				var box = shape.bounds();
+				double edge = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? box.max(face.getAxis())
+						: box.min(face.getAxis());
+				middle = middle.with(face.getAxis(), support.get(face.getAxis()) + edge);
+			}
 			for (double a : SPOTS) {
 				for (double b : SPOTS) {
 					Vec3 point = switch (face.getAxis()) {
@@ -409,10 +418,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 
 	/** Looks for the next block, a slice of the list per tick so big builds stay smooth. */
 	private Click next() {
-		if (cursor >= todo.size()) {
-			cursor = 0;
+		if (cursor == 0)
 			missing.clear();
-		}
 		double range = MC.player.blockInteractionRange() + 1;
 		Vec3 eye = MC.player.getEyePosition();
 		List<BlockPos> near = new ArrayList<>();
