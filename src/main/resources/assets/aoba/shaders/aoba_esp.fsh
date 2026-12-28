@@ -50,15 +50,20 @@ void main() {
         alpha = center.a * 0.55;
         rgb = mix(rgb, mix(tint, vec3(1.0), 0.6), rim);
         alpha = max(alpha, rim);
-        rgb += tint * halo * 2.6 * strength * pulse;
-        alpha += halo * 0.7 * strength;
+        rgb += tint * halo * 4.5 * strength * pulse;
+        alpha += halo * 1.3 * strength;
     } else {
+        // Warped, uneven streaks, so it shimmers like the enchantment glint instead of forming a grid.
         vec2 p = uv * size / scale;
-        float sweep = pow(0.5 + 0.5 * sin(TAU * ((p.x * 0.8 + p.y) / 110.0 - phase * 4.0)), 6.0);
-        float cross = pow(0.5 + 0.5 * sin(TAU * ((p.x - p.y * 0.6) / 170.0 + phase * 3.0)), 8.0);
-        vec3 sheen = mix(tint, vec3(0.75, 0.45, 1.0), 0.6);
+        p += 22.0 * vec2(sin(p.y / 47.0 + TAU * phase), sin(p.x / 61.0 - TAU * phase));
+        float wide = pow(0.5 + 0.5 * sin(TAU * ((p.x * 0.9 + p.y * 0.45) / 150.0 - phase * 3.0)), 4.0);
+        float thin = pow(0.5 + 0.5 * sin(TAU * ((p.x * 0.7 + p.y * 0.6) / 63.0 - phase * 5.0)), 10.0);
+        float patchy = 0.55 + 0.45 * sin(p.x / 83.0 - p.y / 59.0 + TAU * phase);
+        float sweep = wide * patchy;
+        float cross = thin * (1.0 - patchy * 0.6);
+        vec3 sheen = mix(tint, vec3(0.72, 0.35, 1.0), 0.75);
         float body = max(inside * min(center.a * 2.5, 1.0), 0.0);
-        rgb = center.rgb + body * (sheen * (sweep * 0.65 + cross * 0.55) + vec3(1.0) * sweep * cross * 0.9) * strength;
+        rgb = center.rgb + body * (sheen * (sweep * 0.8 + cross * 0.6) + vec3(1.0) * sweep * cross * 0.3) * strength;
         alpha = center.a + body * (sweep + cross) * 0.2 * strength;
         rgb = mix(rgb, mix(tint, vec3(1.0), 0.35), rim * 0.8);
         alpha = max(alpha, rim * 0.8);
