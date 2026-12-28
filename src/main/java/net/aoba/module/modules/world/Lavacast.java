@@ -75,7 +75,8 @@ public class Lavacast extends Module implements TickListener {
 			stop("Need a lava bucket and a water bucket in your hotbar.");
 			return;
 		}
-		MC.player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(target));
+		// Aim at the pillar's top face: the middle of the air block can be seen past the edge.
+		MC.player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atBottomCenterOf(target));
 		MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
 		swapBack();
 

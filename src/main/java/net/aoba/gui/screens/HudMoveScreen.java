@@ -82,7 +82,18 @@ public class HudMoveScreen extends Screen {
 		float s = scale();
 		dragged.position.setX(dragged.position.getX() + (float) dx / s);
 		dragged.position.setY(dragged.position.getY() + (float) dy / s);
+		keepOnScreen(dragged);
 		return true;
+	}
+
+	/** A HUD dragged off the window could never be picked up again. */
+	private void keepOnScreen(HudWindow hud) {
+		var window = minecraft.getWindow();
+		Rectangle r = hud.getActualSize();
+		float maxX = Math.max(0, window.getWidth() - Math.max(30, r.width()));
+		float maxY = Math.max(0, window.getHeight() - Math.max(12, r.height()));
+		hud.position.setX(Math.max(0f, Math.min(maxX, hud.position.getX())));
+		hud.position.setY(Math.max(0f, Math.min(maxY, hud.position.getY())));
 	}
 
 	@Override

@@ -266,17 +266,17 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		toolsPane.addWindow(new MacroWindow());
 		
 		moduleSelector = new ModuleSelectorHud();
-		armorHud = new ArmorHud(0, 0);
-		timeHud = new TimeHud(0, 0);
-		dayHud = new DayHud(0, 0);
-		moduleArrayListHud = new ModuleArrayListHud(0, 0);
-		watermarkHud = new WatermarkHud(0, 0);
-		coordsHud = new CoordsHud(0, 0);
-		netherCoordsHud = new NetherCoordsHud(0, 0);
-		fpsHud = new FPSHud(0, 0);
-		pingHud = new PingHud(0, 0);
-		speedHud = new SpeedHud(0, 0);
-		inputHud = new InputHud(0,0);
+		armorHud = new ArmorHud(10, 550);
+		timeHud = new TimeHud(10, 330);
+		dayHud = new DayHud(10, 360);
+		moduleArrayListHud = new ModuleArrayListHud(330, 10);
+		watermarkHud = new WatermarkHud(10, 300);
+		coordsHud = new CoordsHud(10, 390);
+		netherCoordsHud = new NetherCoordsHud(10, 420);
+		fpsHud = new FPSHud(10, 450);
+		pingHud = new PingHud(10, 480);
+		speedHud = new SpeedHud(10, 510);
+		inputHud = new InputHud(10, 620);
 		minimapHud = new MinimapHud(10, 10);
 
 		ArrayList<HudWindow> huds = Lists.newArrayList(moduleSelector, armorHud, timeHud, dayHud,
