@@ -1486,12 +1486,27 @@ public class CombatTest implements FabricClientGameTest {
 			});
 		test("focusfps3", () -> {
 			java.util.function.Supplier<String> limit = () -> context.computeOnClient(c -> String.valueOf(c.getFramerateLimitTracker().getFramerateLimit()));
-			context.runOnClient(c -> c.setWindowActive(false));
+			java.util.function.Consumer<Boolean> focus = v -> context.runOnClient(c -> {
+				for (Object o : new Object[] { c, c.getWindow() })
+					for (var fld : o.getClass().getDeclaredFields()) {
+						String n = fld.getName().toLowerCase();
+						if (fld.getType() == boolean.class && (n.contains("active") || n.contains("focus"))) {
+							try {
+								fld.setAccessible(true);
+								fld.setBoolean(o, v);
+								log("focus field " + n);
+							} catch (ReflectiveOperationException e) {
+								log("focus " + e);
+							}
+						}
+					}
+			});
+			focus.accept(false);
 			String off = limit.get();
 			on(mm.focusfps);
-			context.runOnClient(c -> c.setWindowActive(false));
-			r("FocusFPS unfocused off=" + off + " on=" + limit.get());
-			context.runOnClient(c -> c.setWindowActive(true));
+			focus.accept(false);
+			r("FocusFPS active=" + clientBool(c -> c.isWindowActive()) + " off=" + off + " on=" + limit.get());
+			focus.accept(true);
 		});
 		test("tooltips3", () -> {
 			give(0, "shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:64}},{slot:13,item:{id:\"minecraft:netherite_sword\"}}]]");
