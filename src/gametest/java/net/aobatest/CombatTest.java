@@ -989,12 +989,24 @@ public class CombatTest implements FabricClientGameTest {
 			context.getInput().releaseMouse(left);
 			context.waitTicks(60);
 			r("MenuDrag draggedBackPastTop scroll=" + num("scroll"));
-			// A plain click still works: the first card's header.
+			// A plain click on a card header still works.
 			String before = context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded")));
-			cursor(200, 90);
+			context.getInput().setCursorPos(360, 215);
+			context.waitTicks(3);
 			context.getInput().pressMouse(left);
-			context.waitTicks(10);
-			r("MenuDrag click before=" + before + " after=" + context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded"))));
+			context.waitTicks(20);
+			r("MenuDrag cardClick before=" + before + " after=" + context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded"))) + " content=" + num("contentHeight"));
+			// A quick flick keeps gliding after the button is let go.
+			context.getInput().setCursorPos(900, 600);
+			context.waitTicks(3);
+			float at = num("scroll");
+			context.getInput().holdMouse(left);
+			for (int i = 1; i <= 4; i++)
+				context.getInput().setCursorPos(900, 600 - i * 40);
+			context.getInput().releaseMouse(left);
+			float letGo = num("scroll");
+			context.waitTicks(40);
+			r("MenuDrag flick from=" + at + " atRelease=" + letGo + " settled=" + num("scroll"));
 			shot("audit_menu_clicked");
 			context.runOnClient(c -> c.gui.setScreen(null));
 		});
