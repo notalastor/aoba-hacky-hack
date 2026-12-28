@@ -110,6 +110,13 @@ public class AobaClickScreen extends Screen {
 	private Consumer<Keybind> bindSet;
 	private Consumer<String> focusSet;
 	private String dragging;
+	/** Controls that react as soon as they are pressed (sliders). */
+	private final java.util.Set<String> instant = new java.util.HashSet<>();
+	/** A left press on the cards: it becomes a click on release, or a scroll once the mouse moves. */
+	private boolean pressed, scrolling;
+	private Runnable pressedClick;
+	private float pressX, pressY, pressScroll, lastDragY, velocity;
+	private long lastDragTime;
 	private Consumer<Float> dragSet;
 	private float dragMin, dragMax, dragStep, dragX, dragW, zoom = 1;
 	/** Scroll to this card once it has been laid out. */
@@ -181,7 +188,7 @@ public class AobaClickScreen extends Screen {
 			return;
 		page = name;
 		search = "";
-		scroll = shownScroll = 0;
+		scroll = shownScroll = velocity = 0;
 		focus = null;
 		slide = 0;
 		GuiSfx.TAB.play();
@@ -521,8 +528,21 @@ public class AobaClickScreen extends Screen {
 		float x = SIDE + 14, y = TOP + 22, w = W - x - 14, h = H - y - 10;
 		text(search.isEmpty() ? page.toUpperCase() : "SEARCH", x, TOP + 3, GOLD, 1.3f);
 
-		scroll = Math.max(0, Math.min(scroll, contentHeight - h));
-		shownScroll += (scroll - shownScroll) * (1 - (float) Math.exp(-18 * dt));
+		float max = Math.max(0, contentHeight - h);
+		if (scrolling) {
+			shownScroll = scroll;
+		} else {
+			// Keep gliding after a fling, then spring back if it ran past an end.
+			scroll += velocity * dt;
+			velocity *= (float) Math.exp(-4 * dt);
+			if (scroll < 0 || scroll > max) {
+				velocity *= (float) Math.exp(-14 * dt);
+				scroll += (Math.max(0, Math.min(scroll, max)) - scroll) * (1 - (float) Math.exp(-12 * dt));
+			}
+			if (Math.abs(velocity) < 8)
+				velocity = 0;
+			shownScroll += (scroll - shownScroll) * (1 - (float) Math.exp(-18 * dt));
+		}
 		float top = y - shownScroll + (1 - slide) * 24;
 		List<Card> cards = cards();
 
@@ -554,7 +574,7 @@ public class AobaClickScreen extends Screen {
 
 		if (contentHeight > h) {
 			float bar = Math.max(24, h * h / contentHeight);
-			box(W - 9, y + (h - bar) * Math.min(1, shownScroll / (contentHeight - h)), 3, bar, 1.5f, CRIMSON);
+			box(W - 9, y + (h - bar) * Math.max(0, Math.min(1, shownScroll / (contentHeight - h))), 3, bar, 1.5f, CRIMSON);
 		}
 	}
 
@@ -673,6 +693,7 @@ public class AobaClickScreen extends Screen {
 					dot(x + INNER * t, y + 16, 9, alpha(GOLD, 0.25f));
 				dot(x + INNER * t, y + 16, hot ? 6 : 5, GOLD);
 				float left = x;
+				instant.add(key);
 				hit(key, x - 4, y + 8, INNER + 8, 16, () -> {
 					dragging = key;
 					dragSet = set;
@@ -895,39 +916,79 @@ public class AobaClickScreen extends Screen {
 			return true;
 		}
 		focus = null;
+		float x = mouseX, y = mouseY;
+		boolean left = event.button() == MouseButton.LEFT;
+		boolean onCards = x >= SIDE + 10 && y >= TOP + 20;
+		// A press that stops a glide doesn't also click what is under it.
+		boolean gliding = Math.abs(velocity) > 60;
+		velocity = 0;
+		Hit target = null;
 		// Topmost first: things drawn later sit on top.
-		for (int i = hits.size() - 1; i >= 0; i--) {
+		for (int i = hits.size() - 1; i >= 0 && target == null; i--) {
 			Hit hit = hits.get(i);
-			float x = mouseX, y = mouseY;
-			if (x >= hit.x && x < hit.x + hit.w && y >= hit.y && y < hit.y + hit.h) {
-				// Right-click a card to switch it without aiming at the toggle.
-				if (event.button() == MouseButton.RIGHT && hit.right != null)
-					hit.right.run();
-				else if (event.button() == MouseButton.LEFT)
-					hit.action.run();
-				return true;
-			}
+			if (x >= hit.x && x < hit.x + hit.w && y >= hit.y && y < hit.y + hit.h)
+				target = hit;
+		}
+		if (left && onCards && (target == null || !instant.contains(target.id))) {
+			pressed = true;
+			scrolling = false;
+			pressX = x;
+			pressY = lastDragY = y;
+			pressScroll = scroll = shownScroll;
+			lastDragTime = System.nanoTime();
+			pressedClick = target == null || gliding ? null : target.action;
+		} else if (target != null) {
+			// Right-click a card to switch it without aiming at the toggle.
+			if (event.button() == MouseButton.RIGHT && target.right != null)
+				target.right.run();
+			else if (left)
+				target.action.run();
 		}
 		return true;
 	}
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-		if (dragging == null)
-			return false;
 		mouseX = (float) ((event.x() - originX) / zoom);
-		drag();
+		if (dragging != null) {
+			drag();
+			return true;
+		}
+		if (!pressed)
+			return false;
+		float y = (float) ((event.y() - originY) / zoom);
+		if (!scrolling && Math.hypot(mouseX - pressX, y - pressY) < 5)
+			return true;
+		scrolling = true;
+		long now = System.nanoTime();
+		float seconds = Math.max(0.001f, (now - lastDragTime) / 1e9f);
+		velocity = velocity * 0.4f + (lastDragY - y) / seconds * 0.6f;
+		lastDragTime = now;
+		lastDragY = y;
+		float max = Math.max(0, contentHeight - (H - TOP - 32));
+		float wanted = pressScroll + pressY - y;
+		// Past either end the cards follow at a third of the speed, like a rubber band.
+		scroll = wanted < 0 ? wanted / 3 : wanted > max ? max + (wanted - max) / 3 : wanted;
 		return true;
 	}
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
 		dragging = null;
+		if (pressed && !scrolling && pressedClick != null)
+			pressedClick.run();
+		// Holding still before letting go is not a fling.
+		if (!scrolling || System.nanoTime() - lastDragTime > 90_000_000L)
+			velocity = 0;
+		velocity = Math.max(-2600, Math.min(2600, velocity));
+		pressed = scrolling = false;
+		pressedClick = null;
 		return true;
 	}
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		velocity = 0;
 		scroll -= (float) scrollY * 46;
 		return true;
 	}
@@ -945,7 +1006,7 @@ public class AobaClickScreen extends Screen {
 			}
 		} else if (search.length() < 24 && typed.matches("[A-Za-z0-9 _-]")) {
 			search += typed;
-			scroll = shownScroll = 0;
+			scroll = shownScroll = velocity = 0;
 		}
 		return true;
 	}
