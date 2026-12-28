@@ -138,3 +138,10 @@ dependencies {
 		runtimeOnly files('libs/baritone.jar')
 	}
 }
+
+// Probe only: run the game test with the real Baritone installed.
+dependencies {
+	if (file('libs/baritone.jar').exists()) {
+		runtimeOnly files('libs/baritone.jar')
+	}
+}

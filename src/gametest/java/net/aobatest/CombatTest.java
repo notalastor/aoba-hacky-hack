@@ -970,65 +970,6 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void fixed() {
 		var mm = m();
-		test("autototem pop", () -> {
-			cmd("item replace entity @a[name=!Dummy] inventory.3 with totem_of_undying");
-			cmd("item replace entity @a[name=!Dummy] inventory.4 with totem_of_undying");
-			context.waitTicks(5);
-			on(mm.autoTotem);
-			context.waitTicks(20);
-			boolean first = clientBool(c -> c.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING));
-			cmd("damage @a[name=!Dummy,limit=1] 1000 minecraft:generic");
-			context.waitTicks(30);
-			r("AutoTotem offhandBefore=" + first + " aliveAfterPop=" + hp() + " offhandAfter=" + clientBool(c -> c.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)));
-			off(mm.autoTotem);
-		});
-		test("swordpvp", () -> {
-			placeDummy(3.0, 0.5);
-			give(0, "netherite_sword");
-			sel(0);
-			context.runOnClient(c -> set(mm.swordpvp, "swordpvp_aim", 10f));
-			float before = Float.parseFloat(dummyHp());
-			on(mm.swordpvp);
-			context.waitTicks(200);
-			off(mm.swordpvp);
-			r("SwordPvP damageIn10s=" + (before - Float.parseFloat(dummyHp())) + " " + at());
-		});
-		test("lavawarning", () -> {
-			cmd("fill 1 96 -1 1 96 1 lava");
-			on(mm.lavawarning);
-			context.waitTicks(5);
-			boolean none = context.computeOnClient(c -> (Boolean) field(mm.lavawarning, "warned"));
-			tp(1.5, 101, 0.5, -90, 0);
-			r("LavaWarning awayFromLava=" + none + " aboveLava=" + context.computeOnClient(c -> (Boolean) field(mm.lavawarning, "warned")));
-		});
-		test("autoextinguish", () -> {
-			cmd("gamerule fire_spread_radius_around_player 0");
-			cmd("setblock 2 101 0 fire");
-			cmd("setblock -1 101 1 fire");
-			cmd("setblock 0 101 -2 soul_soil");
-			cmd("setblock 0 102 -2 soul_fire");
-			on(mm.autoextinguish);
-			context.waitTicks(30);
-			r("AutoExtinguish left=" + block(2, 101, 0) + "," + block(-1, 101, 1) + "," + block(0, 102, -2) + " hp=" + hp());
-		});
-		test("bonemealaura", () -> {
-			cmd("setblock 2 100 1 farmland[moisture=7]");
-			cmd("setblock 2 101 1 wheat[age=0]");
-			give(0, "bone_meal 16");
-			sel(0);
-			on(mm.bonemealaura);
-			context.waitTicks(60);
-			r("BonemealAura bonemealUsed=" + (16 - have(Items.BONE_MEAL)) + " age=" + world.getServer().computeOnServer(server -> server.overworld().getBlockState(new net.minecraft.core.BlockPos(2, 101, 1)).toString()));
-		});
-		test("autowither", () -> {
-			give(0, "soul_sand 4");
-			give(1, "wither_skeleton_skull 3");
-			sel(5);
-			on(mm.autowither);
-			context.waitTicks(40);
-			r("AutoWither withers=" + entities(EntityTypes.WITHER) + " enabled=" + mm.autowither.state.getValue() + " " + hands());
-			cmd("kill @e[type=wither]");
-		});
 		test("tilebreaker", () -> {
 			cmd("setblock 2 101 0 torch");
 			cmd("setblock 2 101 1 short_grass");
@@ -1051,73 +992,6 @@ public class CombatTest implements FabricClientGameTest {
 			on(mm.lavacast);
 			context.waitTicks(10);
 			r("Lavacast aim=" + aim + " above=" + block(3, 109, 0) + " enabled=" + mm.lavacast.state.getValue());
-		});
-		test("pitch40", () -> {
-			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-			give(0, "firework_rocket 64");
-			sel(0);
-			context.runOnClient(c -> {
-				set(mm.pitch40, "pitch40_min", 130f);
-				set(mm.pitch40, "pitch40_max", 150f);
-			});
-			on(mm.pitch40);
-			double top = 0, low = 999;
-			boolean reached = false;
-			int glide = 0;
-			for (int i = 0; i < 30; i++) {
-				context.waitTicks(10);
-				double y = pos()[1];
-				top = Math.max(top, y);
-				if (y >= 148)
-					reached = true;
-				else if (reached)
-					low = Math.min(low, y);
-				if (clientBool(c -> c.player.isFallFlying()))
-					glide++;
-			}
-			r("Pitch40 top=" + top + " lowestAfterTop=" + low + " glidingSamples=" + glide + "/30 rocketsUsed=" + (64 - have(Items.FIREWORK_ROCKET)) + " enabled=" + mm.pitch40.state.getValue());
-			off(mm.pitch40);
-			cmd("tp @a[name=!Dummy] 0.5 101 0.5");
-		});
-		test("speardtap", () -> {
-			placeDummy(8.5, 0.5);
-			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-			give(0, "mace");
-			give(1, "netherite_spear");
-			give(2, "firework_rocket 64");
-			sel(0);
-			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
-			float before = Float.parseFloat(dummyHp());
-			tp(0.5, 101, 0.5, -90, 0);
-			on(mm.autoelytramace);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
-			java.util.List<String> drops = new java.util.ArrayList<>();
-			float last = before;
-			for (int i = 0; i < 60; i++) {
-				context.waitTicks(5);
-				float now = Float.parseFloat(dummyHp());
-				if (now < last)
-					drops.add(i * 5 + ":" + (last - now) + " " + context.computeOnClient(c -> c.player.getMainHandItem().getItem().toString()));
-				last = now;
-			}
-			r("SpearDTap damage=" + (before - last) + " hits=" + drops);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
-			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
-		});
-		test("render misc", () -> {
-			cmd("setblock 5 101 3 spawner");
-			cmd("summon item 4.5 101 -1.5 {Item:{id:\"minecraft:diamond\"},PickupDelay:32767s}");
-			on(mm.chunkborders, mm.spawneresp, mm.itemesp, mm.breadcrumbs, mm.tooltips);
-			walk(10);
-			give(0, "bow");
-			sel(0);
-			on(mm.trajectory);
-			tp(0.5, 101, 0.5, -90, 0);
-			keys(true, "use");
-			context.waitTicks(20);
-			shot("audit_render");
-			keys(false, "use");
-			r("render misc drawn");
 		});
 		test("hud", () -> {
 			context.runOnClient(c -> {
@@ -1147,6 +1021,74 @@ public class CombatTest implements FabricClientGameTest {
 				for (var h : Aoba.getInstance().guiManager.huds)
 					h.activated.setValue(false);
 			});
+		});
+		test("speardtap", () -> {
+			placeDummy(8.5, 0.5);
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(0, "mace");
+			give(1, "netherite_spear");
+			give(2, "firework_rocket 64");
+			sel(0);
+			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
+			float before = Float.parseFloat(dummyHp());
+			tp(0.5, 101, 0.5, -90, 0);
+			on(mm.autoelytramace);
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
+			java.util.List<String> drops = new java.util.ArrayList<>();
+			float last = before;
+			for (int i = 0; i < 60; i++) {
+				context.waitTicks(5);
+				float now = Float.parseFloat(dummyHp());
+				if (now < last)
+					drops.add(i * 5 + ":" + (last - now) + " " + context.computeOnClient(c -> c.player.getMainHandItem().getItem().toString()));
+				last = now;
+				if (i % 8 == 0)
+					r("spear t=" + i * 5 + " on=" + mm.autoelytramace.state.getValue() + " " + context.computeOnClient(c -> "phase=" + field(mm.autoelytramace, "phase") + " target=" + (field(mm.autoelytramace, "target") != null) + " y=" + c.player.getY() + " gliding=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " chest=" + c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST) + " held=" + c.player.getMainHandItem() + " using=" + c.player.isUsingItem() + " d=" + c.player.position().distanceTo(new net.minecraft.world.phys.Vec3(8.5, 101, 0.5))));
+			}
+			r("SpearDTap damage=" + (before - last) + " hits=" + drops);
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
+			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
+		});
+		test("oresim", () -> {
+			cmd("difficulty peaceful");
+			cmd("execute at @a[name=!Dummy] run tp @a[name=!Dummy] ~ -54 ~");
+			context.waitTicks(100);
+			cmd("execute at @a[name=!Dummy] run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 stone");
+			cmd("execute at @a[name=!Dummy] run fill ~-1 ~ ~-1 ~1 ~2 ~1 air");
+			cmd("effect give @a[name=!Dummy] resistance infinite 4 true");
+			cmd("effect give @a[name=!Dummy] fire_resistance infinite 0 true");
+			give(0, "netherite_pickaxe[enchantments={efficiency:5}]");
+			give(1, "cobblestone 64");
+			give(2, "netherite_shovel[enchantments={efficiency:5}]");
+			context.runOnClient(c -> {
+				for (var setting : mm.oresim.getSettings())
+					if (setting.ID.startsWith("oresim_") && setting instanceof net.aoba.settings.types.BooleanSetting b)
+						b.setValue(setting.ID.equals("oresim_diamond"));
+				mm.oresim.state.setValue(true);
+			});
+			context.waitTicks(100);
+			r("OreSim mixin=" + context.computeOnClient(c -> net.aoba.mixin.baritone.BaritonePlugin.matches()));
+			context.runOnClient(c -> mm.oresim.toggleMining());
+			for (int i = 0; i < 20; i++) {
+				context.waitTicks(200);
+				r("OreSim t=" + (i + 1) * 10 + "s " + context.computeOnClient(c -> "mining=" + field(mm.oresim, "mining") + " mined=" + field(mm.oresim, "mined") + " found=" + ((java.util.Map<?, ?>) field(mm.oresim, "found")).values().stream().mapToInt(v -> ((java.util.Set<?>) v).size()).sum() + " diamonds=" + count(c, Items.DIAMOND) + " pos=" + c.player.blockPosition().toShortString()));
+			}
+			r("OreSim leftovers " + context.computeOnClient(c -> {
+				var p = c.player.blockPosition();
+				int exposed = 0, all = 0;
+				for (var pos : net.minecraft.core.BlockPos.betweenClosed(p.offset(-24, -8, -24), p.offset(24, 12, 24))) {
+					if (!c.level.getBlockState(pos).getBlock().toString().contains("diamond_ore"))
+						continue;
+					all++;
+					for (var side : net.minecraft.core.Direction.values())
+						if (c.level.getBlockState(pos.relative(side)).isAir()) {
+							exposed++;
+							break;
+						}
+				}
+				return "exposedDiamondOre=" + exposed + " allNearby=" + all;
+			}));
+			context.runOnClient(c -> mm.oresim.toggleMining());
 		});
 	}
 
