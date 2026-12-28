@@ -1,4 +1,0 @@
-[17:14:54] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[17:15:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tooltips3
-[17:15:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Tooltips shots
-[17:15:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
