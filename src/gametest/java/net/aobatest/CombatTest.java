@@ -1211,8 +1211,8 @@ public class CombatTest implements FabricClientGameTest {
 		props.setProperty("level-type", "minecraft:normal");
 		props.setProperty("level-seed", "1234567");
 		props.setProperty("allow-flight", "true");
-		try (var server = context.worldBuilder().createServer(props); var link = server.connect()) {
-			this.srv = server;
+		try (var dedicated = context.worldBuilder().createServer(props); var link = dedicated.connect()) {
+			this.srv = dedicated;
 			context.waitTicks(100);
 			cmd("gamerule send_command_feedback false");
 			cmd("gamerule log_admin_commands false");
