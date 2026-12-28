@@ -47,10 +47,8 @@ public class CommandManager {
 	public final CmdHelp help = new CmdHelp();
 	public final CmdHud hud = new CmdHud();
 	public final CmdItemESP itemesp = new CmdItemESP();
-	public final CmdNoclip noclip = new CmdNoclip();
 	public final CmdNoFall nofall = new CmdNoFall();
 	public final CmdNoSlowdown noslowdown = new CmdNoSlowdown();
-	public final CmdNuker nuker = new CmdNuker();
 	public final CmdPOV pov = new CmdPOV();
 	public final CmdReach reach = new CmdReach();
 	public final CmdSpam spam = new CmdSpam();

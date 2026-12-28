@@ -64,7 +64,6 @@
     "LevelExtractorMixin",
     "LevelRendererMixin",
     "AbstractContainerScreenMixin",
-    "AbstractHorseMixin",
     "ClientChunkCacheMixin",
 	"AnimalMixin",
     "CountPlacementAccessor",

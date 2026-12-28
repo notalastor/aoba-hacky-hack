@@ -45,6 +45,14 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode {
 	@Shadow
 	protected abstract void ensureHasSentCarriedItem();
 
+	@Shadow
+	private int destroyDelay;
+
+	@Override
+	public void aoba$clearDestroyDelay() {
+		destroyDelay = 0;
+	}
+
 	@Override
 	public void aoba$syncSelected() {
 		ensureHasSentCarriedItem();
@@ -53,7 +61,7 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode {
 	@Inject(method = "stopDestroyBlock", at = @At("HEAD"), cancellable = true)
 	private void onStopDestroyBlock(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
 		if (Aoba.getInstance() != null && Aoba.getInstance().moduleManager != null
-				&& Aoba.getInstance().moduleManager.nuker.isMining()) {
+				&& Aoba.getInstance().moduleManager.automine.isMining()) {
 			ci.cancel();
 		}
 	}

@@ -9,5 +9,8 @@
 package net.aoba.interfaces;
 
 public interface IMultiPlayerGameMode {
+	/** Skips the short pause vanilla takes between two broken blocks. */
+	void aoba$clearDestroyDelay();
+
     void aoba$syncSelected();
 }
