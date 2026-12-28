@@ -1032,7 +1032,7 @@ public class CombatTest implements FabricClientGameTest {
 					on(mm.nomissdelay);
 				context.getInput().pressKey(o -> o.keyAttack);
 				context.waitTicks(2);
-				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
+				r("NoMissDelay on=" + with + " cooldownResetBySwing=" + clientBool(c -> c.player.getAttackStrengthScale(0) < 1));
 			});
 		test("entitycontrol", () -> {
 			cmd("summon horse 2.5 101 0.5 {Tame:1b}");
@@ -1041,7 +1041,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			tpLook(-90);
 			double a0 = walk(20);
-			on(mm.entitycontrol);
+			on(mm.entityControl);
 			context.waitTicks(5);
 			tpLook(-90);
 			double a1 = walk(20);
@@ -1211,7 +1211,7 @@ public class CombatTest implements FabricClientGameTest {
 		props.setProperty("level-type", "minecraft:normal");
 		props.setProperty("level-seed", "1234567");
 		props.setProperty("allow-flight", "true");
-		try (var server = context.worldBuilder().createServer(props); var connection = server.connect()) {
+		try (var server = context.worldBuilder().createServer(props); var link = server.connect()) {
 			this.srv = server;
 			context.waitTicks(100);
 			cmd("gamerule send_command_feedback false");
