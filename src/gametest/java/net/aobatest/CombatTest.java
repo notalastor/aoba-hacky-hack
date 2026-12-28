@@ -964,54 +964,189 @@ public class CombatTest implements FabricClientGameTest {
 		context.waitTicks(2);
 	}
 
+	private String dummyHp() {
+		return world.getServer().computeOnServer(server -> String.valueOf(dummy.getHealth()));
+	}
+
 	private void fixed() {
 		var mm = m();
-		test("menu drag", () -> {
-			context.runOnClient(c -> c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.fly)));
+		test("autototem pop", () -> {
+			cmd("item replace entity @a[name=!Dummy] inventory.3 with totem_of_undying");
+			cmd("item replace entity @a[name=!Dummy] inventory.4 with totem_of_undying");
+			context.waitTicks(5);
+			on(mm.autoTotem);
+			context.waitTicks(20);
+			boolean first = clientBool(c -> c.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING));
+			cmd("damage @a[name=!Dummy,limit=1] 1000 minecraft:generic");
+			context.waitTicks(30);
+			r("AutoTotem offhandBefore=" + first + " aliveAfterPop=" + hp() + " offhandAfter=" + clientBool(c -> c.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)));
+			off(mm.autoTotem);
+		});
+		test("swordpvp", () -> {
+			placeDummy(3.0, 0.5);
+			give(0, "netherite_sword");
+			sel(0);
+			context.runOnClient(c -> set(mm.swordpvp, "swordpvp_aim", 10f));
+			float before = Float.parseFloat(dummyHp());
+			on(mm.swordpvp);
+			context.waitTicks(200);
+			off(mm.swordpvp);
+			r("SwordPvP damageIn10s=" + (before - Float.parseFloat(dummyHp())) + " " + at());
+		});
+		test("lavawarning", () -> {
+			cmd("fill 1 96 -1 1 96 1 lava");
+			on(mm.lavawarning);
+			context.waitTicks(5);
+			boolean none = context.computeOnClient(c -> (Boolean) field(mm.lavawarning, "warned"));
+			tp(1.5, 101, 0.5, -90, 0);
+			r("LavaWarning awayFromLava=" + none + " aboveLava=" + context.computeOnClient(c -> (Boolean) field(mm.lavawarning, "warned")));
+		});
+		test("autoextinguish", () -> {
+			cmd("gamerule fire_spread_radius_around_player 0");
+			cmd("setblock 2 101 0 fire");
+			cmd("setblock -1 101 1 fire");
+			cmd("setblock 0 101 -2 soul_soil");
+			cmd("setblock 0 102 -2 soul_fire");
+			on(mm.autoextinguish);
+			context.waitTicks(30);
+			r("AutoExtinguish left=" + block(2, 101, 0) + "," + block(-1, 101, 1) + "," + block(0, 102, -2) + " hp=" + hp());
+		});
+		test("bonemealaura", () -> {
+			cmd("setblock 2 100 1 farmland[moisture=7]");
+			cmd("setblock 2 101 1 wheat[age=0]");
+			give(0, "bone_meal 16");
+			sel(0);
+			on(mm.bonemealaura);
+			context.waitTicks(60);
+			r("BonemealAura bonemealUsed=" + (16 - have(Items.BONE_MEAL)) + " age=" + world.getServer().computeOnServer(server -> server.overworld().getBlockState(new net.minecraft.core.BlockPos(2, 101, 1)).toString()));
+		});
+		test("autowither", () -> {
+			give(0, "soul_sand 4");
+			give(1, "wither_skeleton_skull 3");
+			sel(5);
+			on(mm.autowither);
 			context.waitTicks(40);
-			float start = num("scroll");
+			r("AutoWither withers=" + entities(EntityTypes.WITHER) + " enabled=" + mm.autowither.state.getValue() + " " + hands());
+			cmd("kill @e[type=wither]");
+		});
+		test("tilebreaker", () -> {
+			cmd("setblock 2 101 0 torch");
+			cmd("setblock 2 101 1 short_grass");
+			cmd("setblock 1 101 2 poppy");
+			cmd("setblock -2 100 0 farmland[moisture=7]");
+			cmd("setblock -2 101 0 wheat[age=2]");
+			cmd("setblock -2 101 2 grass_block");
+			on(mm.tilebreaker);
+			context.waitTicks(30);
+			r("TileBreaker torch=" + block(2, 101, 0) + " grass=" + block(2, 101, 1) + " poppy=" + block(1, 101, 2) + " youngWheat=" + block(-2, 101, 0) + " grassBlock=" + block(-2, 101, 2));
+		});
+		test("lavacast", () -> {
+			cmd("fill 3 101 0 3 108 0 cobblestone");
+			cmd("fill -1 108 -1 1 108 1 stone");
+			give(0, "lava_bucket");
+			give(1, "water_bucket");
+			sel(0);
+			tp(1.2, 109, 0.5, -90, 50);
+			String aim = context.computeOnClient(c -> String.valueOf(((net.minecraft.world.phys.BlockHitResult) c.hitResult).getBlockPos()));
+			on(mm.lavacast);
+			context.waitTicks(10);
+			r("Lavacast aim=" + aim + " above=" + block(3, 109, 0) + " enabled=" + mm.lavacast.state.getValue());
+		});
+		test("pitch40", () -> {
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(0, "firework_rocket 64");
+			sel(0);
+			context.runOnClient(c -> {
+				set(mm.pitch40, "pitch40_min", 130f);
+				set(mm.pitch40, "pitch40_max", 150f);
+			});
+			on(mm.pitch40);
+			double top = 0, low = 999;
+			boolean reached = false;
+			int glide = 0;
+			for (int i = 0; i < 30; i++) {
+				context.waitTicks(10);
+				double y = pos()[1];
+				top = Math.max(top, y);
+				if (y >= 148)
+					reached = true;
+				else if (reached)
+					low = Math.min(low, y);
+				if (clientBool(c -> c.player.isFallFlying()))
+					glide++;
+			}
+			r("Pitch40 top=" + top + " lowestAfterTop=" + low + " glidingSamples=" + glide + "/30 rocketsUsed=" + (64 - have(Items.FIREWORK_ROCKET)) + " enabled=" + mm.pitch40.state.getValue());
+			off(mm.pitch40);
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5");
+		});
+		test("speardtap", () -> {
+			placeDummy(8.5, 0.5);
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(0, "mace");
+			give(1, "netherite_spear");
+			give(2, "firework_rocket 64");
+			sel(0);
+			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
+			float before = Float.parseFloat(dummyHp());
+			tp(0.5, 101, 0.5, -90, 0);
+			on(mm.autoelytramace);
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
+			java.util.List<String> drops = new java.util.ArrayList<>();
+			float last = before;
+			for (int i = 0; i < 60; i++) {
+				context.waitTicks(5);
+				float now = Float.parseFloat(dummyHp());
+				if (now < last)
+					drops.add(i * 5 + ":" + (last - now) + " " + context.computeOnClient(c -> c.player.getMainHandItem().getItem().toString()));
+				last = now;
+			}
+			r("SpearDTap damage=" + (before - last) + " hits=" + drops);
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
+			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
+		});
+		test("render misc", () -> {
+			cmd("setblock 5 101 3 spawner");
+			cmd("summon item 4.5 101 -1.5 {Item:{id:\"minecraft:diamond\"},PickupDelay:32767s}");
+			on(mm.chunkborders, mm.spawneresp, mm.itemesp, mm.breadcrumbs, mm.tooltips);
+			walk(10);
+			give(0, "bow");
+			sel(0);
+			on(mm.trajectory);
+			tp(0.5, 101, 0.5, -90, 0);
+			keys(true, "use");
+			context.waitTicks(20);
+			shot("audit_render");
+			keys(false, "use");
+			r("render misc drawn");
+		});
+		test("hud", () -> {
+			context.runOnClient(c -> {
+				for (var h : Aoba.getInstance().guiManager.huds)
+					h.activated.setValue(true);
+			});
+			context.waitTicks(20);
+			shot("audit_hud");
+			context.runOnClient(c -> c.gui.setScreen(new net.aoba.gui.screens.HudMoveScreen(null)));
+			context.waitTicks(10);
+			shot("audit_hudmove");
+			var mini = Aoba.getInstance().guiManager.minimapHud;
+			String before = context.computeOnClient(c -> mini.getActualSize().x() + "," + mini.getActualSize().y());
+			double[] p = context.computeOnClient(c -> new double[] { mini.getActualSize().x() + 20, mini.getActualSize().y() + 20 });
 			int left = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
-			boolean flyBefore = mm.fly.state.getValue();
-			cursor(400, 250);
+			context.getInput().setCursorPos(p[0], p[1]);
+			context.waitTicks(2);
 			context.getInput().holdMouse(left);
 			context.waitTicks(2);
-			for (int i = 1; i <= 8; i++)
-				cursor(400, 250 - i * 15);
-			float during = num("scroll");
+			context.getInput().setCursorPos(p[0] - 900, p[1] - 900);
+			context.waitTicks(2);
 			context.getInput().releaseMouse(left);
-			context.waitTicks(30);
-			r("MenuDrag scroll start=" + start + " during=" + during + " afterRelease=" + num("scroll") + " content=" + num("contentHeight") + " flyToggledByDrag=" + (flyBefore != mm.fly.state.getValue()));
-			shot("audit_menu_dragged");
-			cursor(400, 150);
-			context.getInput().holdMouse(left);
-			for (int i = 1; i <= 8; i++)
-				cursor(400, 150 + i * 40);
-			context.getInput().releaseMouse(left);
-			context.waitTicks(60);
-			r("MenuDrag draggedBackPastTop scroll=" + num("scroll"));
-			// A plain click on a card header still works.
-			String before = context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded")));
-			context.getInput().setCursorPos(360, 215);
-			context.waitTicks(3);
-			context.getInput().pressMouse(left);
-			context.waitTicks(20);
-			r("MenuDrag cardClick before=" + before + " after=" + context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded"))) + " content=" + num("contentHeight"));
-			// A quick flick keeps gliding after the button is let go.
-			context.getInput().setCursorPos(900, 600);
-			context.waitTicks(3);
-			float at = num("scroll");
-			context.getInput().holdMouse(left);
-			for (int i = 1; i <= 4; i++)
-			{
-				context.getInput().setCursorPos(900, 600 - i * 40);
-				context.waitTicks(1);
-			}
-			context.getInput().releaseMouse(left);
-			float letGo = num("scroll");
-			context.waitTicks(40);
-			r("MenuDrag flick from=" + at + " atRelease=" + letGo + " settled=" + num("scroll"));
-			shot("audit_menu_clicked");
-			context.runOnClient(c -> c.gui.setScreen(null));
+			context.waitTicks(5);
+			r("HudDrag minimap before=" + before + " draggedFarOffScreen=" + context.computeOnClient(c -> mini.getActualSize().x() + "," + mini.getActualSize().y()));
+			context.runOnClient(c -> {
+				c.gui.setScreen(null);
+				for (var h : Aoba.getInstance().guiManager.huds)
+					h.activated.setValue(false);
+			});
 		});
 	}
 
