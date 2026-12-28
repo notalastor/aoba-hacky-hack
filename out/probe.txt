@@ -1,6 +1,0 @@
-[06:16:40] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[06:16:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START esp styles
-[06:16:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R esp drawn Glint
-[06:16:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R esp drawn Neon
-[06:16:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R esp drawn Flat
-[06:17:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done

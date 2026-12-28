@@ -938,24 +938,65 @@ public class CombatTest implements FabricClientGameTest {
 		return context.computeOnClient(c -> f.apply(c));
 	}
 
+	private Object field(Object o, String name) {
+		try {
+			var f = o.getClass().getDeclaredField(name);
+			f.setAccessible(true);
+			return f.get(o);
+		} catch (ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private float num(String name) {
+		return context.computeOnClient(c -> (Float) field(c.gui.screen(), name));
+	}
+
+	/** Moves the cursor to a point in menu coordinates. */
+	private void cursor(float x, float y) {
+		double[] p = context.computeOnClient(c -> {
+			Object s = c.gui.screen();
+			float z = (Float) field(s, "zoom"), ox = (Float) field(s, "originX"), oy = (Float) field(s, "originY");
+			double g = c.getWindow().getGuiScale();
+			return new double[] { (ox + x * z) * g, (oy + y * z) * g };
+		});
+		context.getInput().setCursorPos(p[0], p[1]);
+		context.waitTicks(2);
+	}
+
 	private void fixed() {
 		var mm = m();
-		test("esp styles", () -> {
-			cmd("time set midnight");
-			cmd("setblock 5 101 -2 diamond_ore");
-			cmd("setblock 5 102 -2 diamond_ore");
-			cmd("setblock 5 101 2 chest");
-			cmd("summon zombie 6.5 101 0.5 {NoAI:1b,PersistenceRequired:1b}");
-			tp(0.5, 101, 0.5, -90, 5);
-			context.runOnClient(c -> set(mm.blockesp, "blockesp_blocks", new java.util.HashSet<>(java.util.Set.of(net.minecraft.world.level.block.Blocks.DIAMOND_ORE))));
-			on(mm.blockesp, mm.chestesp, mm.entityesp);
+		test("menu drag", () -> {
+			context.runOnClient(c -> c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.fly)));
 			context.waitTicks(40);
-			for (net.aoba.rendering.EspStyle style : net.aoba.rendering.EspStyle.values()) {
-				context.runOnClient(c -> net.aoba.gui.GuiManager.espStyle.setValue(style));
-				context.waitTicks(15);
-				shot("audit_esp_" + style);
-				r("esp drawn " + style);
-			}
+			float start = num("scroll");
+			int left = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
+			boolean flyBefore = mm.fly.state.getValue();
+			cursor(400, 250);
+			context.getInput().holdMouse(left);
+			context.waitTicks(2);
+			for (int i = 1; i <= 8; i++)
+				cursor(400, 250 - i * 15);
+			float during = num("scroll");
+			context.getInput().releaseMouse(left);
+			context.waitTicks(30);
+			r("MenuDrag scroll start=" + start + " during=" + during + " afterRelease=" + num("scroll") + " content=" + num("contentHeight") + " flyToggledByDrag=" + (flyBefore != mm.fly.state.getValue()));
+			shot("audit_menu_dragged");
+			cursor(400, 150);
+			context.getInput().holdMouse(left);
+			for (int i = 1; i <= 8; i++)
+				cursor(400, 150 + i * 40);
+			context.getInput().releaseMouse(left);
+			context.waitTicks(60);
+			r("MenuDrag draggedBackPastTop scroll=" + num("scroll"));
+			// A plain click still works: the first card's header.
+			String before = context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded")));
+			cursor(200, 90);
+			context.getInput().pressMouse(left);
+			context.waitTicks(10);
+			r("MenuDrag click before=" + before + " after=" + context.computeOnClient(c -> String.valueOf(field(c.gui.screen(), "expanded"))));
+			shot("audit_menu_clicked");
+			context.runOnClient(c -> c.gui.setScreen(null));
 		});
 	}
 
