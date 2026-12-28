@@ -1,0 +1,20 @@
+[23:24:07] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[23:24:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START printer
+[23:24:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=54 on=true status=54 left. Move closer or to another side.
+[23:24:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,6.5 left=42 on=true status=42 left. Move closer or to another side.
+[23:24:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,-1.5 left=32 on=true status=32 left. Move closer or to another side.
+[23:24:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 6.5,2.5 left=23 on=true status=23 left. Move closer or to another side.
+[23:24:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=23 on=true status=23 left. Move closer or to another side.
+[23:24:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 0.5,0.5 left=19 on=true status=19 left. Move closer or to another side.
+[23:24:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,6.5 left=17 on=true status=17 left. Move closer or to another side.
+[23:24:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,-1.5 left=16 on=true status=16 left. Move closer or to another side.
+[23:24:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 6.5,2.5 left=9 on=true status=9 left. Move closer or to another side.
+[23:25:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=5 on=true status=5 left. Move closer or to another side.
+[23:25:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 0.5,2.5 left=2 on=true status=2 left. Move closer or to another side.
+[23:25:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 4.5,2.5 left=0 on=false status=1 left.
+[23:25:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,0.5 left=0 on=false status=1 left.
+[23:25:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,4.5 left=0 on=false status=1 left.
+[23:25:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,2.5 left=0 on=false status=1 left.
+[23:25:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 3.5,2.5 left=0 on=false status=1 left.
+[23:25:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer report right=63/63 
+[23:25:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
