@@ -419,9 +419,11 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 				}
 				finishSpear();
 			}
-			if (dtap && spearHit || inReach(0)) {
+			// The spear reaches further than the mace: after it lands, keep falling until
+			// the mace can reach, or the server drops the swing and the fall kills.
+			if (inReach(0)) {
 				int axe = findAxe();
-				if (!dtap && autoStun.getValue() && !stunned && axe >= 0 && target.isBlocking()) {
+				if (!spearHit && autoStun.getValue() && !stunned && axe >= 0 && target.isBlocking()) {
 					// Disable the shield first. The mace is selected again on the next tick.
 					swap(axe, false);
 					InteractionUtils.attack(target);
@@ -429,12 +431,12 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 					return;
 				}
 				// The spear/axe swap reset the mace's recharge, so skip that check then.
-				boolean cooled = dtap || stunned || !waitCooldown.getValue()
+				boolean cooled = spearHit || stunned || !waitCooldown.getValue()
 						|| MC.player.getAttackStrengthScale(0) >= 0.9f;
 				if (cooled)
 					InteractionUtils.attack(target);
 				enterClimb(y);
-			} else if (strikeTicks > swapDelay.getValue() + 6) {
+			} else if (strikeTicks > swapDelay.getValue() + (spearHit ? 20 : 6)) {
 				enterClimb(y); // missed it, go again
 			}
 		}
