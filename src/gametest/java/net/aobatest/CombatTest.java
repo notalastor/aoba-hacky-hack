@@ -220,6 +220,10 @@ public class CombatTest implements FabricClientGameTest {
 	private void reset() {
 		keys(false, "w", "jump", "use", "attack", "shift");
 		context.runOnClient(c -> {
+			c.gui.setScreen(null);
+			c.mouseHandler.grabMouse();
+		});
+		context.runOnClient(c -> {
 			for (Module x : m().modules)
 				if (x != m().autoTotem)
 					enable(x, false);
@@ -1176,6 +1180,243 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void again() {
+		var mm = m();
+		java.util.function.Supplier<String> aim = () -> context.computeOnClient(c -> "grabbed=" + c.mouseHandler.isMouseGrabbed() + " look=" + c.player.getYRot() + "/" + c.player.getXRot() + " hit=" + (c.hitResult == null ? "none" : c.hitResult.getType() + " " + net.minecraft.core.BlockPos.containing(c.hitResult.getLocation())));
+		test("jetpack2", () -> {
+			on(mm.jetpack);
+			keys(true, "jump");
+			context.waitTicks(20);
+			double y = pos()[1];
+			keys(false, "jump");
+			context.waitTicks(40);
+			r("Jetpack rose=" + (y - 101) + " " + at() + " hp=" + hp());
+		});
+		test("noclip2", () -> {
+			cmd("fill 3 101 -2 3 103 2 stone");
+			tp(0.5, 101, 0.5, -90, 0);
+			on(mm.noclip);
+			keys(true, "w");
+			context.waitTicks(30);
+			keys(false, "w");
+			context.waitTicks(20);
+			r("Noclip wallAtX3 " + at() + " hp=" + hp());
+		});
+		test("reversestep2", () -> {
+			cmd("fill 3 100 -12 12 100 12 air");
+			cmd("fill 3 96 -12 12 96 12 stone");
+			for (boolean with : new boolean[] { false, true }) {
+				tp(0.5, 101, 0.5, -90, 0);
+				if (with)
+					on(mm.reversestep);
+				keys(true, "w");
+				int t = 0;
+				while (t < 60 && pos()[1] > 100.9) {
+					context.waitTicks(1);
+					t++;
+				}
+				context.waitTicks(3);
+				keys(false, "w");
+				r("ReverseStep on=" + with + " yThreeTicksAfterLedge=" + pos()[1]);
+			}
+		});
+		test("elytratarget2", () -> {
+			placeDummy(8.5, 8.5);
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(1, "firework_rocket 16");
+			tp(-10.5, 140, -10.5, -45, 0);
+			on(mm.elytraTarget);
+			context.waitTicks(3);
+			context.getInput().holdKey(o -> o.keyJump);
+			context.waitTicks(2);
+			context.getInput().releaseKey(o -> o.keyJump);
+			context.waitTicks(25);
+			r("ElytraTarget gliding=" + clientBool(c -> c.player.isFallFlying()) + " " + at() + " " + look() + " rocketsUsed=" + (16 - have(Items.FIREWORK_ROCKET)));
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("antihunger2 " + with, () -> {
+				cmd("fill -12 100 -12 40 100 12 stone");
+				cmd("effect clear @a[name=!Dummy]");
+				if (with)
+					on(mm.antihunger);
+				on(mm.sprint);
+				for (int lap = 0; lap < 6; lap++) {
+					tp(-11.5, 101, 0.5, -90, 0);
+					keys(true, "w", "jump");
+					context.waitTicks(60);
+					keys(false, "w", "jump");
+				}
+				r("AntiHunger on=" + with + " foodPlusSaturation=" + food());
+			});
+		for (boolean with : new boolean[] { false, true })
+			test("fastplace2 " + with, () -> {
+				give(0, "stone 64");
+				sel(0);
+				tp(0.5, 101, 0.5, -90, 45);
+				if (with)
+					on(mm.fastplace);
+				keys(true, "use");
+				context.waitTicks(20);
+				keys(false, "use");
+				r("FastPlace on=" + with + " placed=" + (64 - have(Items.STONE)) + " " + aim.get());
+			});
+		for (boolean with : new boolean[] { false, true })
+			test("fastbreak2 " + with, () -> {
+				cmd("setblock 2 102 0 stone");
+				give(0, "iron_pickaxe");
+				sel(0);
+				tp(0.5, 101, 0.5, -90, 3);
+				if (with)
+					on(mm.fastbreak);
+				keys(true, "attack");
+				int t = 0;
+				while (t < 60 && !block(2, 102, 0).equals("air")) {
+					context.waitTicks(1);
+					t++;
+				}
+				r("FastBreak on=" + with + " ticks=" + t + " " + aim.get());
+			});
+		test("autotool2", () -> {
+			cmd("setblock 2 102 0 stone");
+			give(0, "iron_shovel");
+			give(3, "iron_pickaxe");
+			sel(0);
+			tp(0.5, 101, 0.5, -90, 3);
+			on(mm.autotool);
+			keys(true, "attack");
+			context.waitTicks(3);
+			int a = context.computeOnClient(c -> c.player.getInventory().getSelectedSlot());
+			context.waitTicks(20);
+			keys(false, "attack");
+			context.waitTicks(5);
+			r("AutoTool slotWhileMining=" + a + " slotAfter=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()) + " block=" + block(2, 102, 0));
+		});
+		test("nuker2", () -> {
+			cmd("fill -2 101 2 2 102 4 stone");
+			give(0, "netherite_pickaxe[enchantments={efficiency:5}]");
+			sel(0);
+			context.runOnClient(c -> set(mm.nuker, "nuker_creative", false));
+			on(mm.nuker);
+			for (int i = 0; i < 4; i++) {
+				context.waitTicks(30);
+				r("Nuker t=" + (i + 1) * 30 + " left=" + srv.computeOnServer(server -> {
+					int n = 0;
+					for (var p : net.minecraft.core.BlockPos.betweenClosed(-2, 101, 2, 2, 102, 4))
+						if (!server.overworld().getBlockState(p).isAir())
+							n++;
+					return n;
+				}));
+			}
+		});
+		test("pov2", () -> {
+			placeDummy(8.5, 0.5);
+			int before = players();
+			context.runOnClient(c -> mm.pov.setEntityPOV("Dummy"));
+			on(mm.pov);
+			context.waitTicks(40);
+			int during = players();
+			off(mm.pov);
+			context.waitTicks(5);
+			r("POV players before=" + before + " during=" + during + " after=" + players());
+		});
+		test("totem-anim", () -> {
+			for (boolean with : new boolean[] { false, true }) {
+				context.runOnClient(c -> set(mm.norender, "norender_totem_anim", with));
+				on(mm.norender);
+				cmd("item replace entity @a[name=!Dummy] weapon.offhand with totem_of_undying");
+				context.waitTicks(5);
+				cmd("damage @a[name=!Dummy,limit=1] 100 generic");
+				context.waitTicks(8);
+				shot("audit_totem_" + with);
+				context.waitTicks(40);
+				cmd("effect clear @a[name=!Dummy]");
+				cmd("effect give @a[name=!Dummy] instant_health 1 10");
+			}
+			r("Totem anim shots taken");
+		});
+		test("focusfps", () -> {
+			java.util.function.Supplier<String> limit = () -> context.computeOnClient(c -> c.getFramerateLimitTracker().getFramerateLimit() + " active=" + c.isWindowActive());
+			r("FocusFPS off limit=" + limit.get());
+			on(mm.focusfps);
+			r("FocusFPS on limit=" + limit.get());
+		});
+		test("tooltips2", () -> {
+			give(0, "shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:64}},{slot:13,item:{id:\"minecraft:netherite_sword\"}}]]");
+			on(mm.tooltips);
+			context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player)));
+			context.waitTicks(5);
+			double[] p = context.computeOnClient(c -> {
+				var screen = (net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) c.gui.screen();
+				try {
+					var base = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class;
+					var left = base.getDeclaredField("leftPos");
+					var top = base.getDeclaredField("topPos");
+					left.setAccessible(true);
+					top.setAccessible(true);
+					var slot = screen.getMenu().getSlot(36);
+					double g = c.getWindow().getGuiScale();
+					return new double[] { (left.getInt(screen) + slot.x + 8) * g, (top.getInt(screen) + slot.y + 8) * g, g, c.getWindow().getWidth(), c.getWindow().getScreenWidth() };
+				} catch (ReflectiveOperationException e) {
+					throw new RuntimeException(e);
+				}
+			});
+			context.getInput().setCursorPos(p[0], p[1]);
+			context.waitTicks(2);
+			context.getInput().setCursorPos(p[0] + 1, p[1]);
+			context.waitTicks(5);
+			shot("audit_tooltip2");
+			r("Tooltips cursor=" + java.util.Arrays.toString(p) + " hovered=" + context.computeOnClient(c -> String.valueOf(field2(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class, c.gui.screen(), "hoveredSlot"))));
+		});
+		test("oresim-server", () -> {
+			long seed = srv.computeOnServer(server -> server.overworld().getSeed());
+			cmd("gamemode spectator @a[name=!Dummy]");
+			cmd("tp @a[name=!Dummy] 200.5 -54 200.5");
+			context.waitTicks(200);
+			cmd("fill 199 -54 199 201 -53 201 air");
+			cmd("fill 199 -55 199 201 -55 201 deepslate");
+			cmd("tp @a[name=!Dummy] 200.5 -54 200.5");
+			cmd("gamemode survival @a[name=!Dummy]");
+			give(0, "netherite_pickaxe[enchantments={efficiency:5,unbreaking:3}]");
+			give(1, "cobblestone 64");
+			sel(0);
+			cmd("effect give @a[name=!Dummy] fire_resistance 600 0");
+			cmd("effect give @a[name=!Dummy] resistance 600 2");
+			context.runOnClient(c -> {
+				try {
+					var get = mm.oresim.getClass().getDeclaredMethod("seeds");
+					get.setAccessible(true);
+					Object seeds = get.invoke(mm.oresim);
+					var type = seeds.getClass().getDeclaredMethod("type", String.class);
+					type.setAccessible(true);
+					type.invoke(seeds, String.valueOf(seed));
+				} catch (ReflectiveOperationException e) {
+					throw new RuntimeException(e);
+				}
+				for (var setting : mm.oresim.getSettings())
+					if (setting.ID.startsWith("oresim_") && setting instanceof net.aoba.settings.types.BooleanSetting b)
+						b.setValue(setting.ID.equals("oresim_diamond"));
+			});
+			on(mm.oresim);
+			context.waitTicks(100);
+			context.runOnClient(c -> mm.oresim.toggleMining());
+			r("OreSim started=" + field(mm.oresim, "mining") + " baritone=" + net.aoba.module.modules.world.oresim.OreSim.class.getSimpleName() + " stone=" + block(200, -55, 205));
+			for (int i = 0; i < 5; i++) {
+				context.waitTicks(400);
+				r("OreSim diamonds=" + have(Items.DIAMOND) + " mining=" + field(mm.oresim, "mining") + " mined=" + field(mm.oresim, "mined") + " " + at());
+			}
+		});
+	}
+
+	private static Object field2(Class<?> owner, Object o, String name) {
+		try {
+			var f = owner.getDeclaredField(name);
+			f.setAccessible(true);
+			return f.get(o);
+		} catch (ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
 	private void autolog() {
 		var mm = m();
 		test("autolog", () -> {
@@ -1211,7 +1452,7 @@ public class CombatTest implements FabricClientGameTest {
 		props.setProperty("level-type", "minecraft:normal");
 		props.setProperty("level-seed", "1234567");
 		props.setProperty("allow-flight", "true");
-		try (var dedicated = context.worldBuilder().createServer(props); var link = dedicated.connect()) {
+		try (var dedicated = context.worldBuilder().setUseConsistentSettings(false).createServer(props); var link = dedicated.connect()) {
 			this.srv = dedicated;
 			context.waitTicks(100);
 			cmd("gamerule send_command_feedback false");
@@ -1233,13 +1474,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			untested();
-			movement();
-			combat();
-			misc();
-			world_();
-			render();
-			autolog();
+			again();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
