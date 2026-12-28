@@ -16,8 +16,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -59,6 +59,27 @@ public record Schematic(Map<BlockPos, BlockState> blocks, int sizeX, int sizeY, 
 		return new Schematic(moved, maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1);
 	}
 
+	/**
+	 * A palette entry. Read by hand so files keep loading whatever tag names the running game
+	 * version writes; a block it doesn't know is left out.
+	 */
+	private static BlockState state(CompoundTag entry, HolderLookup<Block> registry) {
+		StringBuilder text = new StringBuilder(entry.getString("Name").or(() -> entry.getString("id")).orElse("air"));
+		CompoundTag properties = entry.getCompound("Properties").or(() -> entry.getCompound("properties"))
+				.orElse(new CompoundTag());
+		if (!properties.isEmpty()) {
+			List<String> pairs = new ArrayList<>();
+			for (String key : properties.keySet())
+				pairs.add(key + "=" + properties.getStringOr(key, ""));
+			text.append('[').append(String.join(",", pairs)).append(']');
+		}
+		try {
+			return BlockStateParser.parseForBlock(registry, text.toString(), false).blockState();
+		} catch (CommandSyntaxException e) {
+			return Blocks.AIR.defaultBlockState();
+		}
+	}
+
 	private static void put(Map<BlockPos, BlockState> blocks, BlockPos pos, BlockState state) {
 		if (!state.isAir())
 			blocks.put(pos, state);
@@ -82,7 +103,7 @@ public record Schematic(Map<BlockPos, BlockState> blocks, int sizeX, int sizeY, 
 			ListTag list = region.getListOrEmpty("BlockStatePalette");
 			List<BlockState> palette = new ArrayList<>();
 			for (int i = 0; i < list.size(); i++)
-				palette.add(NbtUtils.readBlockState(registry, list.getCompoundOrEmpty(i)));
+				palette.add(state(list.getCompoundOrEmpty(i), registry));
 			long[] data = region.getLongArray("BlockStates").orElse(new long[0]);
 			if (palette.isEmpty() || data.length == 0)
 				continue;
@@ -143,7 +164,7 @@ public record Schematic(Map<BlockPos, BlockState> blocks, int sizeX, int sizeY, 
 		ListTag list = root.getListOrEmpty("palette");
 		List<BlockState> palette = new ArrayList<>();
 		for (int i = 0; i < list.size(); i++)
-			palette.add(NbtUtils.readBlockState(registry, list.getCompoundOrEmpty(i)));
+			palette.add(state(list.getCompoundOrEmpty(i), registry));
 		ListTag entries = root.getListOrEmpty("blocks");
 		for (int i = 0; i < entries.size(); i++) {
 			CompoundTag entry = entries.getCompoundOrEmpty(i);
