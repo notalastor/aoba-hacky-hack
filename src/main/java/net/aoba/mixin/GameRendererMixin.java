@@ -26,13 +26,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.aoba.Aoba;
 import net.aoba.AobaClient;
-import net.aoba.module.modules.render.NoRender;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -50,18 +47,4 @@ public abstract class GameRendererMixin {
 			ci.cancel();
 		}
 	}
-
-	// TODO: No Render TOTEMS
-//	@Inject(method = "displayItemActivation", at = @At("HEAD"), cancellable = true)
-//	private void onShowFloatingItem(ItemStack floatingItem, CallbackInfo info) {
-//		AobaClient aoba = Aoba.getInstance();
-//		if (aoba == null)
-//			return;
-//
-//		NoRender norender = aoba.moduleManager.norender;
-//		if (floatingItem.getItem() == Items.TOTEM_OF_UNDYING && norender.state.getValue()
-//				&& norender.getNoTotemAnimation()) {
-//			info.cancel();
-//		}
-//	}
 }

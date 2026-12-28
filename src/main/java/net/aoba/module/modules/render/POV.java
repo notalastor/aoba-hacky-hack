@@ -8,6 +8,8 @@
 
 package net.aoba.module.modules.render;
 
+import java.util.UUID;
+
 import net.aoba.Aoba;
 import net.aoba.event.events.TickEvent.Post;
 import net.aoba.event.events.TickEvent.Pre;
@@ -26,6 +28,7 @@ public class POV extends Module implements TickListener {
 	private Entity povEntity = null;
 
 	private static final int STAND_IN_ID = -3;
+	private final UUID standInUuid = UUID.randomUUID();
 
 	public POV() {
 		super("POV");
@@ -85,12 +88,18 @@ public class POV extends Module implements TickListener {
 		// One stand-in so you can still see where your own body is.
 		if (fakePlayer == null || fakePlayer.isRemoved()) {
 			fakePlayer = new FakePlayerEntity();
-			fakePlayer.setId(STAND_IN_ID);
+			copyOntoStandIn(player);
 			MC.level.addEntity(fakePlayer);
 		}
-		fakePlayer.restoreFrom(player);
-		fakePlayer.setId(STAND_IN_ID);
+		copyOntoStandIn(player);
 		fakePlayer.yHeadRot = player.yHeadRot;
+	}
+
+	private void copyOntoStandIn(LocalPlayer player) {
+		fakePlayer.restoreFrom(player);
+		// Its own ids: with ours the world refuses to add it.
+		fakePlayer.setId(STAND_IN_ID);
+		fakePlayer.setUUID(standInUuid);
 	}
 
 	private void removeStandIn() {

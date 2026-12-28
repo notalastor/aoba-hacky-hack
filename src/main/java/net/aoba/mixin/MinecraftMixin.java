@@ -173,15 +173,4 @@ public abstract class MinecraftMixin {
             cir.setReturnValue(false);
     	}
     }
-
-	// TODO: InactivityFrameLimiter class... i guess.. :/
-	/*
-	 * @Inject(method = "getCurrentFps", at = @At("HEAD"), cancellable = true)
-	 * private void onGetCurrentFps(CallbackInfoReturnable<Integer> info) { if
-	 * (Aoba.getInstance().moduleManager != null) { FocusFps focusfps = (FocusFps)
-	 * Aoba.getInstance().moduleManager.focusfps; if (focusfps.state.getValue() &&
-	 * !isWindowFocused()) {
-	 * info.setReturnValue(Math.min(focusfps.getFps().intValue(),
-	 * this.options.getMaxFps().getValue())); } } }
-	 */
 }

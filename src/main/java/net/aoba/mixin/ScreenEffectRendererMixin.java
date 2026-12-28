@@ -15,6 +15,14 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 @Mixin(ScreenEffectRenderer.class)
 public abstract class ScreenEffectRendererMixin {
 
+	// The only thing vanilla shows with this animation is a popping totem.
+	@Inject(at = @At("HEAD"), method = "renderItemActivationAnimation", cancellable = true)
+	private void onRenderItemActivation(CallbackInfo ci) {
+		NoRender norender = Aoba.getInstance().moduleManager.norender;
+		if (norender.state.getValue() && norender.getNoTotemAnimation())
+			ci.cancel();
+	}
+
 	@Inject(method = "submitFire(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V", at = @At("HEAD"), cancellable = true)
 	private static void onRenderFireOverlay(PoseStack matrices, SubmitNodeCollector vertexConsumers,
 			TextureAtlasSprite sprite, CallbackInfo info) {

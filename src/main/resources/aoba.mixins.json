@@ -43,6 +43,7 @@
     "OptionsMixin",
     "GameRendererMixin",
     "FoodDataMixin",
+    "FramerateLimitTrackerMixin",
     "GuiMixin",
     "GuiRendererMixin",
     "ScreenEffectRendererMixin",
