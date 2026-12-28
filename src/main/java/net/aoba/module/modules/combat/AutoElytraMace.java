@@ -28,6 +28,7 @@ import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -78,7 +79,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 
 	private final BooleanSetting spearDTap = BooleanSetting.builder().id("autoelytramace_spear_dtap")
 			.displayName("Spear D-Tap")
-			.description("Hold a hotbar spear charge while diving, then switch to the mace and smash the moment the spear lands, to try to pop two totems. Locks the climb height to at least "
+			.description("Hold a hotbar spear charge while diving, then switch to the mace and smash the moment the spear lands, to try to pop two totems. Needs Density on the mace (otherwise it just smashes). Locks the climb height to at least "
 					+ "20 blocks.")
 			.defaultValue(false).build();
 
@@ -128,7 +129,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 	private int rocketWait, openWait, swapWait, strikeTicks;
 	private boolean stunned;
 	private double peakY;
-	private boolean holdingSpear, spearHit, usedSpear, jumpHeld;
+	private boolean holdingSpear, spearHit, usedSpear, jumpHeld, warnedMace;
 	private double lastDist;
 
 	// Silent aim: the camera is saved and put back around every tick.
@@ -208,6 +209,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			target = found;
 			phase = Phase.CLIMB;
 			resetChain();
+			warnedMace = false;
 			rocketWait = 0;
 			swapWait = 0;
 			peakY = MC.player.getY();
@@ -373,7 +375,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 			double dist = MC.player.position().distanceTo(target.position());
 			boolean coming = MC.player.getDeltaMovement().y < -0.3 || peakY - y >= MIN_DROP;
 			boolean trigger = inReach(ahead) || (dist <= 7.0 && coming);
-			int spearSlot = spearDTap.getValue() ? findSpear() : -1;
+			int spearSlot = spearDTap.getValue() && (holdingSpear || maceBeatsSpear(mace.slot())) ? findSpear() : -1;
 			if (spearSlot >= 0 && coming) {
 				// Start holding the spear's charge a bit out, it needs a moment to wind up. Hysteresis
 				// so a target that runs off does not make it flip-flop.
@@ -610,6 +612,28 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		int flight = fw == null ? 1 : fw.flightDuration();
 		// A rocket boosts for 10 * flight + up to 11 ticks.
 		return Math.max(gap, 10 * flight + 11);
+	}
+
+	/**
+	 * The mace hit lands inside the spear hit's immunity window, so the server drops it
+	 * unless it does more damage than the spear did. A dropped smash also leaves the
+	 * fall damage on us, which kills. Only D-Tap when this mace (with Density) wins.
+	 */
+	private boolean maceBeatsSpear(int maceSlot) {
+		int density = 0;
+		for (var entry : MC.player.getInventory().getItem(maceSlot).getEnchantments().entrySet())
+			if (entry.getKey().is(Enchantments.DENSITY))
+				density = entry.getIntValue();
+		double fall = peakY - target.getY() - 2;
+		double bonus = fall <= 3 ? 4 * fall : fall <= 8 ? 12 + 2 * (fall - 3) : 22 + (fall - 8);
+		double maceDamage = 1 + bonus + 0.5 * density * fall;
+		// A netherite spear at full dive speed does about this much.
+		boolean wins = maceDamage > 52;
+		if (!wins && !warnedMace && density == 0) {
+			warnedMace = true;
+			sendChatMessage("Spear D-Tap needs a Density mace to out-damage the spear. Smashing without it.");
+		}
+		return wins;
 	}
 
 	/** Select the spear and keep its charge held. */
