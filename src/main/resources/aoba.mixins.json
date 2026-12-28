@@ -30,6 +30,7 @@
     "VisGraphMixin",
     "ConnectionMixin",
     "LocalPlayerMixin",
+    "BlockItemInvoker",
     "MultiPlayerGameModeMixin",
     "ClientPacketListenerMixin",
     "DefaultValueMixin",
