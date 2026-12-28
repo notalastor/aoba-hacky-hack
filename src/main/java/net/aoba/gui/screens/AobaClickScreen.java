@@ -480,6 +480,10 @@ public class AobaClickScreen extends Screen {
 					GuiManager.roundingRadius, GuiManager.lineThickness))
 				panel.setting(setting);
 		}));
+		cards.add(new Card("esp", "ESP style", "Glint or neon for every ESP", null, null, panel -> {
+			panel.setting(GuiManager.espStyle);
+			panel.setting(GuiManager.espStrength);
+		}));
 		cards.add(new Card("anticheat", "AntiCheat", "Block detectable modules", null, null, panel -> {
 			panel.setting(Aoba.getInstance().moduleManager.antiCheat);
 			panel.note("Modules known to be detected by the chosen anti-cheat are disabled.");

@@ -8,6 +8,7 @@
 
 package net.aoba.rendering;
 
+import net.aoba.gui.GuiManager;
 import static net.aoba.AobaClient.MC;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -363,7 +364,8 @@ public class Renderer3D extends AbstractRenderer {
 				}
 			}
 
-			Aoba.getInstance().compositor.compose(offscreenColorView, offscreenSampler);
+			Aoba.getInstance().compositor.composeEsp(offscreenColorView, offscreenSampler,
+					GuiManager.espStyle.getValue(), GuiManager.espStrength.getValue());
 		} finally {
 			for (DrawBatch batch : pendingBatches)
 				batch.mesh.close();

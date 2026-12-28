@@ -1,5 +1,6 @@
 package net.aoba.rendering;
 
+import net.minecraft.resources.Identifier;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -44,11 +45,36 @@ public final class Compositor implements AutoCloseable {
 					.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
 					.withCull(false).build());
 
+	private static final RenderPipeline ESP_PIPELINE = RenderPipelines.register(
+			RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+					.withLocation("pipeline/aoba_esp")
+					.withVertexShader(Identifier.fromNamespaceAndPath("aoba", "aoba_esp"))
+					.withFragmentShader(Identifier.fromNamespaceAndPath("aoba", "aoba_esp"))
+					.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
+					.withCull(false).build());
+
 	private @Nullable ByteBufferBuilder byteBuilder;
 	private @Nullable MappableRingBuffer vertexBuffer;
 	private @Nullable ProjectionMatrixBuffer projectionBuffer;
 
 	public void compose(GpuTextureView textureView, GpuSampler sampler) {
+		draw(textureView, sampler, PIPELINE, -1);
+	}
+
+	/** Composes the 3D ESP layer with the chosen effect. */
+	public void composeEsp(GpuTextureView textureView, GpuSampler sampler, EspStyle style, float strength) {
+		if (style == EspStyle.Flat) {
+			compose(textureView, sampler);
+			return;
+		}
+		// The effect's inputs travel in the vertex color: phase, strength, style.
+		int phase = (int) (System.currentTimeMillis() % 4000L * 256L / 4000L);
+		int power = Math.min(255, Math.round(strength * 127.5f));
+		int glint = style == EspStyle.Glint ? 255 : 0;
+		draw(textureView, sampler, ESP_PIPELINE, 0xFF000000 | phase << 16 | power << 8 | glint);
+	}
+
+	private void draw(GpuTextureView textureView, GpuSampler sampler, RenderPipeline pipeline, int color) {
 		Minecraft mc = Minecraft.getInstance();
 		var window = mc.getWindow();
 
@@ -75,10 +101,10 @@ public final class Compositor implements AutoCloseable {
 
 		BufferBuilder builder = new BufferBuilder(byteBuilder, PrimitiveTopology.QUADS,
 				DefaultVertexFormat.POSITION_TEX_COLOR);
-		builder.addVertex(0, 0, 0).setUv(0, 1).setColor(-1);
-		builder.addVertex(sw, 0, 0).setUv(1, 1).setColor(-1);
-		builder.addVertex(sw, sh, 0).setUv(1, 0).setColor(-1);
-		builder.addVertex(0, sh, 0).setUv(0, 0).setColor(-1);
+		builder.addVertex(0, 0, 0).setUv(0, 1).setColor(color);
+		builder.addVertex(sw, 0, 0).setUv(1, 1).setColor(color);
+		builder.addVertex(sw, sh, 0).setUv(1, 0).setColor(color);
+		builder.addVertex(0, sh, 0).setUv(0, 0).setColor(color);
 
 		MeshData mesh = builder.build();
 		if (mesh == null) {
@@ -108,7 +134,7 @@ public final class Compositor implements AutoCloseable {
 
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("DynamicTransforms", transforms);
-				pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
+				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
 				pass.setVertexBuffer(0, gpuBuf.slice());
 				pass.setUniform("Sampler0", textureView, sampler);
 				pass.disableScissor();

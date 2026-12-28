@@ -8,6 +8,8 @@
 
 package net.aoba.gui;
 
+import net.aoba.settings.types.EnumSetting;
+import net.aoba.rendering.EspStyle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -196,6 +198,14 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 			.displayName("Line Thickness").description("The thickness of borders and outlines.").defaultValue(1f)
 			.minValue(0.5f).maxValue(4f).step(0.5f).build();
 
+	public static EnumSetting<EspStyle> espStyle = EnumSetting.<EspStyle>builder().id("ui_esp_style")
+			.displayName("ESP Style").description("Look of every ESP: enchant glint, neon glow or flat color.")
+			.defaultValue(EspStyle.Glint).build();
+
+	public static FloatSetting espStrength = FloatSetting.builder().id("ui_esp_strength")
+			.displayName("ESP Glow Strength").description("How strong the ESP glint and glow are.").defaultValue(1f)
+			.minValue(0.2f).maxValue(2f).step(0.1f).build();
+
 	public static FontSetting fontSetting = FontSetting.builder().id("aoba_ui_font").displayName("Font")
 			.description("The font that Aoba will use.").fontName(FontManager.DEFAULT_FONT).build();
 
@@ -235,6 +245,8 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		SettingManager.registerGlobalSetting(roundingRadius);
 		SettingManager.registerGlobalSetting(lineThickness);
 		SettingManager.registerGlobalSetting(fontSetting);
+		SettingManager.registerGlobalSetting(espStyle);
+		SettingManager.registerGlobalSetting(espStrength);
 
 		SettingManager.registerSetting(clickGuiButton);
 		SettingManager.registerGlobalSetting(guiSounds);
