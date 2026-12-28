@@ -1,0 +1,400 @@
+[08:22:33] [Render thread/INFO] (AobaClient) [Aoba] Initializing GUI
+[08:22:33] [Render thread/INFO] (Minecraft) [STDOUT]: Initializing
+[08:22:34] [Render thread/INFO] (AobaClient) [Aoba] Loading Settings
+[08:22:34] [Render thread/INFO] (SettingManager) Loading global config.
+[08:22:34] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/globals.xml (No such file or directory)
+[08:22:34] [Render thread/INFO] (SettingManager) Loading config default.
+[08:22:34] [Render thread/ERROR] (SettingManager) IOException while loading properties file: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/aoba/settings/default.xml (No such file or directory)
+[08:22:34] [Render thread/INFO] (AobaClient) [Aoba] Initializing Alt Manager
+[08:22:34] [Render thread/ERROR] (AltManager) Alts file not found! Cannot load alts.
+[08:22:34] [Render thread/INFO] (AobaClient) [Aoba] Initializing Proxy Manager
+[08:22:34] [Render thread/INFO] (AobaClient) [Aoba] Registering Shutdown Hook
+[08:22:34] [Render thread/INFO] (AobaClient) [Aoba] Aoba-chan initialized and ready to play!
+[08:22:34] [Download-3/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[08:22:37] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
+[08:22:37] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.queueLoadScreen(CreateWorldScreen.java:471)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createNewWorld(CreateWorldScreen.java:514)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$openFresh$0(CreateWorldScreen.java:302)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createWorldAndCleanup(CreateWorldScreen.java:504)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$onCreate$0(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.confirmWorldCreation(WorldOpenFlows.java:249)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.onCreate(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$init$0(CreateWorldScreen.java:435)
+	at knot//net.minecraft.client.gui.components.Button.onPress(Button.java:109)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.pressMatchingButton(ClientGameTestContextImpl.java:283)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.tryClickScreenButtonImpl(ClientGameTestContextImpl.java:256)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$clickScreenButton$0(ClientGameTestContextImpl.java:230)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTaskOnOtherThread$0(ThreadingImpl.java:210)
+	at knot//net.minecraft.client.Minecraft.postRunTasks(Minecraft.java:8308)
+	at knot//net.minecraft.client.Minecraft.handler$bjg000$fabric-client-gametest-api-v1$postRunTasksHook(Minecraft.java:8260)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$294(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$294$295(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$bjg000$fabric-client-gametest-api-v1$onRun(Minecraft.java:8228)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[08:22:37] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@4a1db6d9
+[08:22:37] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 990.4 μs
+[08:22:37] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[08:22:37] [Server thread/INFO] (Minecraft) Generating keypair
+[08:22:38] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[08:22:40] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[08:22:40] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[08:22:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[08:22:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[08:22:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:41] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Server thread/INFO] (Minecraft) Loading 47 chunks for player spawn...
+[08:22:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:42] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 22%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:22:43] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:43] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2114ms or 42 ticks behind
+[08:22:43] [Server thread/INFO] (Minecraft) Preparing spawn area: 29%
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 32%
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Server thread/INFO] (Minecraft) Preparing spawn area: 57%
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:44] [Server thread/INFO] (Minecraft) Time elapsed: 6902 ms
+[08:22:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:45] [Server thread/INFO] (Minecraft) Player0[local:E:48be5dbf] logged in with entity id 11 at (-3.5, 106.0, -8.5)
+[08:22:45] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[08:22:45] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[08:22:45] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[08:22:45] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:22:45] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[08:22:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:45] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:22:45] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[08:22:45] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[08:22:45] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[08:22:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:45] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[08:22:45] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:45] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[08:22:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:46] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@106111b1
+[08:22:47] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Game rule send_command_feedback is now set to false
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Game rule log_admin_commands is now set to false
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Game rule show_advancement_messages is now set to false
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: The difficulty did not change; it is already set to Normal
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Game rule advance_time is now set to false
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:22:59] [Server thread/INFO] (Minecraft) System chat: Successfully filled 625 block(s)
+[08:23:04] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[08:23:04] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 162 at (0.0, 0.0, 0.0)
+[08:23:04] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[08:23:04] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[08:23:04] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[08:23:11] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
+[08:23:13] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 14299ms or 285 ticks behind
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[08:23:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autototem pop
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Killed 135 entities
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1228 block(s)
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1244 block(s)
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:15] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:17] [Server thread/INFO] (Minecraft) System chat: Killed 109 entities
+[08:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Totem of Undying]
+[08:23:17] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Totem of Undying]
+[08:23:18] [Server thread/INFO] (Minecraft) System chat: Applied 1000.0 damage to Player0
+[08:23:18] [Render thread/INFO] (Minecraft) Loaded 5 advancements
+[08:23:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoTotem offhandBefore=true aliveAfterPop=6.0 offhandAfter=true
+[08:23:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START swordpvp
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Killed 8 entities
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Removed every effect from Player0
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:21] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:21] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 3.000000, 101.000000, 0.500000
+[08:23:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[08:23:24] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[08:23:33] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rSwordPvP: dealt 10 hits, took 0, traded 0.
+[08:23:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R SwordPvP damageIn10s=120.0 client=0.50,102.18,0.50 server=0.50,102.25,0.50
+[08:23:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START lavawarning
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:34] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:34] [Server thread/INFO] (Minecraft) System chat: Successfully filled 3 block(s)
+[08:23:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 1.500000, 101.000000, 0.500000
+[08:23:34] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLava 5 blocks below you
+[08:23:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R LavaWarning awayFromLava=false aboveLava=true
+[08:23:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autoextinguish
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: Game rule fire_spread_radius_around_player is now set to 0
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 101, 0
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at -1, 101, 1
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 101, -2
+[08:23:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 102, -2
+[08:23:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoExtinguish left=air,air,air hp=20.0
+[08:23:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START bonemealaura
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:38] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:39] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:39] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 1
+[08:23:39] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 101, 1
+[08:23:39] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Bone Meal]
+[08:23:39] [Render thread/INFO] (Minecraft) Loaded 7 advancements
+[08:23:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R BonemealAura bonemealUsed=2 age=Block{minecraft:wheat}[age=7]
+[08:23:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START autowither
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Removed 14 item(s) from player Player0
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:42] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:44] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Soul Sand]
+[08:23:44] [Render thread/INFO] (Minecraft) Loaded 9 advancements
+[08:23:44] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Wither Skeleton Skull]
+[08:23:44] [Render thread/INFO] (Minecraft) Loaded 15 advancements
+[08:23:45] [Render thread/INFO] (Minecraft) Loaded 16 advancements
+[08:23:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AutoWither withers=1 enabled=false slot=5 held=0 minecraft:air using=false
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Killed Wither
+[08:23:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tilebreaker
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Killed Nether Star
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:46] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 101, 0
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 101, 1
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 1, 101, 2
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at -2, 100, 0
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at -2, 101, 0
+[08:23:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at -2, 101, 2
+[08:23:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R TileBreaker torch=air grass=air poppy=air youngWheat=air grassBlock=air
+[08:23:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START lavacast
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Killed 6 entities
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:49] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: Successfully filled 8 block(s)
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: Successfully filled 9 block(s)
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Lava Bucket]
+[08:23:51] [Render thread/INFO] (Minecraft) Loaded 23 advancements
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Water Bucket]
+[08:23:51] [Render thread/INFO] (Minecraft) Loaded 24 advancements
+[08:23:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 1.200000, 109.000000, 0.500000
+[08:23:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Lavacast aim=MutableBlockPos{x=3, y=108, z=0} above=air enabled=true
+[08:23:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START pitch40
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Successfully filled 17 block(s)
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Removed 2 item(s) from player Player0
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:23:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:23:53] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:23:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[08:23:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[08:23:53] [Render thread/INFO] (Minecraft) Loaded 29 advancements
+[08:23:54] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[08:24:02] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2021ms or 40 ticks behind
+[08:24:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pitch40 top=169.76321395348765 lowestAfterTop=127.314037914754 glidingSamples=30/30 rocketsUsed=2 enabled=true
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speardtap
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Killed 8 entities
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Removed 63 item(s) from player Player0
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:24:10] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:11] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:24:11] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 8.500000, 101.000000, 0.500000
+[08:24:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Elytra]
+[08:24:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Mace]
+[08:24:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Spear]
+[08:24:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Firework Rocket]
+[08:24:13] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:13] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace ready. Look at a player and press the start key.
+[08:24:13] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rLocked on Dummy
+[08:24:15] [Server thread/INFO] (Minecraft) System chat: Player0 fell from a high place
+[08:24:15] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 fell from a high place
+[08:24:15] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rAutoElytraMace: No mace in your hotbar.
+[08:24:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R SpearDTap damage=47.0 hits=[35:47.0 minecraft:mace]
+[08:24:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START render misc
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Killed 4 entities
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:24:28] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:30] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:24:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 5, 101, 3
+[08:24:30] [Server thread/INFO] (Minecraft) System chat: Summoned new Diamond
+[08:24:31] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Bow]
+[08:24:31] [Render thread/INFO] (Minecraft) Loaded 30 advancements
+[08:24:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:33] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[08:24:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R render misc drawn
+[08:24:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START hud
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Killed Diamond
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Successfully filled 1 block(s)
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[08:24:33] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[08:24:35] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[08:24:35] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[08:24:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R HudDrag minimap before=10.0,10.0 draggedFarOffScreen=-890.7031,-890.0
+[08:24:37] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[08:24:37] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[08:24:37] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[08:24:37] [Server thread/INFO] (Minecraft) Stopping server
+[08:24:37] [Server thread/INFO] (Minecraft) Saving players
+[08:24:37] [Server thread/INFO] (Minecraft) Saving worlds
+[08:24:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[08:24:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[08:24:39] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[08:24:39] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[08:24:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[08:24:42] [Render thread/INFO] (Minecraft) Stopping!
+[08:24:42] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[08:24:42] [Render thread/INFO] (AobaClient) [Aoba] Shutting down
+[08:24:42] [Render thread/INFO] (SettingManager) Saving global config.
+[08:24:42] [Render thread/INFO] (SettingManager) Saving config default.
+[08:24:42] [Render thread/INFO] (AltManager) [Aoba] Saving Alts
+[08:24:42] [Render thread/INFO] (Minecraft) [System] [CHAT] §5[§dClient§5] §rSwordPvP: dealt 10 hits, took 0, traded 0.
+[08:24:42] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[08:24:42] [Thread-1/INFO] (SettingManager) Saving global config.
+[08:24:42] [Thread-1/INFO] (SettingManager) Saving config default.
+2026-12-28T08:24:42.624526471Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 31s
+10 actionable tasks: 9 executed, 1 up-to-date
