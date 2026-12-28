@@ -1002,7 +1002,10 @@ public class CombatTest implements FabricClientGameTest {
 			float at = num("scroll");
 			context.getInput().holdMouse(left);
 			for (int i = 1; i <= 4; i++)
+			{
 				context.getInput().setCursorPos(900, 600 - i * 40);
+				context.waitTicks(1);
+			}
 			context.getInput().releaseMouse(left);
 			float letGo = num("scroll");
 			context.waitTicks(40);
