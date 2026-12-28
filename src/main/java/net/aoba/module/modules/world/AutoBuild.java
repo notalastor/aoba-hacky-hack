@@ -333,9 +333,16 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private Click plan(BlockPos pos, BlockState goal) {
 		BlockState now = MC.level.getBlockState(pos);
 		if (needsAdjusting(now, goal)) {
-			Vec3 point = Vec3.atBottomCenterOf(pos).add(0, 0.1, 0);
-			BlockHitResult hit = look(point);
-			return hit != null && hit.getBlockPos().equals(pos) ? new Click(pos, pos, hit.getDirection(), point, true) : null;
+			// Any spot on it will do; try several in case something is in the way of the middle.
+			for (double a : SPOTS) {
+				for (double b : SPOTS) {
+					Vec3 point = Vec3.atBottomCenterOf(pos).add(a, 0.1, b);
+					BlockHitResult hit = look(point);
+					if (hit != null && hit.getBlockPos().equals(pos))
+						return new Click(pos, pos, hit.getDirection(), point, true);
+				}
+			}
+			return null;
 		}
 		if (!(goal.getBlock().asItem() instanceof BlockItem item))
 			return null;
