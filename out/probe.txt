@@ -1,0 +1,45 @@
+[17:09:44] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[17:09:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START elytratarget3
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 0 glide=true target=true fw=3 prev=-1 use=-1 slot=8 rockets=16 y=143
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 1 glide=true target=true fw=4 prev=-1 use=-1 slot=8 rockets=16 y=142
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 2 glide=true target=true fw=5 prev=-1 use=-1 slot=8 rockets=16 y=141
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 3 glide=true target=true fw=6 prev=-1 use=-1 slot=8 rockets=16 y=140
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 4 glide=true target=true fw=7 prev=-1 use=-1 slot=8 rockets=16 y=140
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 5 glide=true target=true fw=8 prev=-1 use=-1 slot=8 rockets=16 y=139
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 6 glide=true target=true fw=9 prev=-1 use=-1 slot=8 rockets=16 y=138
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 7 glide=true target=true fw=10 prev=-1 use=-1 slot=8 rockets=16 y=137
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 8 glide=true target=true fw=1 prev=8 use=0 slot=1 rockets=16 y=136
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 9 glide=true target=true fw=1 prev=8 use=1 slot=1 rockets=16 y=135
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 10 glide=true target=true fw=1 prev=8 use=2 slot=1 rockets=16 y=134
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 11 glide=true target=true fw=1 prev=8 use=-1 slot=1 rockets=16 y=133
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 12 glide=true target=true fw=1 prev=8 use=-1 slot=1 rockets=15 y=132
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 13 glide=true target=true fw=1 prev=8 use=-1 slot=1 rockets=15 y=131
+[17:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 14 glide=true target=true fw=1 prev=8 use=-1 slot=1 rockets=15 y=130
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 15 glide=true target=true fw=1 prev=-1 use=-1 slot=8 rockets=15 y=129
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 16 glide=true target=true fw=2 prev=-1 use=-1 slot=8 rockets=15 y=127
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 17 glide=true target=true fw=3 prev=-1 use=-1 slot=8 rockets=15 y=126
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 18 glide=true target=true fw=4 prev=-1 use=-1 slot=8 rockets=15 y=124
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 19 glide=true target=true fw=5 prev=-1 use=-1 slot=8 rockets=15 y=123
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 20 glide=true target=true fw=6 prev=-1 use=-1 slot=8 rockets=15 y=122
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 21 glide=true target=true fw=7 prev=-1 use=-1 slot=8 rockets=15 y=120
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 22 glide=true target=true fw=8 prev=-1 use=-1 slot=8 rockets=15 y=119
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ET 23 glide=true target=true fw=9 prev=-1 use=-1 slot=8 rockets=15 y=117
+[17:10:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace3 false
+[17:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=false snowballsThrownIn12t=3
+[17:10:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START fastplace3 true
+[17:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FastPlace on=true snowballsThrownIn12t=12
+[17:10:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START reversestep3
+[17:10:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=false yThreeTicksAfterLedge=99.85489329934836
+[17:10:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R ReverseStep on=true yThreeTicksAfterLedge=96.34993168617497
+[17:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger3 false
+[17:11:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=false foodPlusSaturation=36.0
+[17:11:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START antihunger3 true
+[17:11:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R AntiHunger on=true foodPlusSaturation=39.0
+[17:11:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START focusfps3
+[17:11:58] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE focus field focused
+[17:11:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE focus field focused
+[17:11:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R FocusFPS active=false off=120 on=30
+[17:11:59] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE focus field focused
+[17:11:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tooltips3
+[17:12:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Tooltips shots
+[17:12:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
