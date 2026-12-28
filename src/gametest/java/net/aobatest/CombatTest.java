@@ -523,7 +523,7 @@ public class CombatTest implements FabricClientGameTest {
 			// A player walking around it: west (door side), south, north, east, then inside.
 			double[][] stops = { { -1.5, 101, 2.5 }, { 2.5, 101, 6.5 }, { 2.5, 101, -1.5 }, { 6.5, 101, 2.5 }, { -1.5, 101, 2.5 },
 					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 },
-					{ 0.5, 104, 2.5 }, { 4.5, 104, 2.5 }, { 2.5, 104, 0.5 }, { 2.5, 104, 4.5 }, { -1.5, 101, 2.5 } };
+					{ 0.5, 104, 2.5 }, { 4.5, 104, 2.5 }, { 2.5, 104, 0.5 }, { 2.5, 104, 4.5 }, { 2.5, 102, 2.5 } };
 			for (double[] stop : stops) {
 				cmd("tp @a[name=!Dummy] " + stop[0] + " " + stop[1] + " " + stop[2]);
 				context.waitTicks(80);
