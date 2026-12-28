@@ -970,65 +970,35 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void fixed() {
 		var mm = m();
-		test("speardtap", () -> {
-			placeDummy(8.5, 0.5);
-			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-			give(0, "mace");
-			give(1, "netherite_spear");
-			give(2, "firework_rocket 64");
-			sel(0);
-			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
-			float before = Float.parseFloat(dummyHp());
-			tp(0.5, 101, 0.5, -90, 0);
-			on(mm.autoelytramace);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
-			java.util.List<String> drops = new java.util.ArrayList<>();
-			float last = before;
-			for (int i = 0; i < 60; i++) {
-				context.waitTicks(1);
-				if (i < 24)
-					continue;
-				r("tick " + (i + 1) + " " + world.getServer().computeOnServer(server -> {
-					var sp = player(server);
-					return "srv y=" + String.format("%.2f", sp.getY()) + " fall=" + String.format("%.1f", sp.fallDistance) + " hp=" + sp.getHealth() + " glide=" + sp.isFallFlying() + " ground=" + sp.onGround() + " last=" + (sp.getLastDamageSource() == null ? "-" : sp.getLastDamageSource().getMsgId());
-				}) + " | " + context.computeOnClient(c -> "cli y=" + String.format("%.2f", c.player.getY()) + " vy=" + String.format("%.2f", c.player.getDeltaMovement().y) + " phase=" + field(mm.autoelytramace, "phase")) + " dummy=" + dummyHp());
-			}
-			r("SpearDTap damage=" + (before - last) + " hits=" + drops);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
-			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
-		});
-		test("oresim-overlap", () -> {
-			cmd("execute at @a[name=!Dummy] run tp @a[name=!Dummy] ~ -54 ~");
-			cmd("gamemode spectator @a[name=!Dummy]");
-			context.waitTicks(100);
-			context.runOnClient(c -> {
-				for (var setting : mm.oresim.getSettings())
-					if (setting.ID.startsWith("oresim_") && setting instanceof net.aoba.settings.types.BooleanSetting b)
-						b.setValue(setting.ID.equals("oresim_diamond"));
-				mm.oresim.state.setValue(true);
+		for (String weapon : new String[] { "mace[enchantments={density:5}]", "mace" }) {
+			test("speardtap " + weapon, () -> {
+				cmd("gamemode survival @a[name=!Dummy]");
+				placeDummy(8.5, 0.5);
+				context.waitTicks(20);
+				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+				give(0, weapon);
+				give(1, "netherite_spear");
+				give(2, "firework_rocket 64");
+				sel(0);
+				context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
+				tp(0.5, 101, 0.5, -90, 0);
+				on(mm.autoelytramace);
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
+				java.util.List<String> hits = new java.util.ArrayList<>();
+				float last = Float.parseFloat(dummyHp()), low = 20;
+				for (int i = 0; i < 300; i++) {
+					context.waitTicks(1);
+					float now = Float.parseFloat(dummyHp());
+					if (now < last)
+						hits.add((i + 1) + ":" + (last - now));
+					last = now;
+					low = Math.min(low, world.getServer().computeOnServer(server -> player(server).getHealth()));
+				}
+				r("SpearDTap " + weapon + " lowestHp=" + low + " hits=" + hits);
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
+				context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
 			});
-			context.waitTicks(200);
-			r("OreSim " + context.computeOnClient(c -> {
-				java.util.Set<net.minecraft.core.BlockPos> predicted = new java.util.HashSet<>();
-				for (var chunk : ((java.util.Map<?, ?>) field(mm.oresim, "chunks")).values())
-					for (var e : ((java.util.Map<?, ?>) chunk).entrySet())
-						if (e.getKey().toString().equals("DIAMOND"))
-							for (var p : (java.util.Set<?>) e.getValue())
-								predicted.add((net.minecraft.core.BlockPos) p);
-				int found = 0, dup = 0;
-				for (var set : ((java.util.Map<?, ?>) field(mm.oresim, "found")).values())
-					for (var p : (java.util.Set<?>) set) {
-						found++;
-						if (predicted.contains(p))
-							dup++;
-					}
-				int right = 0;
-				for (var p : predicted)
-					if (c.level.getBlockState(p).getBlock().toString().contains("diamond_ore"))
-						right++;
-				return "predicted=" + predicted.size() + " predictedRight=" + right + " found=" + found + " foundAlsoPredicted=" + dup;
-			}));
-		});
+		}
 	}
 
 	private float food() {
