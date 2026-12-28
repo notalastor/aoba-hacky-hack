@@ -512,7 +512,7 @@ public class CombatTest implements FabricClientGameTest {
 			give(5, "furnace 1");
 			give(6, "repeater 1");
 			give(7, "torch 4");
-			give(20, "oak_door 1");
+			cmd("item replace entity @a[name=!Dummy] inventory.11 with oak_door 1");
 			sel(0);
 			tp(-1.5, 101, 2.5, -90, 30);
 			context.runOnClient(c -> {
@@ -522,7 +522,8 @@ public class CombatTest implements FabricClientGameTest {
 			on(mm.autobuild);
 			// A player walking around it: west (door side), south, north, east, then inside.
 			double[][] stops = { { -1.5, 101, 2.5 }, { 2.5, 101, 6.5 }, { 2.5, 101, -1.5 }, { 6.5, 101, 2.5 }, { -1.5, 101, 2.5 },
-					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 } };
+					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 },
+					{ 0.5, 104, 2.5 }, { 4.5, 104, 2.5 }, { 2.5, 104, 0.5 }, { 2.5, 104, 4.5 }, { -1.5, 101, 2.5 } };
 			for (double[] stop : stops) {
 				cmd("tp @a[name=!Dummy] " + stop[0] + " " + stop[1] + " " + stop[2]);
 				context.waitTicks(80);
