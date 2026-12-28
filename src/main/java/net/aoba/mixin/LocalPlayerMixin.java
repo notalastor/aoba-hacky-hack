@@ -138,8 +138,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayerMixin {
 	private void onPushOutOfBlocks(double x, double z, CallbackInfo ci) {
 		AntiKnockback antiKnockback = Aoba.getInstance().moduleManager.antiknockback;
 
-		if (antiKnockback.state.getValue() && antiKnockback.getNoPushBlocks()
-				|| Aoba.getInstance().moduleManager.noclip.state.getValue()) {
+		if (antiKnockback.state.getValue() && antiKnockback.getNoPushBlocks()) {
 			ci.cancel();
 		}
 	}
