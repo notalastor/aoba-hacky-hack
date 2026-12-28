@@ -79,6 +79,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 
 	/** World position to wanted state, lowest first. */
 	private final List<Map.Entry<BlockPos, BlockState>> wanted = new ArrayList<>();
+	private final Map<BlockPos, BlockState> goals = new java.util.HashMap<>();
 	private final List<BlockPos> todo = new ArrayList<>(), wrong = new ArrayList<>();
 	private final Map<String, Integer> missing = new TreeMap<>();
 	private Click target;
@@ -198,6 +199,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			if (buildable(state))
 				wanted.add(Map.entry(pos, state));
 		}
+		goals.clear();
+		for (var entry : wanted)
+			goals.put(entry.getKey(), entry.getValue());
 		wanted.sort(Comparator.comparingInt((Map.Entry<BlockPos, BlockState> e) -> e.getKey().getY()));
 		sincScan = 0;
 		scan();
@@ -411,13 +415,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		}
 		double range = MC.player.blockInteractionRange() + 1;
 		Vec3 eye = MC.player.getEyePosition();
-		Map<BlockPos, BlockState> goals = new java.util.HashMap<>();
 		List<BlockPos> near = new ArrayList<>();
-		for (var entry : wanted)
-			if (Vec3.atCenterOf(entry.getKey()).distanceToSqr(eye) <= range * range)
-				goals.put(entry.getKey(), entry.getValue());
 		for (BlockPos pos : todo)
-			if (goals.containsKey(pos))
+			if (Vec3.atCenterOf(pos).distanceToSqr(eye) <= range * range)
 				near.add(pos);
 		// Lowest layer first, then the closest block on it.
 		near.sort(Comparator.comparingInt((BlockPos p) -> p.getY())
@@ -441,13 +441,6 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			}
 		}
 		cursor = 0;
-		return null;
-	}
-
-	private BlockState goalAt(BlockPos pos) {
-		for (var entry : wanted)
-			if (entry.getKey().equals(pos))
-				return entry.getValue();
 		return null;
 	}
 
@@ -492,7 +485,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			}
 		}
 
-		BlockState goal = goalAt(target.pos());
+		BlockState goal = goals.get(target.pos());
 		if (goal == null || (!target.adjust() && !hold(goal.getBlock().asItem()))) {
 			target = null;
 			return;
