@@ -28,7 +28,7 @@ import net.minecraft.world.item.Items;
 
 public class CombatTest implements FabricClientGameTest {
 	private ClientGameTestContext context;
-	private TestSingleplayerContext world;
+	private net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext srv;
 	private ServerPlayer dummy;
 
 	private static void log(String s) {
@@ -47,7 +47,7 @@ public class CombatTest implements FabricClientGameTest {
 	}
 
 	private void cmd(String c) {
-		world.getServer().runCommand(c);
+		srv.runCommand(c);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -76,7 +76,7 @@ public class CombatTest implements FabricClientGameTest {
 	}
 
 	private void spawnDummy() {
-		dummy = world.getServer().computeOnServer(server -> {
+		dummy = srv.computeOnServer(server -> {
 			CommonListenerCookie cookie = CommonListenerCookie
 					.createInitial(new GameProfile(UUID.randomUUID(), "Dummy"), false);
 			ServerPlayer p = new ServerPlayer(server, server.overworld(), cookie.gameProfile(),
@@ -104,7 +104,7 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void placeDummy(double x, double z) {
 		cmd("tp Dummy " + x + " 101 " + z);
-		world.getServer().runOnServer(server -> {
+		srv.runOnServer(server -> {
 			dummy.setHealth(1000);
 			vulnerable(dummy);
 		});
@@ -117,7 +117,7 @@ public class CombatTest implements FabricClientGameTest {
 	}
 
 	private float zombieHealth() {
-		return world.getServer().computeOnServer(server -> {
+		return srv.computeOnServer(server -> {
 			for (var e : server.overworld().getAllEntities())
 				if (e.getType() == EntityTypes.ZOMBIE && e instanceof LivingEntity living)
 					return living.getHealth();
@@ -173,7 +173,7 @@ public class CombatTest implements FabricClientGameTest {
 
 	private String at() {
 		double[] p = pos();
-		double[] q = world.getServer().computeOnServer(server -> {
+		double[] q = srv.computeOnServer(server -> {
 			var pl = player(server);
 			return new double[] { pl.getX(), pl.getY(), pl.getZ() };
 		});
@@ -189,11 +189,11 @@ public class CombatTest implements FabricClientGameTest {
 
 	private float hp() {
 		context.waitTicks(2);
-		return world.getServer().computeOnServer(server -> player(server).getHealth());
+		return srv.computeOnServer(server -> player(server).getHealth());
 	}
 
 	private int entities(net.minecraft.world.entity.EntityType<?> type) {
-		return world.getServer().computeOnServer(server -> {
+		return srv.computeOnServer(server -> {
 			int n = 0;
 			for (var e : server.overworld().getAllEntities())
 				if (e.getType() == type && e.isAlive())
@@ -203,7 +203,7 @@ public class CombatTest implements FabricClientGameTest {
 	}
 
 	private String block(int x, int y, int z) {
-		return world.getServer().computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
+		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
 	}
 
@@ -570,7 +570,7 @@ public class CombatTest implements FabricClientGameTest {
 			test("antiknockback " + with, () -> {
 				if (with)
 					on(mm.antiknockback);
-				world.getServer().runOnServer(server -> {
+				srv.runOnServer(server -> {
 					var p = player(server);
 					p.setDeltaMovement(0.9, 0.4, 0);
 					p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
@@ -607,7 +607,7 @@ public class CombatTest implements FabricClientGameTest {
 				give(0, "netherite_sword");
 				give(1, "netherite_axe");
 				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
-				world.getServer().runOnServer(server -> {
+				srv.runOnServer(server -> {
 					dummy.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
 					for (int i = 0; i < 8; i++)
 						dummy.doTick();
@@ -618,7 +618,7 @@ public class CombatTest implements FabricClientGameTest {
 				boolean blocking = context.computeOnClient(c -> c.level.players().stream().anyMatch(p -> p != c.player && p.isBlocking()));
 				context.getInput().pressKey(o -> o.keyAttack);
 				context.waitTicks(5);
-				r("ShieldBreaker on=" + with + " wasBlocking=" + blocking + " " + world.getServer().computeOnServer(server -> "shieldOnCooldown=" + dummy.getCooldowns().isOnCooldown(dummy.getOffhandItem()) + " hp=" + dummy.getHealth()) + " " + hands());
+				r("ShieldBreaker on=" + with + " wasBlocking=" + blocking + " " + srv.computeOnServer(server -> "shieldOnCooldown=" + dummy.getCooldowns().isOnCooldown(dummy.getOffhandItem()) + " hp=" + dummy.getHealth()) + " " + hands());
 				cmd("item replace entity Dummy weapon.offhand with air");
 			});
 		test("antiinvis", () -> {
@@ -668,7 +668,7 @@ public class CombatTest implements FabricClientGameTest {
 				on(mm.sprint);
 				keys(true, "w", "jump");
 				context.waitTicks(40);
-				r("AntiHunger on=" + with + " sprintJumpExhaustion=" + world.getServer().computeOnServer(server -> {
+				r("AntiHunger on=" + with + " sprintJumpExhaustion=" + srv.computeOnServer(server -> {
 					var f = player(server).getFoodData();
 					return f.getFoodLevel() + " sat=" + f.getSaturationLevel();
 				}));
@@ -695,7 +695,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			on(mm.autoShear);
 			context.waitTicks(30);
-			r("AutoShear sheared=" + world.getServer().computeOnServer(server -> {
+			r("AutoShear sheared=" + srv.computeOnServer(server -> {
 				for (var e : server.overworld().getAllEntities())
 					if (e instanceof net.minecraft.world.entity.animal.sheep.Sheep sh)
 						return sh.isSheared();
@@ -759,7 +759,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(3);
 			context.runOnClient(c -> c.player.closeContainer());
 			context.waitTicks(10);
-			r("XCarry craftSlot=" + world.getServer().computeOnServer(server -> String.valueOf(player(server).inventoryMenu.getSlot(1).getItem())));
+			r("XCarry craftSlot=" + srv.computeOnServer(server -> String.valueOf(player(server).inventoryMenu.getSlot(1).getItem())));
 		});
 		test("fakeplayer", () -> {
 			on(mm.fakeplayer);
@@ -828,7 +828,7 @@ public class CombatTest implements FabricClientGameTest {
 					c.player.getInventory().setSelectedSlot(0);
 					set(mm.nuker, "nuker_creative", mode.equals("creative"));
 				});
-				java.util.function.Supplier<Integer> left = () -> world.getServer().computeOnServer(server -> {
+				java.util.function.Supplier<Integer> left = () -> srv.computeOnServer(server -> {
 					int n = 0;
 					for (var p : net.minecraft.core.BlockPos.betweenClosed(-2, 101, 2, 2, 102, 4))
 						if (!server.overworld().getBlockState(p).isAir())
@@ -965,45 +965,231 @@ public class CombatTest implements FabricClientGameTest {
 	}
 
 	private String dummyHp() {
-		return world.getServer().computeOnServer(server -> String.valueOf(dummy.getHealth()));
+		return srv.computeOnServer(server -> String.valueOf(dummy.getHealth()));
 	}
 
-	private void fixed() {
-		var mm = m();
-		for (String weapon : new String[] { "mace[enchantments={density:5}]", "mace" }) {
-			test("speardtap " + weapon, () -> {
-				cmd("gamemode survival @a[name=!Dummy]");
-				placeDummy(8.5, 0.5);
-				context.waitTicks(20);
-				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-				give(0, weapon);
-				give(1, "netherite_spear");
-				give(2, "firework_rocket 64");
-				sel(0);
-				context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", true));
-				tp(0.5, 101, 0.5, -90, 0);
-				on(mm.autoelytramace);
-				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_G);
-				java.util.List<String> hits = new java.util.ArrayList<>();
-				float last = Float.parseFloat(dummyHp()), low = 20;
-				for (int i = 0; i < 300; i++) {
-					context.waitTicks(1);
-					float now = Float.parseFloat(dummyHp());
-					if (now < last)
-						hits.add((i + 1) + ":" + (last - now));
-					last = now;
-					low = Math.min(low, world.getServer().computeOnServer(server -> player(server).getHealth()));
-				}
-				r("SpearDTap " + weapon + " lowestHp=" + low + " hits=" + hits);
-				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
-				context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
-			});
+	private void dump(String cls, String... needles) {
+		try {
+			Class<?> c = Class.forName(cls);
+			java.util.List<String> out = new java.util.ArrayList<>();
+			for (var method : c.getDeclaredMethods())
+				for (String n : needles)
+					if (method.getName().toLowerCase().contains(n)) {
+						out.add(method.getName() + java.util.Arrays.toString(method.getParameterTypes()).replace("class ", ""));
+						break;
+					}
+			r("DUMP " + cls + " " + out);
+		} catch (ClassNotFoundException e) {
+			r("DUMP missing " + cls);
 		}
+	}
+
+	private int players() {
+		return context.computeOnClient(c -> {
+			int n = 0;
+			for (var e : c.level.entitiesForRendering())
+				if (e instanceof net.minecraft.world.entity.player.Player)
+					n++;
+			return n;
+		});
+	}
+
+	private void untested() {
+		var mm = m();
+		for (String cls : new String[] { "net.minecraft.client.renderer.GameRenderer", "net.minecraft.client.gui.Gui",
+				"net.minecraft.client.gui.Hud", "net.minecraft.client.Minecraft", "net.minecraft.client.multiplayer.ClientPacketListener",
+				"com.mojang.blaze3d.platform.FramerateLimitTracker", "net.minecraft.client.InactivityFpsLimit", "net.minecraft.client.renderer.LevelRenderer",
+				"net.minecraft.client.renderer.ScreenEffectRenderer" })
+			dump(cls, "activation", "floatingitem", "totem", "frameratelimit", "framelimit");
+		test("timer", () -> {
+			java.util.function.Supplier<String> ticks = () -> context.computeOnClient(c -> {
+				try {
+					var make = Class.forName("net.minecraft.client.DeltaTracker$Timer").getDeclaredConstructors()[0];
+					make.setAccessible(true);
+					Object timer = make.newInstance(20f, 0L, (it.unimi.dsi.fastutil.floats.FloatUnaryOperator) v -> v);
+					for (var method : timer.getClass().getDeclaredMethods())
+						if (method.getReturnType() == int.class && method.getParameterCount() == 1 && method.getParameterTypes()[0] == long.class) {
+							method.setAccessible(true);
+							return method.getName() + " ticksPerSecond=" + method.invoke(timer, 1000L);
+						}
+					return "no method";
+				} catch (ReflectiveOperationException e) {
+					return e.toString();
+				}
+			});
+			r("Timer off " + ticks.get());
+			context.runOnClient(c -> mm.timer.setMultipler(2f));
+			on(mm.timer);
+			r("Timer x2 " + ticks.get());
+			off(mm.timer);
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("nomissdelay " + with, () -> {
+				tpLook(-90);
+				context.runOnClient(c -> c.player.setXRot(-60));
+				context.waitTicks(10);
+				if (with)
+					on(mm.nomissdelay);
+				context.getInput().pressKey(o -> o.keyAttack);
+				context.waitTicks(2);
+				r("NoMissDelay on=" + with + " swungAtAir=" + clientBool(c -> c.player.swinging));
+			});
+		test("entitycontrol", () -> {
+			cmd("summon horse 2.5 101 0.5 {Tame:1b}");
+			context.waitTicks(10);
+			cmd("ride @a[name=!Dummy,limit=1] mount @e[type=horse,limit=1]");
+			context.waitTicks(20);
+			tpLook(-90);
+			double a0 = walk(20);
+			on(mm.entitycontrol);
+			context.waitTicks(5);
+			tpLook(-90);
+			double a1 = walk(20);
+			r("EntityControl unsaddled horse moved off=" + a0 + " on=" + a1 + " " + at());
+		});
+		test("pov", () -> {
+			placeDummy(8.5, 0.5);
+			int before = players();
+			context.runOnClient(c -> mm.pov.setEntityPOV("Dummy"));
+			on(mm.pov);
+			context.waitTicks(40);
+			int during = players();
+			boolean other = clientBool(c -> c.getCameraEntity() != c.player);
+			off(mm.pov);
+			context.waitTicks(5);
+			r("POV players before=" + before + " during=" + during + " after=" + players() + " cameraMoved=" + other);
+		});
+		test("tooltips", () -> {
+			give(0, "shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:64}},{slot:13,item:{id:\"minecraft:netherite_sword\"}}]]");
+			give(1, "map");
+			sel(1);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(30);
+			on(mm.tooltips);
+			context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player)));
+			context.waitTicks(5);
+			for (int hot : new int[] { 0, 1 }) {
+				double[] p = context.computeOnClient(c -> {
+					var screen = (net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) c.gui.screen();
+					try {
+						var base = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class;
+						var left = base.getDeclaredField("leftPos");
+						var top = base.getDeclaredField("topPos");
+						left.setAccessible(true);
+						top.setAccessible(true);
+						var slot = screen.getMenu().getSlot(36 + hot);
+						double g = c.getWindow().getGuiScale();
+						return new double[] { (left.getInt(screen) + slot.x + 8) * g, (top.getInt(screen) + slot.y + 8) * g };
+					} catch (ReflectiveOperationException e) {
+						throw new RuntimeException(e);
+					}
+				});
+				context.getInput().setCursorPos(p[0], p[1]);
+				context.waitTicks(5);
+				shot("audit_tooltip" + hot);
+			}
+			r("Tooltips drew");
+		});
+		test("breadcrumbs", () -> {
+			tp(-8.5, 101, -6.5, -90, 30);
+			on(mm.breadcrumbs);
+			walk(40);
+			tpLook(0);
+			context.runOnClient(c -> c.player.setXRot(30));
+			walk(30);
+			tp(-10.5, 108, -10.5, -45, 35);
+			on(mm.freecam);
+			context.waitTicks(5);
+			shot("audit_breadcrumbs");
+			r("Breadcrumbs points=" + context.computeOnClient(c -> ((java.util.Collection<?>) field(mm.breadcrumbs, "positions")).size()));
+		});
+		test("hud-defaults", () -> {
+			context.runOnClient(c -> {
+				for (var h : Aoba.getInstance().guiManager.huds)
+					h.activated.setValue(true);
+			});
+			on(mm.sprint, mm.fly);
+			context.waitTicks(20);
+			shot("audit_hud");
+			context.runOnClient(c -> {
+				for (var h : Aoba.getInstance().guiManager.huds)
+					h.activated.setValue(false);
+			});
+		});
+		test("trails", () -> {
+			context.runOnClient(c -> mm.worldmap.trails.setValue(true));
+			on(mm.worldmap);
+			cmd("gamemode spectator @a[name=!Dummy]");
+			for (int x = 0; x <= 640; x += 32) {
+				cmd("tp @a[name=!Dummy] " + x + " 120 0");
+				context.waitTicks(5);
+			}
+			context.waitTicks(60);
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_M);
+			context.waitTicks(40);
+			shot("audit_trails");
+			context.runOnClient(c -> c.gui.setScreen(null));
+			r("Trails drew");
+		});
+		test("oresim-multiplayer", () -> {
+			long seed = srv.computeOnServer(server -> server.overworld().getSeed());
+			cmd("gamemode survival @a[name=!Dummy]");
+			cmd("tp @a[name=!Dummy] 200.5 -54 200.5");
+			cmd("gamemode spectator @a[name=!Dummy]");
+			context.waitTicks(100);
+			cmd("fill 199 -54 199 201 -53 201 air");
+			cmd("fill 199 -55 199 201 -55 201 deepslate");
+			cmd("tp @a[name=!Dummy] 200.5 -54 200.5");
+			cmd("gamemode survival @a[name=!Dummy]");
+			give(0, "netherite_pickaxe[enchantments={efficiency:5,unbreaking:3}]");
+			give(1, "cobblestone 64");
+			sel(0);
+			cmd("effect give @a[name=!Dummy] fire_resistance 600 0");
+			cmd("effect give @a[name=!Dummy] resistance 600 2");
+			r("OreSim server ip=" + context.computeOnClient(c -> c.getCurrentServer() == null ? "null" : c.getCurrentServer().ip));
+			context.runOnClient(c -> {
+				try {
+					var get = mm.oresim.getClass().getDeclaredMethod("seeds");
+					get.setAccessible(true);
+					Object seeds = get.invoke(mm.oresim);
+					var type = seeds.getClass().getDeclaredMethod("type", String.class);
+					type.setAccessible(true);
+					type.invoke(seeds, String.valueOf(seed));
+				} catch (ReflectiveOperationException e) {
+					throw new RuntimeException(e);
+				}
+				for (var setting : mm.oresim.getSettings())
+					if (setting.ID.startsWith("oresim_") && setting instanceof net.aoba.settings.types.BooleanSetting b)
+						b.setValue(setting.ID.equals("oresim_diamond"));
+			});
+			on(mm.oresim);
+			context.waitTicks(60);
+			context.runOnClient(c -> mm.oresim.toggleMining());
+			for (int i = 0; i < 5; i++) {
+				context.waitTicks(400);
+				r("OreSim server diamonds=" + have(Items.DIAMOND) + " mining=" + field(mm.oresim, "mining") + " mined=" + field(mm.oresim, "mined") + " hp=" + hp() + " " + at());
+			}
+			context.runOnClient(c -> {
+				if ((Boolean) field(mm.oresim, "mining"))
+					mm.oresim.toggleMining();
+			});
+		});
+	}
+
+	private void autolog() {
+		var mm = m();
+		test("autolog", () -> {
+			on(mm.autolog);
+			cmd("damage @a[name=!Dummy,limit=1] 16 generic");
+			context.waitTicks(40);
+			r("AutoLog disconnected=" + clientBool(c -> c.level == null) + " screen=" + context.computeOnClient(c -> String.valueOf(c.gui.screen())) + " stillOn=" + mm.autolog.state.getValue()
+					+ " serverPlayers=" + srv.computeOnServer(server -> server.getPlayerList().getPlayers().size()));
+		});
 	}
 
 	private float food() {
 		context.waitTicks(3);
-		return world.getServer().computeOnServer(server -> {
+		return srv.computeOnServer(server -> {
 			var f = player(server).getFoodData();
 			return f.getFoodLevel() + f.getSaturationLevel();
 		});
@@ -1021,8 +1207,12 @@ public class CombatTest implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
 		context.getInput().resizeWindow(1280, 720);
-		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).create()) {
-			this.world = world;
+		java.util.Properties props = new java.util.Properties();
+		props.setProperty("level-type", "minecraft:normal");
+		props.setProperty("level-seed", "1234567");
+		props.setProperty("allow-flight", "true");
+		try (var server = context.worldBuilder().createServer(props); var connection = server.connect()) {
+			this.srv = server;
 			context.waitTicks(100);
 			cmd("gamerule send_command_feedback false");
 			cmd("gamerule log_admin_commands false");
@@ -1040,10 +1230,16 @@ public class CombatTest implements FabricClientGameTest {
 			spawnDummy();
 			cmd("gamemode survival Dummy");
 			cmd("attribute Dummy minecraft:max_health base set 1000");
-			world.getServer().runOnServer(server -> dummy.setHealth(1000));
+			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			fixed();
+			untested();
+			movement();
+			combat();
+			misc();
+			world_();
+			render();
+			autolog();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
