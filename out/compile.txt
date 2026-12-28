@@ -1,0 +1,47 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1489: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(false));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1492: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(false));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1494: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(true));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1489: error: cannot find symbol
+  			context.runOnClient(c -> c.setWindowActive(false));
+  			                          ^
+    symbol:   method setWindowActive(boolean)
+    location: variable c of type Minecraft
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1492: error: cannot find symbol
+  			context.runOnClient(c -> c.setWindowActive(false));
+  			                          ^
+    symbol:   method setWindowActive(boolean)
+    location: variable c of type Minecraft
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1494: error: cannot find symbol
+  			context.runOnClient(c -> c.setWindowActive(true));
+  			                          ^
+    symbol:   method setWindowActive(boolean)
+    location: variable c of type Minecraft
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1489: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(false));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1492: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(false));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1494: error: cannot find symbol
+			context.runOnClient(c -> c.setWindowActive(true));
+			                          ^
+  symbol:   method setWindowActive(boolean)
+  location: variable c of type Minecraft
