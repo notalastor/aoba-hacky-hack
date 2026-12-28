@@ -433,7 +433,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		for (int i = cursor; i < near.size(); i++) {
 			BlockPos pos = near.get(i);
 			BlockState goal = goals.get(pos);
-			if (!has(goal.getBlock().asItem())) {
+			// Setting a repeater or comparator needs nothing in hand.
+			if (!needsAdjusting(MC.level.getBlockState(pos), goal) && !has(goal.getBlock().asItem())) {
 				missing.merge(goal.getBlock().getName().getString(), 1, Integer::sum);
 				continue;
 			}
