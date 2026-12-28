@@ -1208,7 +1208,7 @@ public class CombatTest implements FabricClientGameTest {
 			for (boolean with : new boolean[] { false, true }) {
 				tp(0.5, 101, 0.5, -90, 0);
 				if (with)
-					on(mm.reversestep);
+					on(mm.reverseStep);
 				keys(true, "w");
 				int t = 0;
 				while (t < 60 && pos()[1] > 100.9) {
