@@ -53,20 +53,6 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 		return contents != null && contents.itemCopies().findAny().isPresent();
 	}
 
-	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void onRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-		Tooltips tooltips = Aoba.getInstance().moduleManager.tooltips;
-
-		if (tooltips.state.getValue() && hoveredSlot != null && !hoveredSlot.getItem().isEmpty()
-				&& minecraft.player.inventoryMenu.getCarried().isEmpty()) {
-			if (tooltips.getStorage() && hasItems(hoveredSlot.getItem())) {
-				drawContents(context, hoveredSlot.getItem(), mouseX, mouseY);
-			} else if (hoveredSlot.getItem().getItem() == Items.FILLED_MAP && tooltips.getMap()) {
-				drawMapPreview(context, hoveredSlot.getItem(), mouseX, mouseY);
-			}
-		}
-	}
-
 	/** The 9x3 contents of a shulker box (or any item carrying a container) next to the cursor. */
 	@Unique
 	private void drawContents(GuiGraphicsExtractor context, ItemStack stack, int mouseX, int mouseY) {
@@ -126,16 +112,21 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 		}
 	}
 
+	// Every container screen asks for the mouseover tooltip here, so draw the preview in its place.
 	@Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)
 	private void onDrawMouseoverTooltip(GuiGraphicsExtractor context, int x, int y, CallbackInfo ci) {
 		Tooltips tooltips = Aoba.getInstance().moduleManager.tooltips;
+		if (!tooltips.state.getValue() || hoveredSlot == null || hoveredSlot.getItem().isEmpty()
+				|| !minecraft.player.inventoryMenu.getCarried().isEmpty())
+			return;
 
-		if (hoveredSlot != null && !hoveredSlot.getItem().isEmpty()
-				&& minecraft.player.inventoryMenu.getCarried().isEmpty()) {
-			if (hoveredSlot.getItem().getItem() == Items.FILLED_MAP && tooltips.state.getValue() && tooltips.getMap())
-				ci.cancel();
-			else if (tooltips.state.getValue() && tooltips.getStorage() && hasItems(hoveredSlot.getItem()))
-				ci.cancel();
+		ItemStack stack = hoveredSlot.getItem();
+		if (tooltips.getStorage() && hasItems(stack)) {
+			drawContents(context, stack, x, y);
+			ci.cancel();
+		} else if (stack.getItem() == Items.FILLED_MAP && tooltips.getMap()) {
+			drawMapPreview(context, stack, x, y);
+			ci.cancel();
 		}
 	}
 }
