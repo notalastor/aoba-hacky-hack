@@ -461,16 +461,35 @@ public class CombatTest implements FabricClientGameTest {
 			r("AutoMine tunnel " + at() + " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
 			context.waitTicks(100);
 			r("AutoMine tunnel later " + at() + " on=" + mm.automine.state.getValue());
-			cmd("setblock 14 101 0 lava");
+			cmd("fill -3 100 -3 30 106 3 stone");
+			cmd("fill -3 101 -3 2 104 3 air");
+			cmd("setblock 12 101 0 lava");
+			tp(2.5, 101, 0.5, -90, 0);
+			on(mm.automine);
 			context.waitTicks(200);
 			r("AutoMine tunnel end " + at() + " on=" + mm.automine.state.getValue() + " hp=" + hp());
 			off(mm.automine);
 			context.runOnClient(c -> set(mm.automine, "automine_mode", net.aoba.module.modules.world.AutoMine.Mode.AREA));
 		});
+		test("xray-off-restores", () -> {
+			cmd("fill -6 100 -6 6 106 6 stone");
+			cmd("fill -5 101 -5 5 105 5 air");
+			tp(0.5, 101, 0.5, -90, 10);
+			on(mm.fullbright);
+			context.waitTicks(30);
+			shot("audit_fb2_on");
+			off(mm.fullbright);
+			context.waitTicks(30);
+			shot("audit_fb2_after");
+		});
 		for (var shape : net.aoba.module.modules.world.AutoBuild.Shape.values())
 			test("autobuild " + shape, () -> {
 				cmd("fill -10 101 -10 14 112 10 air");
 				cmd("fill -10 100 -10 14 100 10 stone");
+				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.PLATFORM)
+					cmd("fill -4 100 -4 4 100 4 air");
+				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.PLATFORM)
+					cmd("setblock 0 100 0 stone");
 				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.BRIDGE)
 					cmd("fill 1 100 -2 8 100 2 air");
 				give(3, "cobblestone 64");
