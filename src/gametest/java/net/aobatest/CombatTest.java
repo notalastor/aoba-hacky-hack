@@ -1417,6 +1417,104 @@ public class CombatTest implements FabricClientGameTest {
 		}
 	}
 
+	private void third() {
+		var mm = m();
+		test("elytratarget3", () -> {
+			placeDummy(8.5, 8.5);
+			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+			give(1, "firework_rocket 16");
+			tp(-10.5, 150, -10.5, -45, 0);
+			on(mm.elytraTarget);
+			context.waitTicks(3);
+			context.getInput().holdKey(o -> o.keyJump);
+			context.waitTicks(2);
+			context.getInput().releaseKey(o -> o.keyJump);
+			for (int i = 0; i < 24; i++) {
+				context.waitTicks(1);
+				r("ET " + i + " glide=" + clientBool(c -> c.player.isFallFlying()) + " target=" + context.computeOnClient(c -> String.valueOf(field(mm.elytraTarget, "target") != null))
+						+ " fw=" + field(mm.elytraTarget, "currentFireworkTick") + " prev=" + field(mm.elytraTarget, "previousSlot") + " use=" + field(mm.elytraTarget, "useDelayTick")
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()) + " rockets=" + have(Items.FIREWORK_ROCKET) + " y=" + Math.round(pos()[1]));
+			}
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("fastplace3 " + with, () -> {
+				give(0, "snowball 16");
+				give(1, "snowball 16");
+				sel(0);
+				tp(0.5, 101, 0.5, -90, -30);
+				if (with)
+					on(mm.fastplace);
+				keys(true, "use");
+				context.waitTicks(12);
+				keys(false, "use");
+				context.waitTicks(3);
+				r("FastPlace on=" + with + " snowballsThrownIn12t=" + (32 - have(Items.SNOWBALL)));
+			});
+		test("reversestep3", () -> {
+			cmd("fill 3 96 -12 12 100 12 air");
+			cmd("fill 3 90 -12 12 90 12 stone");
+			for (boolean with : new boolean[] { false, true }) {
+				tp(0.5, 101, 0.5, -90, 0);
+				if (with)
+					on(mm.reverseStep);
+				keys(true, "w");
+				int t = 0;
+				while (t < 60 && pos()[1] > 100.9) {
+					context.waitTicks(1);
+					t++;
+				}
+				context.waitTicks(3);
+				keys(false, "w");
+				r("ReverseStep on=" + with + " yThreeTicksAfterLedge=" + pos()[1]);
+				context.waitTicks(20);
+			}
+		});
+		for (boolean with : new boolean[] { false, true })
+			test("antihunger3 " + with, () -> {
+				cmd("fill -12 100 -12 60 100 12 stone");
+				cmd("effect clear @a[name=!Dummy]");
+				if (with)
+					on(mm.antihunger);
+				on(mm.sprint);
+				for (int lap = 0; lap < 15; lap++) {
+					tp(-11.5, 101, 0.5, -90, 0);
+					keys(true, "w", "jump");
+					context.waitTicks(60);
+					keys(false, "w", "jump");
+				}
+				r("AntiHunger on=" + with + " foodPlusSaturation=" + food());
+			});
+		test("focusfps3", () -> {
+			java.util.function.Supplier<String> limit = () -> context.computeOnClient(c -> String.valueOf(c.getFramerateLimitTracker().getFramerateLimit()));
+			context.runOnClient(c -> c.setWindowActive(false));
+			String off = limit.get();
+			on(mm.focusfps);
+			context.runOnClient(c -> c.setWindowActive(false));
+			r("FocusFPS unfocused off=" + off + " on=" + limit.get());
+			context.runOnClient(c -> c.setWindowActive(true));
+		});
+		test("tooltips3", () -> {
+			give(0, "shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:64}},{slot:13,item:{id:\"minecraft:netherite_sword\"}}]]");
+			give(1, "diamond");
+			on(mm.tooltips);
+			context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player)));
+			context.waitTicks(5);
+			for (int hot : new int[] { 0, 1 }) {
+				double[] p = context.computeOnClient(c -> {
+					var screen = c.gui.screen();
+					var base = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class;
+					var slot = ((net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) screen).getMenu().getSlot(36 + hot);
+					double g = c.getWindow().getGuiScale();
+					return new double[] { ((Integer) field2(base, screen, "leftPos") + slot.x + 8) * g, ((Integer) field2(base, screen, "topPos") + slot.y + 8) * g };
+				});
+				context.getInput().setCursorPos(p[0], p[1]);
+				context.waitTicks(5);
+				shot("audit_tip" + hot);
+			}
+			r("Tooltips shots");
+		});
+	}
+
 	private void autolog() {
 		var mm = m();
 		test("autolog", () -> {
@@ -1474,7 +1572,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			again();
+			third();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
