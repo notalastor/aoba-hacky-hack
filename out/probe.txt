@@ -1,0 +1,6 @@
+[07:34:24] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[07:34:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START menu drag
+[07:34:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R MenuDrag scroll start=54.0 during=174.0 afterRelease=174.0 content=725.0 flyToggledByDrag=false
+[07:34:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R MenuDrag draggedBackPastTop scroll=-6.34349E-25
+[07:34:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R MenuDrag click before=[Fly] after=[Fly]
+[07:34:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
