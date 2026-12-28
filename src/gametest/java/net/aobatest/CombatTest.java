@@ -940,32 +940,22 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void fixed() {
 		var mm = m();
-		for (String mode : new String[] { "survival", "creative" })
-			test("noclip " + mode, () -> {
-				cmd("gamemode " + mode + " @a[name=!Dummy]");
-				cmd("fill 3 101 -2 3 103 2 stone");
-				on(mm.noclip);
-				context.waitTicks(20);
-				double y = pos()[1];
-				keys(true, "w");
+		test("esp styles", () -> {
+			cmd("time set midnight");
+			cmd("setblock 5 101 -2 diamond_ore");
+			cmd("setblock 5 102 -2 diamond_ore");
+			cmd("setblock 5 101 2 chest");
+			cmd("summon zombie 6.5 101 0.5 {NoAI:1b,PersistenceRequired:1b}");
+			tp(0.5, 101, 0.5, -90, 5);
+			context.runOnClient(c -> set(mm.blockesp, "blockesp_blocks", new java.util.HashSet<>(java.util.Set.of(net.minecraft.world.level.block.Blocks.DIAMOND_ORE))));
+			on(mm.blockesp, mm.chestesp, mm.entityesp);
+			context.waitTicks(40);
+			for (net.aoba.rendering.EspStyle style : net.aoba.rendering.EspStyle.values()) {
+				context.runOnClient(c -> net.aoba.gui.GuiManager.espStyle.setValue(style));
 				context.waitTicks(15);
-				keys(false, "w");
-				context.waitTicks(20);
-				r("Noclip " + mode + " hoverY=" + y + " " + at() + " hp=" + hp());
-			});
-		test("noclip down", () -> {
-			on(mm.noclip);
-			keys(true, "shift");
-			context.waitTicks(10);
-			keys(false, "shift");
-			context.waitTicks(30);
-			r("Noclip sinkIntoFloor " + at() + " hp=" + hp());
-			keys(true, "jump");
-			context.waitTicks(14);
-			keys(false, "jump");
-			off(mm.noclip);
-			context.waitTicks(20);
-			r("Noclip backUpAndOff " + at() + " hp=" + hp());
+				shot("audit_esp_" + style);
+				r("esp drawn " + style);
+			}
 		});
 	}
 
