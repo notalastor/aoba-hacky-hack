@@ -27,6 +27,8 @@ public final class OreRadar {
 	private static volatile Map<OreType, List<BlockPos>> predicted;
 	private static Object lastFilter;
 	private static Set<OreType> lastTypes;
+	/** The Baritone miner last seen asking for ores. */
+	private static volatile Object miner;
 
 	private OreRadar() {
 	}
@@ -50,6 +52,7 @@ public final class OreRadar {
 	 * search for itself (OreSim off, or it is mining something that isn't an ore).
 	 */
 	public static List<BlockPos> locations(Object mineProcess) {
+		miner = mineProcess;
 		Map<OreType, List<BlockPos>> ores = predicted;
 		if (ores == null)
 			return null;
@@ -60,6 +63,23 @@ public final class OreRadar {
 		for (OreType type : types)
 			out.addAll(ores.getOrDefault(type, List.of()));
 		return out;
+	}
+
+	/** True while Baritone's miner is still running on ores. */
+	static boolean minerBusy() {
+		return miner != null && !wanted(miner).isEmpty();
+	}
+
+	/** Block names of one ore, in all its variants. */
+	static List<String> blockNames(OreType type) {
+		String base = type == OreType.DEBRIS ? "ancient_debris"
+				: type == OreType.QUARTZ ? "nether_quartz_ore" : type.name().toLowerCase(Locale.ROOT) + "_ore";
+		List<String> names = new ArrayList<>();
+		for (String name : new String[] { base, "deepslate_" + base, "nether_" + base })
+			if (BuiltInRegistries.BLOCK.stream()
+					.anyMatch(b -> BuiltInRegistries.BLOCK.getKey(b).getPath().equals(name)))
+				names.add(name);
+		return names;
 	}
 
 	/** True if this miner is after ores that OreSim is steering it to. */
@@ -91,15 +111,9 @@ public final class OreRadar {
 			// BlockOptionalMetaLookup.has(BlockState) in the renamed jar.
 			Method has = filter.getClass().getMethod("a", BlockState.class);
 			Map<String, OreType> names = new java.util.HashMap<>();
-			Map<OreType, String> base = new EnumMap<>(OreType.class);
 			for (OreType type : OreType.values())
-				base.put(type, type == OreType.DEBRIS ? "ancient_debris"
-						: type == OreType.QUARTZ ? "nether_quartz_ore" : type.name().toLowerCase(Locale.ROOT) + "_ore");
-			base.forEach((type, name) -> {
-				names.put(name, type);
-				names.put("deepslate_" + name, type);
-				names.put("nether_" + name, type);
-			});
+				for (String name : blockNames(type))
+					names.put(name, type);
 			for (var block : BuiltInRegistries.BLOCK) {
 				OreType type = names.get(BuiltInRegistries.BLOCK.getKey(block).getPath());
 				if (type != null && (boolean) has.invoke(filter, block.defaultBlockState()))

@@ -3,6 +3,8 @@
  */
 package net.aoba.module.modules.world.oresim;
 
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -48,10 +50,6 @@ import net.minecraft.world.phys.Vec3;
 public class OreSim extends Module
 		implements TickListener, Render3DListener, KeyDownListener, ModulePanel {
 	private static final int CHUNKS_PER_TICK = 3, MAX_BOXES = 2500;
-	/** Ticks of standing still without digging, or on one ore in all, before it is given up on. */
-	private static final int IDLE_TICKS = 100, TARGET_TICKS = 1200;
-	/** Ores given up on in a row before mining stops. */
-	private static final int MAX_FAILURES = 8;
 	private final Map<OreType, BooleanSetting> picked = new EnumMap<>(OreType.class);
 	private final Map<OreType, Shader> shaders = new EnumMap<>(OreType.class);
 	private final FloatSetting chunkRange = FloatSetting.builder().id("oresim_range").displayName("Chunk Range")
@@ -60,19 +58,20 @@ public class OreSim extends Module
 	private final KeybindSetting mineKey = KeybindSetting.builder().id("oresim_mine_key")
 			.displayName("Mine / Stop Key").defaultValue(Keybind.from(InputConstants.KEY_J)).build();
 
-	private int sincePublish = 20;
+	private int sincePublish = 5;
 
 	private final Map<Long, Map<OreType, Set<BlockPos>>> chunks = new HashMap<>();
-	private final Set<BlockPos> givenUp = new HashSet<>();
+	/** Real ore found touching a prediction: the rest of a vein the simulation missed. */
+	private final Map<OreType, Set<BlockPos>> found = new EnumMap<>(OreType.class);
+	/** Positions handed to Baritone that still held something, to count what gets mined. */
+	private final Set<BlockPos> open = new HashSet<>();
 	private OreSeeds seeds;
 	private OreGenerator generator;
 	private ClientLevel level;
 	private Long seed;
 
-	private boolean mining;
-	private BlockPos target;
-	private Vec3 anchor;
-	private int idleTicks, targetTicks, emptyTicks, failures, mined;
+	private boolean mining, commandSent;
+	private int waitTicks, mined;
 
 	public OreSim() {
 		super("OreSim");
@@ -81,7 +80,7 @@ public class OreSim extends Module
 		for (OreType type : OreType.values()) {
 			BooleanSetting setting = BooleanSetting.builder().id("oresim_" + type.name().toLowerCase())
 					.displayName(type.label).description("Show and mine " + type.label + ".")
-					.defaultValue(type.selectedByDefault).onUpdate(value -> target = null).build();
+					.defaultValue(type.selectedByDefault).onUpdate(value -> commandSent = false).build();
 			picked.put(type, setting);
 			shaders.put(type, Shader.solid(type.color));
 			addSetting(setting);
@@ -107,7 +106,7 @@ public class OreSim extends Module
 		else
 			ui.field("seed", "World seed of this server", seeds().typed(), seeds()::type);
 		ui.note(net.aoba.mixin.baritone.BaritonePlugin.matches()
-				? "While on, Baritone's mine command digs only to these ores."
+				? "While on, Baritone's #mine only goes to simulated ores."
 				: "#mine follows OreSim only with baritone-standalone-fabric-1.20.0.");
 		ui.button("mine", mining ? "Stop mining" : "Start mining", () -> {
 			if (!mining)
@@ -129,12 +128,13 @@ public class OreSim extends Module
 	public void onDisable() {
 		stopMining(null);
 		OreRadar.publish(null);
-		sincePublish = 20;
+		sincePublish = 5;
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(KeyDownListener.class, this);
 		chunks.clear();
-		givenUp.clear();
+		found.clear();
+		open.clear();
 		level = null;
 		generator = null;
 	}
@@ -148,7 +148,7 @@ public class OreSim extends Module
 			MC.player.sendSystemMessage(Component.literal("[OreSim] " + text));
 	}
 
-	/** Starts or stops walking to the picked ores. Switches the module on if needed. */
+	/** Starts or stops mining the picked ores with Baritone's #mine. */
 	public void toggleMining() {
 		if (mining) {
 			stopMining("Stopped after " + mined + " ores.");
@@ -158,8 +158,8 @@ public class OreSim extends Module
 			return;
 		if (!state.getValue())
 			state.setValue(true);
-		if (!Pathing.isAvailable()) {
-			tell("Mining needs Baritone 1.20.0 (for 26.3) in your mods folder.");
+		if (!Pathing.isAvailable() || !net.aoba.mixin.baritone.BaritonePlugin.matches()) {
+			tell("Mining needs baritone-standalone-fabric-1.20.0 in your mods folder.");
 			return;
 		}
 		if (seeds().current() == null) {
@@ -171,11 +171,9 @@ public class OreSim extends Module
 			return;
 		}
 		mining = true;
-		target = null;
-		mined = 0;
-		failures = 0;
-		emptyTicks = 0;
-		givenUp.clear();
+		commandSent = false;
+		waitTicks = mined = 0;
+		open.clear();
 		tell("Mining. Press " + mineKey.getValue().getKey().getDisplayName().getString() + " again to stop.");
 	}
 
@@ -183,7 +181,6 @@ public class OreSim extends Module
 		if (!mining)
 			return;
 		mining = false;
-		target = null;
 		Pathing.command("stop");
 		if (why != null)
 			tell(why);
@@ -204,6 +201,7 @@ public class OreSim extends Module
 		if (MC.level == null || MC.player == null) {
 			mining = false;
 			chunks.clear();
+			found.clear();
 			OreRadar.publish(null);
 			level = null;
 			return;
@@ -214,21 +212,23 @@ public class OreSim extends Module
 			level = MC.level;
 			seed = now;
 			chunks.clear();
-			givenUp.clear();
+			found.clear();
+			open.clear();
 			generator = seed == null ? null : new OreGenerator(level.dimension(), seed);
 		}
 		if (generator == null) {
 			OreRadar.publish(null);
 			return;
 		}
-		predictNearby();
-		publish();
+		boolean predictedAll = predictNearby();
+		if (++sincePublish >= 5)
+			publish();
 		if (mining)
-			mine();
+			mine(predictedAll);
 	}
 
 	/** A few chunks per tick, nearest first, so switching the module on doesn't freeze the game. */
-	private void predictNearby() {
+	private boolean predictNearby() {
 		ChunkPos center = MC.player.chunkPosition();
 		int range = chunkRange.getValue().intValue(), done = 0;
 		chunks.keySet().removeIf(key -> Math.abs(ChunkPos.getX(key) - center.x()) > range + 1
@@ -245,10 +245,11 @@ public class OreSim extends Module
 					ChunkAccess chunk = level.getChunk(x, z, ChunkStatus.FULL, false);
 					chunks.put(key, generator.generate(level, chunk));
 					if (++done >= CHUNKS_PER_TICK)
-						return;
+						return false;
 				}
 			}
 		}
+		return true;
 	}
 
 	/** Veins reach over chunk borders, so the eight chunks around must be there too. */
@@ -265,99 +266,92 @@ public class OreSim extends Module
 		return OreRadar.canHideOre(level.getBlockState(pos));
 	}
 
-	/** Hands Baritone's miner a fresh copy of the unmined predictions, once a second. */
+	/** Hands Baritone's miner the unmined predictions plus the rest of their veins. */
 	private void publish() {
-		if (++sincePublish < 20)
-			return;
 		sincePublish = 0;
+		boolean ownWorld = MC.getSingleplayerServer() != null;
 		Map<OreType, List<BlockPos>> ores = new EnumMap<>(OreType.class);
+		Map<OreType, List<BlockPos>> anchors = new EnumMap<>(OreType.class);
 		for (Map<OreType, Set<BlockPos>> chunk : chunks.values())
 			chunk.forEach((type, positions) -> {
 				List<BlockPos> list = ores.computeIfAbsent(type, t -> new ArrayList<>());
-				for (BlockPos pos : positions)
+				for (BlockPos pos : positions) {
 					if (stillThere(pos))
 						list.add(pos);
+					if (isPicked(type) && pos.distSqr(MC.player.blockPosition()) < 64 * 64)
+						anchors.computeIfAbsent(type, t -> new ArrayList<>()).add(pos);
+				}
 			});
+		anchors.forEach((type, start) -> {
+			Set<BlockPos> extra = found.computeIfAbsent(type, t -> new HashSet<>());
+			List<String> names = OreRadar.blockNames(type);
+			Set<BlockPos> predictions = new HashSet<>(start);
+			ArrayDeque<BlockPos> queue = new ArrayDeque<>(start);
+			queue.addAll(extra);
+			while (!queue.isEmpty()) {
+				BlockPos from = queue.poll();
+				for (BlockPos near : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(1, 1, 1))) {
+					if (predictions.contains(near) || extra.contains(near) || !level.hasChunkAt(near))
+						continue;
+					BlockState state = level.getBlockState(near);
+					// Servers with anti-xray fake hidden ores, so there only trust ones already in view.
+					if (names.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath())
+							&& (ownWorld || exposed(near))) {
+						BlockPos pos = near.immutable();
+						extra.add(pos);
+						queue.add(pos);
+					}
+				}
+			}
+			for (BlockPos pos : extra)
+				if (stillThere(pos))
+					ores.computeIfAbsent(type, t -> new ArrayList<>()).add(pos);
+		});
+		for (Iterator<BlockPos> it = open.iterator(); it.hasNext();) {
+			BlockPos pos = it.next();
+			if (level.hasChunkAt(pos) && !stillThere(pos)) {
+				mined++;
+				it.remove();
+			}
+		}
+		ores.forEach((type, list) -> {
+			if (isPicked(type))
+				open.addAll(list);
+		});
 		OreRadar.publish(ores);
 	}
 
-	/** Baritone won't dig next to water or lava, and nobody can dig bedrock to fit their head in. */
-	private boolean reachable(BlockPos pos) {
-		for (BlockPos feetOrHead : new BlockPos[] { pos, pos.above() }) {
-			if (level.getBlockState(feetOrHead).getDestroySpeed(level, feetOrHead) < 0)
-				return false;
-			for (Direction side : Direction.values())
-				if (!level.getFluidState(feetOrHead.relative(side)).isEmpty())
-					return false;
-		}
-		return true;
+	private boolean exposed(BlockPos pos) {
+		for (Direction side : Direction.values())
+			if (level.getBlockState(pos.relative(side)).isAir())
+				return true;
+		return false;
 	}
 
-	/** Every picked, unmined, predicted ore in the loaded range. */
-	private List<BlockPos> wanted() {
-		List<BlockPos> out = new ArrayList<>();
-		for (Map<OreType, Set<BlockPos>> chunk : chunks.values()) {
-			for (Map.Entry<OreType, Set<BlockPos>> ores : chunk.entrySet()) {
-				if (!isPicked(ores.getKey()))
-					continue;
-				for (Iterator<BlockPos> it = ores.getValue().iterator(); it.hasNext();) {
-					BlockPos pos = it.next();
-					if (!stillThere(pos))
-						it.remove();
-					else if (!givenUp.contains(pos))
-						out.add(pos);
-				}
-			}
-		}
-		return out;
-	}
-
-	private void mine() {
+	/** Baritone does the walking and digging: this only starts its #mine and notices when it ends. */
+	private void mine(boolean predictedAll) {
 		if (!MC.player.isAlive()) {
 			stopMining("Stopped: you died.");
 			return;
 		}
-		if (target != null && !stillThere(target)) {
-			mined++;
-			failures = 0;
-			target = null;
+		if (commandSent) {
+			if (++waitTicks > 40 && !OreRadar.minerBusy()) {
+				mining = false;
+				tell("Baritone finished. Mined " + mined + ".");
+			}
+			return;
 		}
-		if (target != null) {
-			if (MC.gameMode.isDestroying() || MC.player.position().distanceTo(anchor) > 1.5) {
-				anchor = MC.player.position();
-				idleTicks = 0;
-			} else {
-				idleTicks++;
-			}
-			if (idleTicks > IDLE_TICKS || ++targetTicks > TARGET_TICKS) {
-				// The rest of the vein is just as hard to get to.
-				for (BlockPos pos : wanted())
-					if (pos.distSqr(target) <= 4)
-						givenUp.add(pos);
-				givenUp.add(target);
-				target = null;
-				if (++failures >= MAX_FAILURES) {
-					stopMining("Stopped: Baritone couldn't reach the last " + MAX_FAILURES + " veins. Mined " + mined + ".");
-					return;
-				}
-			}
-		}
-		if (target == null) {
-			BlockPos from = MC.player.blockPosition();
-			BlockPos next = null;
-			for (BlockPos pos : wanted())
-				if ((next == null || pos.distSqr(from) < next.distSqr(from)) && reachable(pos))
-					next = pos;
-			if (next == null) {
-				// Chunks may still be on the way; give up only once everything in range is predicted.
-				if (++emptyTicks > 200)
-					stopMining("No picked ores left nearby. Move further and start again. Mined " + mined + ".");
-				return;
-			}
-			target = next;
-			anchor = MC.player.position();
-			idleTicks = targetTicks = emptyTicks = 0;
-			Pathing.command("goto " + target.getX() + " " + target.getY() + " " + target.getZ());
+		List<String> blocks = new ArrayList<>();
+		for (OreType type : OreType.values())
+			if (isPicked(type))
+				blocks.addAll(OreRadar.blockNames(type));
+		boolean any = open.stream().anyMatch(this::stillThere);
+		if (any && (predictedAll || waitTicks > 40)) {
+			commandSent = true;
+			waitTicks = 0;
+			Pathing.command("mine " + String.join(" ", blocks));
+		} else if (++waitTicks > 200) {
+			stopMining("No picked ores nearby. Move further and start again.");
 		}
 	}
 
