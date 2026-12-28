@@ -970,58 +970,6 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void fixed() {
 		var mm = m();
-		test("tilebreaker", () -> {
-			cmd("setblock 2 101 0 torch");
-			cmd("setblock 2 101 1 short_grass");
-			cmd("setblock 1 101 2 poppy");
-			cmd("setblock -2 100 0 farmland[moisture=7]");
-			cmd("setblock -2 101 0 wheat[age=2]");
-			cmd("setblock -2 101 2 grass_block");
-			on(mm.tilebreaker);
-			context.waitTicks(30);
-			r("TileBreaker torch=" + block(2, 101, 0) + " grass=" + block(2, 101, 1) + " poppy=" + block(1, 101, 2) + " youngWheat=" + block(-2, 101, 0) + " grassBlock=" + block(-2, 101, 2));
-		});
-		test("lavacast", () -> {
-			cmd("fill 3 101 0 3 108 0 cobblestone");
-			cmd("fill -1 108 -1 1 108 1 stone");
-			give(0, "lava_bucket");
-			give(1, "water_bucket");
-			sel(0);
-			tp(1.2, 109, 0.5, -90, 50);
-			String aim = context.computeOnClient(c -> String.valueOf(((net.minecraft.world.phys.BlockHitResult) c.hitResult).getBlockPos()));
-			on(mm.lavacast);
-			context.waitTicks(10);
-			r("Lavacast aim=" + aim + " above=" + block(3, 109, 0) + " enabled=" + mm.lavacast.state.getValue());
-		});
-		test("hud", () -> {
-			context.runOnClient(c -> {
-				for (var h : Aoba.getInstance().guiManager.huds)
-					h.activated.setValue(true);
-			});
-			context.waitTicks(20);
-			shot("audit_hud");
-			context.runOnClient(c -> c.gui.setScreen(new net.aoba.gui.screens.HudMoveScreen(null)));
-			context.waitTicks(10);
-			shot("audit_hudmove");
-			var mini = Aoba.getInstance().guiManager.minimapHud;
-			String before = context.computeOnClient(c -> mini.getActualSize().x() + "," + mini.getActualSize().y());
-			double[] p = context.computeOnClient(c -> new double[] { mini.getActualSize().x() + 20, mini.getActualSize().y() + 20 });
-			int left = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
-			context.getInput().setCursorPos(p[0], p[1]);
-			context.waitTicks(2);
-			context.getInput().holdMouse(left);
-			context.waitTicks(2);
-			context.getInput().setCursorPos(p[0] - 900, p[1] - 900);
-			context.waitTicks(2);
-			context.getInput().releaseMouse(left);
-			context.waitTicks(5);
-			r("HudDrag minimap before=" + before + " draggedFarOffScreen=" + context.computeOnClient(c -> mini.getActualSize().x() + "," + mini.getActualSize().y()));
-			context.runOnClient(c -> {
-				c.gui.setScreen(null);
-				for (var h : Aoba.getInstance().guiManager.huds)
-					h.activated.setValue(false);
-			});
-		});
 		test("speardtap", () -> {
 			placeDummy(8.5, 0.5);
 			cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
@@ -1037,58 +985,49 @@ public class CombatTest implements FabricClientGameTest {
 			java.util.List<String> drops = new java.util.ArrayList<>();
 			float last = before;
 			for (int i = 0; i < 60; i++) {
-				context.waitTicks(5);
-				float now = Float.parseFloat(dummyHp());
-				if (now < last)
-					drops.add(i * 5 + ":" + (last - now) + " " + context.computeOnClient(c -> c.player.getMainHandItem().getItem().toString()));
-				last = now;
-				if (i % 8 == 0)
-					r("spear t=" + i * 5 + " on=" + mm.autoelytramace.state.getValue() + " " + context.computeOnClient(c -> "phase=" + field(mm.autoelytramace, "phase") + " target=" + (field(mm.autoelytramace, "target") != null) + " y=" + c.player.getY() + " gliding=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " chest=" + c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST) + " held=" + c.player.getMainHandItem() + " using=" + c.player.isUsingItem() + " d=" + c.player.position().distanceTo(new net.minecraft.world.phys.Vec3(8.5, 101, 0.5))));
+				context.waitTicks(1);
+				if (i < 24)
+					continue;
+				r("tick " + (i + 1) + " " + world.getServer().computeOnServer(server -> {
+					var sp = player(server);
+					return "srv y=" + String.format("%.2f", sp.getY()) + " fall=" + String.format("%.1f", sp.fallDistance) + " hp=" + sp.getHealth() + " glide=" + sp.isFallFlying() + " ground=" + sp.onGround() + " last=" + (sp.getLastDamageSource() == null ? "-" : sp.getLastDamageSource().getMsgId());
+				}) + " | " + context.computeOnClient(c -> "cli y=" + String.format("%.2f", c.player.getY()) + " vy=" + String.format("%.2f", c.player.getDeltaMovement().y) + " phase=" + field(mm.autoelytramace, "phase")) + " dummy=" + dummyHp());
 			}
 			r("SpearDTap damage=" + (before - last) + " hits=" + drops);
 			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_END);
 			context.runOnClient(c -> set(mm.autoelytramace, "autoelytramace_spear_dtap", false));
 		});
-		test("oresim", () -> {
-			cmd("difficulty peaceful");
+		test("oresim-overlap", () -> {
 			cmd("execute at @a[name=!Dummy] run tp @a[name=!Dummy] ~ -54 ~");
+			cmd("gamemode spectator @a[name=!Dummy]");
 			context.waitTicks(100);
-			cmd("execute at @a[name=!Dummy] run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 stone");
-			cmd("execute at @a[name=!Dummy] run fill ~-1 ~ ~-1 ~1 ~2 ~1 air");
-			cmd("effect give @a[name=!Dummy] resistance infinite 4 true");
-			cmd("effect give @a[name=!Dummy] fire_resistance infinite 0 true");
-			give(0, "netherite_pickaxe[enchantments={efficiency:5}]");
-			give(1, "cobblestone 64");
-			give(2, "netherite_shovel[enchantments={efficiency:5}]");
 			context.runOnClient(c -> {
 				for (var setting : mm.oresim.getSettings())
 					if (setting.ID.startsWith("oresim_") && setting instanceof net.aoba.settings.types.BooleanSetting b)
 						b.setValue(setting.ID.equals("oresim_diamond"));
 				mm.oresim.state.setValue(true);
 			});
-			context.waitTicks(100);
-			r("OreSim mixin=" + context.computeOnClient(c -> net.aoba.mixin.baritone.BaritonePlugin.matches()));
-			context.runOnClient(c -> mm.oresim.toggleMining());
-			for (int i = 0; i < 20; i++) {
-				context.waitTicks(200);
-				r("OreSim t=" + (i + 1) * 10 + "s " + context.computeOnClient(c -> "mining=" + field(mm.oresim, "mining") + " mined=" + field(mm.oresim, "mined") + " found=" + ((java.util.Map<?, ?>) field(mm.oresim, "found")).values().stream().mapToInt(v -> ((java.util.Set<?>) v).size()).sum() + " diamonds=" + count(c, Items.DIAMOND) + " pos=" + c.player.blockPosition().toShortString()));
-			}
-			r("OreSim leftovers " + context.computeOnClient(c -> {
-				var p = c.player.blockPosition();
-				int exposed = 0, all = 0;
-				for (var pos : net.minecraft.core.BlockPos.betweenClosed(p.offset(-24, -8, -24), p.offset(24, 12, 24))) {
-					if (!c.level.getBlockState(pos).getBlock().toString().contains("diamond_ore"))
-						continue;
-					all++;
-					for (var side : net.minecraft.core.Direction.values())
-						if (c.level.getBlockState(pos.relative(side)).isAir()) {
-							exposed++;
-							break;
-						}
-				}
-				return "exposedDiamondOre=" + exposed + " allNearby=" + all;
+			context.waitTicks(200);
+			r("OreSim " + context.computeOnClient(c -> {
+				java.util.Set<net.minecraft.core.BlockPos> predicted = new java.util.HashSet<>();
+				for (var chunk : ((java.util.Map<?, ?>) field(mm.oresim, "chunks")).values())
+					for (var e : ((java.util.Map<?, ?>) chunk).entrySet())
+						if (e.getKey().toString().equals("DIAMOND"))
+							for (var p : (java.util.Set<?>) e.getValue())
+								predicted.add((net.minecraft.core.BlockPos) p);
+				int found = 0, dup = 0;
+				for (var set : ((java.util.Map<?, ?>) field(mm.oresim, "found")).values())
+					for (var p : (java.util.Set<?>) set) {
+						found++;
+						if (predicted.contains(p))
+							dup++;
+					}
+				int right = 0;
+				for (var p : predicted)
+					if (c.level.getBlockState(p).getBlock().toString().contains("diamond_ore"))
+						right++;
+				return "predicted=" + predicted.size() + " predictedRight=" + right + " found=" + found + " foundAlsoPredicted=" + dup;
 			}));
-			context.runOnClient(c -> mm.oresim.toggleMining());
 		});
 	}
 
