@@ -40,7 +40,6 @@
     "EntityRendererMixin",
     "LiquidBlockMixin",
     "FluidRendererMixin",
-    "OptionsMixin",
     "GameRendererMixin",
     "FoodDataMixin",
     "FramerateLimitTrackerMixin",
