@@ -1,0 +1,41 @@
+[11:17:10] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[11:17:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tilebreaker
+[11:17:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R TileBreaker torch=air grass=air poppy=air youngWheat=wheat grassBlock=grass_block
+[11:17:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START lavacast
+[11:17:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Lavacast aim=MutableBlockPos{x=3, y=108, z=0} above=lava enabled=true
+[11:17:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START hud
+[11:17:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R HudDrag minimap before=10.0,10.0 draggedFarOffScreen=0.0,0.0
+[11:17:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speardtap
+[11:17:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=0 on=true phase=CLIMB target=true y=102.25220334025373 gliding=false hp=20.0 chest=1 minecraft:elytra held=1 minecraft:mace using=false d=8.097407807770496
+[11:17:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=40 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.2089792599732032
+[11:17:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=80 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=120 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=160 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=200 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=240 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R spear t=280 on=false phase=CLIMB target=false y=101.0 gliding=false hp=0.0 chest=0 minecraft:air held=0 minecraft:air using=false d=0.223966772897775
+[11:17:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R SpearDTap damage=47.0 hits=[35:47.0 minecraft:mace]
+[11:17:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START oresim
+[11:17:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim mixin=true
+[11:18:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=10s mining=true mined=2 found=228 diamonds=0 pos=-6, -56, 5
+[11:18:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=20s mining=true mined=8 found=285 diamonds=6 pos=-6, -57, 7
+[11:18:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=30s mining=true mined=9 found=321 diamonds=7 pos=-12, -52, 8
+[11:18:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=40s mining=true mined=12 found=378 diamonds=10 pos=-11, -49, 15
+[11:18:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=50s mining=true mined=15 found=430 diamonds=13 pos=-1, -46, 16
+[11:18:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=60s mining=true mined=19 found=516 diamonds=15 pos=3, -41, 13
+[11:19:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=70s mining=true mined=22 found=529 diamonds=18 pos=-2, -39, 15
+[11:19:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=80s mining=true mined=23 found=551 diamonds=19 pos=-9, -38, 14
+[11:19:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=90s mining=true mined=25 found=605 diamonds=19 pos=-16, -36, 11
+[11:19:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=100s mining=true mined=31 found=711 diamonds=25 pos=-23, -36, 7
+[11:19:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=110s mining=true mined=35 found=782 diamonds=28 pos=-28, -37, 4
+[11:19:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=120s mining=true mined=36 found=863 diamonds=30 pos=-29, -42, -3
+[11:20:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=130s mining=true mined=40 found=909 diamonds=34 pos=-24, -47, -5
+[11:20:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=140s mining=true mined=46 found=988 diamonds=40 pos=-16, -47, -6
+[11:20:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=150s mining=true mined=49 found=992 diamonds=43 pos=-16, -46, -8
+[11:20:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=160s mining=true mined=55 found=1038 diamonds=49 pos=-13, -47, -12
+[11:20:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=170s mining=true mined=55 found=1048 diamonds=49 pos=-20, -47, -13
+[11:21:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=180s mining=true mined=75 found=1074 diamonds=53 pos=-21, -46, -17
+[11:21:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=190s mining=true mined=78 found=1102 diamonds=56 pos=-21, -52, -15
+[11:21:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim t=200s mining=true mined=78 found=1134 diamonds=56 pos=-21, -43, -16
+[11:21:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R OreSim leftovers exposedDiamondOre=0 allNearby=62
+[11:21:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
