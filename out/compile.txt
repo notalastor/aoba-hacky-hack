@@ -1,0 +1,17 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1233: error: variable server is already defined in method runTest(ClientGameTestContext)
+			srv.runOnServer(server -> dummy.setHealth(1000));
+			                ^
+1 error
+
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1233: error: variable server is already defined in method runTest(ClientGameTestContext)
+  			srv.runOnServer(server -> dummy.setHealth(1000));
+  			                ^
+  1 error
+
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1233: error: variable server is already defined in method runTest(ClientGameTestContext)
+			srv.runOnServer(server -> dummy.setHealth(1000));
+			                ^
+1 error
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
