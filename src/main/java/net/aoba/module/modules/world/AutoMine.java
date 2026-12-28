@@ -277,8 +277,12 @@ public class AutoMine extends Module implements Render3DListener, TickListener {
 			boolean wasInstant = instant(current);
 			if (mining)
 				MC.gameMode.continueDestroyBlock(current, Direction.UP);
-			else
+			else {
+				// Like holding the button: the first swing already counts towards the break.
 				mining = MC.gameMode.startDestroyBlock(current, Direction.UP);
+				if (mining && !wasInstant)
+					MC.gameMode.continueDestroyBlock(current, Direction.UP);
+			}
 			MC.player.swing(InteractionHand.MAIN_HAND, MC.player.getMainHandItem().getAttackAnimation(), false);
 			if (!noDelay.getValue() || !wasInstant)
 				break;

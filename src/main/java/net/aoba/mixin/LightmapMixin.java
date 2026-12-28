@@ -18,23 +18,37 @@
 
 package net.aoba.mixin;
 
+import org.joml.Vector4f;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.GpuTexture;
 
 import net.aoba.Aoba;
 import net.minecraft.client.renderer.Lightmap;
-import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.client.renderer.state.LightmapRenderState;
 
 @Mixin(Lightmap.class)
 public class LightmapMixin {
-	@Inject(at = { @At("HEAD") }, method = {
-			"getBrightness(Lnet/minecraft/world/level/dimension/DimensionType;I)F" }, cancellable = true)
-	private static void onGetBrightness(DimensionType dimensionType, int level,
-			CallbackInfoReturnable<Float> cir) {
-		if (Aoba.getInstance().moduleManager.norender.state.getValue()) {
-			cir.setReturnValue(0F);
+	@Shadow
+	@Final
+	private GpuTexture texture;
+
+	// Fullbright and XRay paint the whole light map white. That ignores the gamma
+	// option, the dimension's own lighting and darkness effects a server may apply.
+	@Inject(at = @At("HEAD"), method = "render", cancellable = true)
+	private void onRender(LightmapRenderState renderState, CallbackInfo ci) {
+		var aoba = Aoba.getInstance();
+		if (aoba == null || aoba.moduleManager == null)
+			return;
+		if (aoba.moduleManager.fullbright.state.getValue() || aoba.moduleManager.xray.state.getValue()) {
+			RenderSystem.getDevice().createCommandEncoder().clearColorTexture(texture, new Vector4f(1f, 1f, 1f, 1f));
+			ci.cancel();
 		}
 	}
 }

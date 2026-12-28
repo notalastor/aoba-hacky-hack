@@ -171,9 +171,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener 
 				placed++;
 		}
 		MC.player.getInventory().setSelectedSlot(before);
-		// Nothing left we can reach (or something is in the way): give up after five seconds.
+		// Nothing left we can reach (or something is in the way): give up after ten seconds, time enough to walk closer.
 		idle = placed == 0 ? idle + 1 : 0;
-		if (idle > 100) {
+		if (idle > 200) {
 			sendChatMessage("AutoBuild stopped: " + plan.size() + " blocks out of reach.");
 			state.setValue(false);
 		}
