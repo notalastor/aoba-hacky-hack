@@ -1,0 +1,6 @@
+[11:30:14] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[11:30:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speardtap mace[enchantments={density:5}]
+[11:30:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R SpearDTap mace[enchantments={density:5}] lowestHp=0.0 hits=[37:44.0]
+[11:30:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START speardtap mace
+[11:31:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R SpearDTap mace lowestHp=20.0 hits=[39:35.67798, 77:39.445923, 120:37.87268, 162:37.727295, 222:37.727722, 263:37.533813]
+[11:31:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
