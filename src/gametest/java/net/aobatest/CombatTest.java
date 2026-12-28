@@ -420,92 +420,137 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
-	private void fourth() {
-		var mm = m();
-		fields("net.minecraft.client.renderer.Lightmap");
-		fields("net.minecraft.client.renderer.state.LightmapRenderState");
-		fields("net.minecraft.client.renderer.state.gui.LightmapRenderState");
-		fields("net.minecraft.client.renderer.LightmapRenderStateExtractor");
-		test("fullbright", () -> {
-			cmd("fill -6 100 -6 6 106 6 stone");
-			cmd("fill -5 101 -5 5 105 5 air");
-			tp(0.5, 101, 0.5, -90, 10);
-			context.waitTicks(60);
-			shot("audit_fb_off");
-			on(mm.fullbright);
-			context.waitTicks(20);
-			shot("audit_fb_on");
-			r("Fullbright shots, gamma=" + context.computeOnClient(c -> String.valueOf(c.options.gamma().get())));
-		});
-		test("automine-area", () -> {
-			cmd("fill -2 101 2 2 102 3 stone");
-			give(0, "netherite_pickaxe[enchantments={efficiency:5}]");
-			sel(0);
-			tp(0.5, 101, 0.5, 0, 0);
-			on(mm.automine);
-			for (int i = 1; i <= 3; i++) {
-				context.waitTicks(10);
-				r("AutoMine area t=" + i * 10 + " left=" + solid(-2, 101, 2, 2, 102, 3) + " floor=" + solid(-2, 100, 2, 2, 100, 3));
-			}
-		});
-		test("automine-tunnel", () -> {
-			cmd("fill 3 100 -3 24 106 3 stone");
-			cmd("fill -3 101 -3 2 104 3 air");
-			give(0, "netherite_shovel");
-			give(1, "netherite_pickaxe[enchantments={efficiency:5}]");
-			sel(0);
-			tp(2.5, 101, 0.2, -90, 0);
-			context.runOnClient(c -> set(mm.automine, "automine_mode", net.aoba.module.modules.world.AutoMine.Mode.TUNNEL));
-			on(mm.automine);
-			context.waitTicks(100);
-			r("AutoMine tunnel " + at() + " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
-			context.waitTicks(100);
-			r("AutoMine tunnel later " + at() + " on=" + mm.automine.state.getValue());
-			cmd("fill -3 100 -3 30 106 3 stone");
-			cmd("fill -3 101 -3 2 104 3 air");
-			cmd("setblock 12 101 0 lava");
-			tp(2.5, 101, 0.5, -90, 0);
-			on(mm.automine);
-			context.waitTicks(200);
-			r("AutoMine tunnel end " + at() + " on=" + mm.automine.state.getValue() + " hp=" + hp());
-			off(mm.automine);
-			context.runOnClient(c -> set(mm.automine, "automine_mode", net.aoba.module.modules.world.AutoMine.Mode.AREA));
-		});
-		test("xray-off-restores", () -> {
-			cmd("fill -6 100 -6 6 106 6 stone");
-			cmd("fill -5 101 -5 5 105 5 air");
-			tp(0.5, 101, 0.5, -90, 10);
-			on(mm.fullbright);
-			context.waitTicks(30);
-			shot("audit_fb2_on");
-			off(mm.fullbright);
-			context.waitTicks(30);
-			shot("audit_fb2_after");
-		});
-		for (var shape : net.aoba.module.modules.world.AutoBuild.Shape.values())
-			test("autobuild " + shape, () -> {
-				cmd("fill -10 101 -10 14 112 10 air");
-				cmd("fill -10 100 -10 14 100 10 stone");
-				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.PLATFORM)
-					cmd("fill -4 100 -4 4 100 4 air");
-				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.PLATFORM)
-					cmd("setblock 0 100 0 stone");
-				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.BRIDGE)
-					cmd("fill 1 100 -2 8 100 2 air");
-				give(3, "cobblestone 64");
-				sel(0);
-				tp(0.5, 101, 0.5, -90, 0);
-				context.runOnClient(c -> set(mm.autobuild, "autobuild_shape", shape));
-				on(mm.autobuild);
-				context.waitTicks(60);
-				r("AutoBuild " + shape + " used=" + (64 - have(Items.COBBLESTONE)) + " on=" + mm.autobuild.state.getValue() + " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
-				if (shape == net.aoba.module.modules.world.AutoBuild.Shape.STAIRS) {
-					tp(-6.5, 105, 6.5, -130, 25);
-					on(mm.freecam);
-					context.waitTicks(5);
-					shot("audit_stairs");
+
+	/** Writes a .litematic the way Litematica does, with a negative z size to cover that case. */
+	private void writeHouse(java.nio.file.Path path, java.util.Map<net.minecraft.core.BlockPos, String> blocks, int w, int h, int l) {
+		java.util.List<String> palette = new java.util.ArrayList<>(java.util.List.of("minecraft:air"));
+		for (String b : blocks.values())
+			if (!palette.contains(b))
+				palette.add(b);
+		int bits = Math.max(2, 32 - Integer.numberOfLeadingZeros(palette.size() - 1));
+		long[] data = new long[(w * h * l * bits + 63) / 64];
+		for (var e : blocks.entrySet()) {
+			long start = (long) (e.getKey().getY() * w * l + e.getKey().getZ() * w + e.getKey().getX()) * bits;
+			long id = palette.indexOf(e.getValue());
+			int word = (int) (start >> 6), shift = (int) (start & 63);
+			data[word] |= id << shift;
+			if (shift + bits > 64)
+				data[word + 1] |= id >>> (64 - shift);
+		}
+		var list = new net.minecraft.nbt.ListTag();
+		for (String b : palette) {
+			var tag = new net.minecraft.nbt.CompoundTag();
+			int i = b.indexOf('[');
+			tag.putString("Name", i < 0 ? b : b.substring(0, i));
+			if (i >= 0) {
+				var props = new net.minecraft.nbt.CompoundTag();
+				for (String kv : b.substring(i + 1, b.length() - 1).split(",")) {
+					String[] p = kv.split("=");
+					props.putString(p[0], p[1]);
 				}
+				tag.put("Properties", props);
+			}
+			list.add(tag);
+		}
+		java.util.function.BiFunction<int[], Void, net.minecraft.nbt.CompoundTag> vec = (v, n) -> {
+			var tag = new net.minecraft.nbt.CompoundTag();
+			tag.putInt("x", v[0]);
+			tag.putInt("y", v[1]);
+			tag.putInt("z", v[2]);
+			return tag;
+		};
+		var region = new net.minecraft.nbt.CompoundTag();
+		region.put("Position", vec.apply(new int[] { 0, 0, l - 1 }, null));
+		region.put("Size", vec.apply(new int[] { w, h, -l }, null));
+		region.put("BlockStatePalette", list);
+		region.putLongArray("BlockStates", data);
+		var regions = new net.minecraft.nbt.CompoundTag();
+		regions.put("main", region);
+		var root = new net.minecraft.nbt.CompoundTag();
+		root.put("Regions", regions);
+		try {
+			java.nio.file.Files.createDirectories(path.getParent());
+			net.minecraft.nbt.NbtIo.writeCompressed(root, path);
+		} catch (java.io.IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private void printer() {
+		var mm = m();
+		java.util.Map<net.minecraft.core.BlockPos, String> house = new java.util.LinkedHashMap<>();
+		for (int x = 0; x < 5; x++)
+			for (int z = 0; z < 5; z++)
+				house.put(new net.minecraft.core.BlockPos(x, 0, z), "minecraft:cobblestone");
+		for (int y = 1; y <= 2; y++)
+			for (int i = 0; i < 5; i++) {
+				house.put(new net.minecraft.core.BlockPos(i, y, 0), "minecraft:oak_planks");
+				house.put(new net.minecraft.core.BlockPos(i, y, 4), "minecraft:oak_planks");
+				house.put(new net.minecraft.core.BlockPos(4, y, i), "minecraft:oak_planks");
+			}
+		house.put(new net.minecraft.core.BlockPos(1, 1, 1), "minecraft:oak_log[axis=x]");
+		house.put(new net.minecraft.core.BlockPos(1, 1, 2), "minecraft:oak_log[axis=z]");
+		house.put(new net.minecraft.core.BlockPos(1, 1, 3), "minecraft:oak_log[axis=y]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 1), "minecraft:stone_slab[type=bottom]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 2), "minecraft:stone_slab[type=top]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 3), "minecraft:stone_slab[type=double]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 1), "minecraft:oak_stairs[facing=east,half=bottom]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 2), "minecraft:furnace[facing=west]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 3), "minecraft:repeater[facing=west,delay=3]");
+		house.put(new net.minecraft.core.BlockPos(3, 2, 1), "minecraft:wall_torch[facing=west]");
+		house.put(new net.minecraft.core.BlockPos(0, 1, 2), "minecraft:oak_door[facing=east,half=lower,hinge=left]");
+		house.put(new net.minecraft.core.BlockPos(0, 2, 2), "minecraft:oak_door[facing=east,half=upper,hinge=left]");
+		test("printer", () -> {
+			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("house.litematic"), house, 5, 3, 5));
+			cmd("fill -10 101 -10 14 110 10 air");
+			cmd("fill -10 100 -10 14 100 10 stone");
+			give(0, "cobblestone 64");
+			give(1, "oak_planks 64");
+			give(2, "oak_log 8");
+			give(3, "stone_slab 8");
+			give(4, "oak_stairs 4");
+			give(5, "furnace 1");
+			give(6, "repeater 1");
+			give(7, "torch 4");
+			give(20, "oak_door 1");
+			sel(0);
+			tp(-1.5, 101, 2.5, -90, 30);
+			context.runOnClient(c -> {
+				set(mm.autobuild, "autobuild_file", "house.litematic");
+				set(mm.autobuild, "autobuild_placement", "house.litematic|0,101,0,0");
 			});
+			on(mm.autobuild);
+			// A player walking around it: west (door side), south, north, east, then inside.
+			double[][] stops = { { -1.5, 101, 2.5 }, { 2.5, 101, 6.5 }, { 2.5, 101, -1.5 }, { 6.5, 101, 2.5 }, { -1.5, 101, 2.5 },
+					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 } };
+			for (double[] stop : stops) {
+				cmd("tp @a[name=!Dummy] " + stop[0] + " " + stop[1] + " " + stop[2]);
+				context.waitTicks(80);
+				r("Printer at " + stop[0] + "," + stop[2] + " left=" + context.computeOnClient(c -> ((java.util.List<?>) field(mm.autobuild, "todo")).size())
+						+ " on=" + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status"));
+			}
+			r("Printer report " + srv.computeOnServer(server -> {
+				StringBuilder bad = new StringBuilder();
+				int right = 0;
+				for (var e : house.entrySet()) {
+					var at = e.getKey().offset(0, 101, 0);
+					String got = server.overworld().getBlockState(at).toString();
+					String want = e.getValue();
+					boolean ok = got.contains("{" + (want.contains("[") ? want.substring(0, want.indexOf('[')) : want) + "}");
+					if (ok && want.contains("["))
+						for (String kv : want.substring(want.indexOf('[') + 1, want.length() - 1).split(","))
+							ok &= got.matches(".*[\\[,]" + kv + "[,\\]].*");
+					if (ok)
+						right++;
+					else
+						bad.append(e.getKey().toShortString()).append(" want ").append(want).append(" got ").append(got).append(" ; ");
+				}
+				return "right=" + right + "/" + house.size() + " " + bad;
+			}));
+			cmd("tp @a[name=!Dummy] -4.5 105 -3.5 -50 30");
+			context.waitTicks(20);
+			shot("audit_house");
+		});
 	}
 
 	private float food() {
@@ -554,7 +599,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			fourth();
+			printer();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
