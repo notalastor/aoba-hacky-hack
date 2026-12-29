@@ -80,7 +80,7 @@ public class AutoFarm extends Module implements TickListener {
 
 	@Override
 	public void onTick(Pre event) {
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK))
+		if (Priority.containerOpen() || MC.player.isUsingItem() || Priority.blocked(Priority.WORK))
 			return;
 		if (delay > 0) {
 			delay--;

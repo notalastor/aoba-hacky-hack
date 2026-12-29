@@ -28,7 +28,7 @@ public final class CombatHand {
 			return true;
 		// AutoMine's digging gives way to a fight; the player's own digging does not.
 		boolean digging = MC.gameMode.isDestroying() && !Aoba.getInstance().moduleManager.automine.isMining();
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || digging || Priority.blocked(Priority.FIGHT))
+		if (Priority.containerOpen() || MC.player.isUsingItem() || digging || Priority.blocked(Priority.FIGHT))
 			return true;
 		if (wantsToEat() || wantsToThrow()) {
 			giveBack();

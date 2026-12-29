@@ -58,6 +58,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 	private void onSendChatMessage(String message, CallbackInfo ci) {
 		if (ignoreChatMessage)
 			return;
+		net.aoba.map.BaritonePause.sent(message);
 
 		if (!message.startsWith(CommandManager.PREFIX.getValue())) {
 			SendMessageEvent sendMessageEvent = new SendMessageEvent(message);

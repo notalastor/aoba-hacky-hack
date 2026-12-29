@@ -119,7 +119,7 @@ public class TileBreaker extends Module implements TickListener, Render3DListene
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-rad, -rad, -rad), center.offset(rad, rad, rad)))
 			if (Vec3.atCenterOf(pos).distanceTo(eyes) <= reach && isTarget(pos))
 				targets.add(pos.immutable());
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK))
+		if (Priority.containerOpen() || MC.player.isUsingItem() || Priority.blocked(Priority.WORK))
 			return;
 		// A few per tick, so a field of grass doesn't flood the server.
 		for (int i = 0; i < Math.min(8, targets.size()); i++)

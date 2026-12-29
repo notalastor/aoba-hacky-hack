@@ -256,7 +256,7 @@ public class AutoMine extends Module implements Render3DListener, TickListener {
 			return;
 		}
 		lastHealth = MC.player.getHealth();
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
+		if (Priority.containerOpen() || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
 			stopMining();
 			stopWalking();
 			return;

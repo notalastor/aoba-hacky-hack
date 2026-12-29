@@ -28,6 +28,7 @@ public final class Pathing {
 	public static boolean command(String command) {
 		if (!isAvailable() || MC.player == null)
 			return false;
+		BaritonePause.sent("#" + command);
 		MC.player.connection.sendChat("#" + command);
 		return true;
 	}

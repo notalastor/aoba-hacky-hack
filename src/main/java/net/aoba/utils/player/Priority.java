@@ -1,5 +1,6 @@
 package net.aoba.utils.player;
 
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -14,6 +15,14 @@ public final class Priority {
 	private static final int[] AT = new int[4], HOLD = { -1, -1, -1, -1 };
 
 	private Priority() {
+	}
+
+	/**
+	 * A chest, inventory or other container is open, so clicks and slot changes would land in it. The pause menu, chat
+	 * and the client's menu don't count: a server keeps running behind them, and so do the automations.
+	 */
+	public static boolean containerOpen() {
+		return MC.gui.screen() instanceof AbstractContainerScreen<?>;
 	}
 
 	public static void claim(int level, int ticks) {
