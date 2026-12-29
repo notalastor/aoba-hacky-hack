@@ -74,7 +74,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	public final BooleanSetting trails = bool("worldmap_trails", "Chunk Trails",
 			"Pink: newly generated. Green: generated earlier.", false);
 	public final BooleanSetting palettes = bool("worldmap_palettes", "Palette Detection",
-			"Also judge chunks by leftovers from generation. Works on dry land; turn off if a server makes it wrong.",
+			"Also judge chunks by leftovers from generation. Works on dry land, not in the End; turn off if a server makes it wrong.",
 			true);
 	public final BooleanSetting inWorld = bool("minimap_inworld", "Waypoints In World",
 			"Show waypoint markers in the game view.", true);
@@ -361,11 +361,12 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		if (scanned.add(key) && tile.trail == MapData.UNKNOWN) {
 			if (hasFlowedLiquid(chunk)) {
 				tile.trail = MapData.OLD;
-			} else if (palettes.getValue()) {
-				if (leftoverSections(chunk) > 0) {
+			} else if (palettes.getValue() && MC.level.dimension() != Level.END) {
+				// Fresh chunks have several such sections; a reloaded one has at most one, from blocks changed since.
+				// The End doesn't behave this way, so it is left to the liquid check.
+				if (leftoverSections(chunk) >= 2) {
 					tile.trail = MapData.NEW;
-				} else if (MC.level.dimension() == Level.OVERWORLD) {
-					// The Nether and End leave too little behind to call a chunk old.
+				} else {
 					tile.trail = MapData.OLD;
 					guessed.add(key);
 				}
