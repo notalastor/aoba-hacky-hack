@@ -1,5 +1,6 @@
 package net.aoba.module.modules.world;
 
+import net.aoba.utils.player.Priority;
 import java.util.HashSet;
 
 import com.google.common.collect.Lists;
@@ -247,12 +248,14 @@ public class AutoMine extends Module implements Render3DListener, TickListener {
 	public void onTick(Pre event) {
 		if (MC.player == null || MC.level == null)
 			return;
-		if (stopOnDamage.getValue() && MC.player.getHealth() < lastHealth) {
+		// With KillAura on guard a scratch is fine; only real danger stops it.
+		boolean guarded = Aoba.getInstance().moduleManager.killaura.state.getValue() && MC.player.getHealth() > 8;
+		if (stopOnDamage.getValue() && !guarded && MC.player.getHealth() < lastHealth) {
 			stopHere("you took damage");
 			return;
 		}
 		lastHealth = MC.player.getHealth();
-		if (MC.gui.screen() != null || MC.player.isUsingItem()) {
+		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
 			stopMining();
 			stopWalking();
 			return;

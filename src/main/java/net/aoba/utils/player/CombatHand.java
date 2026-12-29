@@ -1,5 +1,6 @@
 package net.aoba.utils.player;
 
+import net.aoba.Aoba;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,9 @@ public final class CombatHand {
 	public static boolean busy() {
 		if (MC.player == null || MC.level == null || !MC.player.isAlive() || MC.player.isSpectator())
 			return true;
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || MC.gameMode.isDestroying())
+		// AutoMine's digging gives way to a fight; the player's own digging does not.
+		boolean digging = MC.gameMode.isDestroying() && !Aoba.getInstance().moduleManager.automine.isMining();
+		if (MC.gui.screen() != null || MC.player.isUsingItem() || digging || Priority.blocked(Priority.FIGHT))
 			return true;
 		if (wantsToEat() || wantsToThrow()) {
 			giveBack();
@@ -57,6 +60,7 @@ public final class CombatHand {
 	}
 
 	public static void claim(Object module) {
+		Priority.claim(Priority.FIGHT, 10);
 		owner = module;
 		ownedAt = MC.player.tickCount;
 	}

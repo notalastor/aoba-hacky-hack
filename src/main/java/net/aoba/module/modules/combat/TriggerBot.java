@@ -8,6 +8,7 @@
 
 package net.aoba.module.modules.combat;
 
+import net.aoba.utils.player.Priority;
 import net.aoba.utils.player.CombatHand;
 import java.util.Set;
 
@@ -191,6 +192,7 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 		if (target.isRemoved() || !target.isAlive())
 			return;
 
+		Priority.claim(Priority.FIGHT, 10);
 		InteractionUtils.attack(target);
 		timeSinceAttackMs = 0f;
 		nextAttackDelayMs = attackDelay.randomValue();

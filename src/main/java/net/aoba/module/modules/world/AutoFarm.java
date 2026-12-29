@@ -8,6 +8,7 @@
 
 package net.aoba.module.modules.world;
 
+import net.aoba.utils.player.Priority;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.state.BlockState;
@@ -79,7 +80,7 @@ public class AutoFarm extends Module implements TickListener {
 
 	@Override
 	public void onTick(Pre event) {
-		if (MC.gui.screen() != null)
+		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK))
 			return;
 		if (delay > 0) {
 			delay--;
