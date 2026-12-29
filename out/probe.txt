@@ -1,0 +1,11 @@
+[05:58:41] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[05:58:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START afk
+[05:58:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 1 stone=102 zombies=0 food=9 hp=20.0 automine=true slot=2
+[05:59:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 2 stone=102 zombies=1 food=14 hp=17.0 automine=true slot=0
+[05:59:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 3 stone=99 zombies=0 food=14 hp=14.0 automine=true slot=0
+[05:59:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 4 stone=97 zombies=1 food=14 hp=14.0 automine=true slot=0
+[05:59:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 5 stone=97 zombies=0 food=10 hp=11.0 automine=true slot=2
+[05:59:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 6 stone=97 zombies=1 food=20 hp=11.0 automine=true slot=1
+[05:59:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 7 stone=97 zombies=0 food=20 hp=10.0 automine=false slot=0
+[05:59:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 8 stone=97 zombies=0 food=20 hp=12.166667 automine=false slot=1
+[05:59:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
