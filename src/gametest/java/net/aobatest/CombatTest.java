@@ -328,6 +328,16 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void flight(String label, boolean kick) {
 		var mm = m();
+		// The flight before may still be steering, or have ended in a death.
+		context.runOnClient(c -> {
+			net.aoba.map.Pathing.command("stop");
+			if (c.player.isDeadOrDying()) {
+				c.player.respawn();
+				c.gui.setScreen(null);
+			}
+		});
+		context.waitTicks(40);
+		on(mm.worldmap);
 		cmd("gamemode creative @a[name=!Dummy]");
 		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
 		context.waitTicks(200);
@@ -356,6 +366,7 @@ public class CombatTest implements FabricClientGameTest {
 			if (!mm.nethertravel.state.getValue())
 				break;
 		}
+		r("Travel " + label + " map regions in memory=" + context.computeOnClient(c -> mm.worldmap.getData().loadedRegions()));
 		off(mm.nethertravel);
 		context.waitTicks(100);
 	}
