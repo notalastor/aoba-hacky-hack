@@ -925,6 +925,7 @@ public class CombatTest implements FabricClientGameTest {
 		props.setProperty("level-type", "minecraft:normal");
 		props.setProperty("level-seed", "1234567");
 		props.setProperty("allow-flight", "true");
+		props.setProperty("max-players", "10");
 		try (var dedicated = context.worldBuilder().setUseConsistentSettings(false).createServer(props); var link = dedicated.connect()) {
 			this.srv = dedicated;
 			this.relog = () -> {

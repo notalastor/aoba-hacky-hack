@@ -1,4 +1,0 @@
-[22:30:24] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[22:30:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START travel
-[22:31:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE Travel rejoin failed: Failed to connect to the server. The server is full!
-[22:31:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE ERR travel java.lang.AssertionError: Timeout loading world
