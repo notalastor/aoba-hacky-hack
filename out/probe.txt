@@ -1,0 +1,35 @@
+[07:07:43] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[07:07:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START printer
+[07:08:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=54 on=true status=54 left. Move closer or to another side.
+[07:08:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,6.5 left=42 on=true status=42 left. Move closer or to another side.
+[07:08:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,-1.5 left=32 on=true status=32 left. Move closer or to another side.
+[07:08:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 6.5,2.5 left=23 on=true status=23 left. Move closer or to another side.
+[07:08:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=23 on=true status=23 left. Move closer or to another side.
+[07:08:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 0.5,0.5 left=19 on=true status=19 left. Move closer or to another side.
+[07:08:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,6.5 left=17 on=true status=17 left. Move closer or to another side.
+[07:08:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,-1.5 left=16 on=true status=16 left. Move closer or to another side.
+[07:08:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 6.5,2.5 left=9 on=true status=9 left. Move closer or to another side.
+[07:08:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at -1.5,2.5 left=5 on=true status=5 left. Move closer or to another side.
+[07:08:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 0.5,2.5 left=2 on=true status=2 left. Move closer or to another side.
+[07:08:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 4.5,2.5 left=0 on=false status=1 left.
+[07:08:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,0.5 left=0 on=false status=1 left.
+[07:09:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,4.5 left=0 on=false status=1 left.
+[07:09:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 2.5,2.5 left=0 on=false status=1 left.
+[07:09:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer at 3.5,2.5 left=0 on=false status=1 left.
+[07:09:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Printer report right=63/63 
+[07:09:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START specials
+[07:09:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at -1.5,1.5 left=12 on=true status=12 left. Move closer or to another side.
+[07:09:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 2.5,1.5 left=9 on=true status=9 left. Move closer or to another side.
+[07:09:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 5.5,1.5 left=7 on=true status=7 left. Move closer or to another side.
+[07:09:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 2.5,3.5 left=6 on=true status=6 left. Move closer or to another side.
+[07:09:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 1.5,5.5 left=6 on=true status=6 left. Move closer or to another side.
+[07:09:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at -1.5,6.5 left=3 on=true status=3 left. Move closer or to another side.
+[07:09:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 3.5,8.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 3.5,4.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 7.5,4.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 2.5,-1.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at -1.5,1.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 1.5,5.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials at 3.5,8.5 left=1 on=true status=1 left. Move closer or to another side.
+[07:10:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Specials report right=16/17 2, 0, 4 want minecraft:observer[facing=up] got Block{minecraft:air} ; 
+[07:10:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
