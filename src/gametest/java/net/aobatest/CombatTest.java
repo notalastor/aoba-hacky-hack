@@ -266,6 +266,61 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	/** How many loaded chunks around the player have 0, 1, 2, 3+ sections with leftover palette entries. */
+	private String leftovers() {
+		return context.computeOnClient(c -> {
+			int[] n = new int[4];
+			int cx = c.player.getBlockX() >> 4, cz = c.player.getBlockZ() >> 4, isNew = 0, isOld = 0;
+			var data = m().worldmap.getData();
+			for (int x = cx - 4; x <= cx + 4; x++)
+				for (int z = cz - 4; z <= cz + 4; z++) {
+					if (!c.level.hasChunk(x, z))
+						continue;
+					n[Math.min(3, net.aoba.module.modules.render.WorldMap.leftoverSections(c.level.getChunk(x, z)))]++;
+					var tile = data.tiles.get(net.aoba.map.MapData.key(x, z));
+					if (tile != null && tile.trail == net.aoba.map.MapData.NEW)
+						isNew++;
+					if (tile != null && tile.trail == net.aoba.map.MapData.OLD)
+						isOld++;
+				}
+			return "leftovers0/1/2/3+=" + n[0] + "/" + n[1] + "/" + n[2] + "/" + n[3] + " marked new=" + isNew + " old=" + isOld;
+		});
+	}
+
+	private void trails() {
+		var mm = m();
+		test("trails", () -> {
+			cmd("gamemode creative @a[name=!Dummy]");
+			on(mm.chunktrails);
+			context.waitTicks(20);
+			r("Trails minimap on=" + mm.worldmap.state.getValue() + " trails=" + mm.worldmap.trails.getValue());
+			String[] dims = { "overworld", "the_nether", "the_end" };
+			for (String dim : dims) {
+				int y = dim.equals("overworld") ? 150 : dim.equals("the_nether") ? 100 : 90;
+				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 3000 " + y + " 3000 0 30");
+				context.waitTicks(300);
+				r("Trails " + dim + " fresh " + leftovers());
+				if (dim.equals("overworld"))
+					shot("audit_trails_new");
+				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 8000 " + y + " 8000");
+				context.waitTicks(500);
+				cmd("save-all flush");
+				context.waitTicks(100);
+				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 3000 " + y + " 3000 0 30");
+				context.waitTicks(300);
+				r("Trails " + dim + " reloaded " + leftovers());
+			}
+			// Follow: walk out of the old area going south; the view should hold on the old chunks.
+			cmd("execute in minecraft:overworld run tp @a[name=!Dummy] 3000 150 2960 30 10");
+			context.waitTicks(200);
+			context.runOnClient(c -> set(mm.chunktrails, "chunktrails_follow", true));
+			context.waitTicks(100);
+			r("Trails follow yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " following=" + ((net.aoba.settings.Setting<?>) field(mm.chunktrails, "follow")).getValue());
+			shot("audit_trails_old");
+			off(mm.chunktrails);
+		});
+	}
+
 	private String block(int x, int y, int z) {
 		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
@@ -811,8 +866,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			printer();
-			specials();
+			trails();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
