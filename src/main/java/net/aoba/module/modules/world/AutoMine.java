@@ -248,8 +248,9 @@ public class AutoMine extends Module implements Render3DListener, TickListener {
 	public void onTick(Pre event) {
 		if (MC.player == null || MC.level == null)
 			return;
-		// With KillAura on guard a scratch is fine; only real danger stops it.
-		boolean guarded = Aoba.getInstance().moduleManager.killaura.state.getValue() && MC.player.getHealth() > 6;
+		// With KillAura on guard, hits taken in a fight don't stop it; being low for any other reason does.
+		boolean guarded = Aoba.getInstance().moduleManager.killaura.state.getValue()
+				&& (Priority.blocked(Priority.EAT) || MC.player.getHealth() > 6);
 		if (stopOnDamage.getValue() && !guarded && MC.player.getHealth() < lastHealth) {
 			stopHere("you took damage");
 			return;
