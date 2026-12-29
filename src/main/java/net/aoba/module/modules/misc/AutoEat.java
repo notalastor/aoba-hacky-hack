@@ -134,7 +134,7 @@ public class AutoEat extends Module implements TickListener {
 		for (int n = 0; n <= 36; n++) {
 			int i = n == 0 ? Inventory.SLOT_OFFHAND : n - 1;
 			// Fetching from the inventory needs it to be closed.
-			if (i >= 9 && i < 36 && (MC.gui.screen() != null || bestScore >= 0))
+			if (i >= 9 && i < 36 && (Priority.containerOpen() || bestScore >= 0))
 				continue;
 			ItemStack stack = MC.player.getInventory().getItem(i);
 			FoodProperties food = stack.getItem().components().get(DataComponents.FOOD);
@@ -171,7 +171,7 @@ public class AutoEat extends Module implements TickListener {
 	}
 
 	private void giveBack() {
-		if (borrowedFrom != -1 && MC.gui.screen() == null)
+		if (borrowedFrom != -1 && !Priority.containerOpen())
 			MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, borrowedFrom, borrowedTo,
 					ContainerInput.SWAP, MC.player);
 		borrowedFrom = -1;

@@ -1,5 +1,6 @@
 package net.aoba.module.modules.world.lectern;
 
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.aoba.module.modules.world.lectern.core.Planner;
 import net.aoba.module.modules.world.lectern.core.RoundSimulator;
 import net.aoba.module.modules.world.lectern.core.Target;
@@ -93,8 +94,10 @@ public final class RerollMacro {
         if (p == null || mc.level == null || mc.gameMode == null) { reset(); return; }
 
         var screen = Compat.screen(mc);
-        if (screen != null && !(screen instanceof MerchantScreen)) { stop(mc, "Stopped: another screen was opened.", false); return; }
+        if (screen instanceof AbstractContainerScreen<?> && !(screen instanceof MerchantScreen)) { stop(mc, "Stopped: another screen was opened.", false); return; }
         if (!p.isAlive()) { stop(mc, "Stopped: you died.", false); return; }
+        // Eating or fighting comes first; wait without running out the timeout.
+        if (net.aoba.utils.player.Priority.blocked(net.aoba.utils.player.Priority.WORK)) return;
 
         Villager v = villager(mc);
         if (v == null || !v.isAlive()) { stop(mc, "Stopped: the villager is gone.", true); return; }

@@ -3,6 +3,7 @@
  */
 package net.aoba.module.modules.world;
 
+import net.aoba.utils.player.Priority;
 import net.aoba.Aoba;
 import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.TickListener;
@@ -51,7 +52,7 @@ public class BonemealAura extends Module implements TickListener {
 	public void onTick(TickEvent.Post event) {
 		if (MC.player == null || MC.level == null)
 			return;
-		if (--wait > 0 || !MC.player.getMainHandItem().is(Items.BONE_MEAL))
+		if (--wait > 0 || Priority.blocked(Priority.WORK) || Priority.containerOpen() || !MC.player.getMainHandItem().is(Items.BONE_MEAL))
 			return;
 		int r = range.getValue().intValue();
 		for (BlockPos pos : BlockPos.betweenClosed(MC.player.blockPosition().offset(-r, -1, -r),

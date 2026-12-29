@@ -480,7 +480,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 				return;
 			}
 		}
-		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
+		if (Priority.containerOpen() || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
 			releaseSneak();
 			target = null;
 			return;

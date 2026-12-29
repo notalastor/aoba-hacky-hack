@@ -242,6 +242,8 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 
 		Aoba.getInstance().eventManager.AddListener(KeyDownListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(KeyUpListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(net.aoba.event.listeners.TickListener.class,
+				new net.aoba.map.BaritonePause());
 	}
 
 	public void addModule(Module module) {
