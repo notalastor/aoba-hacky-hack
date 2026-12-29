@@ -1,0 +1,33 @@
+[22:21:49] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[22:21:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START travel
+[22:22:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=5s pos=87, 64, -47 flying=true hp=20.0 on=true rockets=63/66 status=534 blocks to go, 66 fireworks (1 used).
+[22:22:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=10s pos=182, 64, -159 flying=true hp=20.0 on=true rockets=62/65 status=491 blocks to go, 65 fireworks (2 used).
+[22:22:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=15s pos=320, 73, -208 flying=true hp=20.0 on=true rockets=61/64 status=416 blocks to go, 64 fireworks (3 used).
+[22:22:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=20s pos=441, 75, -120 flying=true hp=20.0 on=true rockets=59/62 status=272 blocks to go, 62 fireworks (5 used).
+[22:22:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=25s pos=527, 99, 6 flying=true hp=20.0 on=true rockets=58/61 status=119 blocks to go, 61 fireworks (6 used).
+[22:23:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=30s pos=596, 49, 100 flying=true hp=20.0 on=true rockets=56/59 status=4 blocks to go, 59 fireworks (8 used).
+[22:23:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=35s pos=597, 39, 100 flying=true hp=20.0 on=true rockets=56/59 status=2 blocks to go, 59 fireworks (8 used).
+[22:23:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF t=40s pos=597, 35, 100 flying=false hp=20.0 on=false rockets=56/59 status=arrived, 2 blocks from the target.
+[22:23:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel OFF map regions in memory=38
+[22:23:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=5s pos=82, 66, -44 flying=true hp=20.0 on=true rockets=63/66 status=537 blocks to go, 66 fireworks (1 used).
+[22:23:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=10s pos=175, 64, -150 flying=true hp=20.0 on=true rockets=62/65 status=492 blocks to go, 65 fireworks (2 used).
+[22:23:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=15s pos=292, 70, -188 flying=true hp=20.0 on=true rockets=61/64 status=422 blocks to go, 64 fireworks (3 used).
+[22:23:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=20s pos=413, 79, -138 flying=true hp=20.0 on=true rockets=60/63 status=303 blocks to go, 63 fireworks (4 used).
+[22:24:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=25s pos=505, 90, -31 flying=true hp=20.0 on=true rockets=59/62 status=162 blocks to go, 62 fireworks (5 used).
+[22:24:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=30s pos=568, 78, 80 flying=true hp=20.0 on=true rockets=58/61 status=37 blocks to go, 61 fireworks (6 used).
+[22:24:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=35s pos=597, 38, 100 flying=true hp=20.0 on=true rockets=58/61 status=2 blocks to go, 61 fireworks (6 used).
+[22:24:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED t=40s pos=597, 35, 100 flying=false hp=20.0 on=false rockets=58/61 status=arrived, 2 blocks from the target.
+[22:24:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel BALANCED map regions in memory=42
+[22:24:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=5s pos=82, 67, -48 flying=true hp=20.0 on=true rockets=63/66 status=538 blocks to go, 66 fireworks (1 used).
+[22:24:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=10s pos=164, 65, -141 flying=true hp=20.0 on=true rockets=62/65 status=497 blocks to go, 65 fireworks (2 used).
+[22:24:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=15s pos=271, 64, -192 flying=true hp=20.0 on=true rockets=61/64 status=439 blocks to go, 64 fireworks (3 used).
+[22:24:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=20s pos=403, 76, -147 flying=true hp=20.0 on=true rockets=61/64 status=316 blocks to go, 64 fireworks (3 used).
+[22:25:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=25s pos=484, 89, -59 flying=true hp=20.0 on=true rockets=60/63 status=196 blocks to go, 63 fireworks (4 used).
+[22:25:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=30s pos=516, 102, 47 flying=true hp=20.0 on=true rockets=59/62 status=98 blocks to go, 62 fireworks (5 used).
+[22:25:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=35s pos=584, 67, 100 flying=true hp=20.0 on=true rockets=59/62 status=15 blocks to go, 62 fireworks (5 used).
+[22:25:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=40s pos=598, 35, 100 flying=false hp=20.0 on=true rockets=59/62 status=2 blocks to go, 62 fireworks (5 used).
+[22:25:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM t=45s pos=598, 35, 100 flying=false hp=20.0 on=false rockets=59/62 status=arrived, 1 blocks from the target.
+[22:25:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel MAXIMUM map regions in memory=42
+[22:25:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=5s pos=81, 67, -49 flying=true hp=20.0 on=true rockets=63/66 status=540 blocks to go, 66 fireworks (1 used).
+[22:25:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=10s pos=177, 62, -158 flying=true hp=20.0 on=true rockets=62/65 status=495 blocks to go, 65 fireworks (2 used).
+[22:27:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE ERR travel java.lang.AssertionError: Timeout loading world
