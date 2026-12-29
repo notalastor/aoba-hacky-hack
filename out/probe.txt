@@ -1,0 +1,26 @@
+[06:22:23] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[06:22:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START afk
+[06:22:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 1 stone=102 zombies=0 food=9 hp=20.0 automine=true slot=2 screen=PauseScreen
+[06:22:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 2 stone=102 zombies=1 food=14 hp=19.31 automine=true slot=0 screen=PauseScreen
+[06:23:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 3 stone=99 zombies=0 food=14 hp=18.619999 automine=true slot=0 screen=PauseScreen
+[06:23:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 4 stone=97 zombies=1 food=14 hp=18.619999 automine=true slot=0 screen=PauseScreen
+[06:23:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 5 stone=97 zombies=0 food=10 hp=17.929998 automine=true slot=2 screen=PauseScreen
+[06:23:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 6 stone=97 zombies=1 food=20 hp=17.239998 automine=true slot=0 screen=PauseScreen
+[06:23:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 7 stone=96 zombies=1 food=20 hp=20.0 automine=true slot=1 screen=PauseScreen
+[06:23:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 8 stone=93 zombies=0 food=20 hp=20.0 automine=true slot=1 screen=PauseScreen
+[06:23:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 9 stone=86 zombies=0 food=20 hp=20.0 automine=true slot=1 screen=PauseScreen
+[06:23:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Afk 10 stone=79 zombies=0 food=20 hp=20.0 automine=true slot=1 screen=PauseScreen
+[06:24:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Tunnel x=9.292433492804754 on=true
+[06:24:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 1 left=10 zombies=0 paused=false at=client=4.54,101.00,5.70 server=4.54,101.00,5.70
+[06:24:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 2 left=8 zombies=0 paused=false at=client=7.70,101.00,6.50 server=7.70,101.00,6.50
+[06:24:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 3 left=8 zombies=1 paused=true at=client=7.70,101.00,6.50 server=7.70,101.00,6.50
+[06:24:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 4 left=8 zombies=0 paused=true at=client=7.70,101.00,6.50 server=7.70,101.00,6.50
+[06:24:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 5 left=7 zombies=0 paused=false at=client=9.70,101.00,6.50 server=9.70,101.00,6.50
+[06:24:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 6 left=6 zombies=0 paused=false at=client=9.30,101.00,6.50 server=9.02,101.00,6.50
+[06:24:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 7 left=5 zombies=0 paused=false at=client=12.49,101.00,4.89 server=12.48,101.00,5.17
+[06:24:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 8 left=5 zombies=0 paused=false at=client=13.49,101.00,-4.70 server=13.48,101.00,-4.70
+[06:24:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 9 left=3 zombies=0 paused=false at=client=11.55,101.00,-5.51 server=11.80,101.00,-5.52
+[06:25:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 10 left=2 zombies=0 paused=false at=client=8.30,101.00,-5.50 server=8.30,101.00,-5.50
+[06:25:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 11 left=1 zombies=0 paused=false at=client=6.30,101.00,-5.50 server=6.30,101.00,-5.50
+[06:25:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Baritone 12 left=0 zombies=0 paused=false at=client=5.75,101.00,-5.50 server=5.75,101.00,-5.50
+[06:25:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
