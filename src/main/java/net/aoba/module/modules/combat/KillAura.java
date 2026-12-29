@@ -199,11 +199,6 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 
 		ArrayList<LivingEntity> hitList = new ArrayList<LivingEntity>();
 		entityToAttack = null;
-		if (CombatHand.busy() || !CombatHand.free(this)) {
-			Aoba.getInstance().rotationManager.release(aim);
-			return;
-		}
-
 		float radiusSqr = radius.getValueSqr();
 		Set<EntityType<?>> allowed = targetEntities.getValue();
 		if (!allowed.isEmpty()) {
@@ -250,6 +245,13 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 
 		if (entityToAttack != null) {
 			Priority.claim(Priority.FIGHT, 10);
+		}
+		if (CombatHand.busy() || !CombatHand.free(this)) {
+			Aoba.getInstance().rotationManager.release(aim);
+			return;
+		}
+
+		if (entityToAttack != null) {
 			EntityGoal rotation = EntityGoal.builder().goal(entityToAttack).mode(rotationMode.getValue())
 					.maxRotation(maxRotation.getValue()).pitchRandomness(pitchRandomness.getValue())
 					.yawRandomness(yawRandomness.getValue()).fakeRotation(fakeRotation.getValue())

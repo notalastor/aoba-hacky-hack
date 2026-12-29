@@ -103,9 +103,23 @@ public class AutoEat extends Module implements TickListener {
 		return health <= healthSetting.getValue();
 	}
 
-	/** Low health or nearly starving: eating now matters more than fighting. */
+	/**
+	 * Eating now matters more than fighting: nearly starving, or hurt and the food will actually help (a golden apple,
+	 * or hunger too low to regenerate).
+	 */
 	private boolean urgent() {
-		return healthBelowThreshold() || MC.player.getFoodData().getFoodLevel() <= 6;
+		int food = MC.player.getFoodData().getFoodLevel();
+		if (food <= 6)
+			return true;
+		if (!healthBelowThreshold())
+			return false;
+		if (food < 18)
+			return true;
+		int slot = findFoodSlot();
+		if (slot < 0)
+			return false;
+		FoodProperties best = MC.player.getInventory().getItem(slot).get(DataComponents.FOOD);
+		return best != null && best.canAlwaysEat();
 	}
 
 	/**
