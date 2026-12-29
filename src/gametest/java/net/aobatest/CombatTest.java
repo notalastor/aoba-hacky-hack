@@ -608,6 +608,8 @@ public class CombatTest implements FabricClientGameTest {
 			give(0, "netherite_sword");
 			give(1, "netherite_pickaxe");
 			give(2, "bread 16");
+			for (String piece : new String[] { "head diamond_helmet", "chest diamond_chestplate", "legs diamond_leggings", "feet diamond_boots" })
+				cmd("item replace entity @a[name=!Dummy] armor." + piece.replace(" ", " with "));
 			sel(1);
 			tp(0.5, 101, 0.5, -90, 20);
 			context.runOnClient(c -> set(mm.killaura, "killaura_target_entities",
