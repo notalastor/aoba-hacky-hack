@@ -1,8 +1,0 @@
-[05:40:41] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[05:40:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START eat
-[05:41:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Eat open food=20 breadLeft=5 screen=null slot=0
-[05:41:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Eat chest food=20 breadLeft=5 screen=null slot=0
-[05:41:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Eat inventory-food food=20 breadLeft=5 screen=null slot=0
-[05:41:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Eat offhand food=20 breadLeft=0 screen=null slot=0
-[05:41:44] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Eat screen food=20 breadLeft=5 screen=net.minecraft.client.gui.screens.inventory.InventoryScreen@546aa43c slot=0
-[05:41:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done

@@ -592,6 +592,64 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void afk() {
+		var mm = m();
+		test("afk", () -> {
+			cmd("kill @e[type=zombie]");
+			cmd("time set midnight");
+			cmd("difficulty normal");
+			cmd("fill -8 100 -8 8 106 8 air");
+			cmd("fill -8 100 -8 8 100 8 stone");
+			// Stone on three sides, all to be mined.
+			cmd("fill -3 101 -3 3 103 -2 stone");
+			cmd("fill -3 101 2 3 103 3 stone");
+			cmd("fill -3 101 -1 -2 103 1 stone");
+			cmd("clear @a[name=!Dummy]");
+			give(0, "netherite_sword");
+			give(1, "netherite_pickaxe");
+			give(2, "bread 16");
+			sel(1);
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> set(mm.killaura, "killaura_target_entities",
+					java.util.Set.of(net.minecraft.world.entity.EntityTypes.ZOMBIE)));
+			srv.runOnServer(server -> {
+				var f = player(server).getFoodData();
+				f.setFoodLevel(4);
+				f.setSaturation(0);
+				player(server).setHealth(20);
+			});
+			context.waitTicks(10);
+			on(mm.killaura);
+			on(mm.automine);
+			on(mm.autoeat);
+			for (int round = 1; round <= 8; round++) {
+				if (round == 2 || round == 4 || round == 6)
+					cmd("summon zombie 2.0 101 0.5");
+				if (round == 5)
+					srv.runOnServer(server -> {
+						player(server).getFoodData().setFoodLevel(10);
+						player(server).getFoodData().setSaturation(0);
+					});
+				context.waitTicks(50);
+				r("Afk " + round + " " + srv.computeOnServer(server -> {
+					int stone = 0;
+					for (int x = -3; x <= 3; x++)
+						for (int y = 101; y <= 103; y++)
+							for (int z = -3; z <= 3; z++)
+								if (!server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir())
+									stone++;
+					int zombies = server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ZOMBIE, z -> z.isAlive()).size();
+					return "stone=" + stone + " zombies=" + zombies + " food=" + player(server).getFoodData().getFoodLevel()
+							+ " hp=" + player(server).getHealth();
+				}) + " automine=" + mm.automine.state.getValue()
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+			}
+			off(mm.automine);
+			off(mm.killaura);
+			off(mm.autoeat);
+		});
+	}
+
 	private float food() {
 		context.waitTicks(3);
 		return srv.computeOnServer(server -> {
@@ -638,7 +696,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			eat();
+			afk();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
