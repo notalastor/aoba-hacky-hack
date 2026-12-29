@@ -1,0 +1,18 @@
+[22:38:43] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[22:38:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START travel
+[22:39:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel control rejoin ok=true
+[22:39:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=5s pos=57, 92, -64 flying=true hp=20.0 on=true rockets=63/66 status=567 blocks to go, 66 fireworks (1 used).
+[22:39:43] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=10s pos=174, 97, -129 flying=true hp=20.0 on=true rockets=62/65 status=483 blocks to go, 65 fireworks (2 used).
+[22:39:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK rejoined pos=251, 100, -113 flying=true on=true status=408 blocks to go, 64 fireworks (1 used).
+[22:40:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=15s pos=350, 90, -148 flying=true hp=20.0 on=true rockets=61/64 status=351 blocks to go, 64 fireworks (1 used).
+[22:40:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=20s pos=476, 89, -112 flying=true hp=20.0 on=true rockets=60/63 status=245 blocks to go, 63 fireworks (2 used).
+[22:40:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=25s pos=491, 71, 8 flying=true hp=20.0 on=true rockets=59/62 status=142 blocks to go, 62 fireworks (3 used).
+[22:40:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=30s pos=585, 79, 97 flying=true hp=20.0 on=true rockets=58/61 status=16 blocks to go, 61 fireworks (4 used).
+[22:40:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=35s pos=586, 81, 96 flying=true hp=20.0 on=true rockets=57/60 status=14 blocks to go, 60 fireworks (5 used).
+[22:40:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=40s pos=590, 81, 97 flying=true hp=13.501392 on=true rockets=55/58 status=10 blocks to go, 58 fireworks (7 used).
+[22:40:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=45s pos=613, 75, 103 flying=true hp=14.001393 on=true rockets=54/57 status=12 blocks to go, 57 fireworks (8 used).
+[22:40:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=50s pos=671, 65, 98 flying=true hp=16.001392 on=true rockets=54/57 status=71 blocks to go, 57 fireworks (8 used).
+[22:40:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=55s pos=671, 60, 98 flying=false hp=16.001392 on=true rockets=54/57 status=71 blocks to go, 57 fireworks (8 used).
+[22:41:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=60s pos=671, 60, 98 flying=false hp=16.001392 on=false rockets=54/57 status=arrived, 71 blocks from the target.
+[22:41:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK map regions in memory=28
+[22:41:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
