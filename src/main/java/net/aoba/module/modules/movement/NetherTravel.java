@@ -140,7 +140,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			return;
 		}
 		var aoba = Aoba.getInstance().moduleManager;
-		for (Module other : new Module[] { aoba.elytrafly, aoba.fly, aoba.autowalk })
+		for (Module other : new Module[] { aoba.elytraFly, aoba.fly, aoba.autowalk })
 			other.state.setValue(false);
 
 		boolean nether = MC.level.dimension() == Level.NETHER;
