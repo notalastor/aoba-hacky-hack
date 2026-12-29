@@ -621,10 +621,12 @@ public class CombatTest implements FabricClientGameTest {
 				player(server).setHealth(20);
 			});
 			context.waitTicks(10);
+			// The whole run happens behind the pause menu, as when a player tabs out on a server.
+			context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true)));
 			on(mm.killaura);
 			on(mm.automine);
 			on(mm.autoeat);
-			for (int round = 1; round <= 14; round++) {
+			for (int round = 1; round <= 10; round++) {
 				if (round == 2 || round == 4 || round == 6)
 					cmd("summon zombie 2.0 101 0.5");
 				if (round == 5)
@@ -644,9 +646,56 @@ public class CombatTest implements FabricClientGameTest {
 					return "stone=" + stone + " zombies=" + zombies + " food=" + player(server).getFoodData().getFoodLevel()
 							+ " hp=" + player(server).getHealth();
 				}) + " automine=" + mm.automine.state.getValue()
-						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot())
+						+ " screen=" + context.computeOnClient(c -> c.gui.screen() == null ? "none" : c.gui.screen().getClass().getSimpleName()));
 			}
 			off(mm.automine);
+			cmd("kill @e[type=zombie]");
+			cmd("kill @e[type=item]");
+			cmd("fill -20 100 -20 20 106 20 air");
+			cmd("fill -20 100 -20 20 100 20 stone");
+			// Tunnel mode has to walk with the pause menu open.
+			cmd("fill 2 101 -1 14 102 1 stone");
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> {
+				c.gui.setScreen(null);
+				c.player.setYRot(-90);
+				set(mm.automine, "automine_mode", net.aoba.module.modules.world.AutoMine.Mode.TUNNEL);
+				c.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+			});
+			on(mm.automine);
+			context.waitTicks(120);
+			r("Tunnel x=" + context.computeOnClient(c -> c.player.getX()) + " on=" + mm.automine.state.getValue());
+			off(mm.automine);
+			// Baritone mining: scattered blocks, with a zombie dropped in on the way.
+			cmd("fill -20 101 -20 20 104 20 air");
+			for (int i = 0; i < 10; i++)
+				cmd("setblock " + (4 + i) + " 101 " + (i % 2 == 0 ? 6 : -6) + " diamond_block");
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> net.aoba.map.Pathing.command("mine diamond_block"));
+			for (int round = 1; round <= 12; round++) {
+				if (round == 3)
+					srv.runOnServer(server -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+							"execute at @a[name=!Dummy] run summon zombie ~1.5 ~ ~"));
+				context.waitTicks(round == 3 ? 5 : 40);
+				r("Baritone " + round + " " + srv.computeOnServer(server -> {
+					int left = 0;
+					for (int i = 0; i < 10; i++)
+						if (!server.overworld().getBlockState(new net.minecraft.core.BlockPos(4 + i, 101, i % 2 == 0 ? 6 : -6)).isAir())
+							left++;
+					return "left=" + left + " zombies=" + server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ZOMBIE, z -> z.isAlive()).size();
+				}) + " paused=" + context.computeOnClient(c -> {
+					try {
+						var f = net.aoba.map.BaritonePause.class.getDeclaredField("paused");
+						f.setAccessible(true);
+						return String.valueOf(f.get(null));
+					} catch (ReflectiveOperationException e) {
+						return e.toString();
+					}
+				}) + " at=" + at());
+			}
+			context.runOnClient(c -> net.aoba.map.Pathing.command("stop"));
+			context.runOnClient(c -> c.gui.setScreen(null));
 			off(mm.killaura);
 			off(mm.autoeat);
 		});
