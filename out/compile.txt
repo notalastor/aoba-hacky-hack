@@ -1,0 +1,17 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/main/java/net/aoba/module/modules/movement/NetherTravel.java:143: error: cannot find symbol
+		for (Module other : new Module[] { aoba.elytrafly, aoba.fly, aoba.autowalk })
+		                                       ^
+  symbol:   variable elytrafly
+  location: variable aoba of type ModuleManager
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/main/java/net/aoba/module/modules/movement/NetherTravel.java:143: error: cannot find symbol
+  		for (Module other : new Module[] { aoba.elytrafly, aoba.fly, aoba.autowalk })
+  		                                       ^
+    symbol:   variable elytrafly
+    location: variable aoba of type ModuleManager
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/main/java/net/aoba/module/modules/movement/NetherTravel.java:143: error: cannot find symbol
+		for (Module other : new Module[] { aoba.elytrafly, aoba.fly, aoba.autowalk })
+		                                       ^
+  symbol:   variable elytrafly
+  location: variable aoba of type ModuleManager
