@@ -1,5 +1,6 @@
 package net.aoba.module.modules.world;
 
+import net.aoba.utils.player.Priority;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -479,8 +480,11 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 				return;
 			}
 		}
-		if (MC.gui.screen() != null || MC.player.isUsingItem())
+		if (MC.gui.screen() != null || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
+			releaseSneak();
+			target = null;
 			return;
+		}
 		if (wait > 0) {
 			wait--;
 			return;

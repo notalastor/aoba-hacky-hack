@@ -8,6 +8,8 @@
 
 package net.aoba.module.modules.misc;
 
+import net.aoba.utils.player.CombatHand;
+import net.aoba.utils.player.Priority;
 import net.aoba.event.listeners.TickListener;
 import net.aoba.event.events.TickEvent;
 import net.aoba.Aoba;
@@ -101,6 +103,11 @@ public class AutoEat extends Module implements TickListener {
 		return health <= healthSetting.getValue();
 	}
 
+	/** Low health or nearly starving: eating now matters more than fighting. */
+	private boolean urgent() {
+		return healthBelowThreshold() || MC.player.getFoodData().getFoodLevel() <= 6;
+	}
+
 	/**
 	 * Inventory slot of the best food (0-8 hotbar, 9-35 inventory, 40 offhand), or -1. With full hunger only golden
 	 * apples can be eaten.
@@ -177,15 +184,21 @@ public class AutoEat extends Module implements TickListener {
 			return;
 		// Finish a bite once started, even if health has recovered in the meantime.
 		if (isEating && usingFood()) {
+			Priority.claim(urgent() ? Priority.SURVIVE : Priority.EAT, 2);
 			MC.options.keyUse.setDown(true);
 			return;
 		}
 		int slot = shouldEat() || healthBelowThreshold() ? findFoodSlot() : -1;
-		if (slot == -1) {
+		// An ordinary meal waits until a fight is over.
+		if (slot == -1 || !urgent() && Priority.blocked(Priority.EAT)) {
 			stopEating();
 			return;
 		}
+		Priority.claim(urgent() ? Priority.SURVIVE : Priority.EAT, 2);
+		if (MC.gameMode.isDestroying())
+			MC.gameMode.stopDestroyBlock();
 		if (!isEating) {
+			CombatHand.giveBack();
 			previousSlot = MC.player.getInventory().getSelectedSlot();
 			isEating = true;
 		}

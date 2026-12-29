@@ -8,6 +8,7 @@
 
 package net.aoba.module.modules.combat;
 
+import net.aoba.utils.player.Priority;
 import net.aoba.utils.player.CombatHand;
 import net.aoba.managers.rotation.goals.Goal;
 import net.minecraft.world.item.ItemStack;
@@ -248,6 +249,7 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 		}
 
 		if (entityToAttack != null) {
+			Priority.claim(Priority.FIGHT, 10);
 			EntityGoal rotation = EntityGoal.builder().goal(entityToAttack).mode(rotationMode.getValue())
 					.maxRotation(maxRotation.getValue()).pitchRandomness(pitchRandomness.getValue())
 					.yawRandomness(yawRandomness.getValue()).fakeRotation(fakeRotation.getValue())
