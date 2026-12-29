@@ -202,6 +202,70 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void specials() {
+		var mm = m();
+		java.util.Map<net.minecraft.core.BlockPos, String> parts = new java.util.LinkedHashMap<>();
+		String[] row = { "candle[candles=3,lit=false]", "sea_pickle[pickles=2,waterlogged=false]", "snow[layers=3]",
+				"potted_poppy", "farmland", "dirt_path", "oak_trapdoor[facing=east,half=bottom,open=true]",
+				"lever[face=floor,facing=east,powered=true]", "note_block[note=2]", "observer[facing=up]",
+				"campfire[facing=east,lit=false]", "candle[candles=1,lit=true]" };
+		for (int i = 0; i < row.length; i++)
+			parts.put(new net.minecraft.core.BlockPos((i % 4) * 2, 0, (i / 4) * 2), "minecraft:" + row[i]);
+		// Two double chests and a single one right beside the first.
+		parts.put(new net.minecraft.core.BlockPos(0, 0, 6), "minecraft:chest[facing=west,type=left]");
+		parts.put(new net.minecraft.core.BlockPos(0, 0, 5), "minecraft:chest[facing=west,type=right]");
+		parts.put(new net.minecraft.core.BlockPos(0, 0, 7), "minecraft:chest[facing=west,type=single]");
+		parts.put(new net.minecraft.core.BlockPos(4, 0, 6), "minecraft:chest[facing=south,type=left]");
+		parts.put(new net.minecraft.core.BlockPos(3, 0, 6), "minecraft:chest[facing=south,type=right]");
+		test("specials", () -> {
+			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("parts.litematic"), parts, 7, 1, 8));
+			cmd("fill -10 101 -10 14 110 14 air");
+			cmd("fill -10 100 -10 14 100 14 stone");
+			String[] items = { "candle 8", "sea_pickle 4", "snow 8", "flower_pot 1", "poppy 1", "dirt 4", "iron_hoe 1",
+					"iron_shovel 1", "flint_and_steel 1" };
+			for (int i = 0; i < items.length; i++)
+				give(i, items[i]);
+			String[] more = { "oak_trapdoor 1", "lever 1", "note_block 1", "observer 1", "campfire 1", "chest 5" };
+			for (int i = 0; i < more.length; i++)
+				cmd("item replace entity @a[name=!Dummy] inventory." + i + " with " + more[i]);
+			tp(-1.5, 101, 2.5, -90, 30);
+			context.runOnClient(c -> {
+				set(mm.autobuild, "autobuild_file", "parts.litematic");
+				set(mm.autobuild, "autobuild_placement", "parts.litematic|0,101,0,0");
+			});
+			on(mm.autobuild);
+			double[][] stops = { { -1.5, 1.5 }, { 2.5, 1.5 }, { 5.5, 1.5 }, { 2.5, 3.5 }, { 1.5, 5.5 }, { -1.5, 6.5 },
+					{ 3.5, 8.5 }, { 3.5, 4.5 }, { 7.5, 4.5 }, { 2.5, -1.5 }, { -1.5, 1.5 }, { 1.5, 5.5 }, { 3.5, 8.5 } };
+			for (double[] stop : stops) {
+				cmd("tp @a[name=!Dummy] " + stop[0] + " 101 " + stop[1]);
+				context.waitTicks(100);
+				r("Specials at " + stop[0] + "," + stop[1] + " left=" + context.computeOnClient(c -> ((java.util.List<?>) field(mm.autobuild, "todo")).size())
+						+ " on=" + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status"));
+			}
+			r("Specials report " + srv.computeOnServer(server -> {
+				StringBuilder bad = new StringBuilder();
+				int right = 0;
+				for (var e : parts.entrySet()) {
+					var at = e.getKey().offset(0, 101, 0);
+					String got = server.overworld().getBlockState(at).toString();
+					String want = e.getValue();
+					boolean ok = got.contains("{" + (want.contains("[") ? want.substring(0, want.indexOf('[')) : want) + "}");
+					if (ok && want.contains("["))
+						for (String kv : want.substring(want.indexOf('[') + 1, want.length() - 1).split(","))
+							ok &= got.matches(".*[\\[,]" + kv + "[,\\]].*");
+					if (ok)
+						right++;
+					else
+						bad.append(e.getKey().toShortString()).append(" want ").append(want).append(" got ").append(got).append(" ; ");
+				}
+				return "right=" + right + "/" + parts.size() + " " + bad;
+			}));
+			cmd("tp @a[name=!Dummy] -3.5 105 -2.5 -50 35");
+			context.waitTicks(20);
+			shot("audit_specials");
+		});
+	}
+
 	private String block(int x, int y, int z) {
 		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
@@ -747,7 +811,8 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			afk();
+			printer();
+			specials();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
