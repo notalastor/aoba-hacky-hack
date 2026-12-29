@@ -554,6 +554,44 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void eat() {
+		var mm = m();
+		test("eat", () -> {
+			cmd("fill -6 101 -6 6 106 6 air");
+			cmd("fill -6 100 -6 6 100 6 stone");
+			cmd("difficulty normal");
+			on(mm.autoeat);
+			String[] cases = { "open", "chest", "inventory-food", "offhand", "screen" };
+			for (String name : cases) {
+				off(mm.autoeat);
+				context.runOnClient(c -> c.gui.setScreen(null));
+				cmd("clear @a[name=!Dummy]");
+				cmd("setblock 0 101 2 air");
+				if (name.equals("chest"))
+					cmd("setblock 0 101 2 chest");
+				tp(0.5, 101, 0.5, 0, 35);
+				String slot = name.equals("inventory-food") ? "inventory.11" : name.equals("offhand") ? "weapon.offhand" : "hotbar.3";
+				cmd("item replace entity @a[name=!Dummy] " + slot + " with bread 8");
+				sel(0);
+				srv.runOnServer(server -> {
+					var f = player(server).getFoodData();
+					f.setFoodLevel(6);
+					f.setSaturation(0);
+				});
+				context.waitTicks(10);
+				if (name.equals("screen"))
+					context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player)));
+				on(mm.autoeat);
+				context.waitTicks(160);
+				r("Eat " + name + " food=" + srv.computeOnServer(server -> player(server).getFoodData().getFoodLevel())
+						+ " breadLeft=" + have(net.minecraft.world.item.Items.BREAD)
+						+ " screen=" + context.computeOnClient(c -> String.valueOf(c.gui.screen()))
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+			}
+			off(mm.autoeat);
+		});
+	}
+
 	private float food() {
 		context.waitTicks(3);
 		return srv.computeOnServer(server -> {
@@ -600,7 +638,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			printer();
+			eat();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
