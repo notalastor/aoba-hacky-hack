@@ -324,41 +324,53 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
-	private void flight(String label, double x, double z, double y) {
+	private Runnable relog;
+
+	private void flight(String label, boolean kick) {
 		var mm = m();
-		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] " + x + " " + y + " " + z);
+		cmd("gamemode creative @a[name=!Dummy]");
+		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
 		context.waitTicks(200);
-		cmd("execute in minecraft:the_nether run fill ~ ~ ~ ~ ~ ~ air");
 		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 netherrack");
 		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~ ~-3 ~3 ~7 ~3 air");
+		cmd("clear @a[name=!Dummy]");
 		cmd("gamemode survival @a[name=!Dummy]");
 		cmd("effect give @a[name=!Dummy] instant_health 1 10");
-		cmd("item replace entity @a[name=!Dummy] armor.chest with air");
 		cmd("item replace entity @a[name=!Dummy] inventory.0 with elytra");
-		cmd("item replace entity @a[name=!Dummy] hotbar.0 with firework_rocket 64");
-		cmd("item replace entity @a[name=!Dummy] hotbar.1 with firework_rocket 64");
+		// A few weak rockets ready, the good ones buried in the inventory.
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with firework_rocket 3");
+		cmd("item replace entity @a[name=!Dummy] inventory.5 with firework_rocket[fireworks={flight_duration:3}] 64");
 		context.waitTicks(20);
-		r("Travel before " + srv.computeOnServer(server -> {
-			for (var p : server.getPlayerList().getPlayers())
-				if (!p.getName().getString().equals("Dummy"))
-					return "hp=" + p.getHealth() + " at " + p.blockPosition().toShortString() + " in " + p.level().dimension().identifier()
-							+ " feet=" + p.level().getBlockState(p.blockPosition()) + " under=" + p.level().getBlockState(p.blockPosition().below())
-							+ " death=" + p.getCombatTracker().getDeathMessage().getString();
-			return "no player";
-		}));
 		on(mm.nethertravel);
-		for (int i = 1; i <= 20; i++) {
+		for (int i = 1; i <= 36; i++) {
 			context.waitTicks(100);
 			r("Travel " + label + " t=" + i * 5 + "s " + context.computeOnClient(c -> "pos=" + c.player.blockPosition().toShortString()
 					+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " on=" + mm.nethertravel.state.getValue()
-					+ " status=" + field(mm.nethertravel, "status")));
-			if (i == 2)
-				shot("audit_travel_" + label);
+					+ " rockets=" + net.aobatest.CombatTest.rockets(c) + " status=" + field(mm.nethertravel, "status")));
+			if (kick && i == 2) {
+				relog.run();
+				context.waitTicks(20);
+				r("Travel " + label + " rejoined " + context.computeOnClient(c -> "pos=" + c.player.blockPosition().toShortString()
+						+ " flying=" + c.player.isFallFlying() + " on=" + mm.nethertravel.state.getValue() + " status=" + field(mm.nethertravel, "status")));
+			}
 			if (!mm.nethertravel.state.getValue())
 				break;
 		}
 		off(mm.nethertravel);
 		context.waitTicks(100);
+	}
+
+	public static String rockets(Minecraft client) {
+		int hotbar = 0, all = 0;
+		for (int i = 0; i < 36; i++) {
+			var stack = client.player.getInventory().getItem(i);
+			if (stack.is(net.minecraft.world.item.Items.FIREWORK_ROCKET)) {
+				all += stack.getCount();
+				if (i < 9)
+					hotbar += stack.getCount();
+			}
+		}
+		return hotbar + "/" + all;
 	}
 
 	private void travel() {
@@ -371,8 +383,12 @@ public class CombatTest implements FabricClientGameTest {
 				set(mm.nethertravel, "nethertravel_z", "800");
 				set(mm.nethertravel, "nethertravel_overworld", true);
 			});
-			// 4800, 800 in the Overworld is 600, 100 in the Nether.
-			flight("first", 0.5, 0.5, 80);
+			for (var mode : net.aoba.module.modules.movement.NetherTravel.Saving.values()) {
+				context.runOnClient(c -> set(mm.nethertravel, "nethertravel_saving", mode));
+				flight(mode.name(), false);
+			}
+			context.runOnClient(c -> set(mm.nethertravel, "nethertravel_saving", net.aoba.module.modules.movement.NetherTravel.Saving.BALANCED));
+			flight("KICK", true);
 		});
 	}
 
@@ -901,6 +917,11 @@ public class CombatTest implements FabricClientGameTest {
 		props.setProperty("allow-flight", "true");
 		try (var dedicated = context.worldBuilder().setUseConsistentSettings(false).createServer(props); var link = dedicated.connect()) {
 			this.srv = dedicated;
+			this.relog = () -> {
+				link.close();
+				dedicated.connect();
+				context.waitTicks(40);
+			};
 			context.waitTicks(100);
 			cmd("gamerule send_command_feedback false");
 			cmd("gamerule log_admin_commands false");
