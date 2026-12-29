@@ -92,6 +92,7 @@ import net.aoba.module.modules.render.LavaWarning;
 import net.aoba.module.modules.world.BonemealAura;
 import net.aoba.module.modules.render.SpawnerESP;
 import net.aoba.module.modules.render.ChunkBorders;
+import net.aoba.module.modules.render.ChunkTrails;
 import net.aoba.module.modules.render.Trajectory;
 import net.aoba.module.modules.render.XRay;
 import net.aoba.module.modules.render.Zoom;
@@ -189,6 +190,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public BonemealAura bonemealaura = new BonemealAura();
 	public SpawnerESP spawneresp = new SpawnerESP();
 	public ChunkBorders chunkborders = new ChunkBorders();
+	public ChunkTrails chunktrails = new ChunkTrails();
 	public AutoWither autowither = new AutoWither();
 	public Lavacast lavacast = new Lavacast();
 	public LecternRoller lecternroller = new LecternRoller();
