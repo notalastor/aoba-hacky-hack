@@ -338,11 +338,13 @@ public class CombatTest implements FabricClientGameTest {
 		});
 		context.waitTicks(40);
 		on(mm.worldmap);
-		cmd("gamemode creative @a[name=!Dummy]");
+		// Spectator while the platform is built, so nobody falls into the lava meanwhile.
+		cmd("gamemode spectator @a[name=!Dummy]");
 		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
 		context.waitTicks(200);
-		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 netherrack");
-		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~ ~-3 ~3 ~7 ~3 air");
+		cmd("execute in minecraft:the_nether run fill -3 79 -3 3 79 3 netherrack");
+		cmd("execute in minecraft:the_nether run fill -3 80 -3 3 87 3 air");
+		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
 		cmd("clear @a[name=!Dummy]");
 		cmd("gamemode survival @a[name=!Dummy]");
 		cmd("effect give @a[name=!Dummy] instant_health 1 10");
