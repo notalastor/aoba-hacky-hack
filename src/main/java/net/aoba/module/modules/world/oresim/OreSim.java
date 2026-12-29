@@ -3,6 +3,7 @@
  */
 package net.aoba.module.modules.world.oresim;
 
+import net.aoba.utils.player.Priority;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -334,6 +335,9 @@ public class OreSim extends Module
 			stopMining("Stopped: you died.");
 			return;
 		}
+		// Eating or fighting: Baritone is paused, so don't count the time.
+		if (Priority.blocked(Priority.WORK))
+			return;
 		if (commandSent) {
 			if (++waitTicks > 40 && !OreRadar.minerBusy()) {
 				mining = false;

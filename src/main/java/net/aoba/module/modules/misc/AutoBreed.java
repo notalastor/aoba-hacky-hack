@@ -8,6 +8,7 @@
 
 package net.aoba.module.modules.misc;
 
+import net.aoba.utils.player.Priority;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -120,7 +121,7 @@ public class AutoBreed extends Module implements TickListener, Render3DListener,
 
 	@Override
 	public void onTick(Post event) {
-		if (MC.player == null || MC.level == null)
+		if (MC.player == null || MC.level == null || Priority.blocked(Priority.WORK) || Priority.containerOpen())
 			return;
 
 		long now = MC.level.getGameTime();

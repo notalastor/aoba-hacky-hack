@@ -8,6 +8,7 @@
 
 package net.aoba.module.modules.misc;
 
+import net.aoba.utils.player.Priority;
 import net.aoba.Aoba;
 import net.aoba.event.events.TickEvent.Post;
 import net.aoba.event.events.TickEvent.Pre;
@@ -97,6 +98,8 @@ public class AutoShear extends Module implements TickListener {
 
 	@Override
 	public void onTick(Post event) {
+		if (Priority.blocked(Priority.WORK) || Priority.containerOpen())
+			return;
 		Sheep foundEntity = null;
 		double closestSqr = Double.MAX_VALUE;
 
