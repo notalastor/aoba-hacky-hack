@@ -36,11 +36,15 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -59,7 +63,17 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private static final double[] SPOTS = { 0, -0.3, 0.3 };
 	private static final int SEARCH_PER_TICK = 48, MAX_BOXES = 1500;
 
-	private record Click(BlockPos pos, BlockPos support, Direction face, Vec3 point, boolean adjust) {
+	/** Blocks that take several of their item: each click adds one. */
+	private static final List<String> COUNTS = List.of("candles", "pickles", "eggs", "layers", "flower_amount",
+			"segment_amount");
+
+	/** item is what to hold (null: anything); adjust changes a block that is already there. */
+	private record Click(BlockPos pos, BlockPos support, Direction face, Vec3 point, boolean adjust, Item item,
+			boolean sneak) {
+	}
+
+	/** A click on the placed block that brings it closer to the goal; a null item means any hand will do. */
+	private record Fix(Item item) {
 	}
 
 	private final FloatSetting delay = FloatSetting.builder().id("autobuild_delay").displayName("Delay")
@@ -70,6 +84,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			.maxValue(180f).step(5f).build();
 	private final BooleanSetting preview = BooleanSetting.builder().id("autobuild_preview").displayName("Preview")
 			.description("Outlines what is left to build, and wrong blocks in red.").defaultValue(true).build();
+	private final BooleanSetting layers = BooleanSetting.builder().id("autobuild_layers").displayName("Layer By Layer")
+			.description("Finishes the lowest layer before starting the next one.").defaultValue(false).build();
 	private final StringSetting file = StringSetting.builder().id("autobuild_file").displayName("Schematic")
 			.defaultValue("").build();
 	private final StringSetting placement = StringSetting.builder().id("autobuild_placement").displayName("Placement")
@@ -83,6 +99,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private final Map<BlockPos, BlockState> goals = new java.util.HashMap<>();
 	private final List<BlockPos> todo = new ArrayList<>(), wrong = new ArrayList<>();
 	private final Map<String, Integer> missing = new TreeMap<>();
+	/** Items still needed for everything left to place. */
+	private final Map<Item, Integer> materials = new java.util.HashMap<>();
 	private Click target;
 	private int wait, aimed, cursor, sincScan;
 	private String status = "Pick a schematic.";
@@ -92,7 +110,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		super("AutoBuild");
 		setCategory(Category.of("World"));
 		setDescription("Builds a schematic block by block, placing like a player does.");
-		addSettings(delay, turnSpeed, preview, file, placement);
+		addSettings(delay, turnSpeed, preview, layers, file, placement);
 	}
 
 	public static Path folder() {
@@ -204,6 +222,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		for (var entry : wanted)
 			goals.put(entry.getKey(), entry.getValue());
 		wanted.sort(Comparator.comparingInt((Map.Entry<BlockPos, BlockState> e) -> e.getKey().getY()));
+		cursor = 0;
 		sincScan = 0;
 		scan();
 		status = name + " at " + origin.toShortString() + ": " + todo.size() + " blocks to place.";
@@ -212,9 +231,12 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 
 	/** Upper halves and bed heads appear by themselves; liquids and portals can't be placed. */
 	private static boolean buildable(BlockState state) {
-		if (state.getBlock() instanceof LiquidBlock || state.getBlock().asItem() == net.minecraft.world.item.Items.AIR)
+		if (state.getBlock() instanceof LiquidBlock
+				|| !(state.getBlock() instanceof FlowerPotBlock) && state.getBlock().asItem() == Items.AIR)
 			return false;
 		String half = value(state, "half"), part = value(state, "part");
+		if (state.getBlock() instanceof FlowerPotBlock)
+			return true;
 		return !("upper".equals(half) && (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof DoublePlantBlock))
 				&& !"head".equals(part);
 	}
@@ -242,32 +264,127 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		return true;
 	}
 
-	/** Repeater delay and comparator mode are set by clicking the placed block. */
-	private static boolean needsAdjusting(BlockState now, BlockState goal) {
-		if (now.getBlock() != goal.getBlock())
-			return false;
-		if (goal.getBlock() instanceof RepeaterBlock)
-			return !value(now, "delay").equals(value(goal, "delay"));
-		return goal.getBlock() instanceof ComparatorBlock && !value(now, "mode").equals(value(goal, "mode"));
+	private static int number(BlockState state, String property) {
+		String value = value(state, property);
+		return value == null ? 0 : Integer.parseInt(value);
 	}
 
-	private static boolean doubleSlabPending(BlockState now, BlockState goal) {
-		return now.getBlock() == goal.getBlock() && goal.getBlock() instanceof SlabBlock
-				&& goal.getValue(SlabBlock.TYPE) == SlabType.DOUBLE && now.getValue(SlabBlock.TYPE) != SlabType.DOUBLE;
+	/** How many more of its own item the placed block still takes. */
+	private static int moreNeeded(BlockState now, BlockState goal) {
+		if (now.getBlock() != goal.getBlock())
+			return 0;
+		if (goal.getBlock() instanceof SlabBlock)
+			return goal.getValue(SlabBlock.TYPE) == SlabType.DOUBLE && now.getValue(SlabBlock.TYPE) != SlabType.DOUBLE
+					? 1 : 0;
+		for (String property : COUNTS)
+			if (value(goal, property) != null)
+				return Math.max(0, number(goal, property) - number(now, property));
+		return 0;
+	}
+
+	/** What goes down first: an empty pot before the plant, dirt before the hoe or shovel. */
+	private static BlockState first(BlockState goal) {
+		if (goal.getBlock() instanceof FlowerPotBlock)
+			return Blocks.FLOWER_POT.defaultBlockState();
+		if (goal.is(Blocks.FARMLAND) || goal.is(Blocks.DIRT_PATH))
+			return Blocks.DIRT.defaultBlockState();
+		return goal;
+	}
+
+	private static boolean differs(BlockState now, BlockState goal, String property) {
+		String a = value(now, property), b = value(goal, property);
+		return b != null && !b.equals(a);
+	}
+
+	/** The click that changes a block after it is down, or null if none is needed. */
+	private Fix fix(BlockState now, BlockState goal) {
+		Block block = goal.getBlock();
+		if (goal.is(Blocks.FARMLAND) && (now.is(Blocks.DIRT) || now.is(Blocks.GRASS_BLOCK) || now.is(Blocks.DIRT_PATH)))
+			return new Fix(tool(ItemTags.HOES, Items.IRON_HOE));
+		if (goal.is(Blocks.DIRT_PATH) && (now.is(Blocks.DIRT) || now.is(Blocks.GRASS_BLOCK)))
+			return new Fix(tool(ItemTags.SHOVELS, Items.IRON_SHOVEL));
+		if (block instanceof FlowerPotBlock pot && now.is(Blocks.FLOWER_POT) && !goal.is(Blocks.FLOWER_POT))
+			return new Fix(pot.getPotted().asItem());
+		if (now.getBlock() != block)
+			return null;
+		if (block instanceof RepeaterBlock && differs(now, goal, "delay")
+				|| block instanceof ComparatorBlock && differs(now, goal, "mode")
+				|| block instanceof NoteBlock && differs(now, goal, "note")
+				|| block instanceof DaylightDetectorBlock && differs(now, goal, "inverted")
+				|| block instanceof LeverBlock && differs(now, goal, "powered"))
+			return new Fix(null);
+		// A powered door is opened by its redstone; iron ones don't open by hand.
+		if ((block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock)
+				&& block != Blocks.IRON_DOOR && block != Blocks.IRON_TRAPDOOR && !"true".equals(value(goal, "powered"))
+				&& !"upper".equals(value(now, "half")) && differs(now, goal, "open"))
+			return new Fix(null);
+		if ((block instanceof CandleBlock || block instanceof CampfireBlock) && differs(now, goal, "lit")
+				&& moreNeeded(now, goal) == 0) {
+			if ("true".equals(value(goal, "lit")))
+				return "true".equals(value(now, "waterlogged")) ? null : new Fix(Items.FLINT_AND_STEEL);
+			if (block instanceof CampfireBlock)
+				return new Fix(tool(ItemTags.SHOVELS, Items.IRON_SHOVEL));
+		}
+		return null;
+	}
+
+	/** The first tool of this kind the player carries. */
+	private static Item tool(TagKey<Item> kind, Item fallback) {
+		var inventory = MC.player.getInventory();
+		for (int i = 0; i < 36; i++)
+			if (inventory.getItem(i).is(kind))
+				return inventory.getItem(i).getItem();
+		return fallback;
+	}
+
+	/** Where the other half of a double chest goes. */
+	private static BlockPos partner(BlockPos pos, BlockState goal) {
+		Direction facing = goal.getValue(ChestBlock.FACING);
+		return pos.relative(goal.getValue(ChestBlock.TYPE) == ChestType.LEFT ? facing.getClockWise()
+				: facing.getCounterClockWise());
+	}
+
+	private static boolean doubleChest(BlockState goal) {
+		return goal.getBlock() instanceof ChestBlock && goal.getValue(ChestBlock.TYPE) != ChestType.SINGLE;
+	}
+
+	/** The first half of a double chest stays single until the second is placed. */
+	private static boolean halfChest(BlockPos pos, BlockState now, BlockState goal) {
+		return doubleChest(goal) && now.getBlock() == goal.getBlock()
+				&& now.getValue(ChestBlock.TYPE) == ChestType.SINGLE
+				&& now.getValue(ChestBlock.FACING) == goal.getValue(ChestBlock.FACING)
+				&& MC.level.getBlockState(partner(pos, goal)).getBlock() != goal.getBlock();
 	}
 
 	private void scan() {
 		todo.clear();
 		wrong.clear();
+		materials.clear();
 		for (var entry : wanted) {
 			BlockPos pos = entry.getKey();
 			if (!MC.level.hasChunkAt(pos))
 				continue;
 			BlockState now = MC.level.getBlockState(pos), goal = entry.getValue();
-			if (now.canBeReplaced() && now.getBlock() != goal.getBlock() || doubleSlabPending(now, goal)
-					|| needsAdjusting(now, goal))
+			Fix fix = fix(now, goal);
+			int more = moreNeeded(now, goal);
+			if (now.canBeReplaced() && now.getBlock() != goal.getBlock()) {
 				todo.add(pos);
-			else if (!matches(now, goal))
+				BlockState start = first(goal);
+				int count = 1;
+				if (goal.getBlock() instanceof SlabBlock && goal.getValue(SlabBlock.TYPE) == SlabType.DOUBLE)
+					count = 2;
+				for (String property : COUNTS)
+					count = Math.max(count, number(goal, property));
+				materials.merge(start.getBlock().asItem(), count, Integer::sum);
+				if (goal.getBlock() instanceof FlowerPotBlock pot && !goal.is(Blocks.FLOWER_POT))
+					materials.merge(pot.getPotted().asItem(), 1, Integer::sum);
+			} else if (fix != null || more > 0) {
+				todo.add(pos);
+				if (more > 0)
+					materials.merge(goal.getBlock().asItem(), more, Integer::sum);
+				else if (goal.getBlock() instanceof FlowerPotBlock)
+					materials.merge(fix.item(), 1, Integer::sum);
+			} else if (!matches(now, goal) && !halfChest(pos, now, goal))
 				wrong.add(pos);
 		}
 	}
@@ -317,6 +434,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		}
 	}
 
+	/** Whether this click gets the position closer to the goal. */
 	private boolean lands(BlockPos pos, BlockState goal, ItemStack stack, BlockHitResult hit, float yaw, float pitch) {
 		BlockPlaceContext context = new BlockPlaceContext(MC.player, InteractionHand.MAIN_HAND, stack, hit);
 		if (!context.getClickedPos().equals(pos))
@@ -324,40 +442,66 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		BlockState result = simulate(stack, hit, yaw, pitch);
 		if (result == null)
 			return false;
+		BlockState now = MC.level.getBlockState(pos);
+		// Adding to what is there: the second slab, another candle or layer of snow.
+		if (moreNeeded(now, goal) > 0)
+			return result.getBlock() == goal.getBlock() && (goal.getBlock() instanceof SlabBlock
+					? result.getValue(SlabBlock.TYPE) == SlabType.DOUBLE
+					: moreNeeded(result, goal) < moreNeeded(now, goal));
+		BlockState start = first(goal);
 		// The first half of a double slab is any single slab.
-		if (goal.getBlock() instanceof SlabBlock && goal.getValue(SlabBlock.TYPE) == SlabType.DOUBLE)
-			return result.getBlock() == goal.getBlock();
-		return matches(result, goal);
+		if (start.getBlock() instanceof SlabBlock && start.getValue(SlabBlock.TYPE) == SlabType.DOUBLE)
+			return result.getBlock() == start.getBlock();
+		if (start.getBlock() instanceof ChestBlock) {
+			if (result.getBlock() != start.getBlock()
+					|| result.getValue(ChestBlock.FACING) != start.getValue(ChestBlock.FACING))
+				return false;
+			// Sneaking keeps a chest single.
+			if (!doubleChest(start))
+				return true;
+			boolean partnerThere = MC.level.getBlockState(partner(pos, start)).getBlock() == start.getBlock();
+			return result.getValue(ChestBlock.TYPE) == (partnerThere ? start.getValue(ChestBlock.TYPE) : ChestType.SINGLE);
+		}
+		return matches(result, start);
 	}
 
 	/** A way to click this position into its wanted state from where the player stands. */
 	private Click plan(BlockPos pos, BlockState goal) {
 		BlockState now = MC.level.getBlockState(pos);
-		if (needsAdjusting(now, goal)) {
+		Fix fix = fix(now, goal);
+		if (fix != null) {
 			// Any spot on it will do; try several in case something is in the way of the middle.
 			for (double a : SPOTS) {
 				for (double b : SPOTS) {
-					Vec3 point = Vec3.atBottomCenterOf(pos).add(a, 0.1, b);
+					var outline = now.getShape(MC.level, pos);
+					double height = outline.isEmpty() ? 0.1 : outline.bounds().maxY - 0.02;
+					Vec3 point = Vec3.atBottomCenterOf(pos).add(a, height, b);
 					BlockHitResult hit = look(point);
-					if (hit != null && hit.getBlockPos().equals(pos))
-						return new Click(pos, pos, hit.getDirection(), point, true);
+					// Hoes and shovels don't work from underneath.
+					if (hit != null && hit.getBlockPos().equals(pos) && hit.getDirection() != Direction.DOWN)
+						return new Click(pos, pos, hit.getDirection(), point, true, fix.item(), false);
 				}
 			}
 			return null;
 		}
-		if (!(goal.getBlock().asItem() instanceof BlockItem item))
+		int more = moreNeeded(now, goal);
+		BlockState start = more > 0 ? goal : first(goal);
+		if (!(start.getBlock().asItem() instanceof BlockItem item))
 			return null;
 		ItemStack stack = new ItemStack(item);
 		// Sand and gravel only once there is something under them.
 		if (goal.getBlock() instanceof FallingBlock && MC.level.getBlockState(pos.below()).canBeReplaced())
 			return null;
 		// A half-built double slab can also be finished by clicking the slab itself.
-		boolean half = doubleSlabPending(now, goal);
+		boolean half = more > 0;
 		for (int i = 0; i < (half ? 12 : 6); i++) {
 			Direction face = Direction.values()[i % 6].getOpposite();
 			BlockPos support = i < 6 ? pos.relative(Direction.values()[i]) : pos;
 			BlockState supportState = MC.level.getBlockState(support);
 			if (i < 6 && supportState.canBeReplaced())
+				continue;
+			// Sneaking to use a chest or the like would stop a double chest from joining.
+			if (doubleChest(start) && clickOpensSomething(supportState))
 				continue;
 			Vec3 middle = Vec3.atCenterOf(support).add(face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
 			// The face of a half slab is not on the edge of the block.
@@ -380,7 +524,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 						continue;
 					float[] rot = angles(hit.getLocation());
 					if (lands(pos, goal, stack, hit, rot[0], rot[1]))
-						return new Click(pos, support, hit.getDirection(), hit.getLocation(), false);
+						return new Click(pos, support, hit.getDirection(), hit.getLocation(), false, item,
+								start.getBlock() instanceof ChestBlock && !doubleChest(start)
+										|| more == 0 && clickOpensSomething(supportState));
 				}
 			}
 		}
@@ -415,6 +561,14 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		return false;
 	}
 
+	private int count(Item item) {
+		int total = 0;
+		for (int i = 0; i < 36; i++)
+			if (MC.player.getInventory().getItem(i).is(item))
+				total += MC.player.getInventory().getItem(i).getCount();
+		return total;
+	}
+
 	private boolean has(Item item) {
 		if (MC.player.hasInfiniteMaterials())
 			return true;
@@ -435,15 +589,23 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			if (Vec3.atCenterOf(pos).distanceToSqr(eye) <= range * range)
 				near.add(pos);
 		// Lowest layer first, then the closest block on it.
+		if (layers.getValue()) {
+			int lowest = todo.stream().mapToInt(BlockPos::getY).min().orElse(0);
+			near.removeIf(p -> p.getY() != lowest);
+		}
 		near.sort(Comparator.comparingInt((BlockPos p) -> p.getY())
+				.thenComparingInt(p -> order(goals.get(p)))
 				.thenComparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
 		int tried = 0;
 		for (int i = cursor; i < near.size(); i++) {
 			BlockPos pos = near.get(i);
 			BlockState goal = goals.get(pos);
-			// Setting a repeater or comparator needs nothing in hand.
-			if (!needsAdjusting(MC.level.getBlockState(pos), goal) && !has(goal.getBlock().asItem())) {
-				missing.merge(goal.getBlock().getName().getString(), 1, Integer::sum);
+			BlockState now = MC.level.getBlockState(pos);
+			Fix fix = fix(now, goal);
+			Item item = fix != null ? fix.item()
+					: (moreNeeded(now, goal) > 0 ? goal : first(goal)).getBlock().asItem();
+			if (item != null && !has(item)) {
+				missing.merge(new ItemStack(item).getHoverName().getString(), 1, Integer::sum);
 				continue;
 			}
 			if (tried++ >= SEARCH_PER_TICK) {
@@ -458,6 +620,13 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		}
 		cursor = 0;
 		return null;
+	}
+
+	/** Within a layer: full blocks, then what hangs on them, then what reacts to its neighbours. */
+	private static int order(BlockState goal) {
+		if (goal.getBlock() instanceof ObserverBlock)
+			return 2;
+		return goal.canOcclude() ? 0 : 1;
 	}
 
 	private void releaseSneak() {
@@ -505,7 +674,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		}
 
 		BlockState goal = goals.get(target.pos());
-		if (goal == null || (!target.adjust() && !hold(goal.getBlock().asItem()))) {
+		if (goal == null || (target.item() != null && !hold(target.item()))) {
 			target = null;
 			return;
 		}
@@ -517,7 +686,10 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		float dpitch = rot[1] - MC.player.getXRot();
 		MC.player.setYRot(MC.player.getYRot() + Math.max(-max, Math.min(max, dyaw)));
 		MC.player.setXRot(MC.player.getXRot() + Math.max(-max, Math.min(max, dpitch)));
-		boolean sneak = !target.adjust() && clickOpensSomething(MC.level.getBlockState(target.support()));
+		boolean sneak = target.sneak();
+		// Holding sneak would stop a click on the block itself from working.
+		if (!sneak)
+			releaseSneak();
 		if (sneak && !sneaking) {
 			MC.options.keyShift.setDown(true);
 			sneaking = true;
@@ -561,6 +733,12 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	@Override
 	public void buildPanel(Ui ui) {
 		ui.note(status);
+		if (state.getValue() && MC.player != null && !materials.isEmpty()) {
+			ui.note("Still needed (you have):");
+			materials.entrySet().stream().sorted(Map.Entry.<Item, Integer>comparingByValue().reversed()).limit(8)
+					.forEach(e -> ui.note(new ItemStack(e.getKey()).getHoverName().getString() + " " + e.getValue() + " ("
+							+ count(e.getKey()) + ")"));
+		}
 		List<String> found = files();
 		if (found.isEmpty())
 			ui.note("Put .litematic, .schem or .nbt files in " + folder());
