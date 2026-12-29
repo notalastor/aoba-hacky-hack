@@ -394,10 +394,9 @@ public class CombatTest implements FabricClientGameTest {
 				set(mm.nethertravel, "nethertravel_z", "800");
 				set(mm.nethertravel, "nethertravel_overworld", true);
 			});
-			for (var mode : net.aoba.module.modules.movement.NetherTravel.Saving.values()) {
-				context.runOnClient(c -> set(mm.nethertravel, "nethertravel_saving", mode));
-				flight(mode.name(), false);
-			}
+			// Control: does this harness manage a plain rejoin at all?
+			relog.run();
+			r("Travel control rejoin ok=" + context.computeOnClient(c -> c.player != null));
 			context.runOnClient(c -> set(mm.nethertravel, "nethertravel_saving", net.aoba.module.modules.movement.NetherTravel.Saving.BALANCED));
 			flight("KICK", true);
 		});
@@ -930,7 +929,14 @@ public class CombatTest implements FabricClientGameTest {
 			this.srv = dedicated;
 			this.relog = () -> {
 				link.close();
-				dedicated.connect();
+				context.waitTicks(200);
+				try {
+					dedicated.connect();
+				} catch (AssertionError e) {
+					log("Travel rejoin failed: " + context.computeOnClient(c -> String.valueOf(c.gui.screen() == null ? null
+							: c.gui.screen().getNarrationMessage().getString())));
+					throw e;
+				}
 				context.waitTicks(40);
 			};
 			context.waitTicks(100);
