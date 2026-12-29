@@ -290,33 +290,36 @@ public class CombatTest implements FabricClientGameTest {
 	private void trails() {
 		var mm = m();
 		test("trails", () -> {
-			cmd("gamemode creative @a[name=!Dummy]");
-			on(mm.chunktrails);
-			context.waitTicks(20);
-			r("Trails minimap on=" + mm.worldmap.state.getValue() + " trails=" + mm.worldmap.trails.getValue());
-			String[] dims = { "overworld", "the_nether", "the_end" };
+			cmd("gamemode spectator @a[name=!Dummy]");
+			String[] dims = { "overworld", "the_nether" };
 			for (String dim : dims) {
-				int y = dim.equals("overworld") ? 150 : dim.equals("the_nether") ? 100 : 90;
+				int y = dim.equals("overworld") ? 150 : 100;
+				// Generate an area with nothing recording, leave until it is saved and dropped, then come back.
+				context.runOnClient(c -> { enable(mm.chunktrails, false); enable(mm.worldmap, false); });
 				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 3000 " + y + " 3000 0 30");
 				context.waitTicks(300);
-				r("Trails " + dim + " fresh " + leftovers());
-				if (dim.equals("overworld"))
-					shot("audit_trails_new");
-				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 8000 " + y + " 8000");
+				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 8000 " + y + " 8000 0 30");
 				context.waitTicks(500);
 				cmd("save-all flush");
 				context.waitTicks(100);
+				on(mm.chunktrails);
+				context.waitTicks(40);
 				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 3000 " + y + " 3000 0 30");
 				context.waitTicks(300);
-				r("Trails " + dim + " reloaded " + leftovers());
+				r("Trails " + dim + " revisited (want old) " + leftovers());
+				// Half a chunk grid further south is partly never generated.
+				cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] 3000 " + y + " 3400 0 30");
+				context.waitTicks(300);
+				r("Trails " + dim + " beyond (want new) " + leftovers());
 			}
-			// Follow: walk out of the old area going south; the view should hold on the old chunks.
-			cmd("execute in minecraft:overworld run tp @a[name=!Dummy] 3000 150 2960 30 10");
+			// Follow: stand north of the old area facing roughly south.
+			cmd("execute in minecraft:overworld run tp @a[name=!Dummy] 3000 150 2930 30 25");
 			context.waitTicks(200);
+			shot("audit_trails_edge");
 			context.runOnClient(c -> set(mm.chunktrails, "chunktrails_follow", true));
-			context.waitTicks(100);
+			context.waitTicks(60);
 			r("Trails follow yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " following=" + ((net.aoba.settings.Setting<?>) field(mm.chunktrails, "follow")).getValue());
-			shot("audit_trails_old");
+			shot("audit_trails_follow");
 			off(mm.chunktrails);
 		});
 	}
