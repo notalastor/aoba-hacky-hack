@@ -92,7 +92,7 @@ public class OreSim extends Module
 
 	private OreSeeds seeds() {
 		if (seeds == null)
-			seeds = new OreSeeds();
+			seeds = OreSeeds.shared();
 		return seeds;
 	}
 

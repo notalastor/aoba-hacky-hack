@@ -14,7 +14,8 @@ import net.aoba.utils.player.Priority;
  */
 public final class BaritonePause implements TickListener {
 	private static final Set<String> STARTS = Set.of("goto", "mine", "explore", "farm", "follow", "tunnel", "build",
-			"path", "thisway", "come", "axis", "surface", "litematica", "elytra");
+			"path", "thisway", "come", "axis", "surface", "litematica");
+	// Not "elytra": pausing a flight would drop the player out of the sky.
 	private static final Set<String> STOPS = Set.of("stop", "cancel", "forcecancel");
 
 	private static boolean working, paused, userPaused, sending;

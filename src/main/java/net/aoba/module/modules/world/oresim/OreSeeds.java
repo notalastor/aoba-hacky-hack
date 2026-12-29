@@ -15,11 +15,20 @@ import com.google.gson.reflect.TypeToken;
 import net.fabricmc.loader.api.FabricLoader;
 
 /** World seeds by server address, in config/aoba-ore-seeds.json. Singleplayer reads the real one. */
-final class OreSeeds {
+public final class OreSeeds {
+	private static OreSeeds shared;
+
 	private final Path file = FabricLoader.getInstance().getConfigDir().resolve("aoba-ore-seeds.json");
 	private final Map<String, String> seeds = new HashMap<>();
 
-	OreSeeds() {
+	/** One copy, so modules don't overwrite each other's saved seeds. */
+	public static OreSeeds shared() {
+		if (shared == null)
+			shared = new OreSeeds();
+		return shared;
+	}
+
+	private OreSeeds() {
 		try {
 			if (Files.exists(file)) {
 				Map<String, String> saved = new Gson().fromJson(Files.readString(file),
@@ -38,11 +47,11 @@ final class OreSeeds {
 	}
 
 	/** The text the user typed for this server, or "". */
-	String typed() {
+	public String typed() {
 		return seeds.getOrDefault(server(), "");
 	}
 
-	void type(String seed) {
+	public void type(String seed) {
 		if (server() == null)
 			return;
 		if (seed.isBlank())
@@ -57,7 +66,7 @@ final class OreSeeds {
 	}
 
 	/** Null when the seed of the current world isn't known. */
-	Long current() {
+	public Long current() {
 		if (MC.getSingleplayerServer() != null)
 			return MC.getSingleplayerServer().overworld().getSeed();
 		String text = typed();
