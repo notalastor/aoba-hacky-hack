@@ -324,6 +324,50 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void flight(String label, double x, double z, double y) {
+		var mm = m();
+		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] " + x + " " + y + " " + z);
+		context.waitTicks(200);
+		cmd("execute in minecraft:the_nether run fill ~ ~ ~ ~ ~ ~ air");
+		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 netherrack");
+		cmd("execute at @a[name=!Dummy,limit=1] run fill ~-3 ~ ~-3 ~3 ~7 ~3 air");
+		cmd("gamemode survival @a[name=!Dummy]");
+		cmd("effect give @a[name=!Dummy] instant_health 1 10");
+		cmd("item replace entity @a[name=!Dummy] armor.chest with air");
+		cmd("item replace entity @a[name=!Dummy] inventory.0 with elytra");
+		cmd("item replace entity @a[name=!Dummy] hotbar.0 with firework_rocket 64");
+		cmd("item replace entity @a[name=!Dummy] hotbar.1 with firework_rocket 64");
+		context.waitTicks(20);
+		on(mm.nethertravel);
+		for (int i = 1; i <= 20; i++) {
+			context.waitTicks(100);
+			r("Travel " + label + " t=" + i * 5 + "s " + context.computeOnClient(c -> "pos=" + c.player.blockPosition().toShortString()
+					+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " on=" + mm.nethertravel.state.getValue()
+					+ " status=" + field(mm.nethertravel, "status")));
+			if (i == 2)
+				shot("audit_travel_" + label);
+			if (!mm.nethertravel.state.getValue())
+				break;
+		}
+		off(mm.nethertravel);
+		context.waitTicks(100);
+	}
+
+	private void travel() {
+		var mm = m();
+		test("travel", () -> {
+			cmd("gamemode creative @a[name=!Dummy]");
+			context.runOnClient(c -> {
+				net.aoba.module.modules.world.oresim.OreSeeds.shared().type("1234567");
+				set(mm.nethertravel, "nethertravel_x", "4800");
+				set(mm.nethertravel, "nethertravel_z", "800");
+				set(mm.nethertravel, "nethertravel_overworld", true);
+			});
+			// 4800, 800 in the Overworld is 600, 100 in the Nether.
+			flight("first", 0.5, 0.5, 80);
+		});
+	}
+
 	private String block(int x, int y, int z) {
 		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
@@ -869,7 +913,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			trails();
+			travel();
 		}
 		context.waitTicks(60);
 		shot("audit_title");

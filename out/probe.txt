@@ -1,8 +1,0 @@
-[10:33:18] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[10:33:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START trails
-[10:34:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trails overworld revisited (want old) leftovers0/1/2/3+=80/1/0/0 marked new=0 old=81
-[10:35:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trails overworld beyond (want new) leftovers0/1/2/3+=0/0/0/81 marked new=81 old=0
-[10:36:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trails the_nether revisited (want old) leftovers0/1/2/3+=81/0/0/0 marked new=0 old=81
-[10:36:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trails the_nether beyond (want new) leftovers0/1/2/3+=0/0/33/48 marked new=81 old=0
-[10:36:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Trails follow yaw=6.1119385 following=true
-[10:36:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
