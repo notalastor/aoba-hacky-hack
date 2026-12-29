@@ -1,5 +1,11 @@
 package net.aoba.module.modules.movement;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.google.gson.Gson;
+
 import net.aoba.Aoba;
 import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.TickListener;
@@ -9,11 +15,17 @@ import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.module.modules.world.oresim.OreSeeds;
 import net.aoba.settings.types.BooleanSetting;
+import net.aoba.settings.types.EnumSetting;
 import net.aoba.settings.types.StringSetting;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.Level;
 
 /**
@@ -36,6 +48,33 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			.description("Jumps and opens the elytra for you. Needs a few blocks of room overhead.")
 			.defaultValue(true).build();
 
+	/** How hard to save rockets: the speed (blocks per tick) Baritone lets the glide drop to before firing one. */
+	public enum Saving {
+		OFF("Off (fastest)", 1.2, false), BALANCED("Balanced", 0.9, true), MAXIMUM("Maximum (slowest)", 0.6, true);
+
+		final String label;
+		final double speed;
+		final boolean conserve;
+
+		Saving(String label, double speed, boolean conserve) {
+			this.label = label;
+			this.speed = speed;
+			this.conserve = conserve;
+		}
+	}
+
+	/** An unfinished flight, kept on disk so a kick or restart doesn't lose it. */
+	private record Trip(String server, String dimension, int x, int z) {
+	}
+
+	private final EnumSetting<Saving> saving = EnumSetting.<Saving>builder().id("nethertravel_saving")
+			.displayName("Rocket Saving").description("Glides longer between rockets. Slower the more it saves.")
+			.defaultValue(Saving.BALANCED).build();
+	private final Path tripFile = FabricLoader.getInstance().getConfigDir().resolve("aoba-nether-travel.json");
+
+	private ClientLevel level;
+	private boolean resuming, resumeAsked;
+	private int rocketsAtStart, waited;
 	private int x, z, ticks, grounded, tries;
 	private boolean started, flown, finished;
 	private String status = "Type where to go, then turn on.";
@@ -44,17 +83,23 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		super("NetherTravel");
 		setCategory(Category.of("Movement"));
 		setDescription("Flies to coordinates by elytra, using Baritone and the world seed.");
-		addSettings(targetX, targetZ, overworldCoords, takeOff);
+		addSettings(targetX, targetZ, overworldCoords, takeOff, saving);
 	}
 
 	@Override
 	public void onEnable() {
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		started = flown = finished = false;
-		ticks = grounded = tries = 0;
-		// Saved as on from the last session: never start flying by itself.
-		if (MC.player == null)
-			state.setValue(false);
+		ticks = grounded = tries = waited = 0;
+		resuming = resumeAsked;
+		resumeAsked = false;
+		// Still on from the last session: carry on with the unfinished trip once in its world.
+		if (MC.player == null) {
+			if (trip() == null)
+				state.setValue(false);
+			else
+				resuming = true;
+		}
 	}
 
 	@Override
@@ -86,6 +131,130 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		else if (MC.level.dimension() == Level.OVERWORLD && !overworldCoords.getValue())
 			value *= 8;
 		return Mth.floor(value);
+	}
+
+	private Trip trip() {
+		try {
+			return Files.exists(tripFile) ? new Gson().fromJson(Files.readString(tripFile), Trip.class) : null;
+		} catch (IOException | RuntimeException e) {
+			return null;
+		}
+	}
+
+	private void save(Trip trip) {
+		try {
+			if (trip == null)
+				Files.deleteIfExists(tripFile);
+			else
+				Files.writeString(tripFile, new Gson().toJson(trip));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	private static String server() {
+		if (MC.getCurrentServer() != null)
+			return MC.getCurrentServer().ip;
+		return MC.getSingleplayerServer() != null ? MC.getSingleplayerServer().getWorldData().getLevelName() : "";
+	}
+
+	private static String dimension() {
+		return MC.level.dimension().identifier().toString();
+	}
+
+	/** The level went away (kick, disconnect, portal): pick the trip up again when it can be. */
+	private void lost() {
+		if (!started)
+			return;
+		started = flown = false;
+		resuming = true;
+		ticks = grounded = tries = waited = 0;
+		MC.options.keyJump.setDown(false);
+	}
+
+	/** True once the saved trip can carry on here. */
+	private boolean readyToResume() {
+		Trip trip = trip();
+		if (trip == null) {
+			stop("there is no unfinished trip.");
+			return false;
+		}
+		if (!trip.server().equals(server()) || !trip.dimension().equals(dimension())) {
+			status = "Waiting to be back on " + trip.server() + " in " + trip.dimension() + ".";
+			waited = 0;
+			return false;
+		}
+		if (!MC.level.hasChunk(MC.player.getBlockX() >> 4, MC.player.getBlockZ() >> 4))
+			return false;
+		// In mid-air there is no time to lose; on the ground let the world load.
+		if (++waited < (MC.player.onGround() ? 60 : 2))
+			return false;
+		x = trip.x();
+		z = trip.z();
+		return true;
+	}
+
+	private static boolean isRocket(ItemStack stack) {
+		Fireworks data = stack.get(DataComponents.FIREWORKS);
+		return stack.is(Items.FIREWORK_ROCKET) && (data == null || data.explosions().isEmpty());
+	}
+
+	private static int duration(ItemStack stack) {
+		Fireworks data = stack.get(DataComponents.FIREWORKS);
+		return data == null ? 0 : data.flightDuration();
+	}
+
+	/**
+	 * Baritone only fires rockets from the hotbar. Keeps it stocked from the inventory, with the longest burning ones,
+	 * which go furthest each.
+	 */
+	private void stockHotbar() {
+		if (MC.player.containerMenu != MC.player.inventoryMenu)
+			return;
+		var inventory = MC.player.getInventory();
+		int best = -1, first = -1, empty = -1, ready = 0;
+		for (int i = 0; i < 36; i++) {
+			ItemStack stack = inventory.getItem(i);
+			if (i < 9 && stack.isEmpty() && empty < 0)
+				empty = i;
+			if (!isRocket(stack))
+				continue;
+			if (i < 9) {
+				ready += stack.getCount();
+				if (first < 0)
+					first = i;
+			}
+			if (best < 0 || duration(stack) > duration(inventory.getItem(best))
+					|| duration(stack) == duration(inventory.getItem(best)) && i >= 9 && best < 9)
+				best = i;
+		}
+		if (best < 0)
+			return;
+		int target;
+		if (first < 0)
+			target = empty >= 0 ? empty : 8;
+		else if (duration(inventory.getItem(best)) > duration(inventory.getItem(first)))
+			target = first;
+		else if (ready < 8 && best >= 9)
+			target = empty >= 0 ? empty : first;
+		else
+			return;
+		if (best != target)
+			MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, best < 9 ? 36 + best : best, target,
+					ContainerInput.SWAP, MC.player);
+	}
+
+	/** Only the firework boost may move the player: anything else gets people kicked. */
+	private void keepVanilla() {
+		var all = Aoba.getInstance().moduleManager;
+		for (Module other : new Module[] { all.elytraFly, all.elytraTarget, all.pitch40, all.fly, all.glide, all.jetpack,
+				all.speed, all.strafe, all.spider, all.higherjump, all.timer, all.nofall, all.noslowdown, all.antihunger,
+				all.clickTP, all.autowalk }) {
+			if (other.state.getValue()) {
+				other.state.setValue(false);
+				sendChatMessage("NetherTravel: turned " + other.getName() + " off for the flight.");
+			}
+		}
 	}
 
 	private int fireworks() {
@@ -124,14 +293,17 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			stop("needs Baritone (standalone), which isn't installed. Nothing was sent.");
 			return;
 		}
-		try {
-			x = convert(targetX.getValue());
-			z = convert(targetZ.getValue());
-		} catch (NumberFormatException e) {
-			stop("type a number for X and Z first.");
-			return;
+		if (!resuming) {
+			try {
+				x = convert(targetX.getValue());
+				z = convert(targetZ.getValue());
+			} catch (NumberFormatException e) {
+				stop("type a number for X and Z first.");
+				return;
+			}
 		}
-		if (fireworks() < MIN_FIREWORKS) {
+		// Already in the air, Baritone has to be given the path whatever is left.
+		if (fireworks() < MIN_FIREWORKS && (MC.player.onGround() || !resuming)) {
 			stop("needs at least " + MIN_FIREWORKS + " firework rockets.");
 			return;
 		}
@@ -139,9 +311,13 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			stop("needs an elytra that isn't about to break.");
 			return;
 		}
-		var aoba = Aoba.getInstance().moduleManager;
-		for (Module other : new Module[] { aoba.elytraFly, aoba.fly, aoba.autowalk })
-			other.state.setValue(false);
+		keepVanilla();
+		stockHotbar();
+		save(new Trip(server(), dimension(), x, z));
+		level = MC.level;
+		rocketsAtStart = fireworks();
+		Pathing.command("set elytraFireworkSpeed " + saving.getValue().speed);
+		Pathing.command("set elytraConserveFireworks " + saving.getValue().conserve);
 
 		boolean nether = MC.level.dimension() == Level.NETHER;
 		Long seed = OreSeeds.shared().current();
@@ -155,7 +331,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		Pathing.command("goal " + x + " " + z);
 		Pathing.command("elytra");
 		started = true;
-		status = "Going to " + x + ", " + z + (predict ? " using the seed." : ".");
+		status = (resuming ? "Carrying on to " : "Going to ") + x + ", " + z + (predict ? " using the seed." : ".");
 		sendChatMessage("NetherTravel: " + status
 				+ (nether && seed == null ? " No seed for this server, so expect backtracking." : ""));
 	}
@@ -170,24 +346,34 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 
 	@Override
 	public void onTick(TickEvent.Pre event) {
-		if (MC.player == null || MC.level == null)
+		if (MC.player == null || MC.level == null) {
+			lost();
 			return;
+		}
+		if (started && MC.level != level)
+			lost();
 		if (!started) {
-			start();
+			if (!resuming || readyToResume())
+				start();
 			return;
 		}
 		ticks++;
 		if (MC.player.isDeadOrDying()) {
 			finished = true;
+			save(null);
 			stop("you died.");
 			return;
 		}
 		double far = Math.hypot(x - MC.player.getX(), z - MC.player.getZ());
+		keepVanilla();
+		if (ticks % 10 == 0)
+			stockHotbar();
 		if (MC.player.isFallFlying()) {
 			flown = true;
 			grounded = 0;
 			MC.options.keyJump.setDown(false);
-			status = (int) far + " blocks to go, " + fireworks() + " fireworks.";
+			status = (int) far + " blocks to go, " + fireworks() + " fireworks (" + Math.max(0, rocketsAtStart - fireworks())
+					+ " used).";
 			return;
 		}
 
@@ -196,13 +382,16 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 				grounded = 0;
 			} else if (++grounded > 60) {
 				finished = true;
+				if (far <= ARRIVED)
+					save(null);
 				stop(far <= ARRIVED ? "arrived, " + (int) far + " blocks from the target."
 						: "landed " + (int) far + " blocks short. Check fireworks and elytra.");
 			}
 			return;
 		}
 
-		if (!takeOff.getValue()) {
+		// A kick in mid-air must reopen the elytra whatever the Take Off setting says.
+		if (!takeOff.getValue() && !(resuming && !MC.player.onGround())) {
 			status = "Jump and open your elytra to start.";
 			return;
 		}
@@ -235,6 +424,16 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			ui.note("World seed: automatic in singleplayer.");
 		else
 			ui.field("seed", "World seed of this server", OreSeeds.shared().typed(), OreSeeds.shared()::type);
+		for (Saving option : Saving.values())
+			ui.choice("saving:" + option.name(), "Rocket saving: " + option.label, saving.getValue() == option,
+					() -> saving.setValue(option));
+		Trip trip = trip();
+		if (!state.getValue() && trip != null)
+			ui.button("resume", "Resume trip to " + trip.x() + ", " + trip.z(), () -> {
+				resumeAsked = true;
+				ui.closeMenu();
+				state.setValue(true);
+			});
 		ui.button("fly", state.getValue() ? "Stop and land" : "Fly there", () -> {
 			if (!state.getValue())
 				ui.closeMenu();
