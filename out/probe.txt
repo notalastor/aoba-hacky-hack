@@ -1,0 +1,6 @@
+[22:34:53] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[22:35:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START travel
+[22:35:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel control rejoin ok=true
+[22:35:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK t=5s pos=0, 24, 0 flying=false hp=0.0 on=false rockets=0/0 status=you died.
+[22:35:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel KICK map regions in memory=20
+[22:35:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
