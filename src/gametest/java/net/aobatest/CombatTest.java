@@ -622,7 +622,7 @@ public class CombatTest implements FabricClientGameTest {
 			on(mm.killaura);
 			on(mm.automine);
 			on(mm.autoeat);
-			for (int round = 1; round <= 8; round++) {
+			for (int round = 1; round <= 14; round++) {
 				if (round == 2 || round == 4 || round == 6)
 					cmd("summon zombie 2.0 101 0.5");
 				if (round == 5)
