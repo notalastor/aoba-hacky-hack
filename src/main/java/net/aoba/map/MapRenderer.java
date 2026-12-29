@@ -2,7 +2,6 @@ package net.aoba.map;
 
 import static net.aoba.AobaClient.MC;
 
-import java.util.Map;
 
 import com.mojang.blaze3d.platform.NativeImage;
 
@@ -30,7 +29,7 @@ public final class MapRenderer implements AutoCloseable {
 	}
 
 	/** Chunk trails are only recorded on the surface tiles. */
-	public void compose(Map<Long, MapData.Tile> tiles, Map<Long, MapData.Tile> surface, int originX, int originZ,
+	public void compose(MapData.Tiles tiles, MapData.Tiles surface, int originX, int originZ,
 			boolean trails, boolean grid) {
 		this.originX = originX;
 		this.originZ = originZ;

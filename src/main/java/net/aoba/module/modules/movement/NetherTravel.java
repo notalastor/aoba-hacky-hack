@@ -74,7 +74,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 
 	private ClientLevel level;
 	private boolean resuming, resumeAsked;
-	private int rocketsAtStart, waited;
+	private int rocketsAtStart, waited, circling, spots;
 	private int x, z, ticks, grounded, tries;
 	private boolean started, flown, finished;
 	private String status = "Type where to go, then turn on.";
@@ -90,7 +90,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 	public void onEnable() {
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		started = flown = finished = false;
-		ticks = grounded = tries = waited = 0;
+		ticks = grounded = tries = waited = circling = spots = 0;
 		resuming = resumeAsked;
 		resumeAsked = false;
 		// Still on from the last session: carry on with the unfinished trip once in its world.
@@ -168,7 +168,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			return;
 		started = flown = false;
 		resuming = true;
-		ticks = grounded = tries = waited = 0;
+		ticks = grounded = tries = waited = circling = spots = 0;
 		MC.options.keyJump.setDown(false);
 	}
 
@@ -344,6 +344,23 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		return true;
 	}
 
+	/** Baritone can circle over a target with no safe ground until the rockets run out, so ask for one nearby. */
+	private void findSpot() {
+		if (++circling < 300)
+			return;
+		circling = 0;
+		if (spots >= 4) {
+			if (spots++ == 4)
+				sendChatMessage("NetherTravel: no safe landing spot here. Type #stop and land yourself.");
+			return;
+		}
+		int[][] around = { { 72, 0 }, { 0, 72 }, { -72, 0 }, { 0, -72 } };
+		int[] step = around[spots++];
+		Pathing.command("goal " + (x + step[0]) + " " + (z + step[1]));
+		Pathing.command("elytra");
+		sendChatMessage("NetherTravel: nowhere to land, trying a spot nearby.");
+	}
+
 	@Override
 	public void onTick(TickEvent.Pre event) {
 		if (MC.player == null || MC.level == null) {
@@ -374,6 +391,8 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			MC.options.keyJump.setDown(false);
 			status = (int) far + " blocks to go, " + fireworks() + " fireworks (" + Math.max(0, rocketsAtStart - fireworks())
 					+ " used).";
+			if (far <= 48)
+				findSpot();
 			return;
 		}
 
