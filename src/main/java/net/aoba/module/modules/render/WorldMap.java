@@ -41,6 +41,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -72,6 +73,9 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	public final BooleanSetting grid = bool("minimap_grid", "Chunk Grid", "Draw chunk borders on the map.", false);
 	public final BooleanSetting trails = bool("worldmap_trails", "Chunk Trails",
 			"Pink: newly generated. Green: generated earlier.", false);
+	public final BooleanSetting palettes = bool("worldmap_palettes", "Palette Detection",
+			"Also judge chunks by leftovers from generation. Works on dry land; turn off if a server makes it wrong.",
+			true);
 	public final BooleanSetting inWorld = bool("minimap_inworld", "Waypoints In World",
 			"Show waypoint markers in the game view.", true);
 	public final BooleanSetting deathPoints = bool("minimap_death", "Death Waypoint",
@@ -105,6 +109,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	private MapData data;
 	private String dataKey;
 	private final Set<Long> scanned = new HashSet<>();
+	/** Called old only for lack of leftovers, so flowing liquid may still prove them new. */
+	private final Set<Long> guessed = new HashSet<>();
 	private int ticks, cursor, settle;
 	private boolean wasDead;
 
@@ -113,7 +119,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		setCategory(Category.of("Render"));
 		setDescription("Minimap, world map, radar and waypoints.");
 		for (var setting : new net.aoba.settings.Setting<?>[] { round, rotate, zoom, coords, biome, info, players,
-				hostiles, passives, items, mobHeads, sounds, animations, caveMode, grid, trails, inWorld, deathPoints, openKey, waypointKey,
+				hostiles, passives, items, mobHeads, sounds, animations, caveMode, grid, trails, palettes, inWorld, deathPoints, openKey, waypointKey,
 				listKey, zoomInKey, zoomOutKey, enlargeKey })
 			addSetting(setting);
 	}
@@ -187,6 +193,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		dataKey = null;
 		MobHeads.clear();
 		scanned.clear();
+		guessed.clear();
 	}
 
 	@Override
@@ -351,9 +358,20 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		if (!MC.level.dimensionType().hasCeiling() && MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
 			map.touch(MapData.SURFACE, cx, cz);
 		// A trail verdict is only trustworthy the first time a chunk is seen.
-		if (scanned.add(key) && tile.trail == MapData.UNKNOWN && hasFlowedLiquid(chunk)) {
-			tile.trail = MapData.OLD;
-			map.touch(MapData.SURFACE, cx, cz);
+		if (scanned.add(key) && tile.trail == MapData.UNKNOWN) {
+			if (hasFlowedLiquid(chunk)) {
+				tile.trail = MapData.OLD;
+			} else if (palettes.getValue()) {
+				if (leftoverSections(chunk) > 0) {
+					tile.trail = MapData.NEW;
+				} else if (MC.level.dimension() == Level.OVERWORLD) {
+					// The Nether and End leave too little behind to call a chunk old.
+					tile.trail = MapData.OLD;
+					guessed.add(key);
+				}
+			}
+			if (tile.trail != MapData.UNKNOWN)
+				map.touch(MapData.SURFACE, cx, cz);
 		}
 	}
 
@@ -369,6 +387,24 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		if (tile != null && !MC.level.dimensionType().hasCeiling()
 				&& MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
 			map.touch(MapData.SURFACE, cx, cz);
+	}
+
+	/**
+	 * Sections whose palette lists a block that is no longer in them. Generation leaves such entries behind; saving
+	 * a chunk to disk drops them.
+	 */
+	public static int leftoverSections(LevelChunk chunk) {
+		int count = 0;
+		for (LevelChunkSection section : chunk.getSections()) {
+			if (section.hasOnlyAir())
+				continue;
+			Set<BlockState> used = new HashSet<>();
+			section.getStates().getAll(used::add);
+			// Very mixed sections use the global palette, which lists every block there is.
+			if (used.size() <= 256 && section.getStates().maybeHas(state -> !used.contains(state)))
+				count++;
+		}
+		return count;
 	}
 
 	/** Liquid that had already flowed when the chunk arrived means it is old. */
@@ -405,12 +441,13 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			return;
 		int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
 		MapData.Tile tile = map.tiles.get(MapData.key(cx, cz));
-		if (tile == null || tile.trail != MapData.UNKNOWN)
+		if (tile == null || tile.trail != MapData.UNKNOWN && !guessed.contains(MapData.key(cx, cz)))
 			return;
 		for (Direction dir : new Direction[] { Direction.EAST, Direction.NORTH, Direction.WEST, Direction.SOUTH,
 				Direction.UP }) {
 			if (MC.level.getBlockState(pos.relative(dir)).getFluidState().isSource()) {
 				tile.trail = MapData.NEW;
+				guessed.remove(MapData.key(cx, cz));
 				map.touch(MapData.SURFACE, cx, cz);
 				return;
 			}
