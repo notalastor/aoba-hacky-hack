@@ -1,4 +1,0 @@
-[10:49:52] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[10:50:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START travel
-[10:50:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Travel first t=5s pos=0, 80, 0 flying=false hp=0.0 on=false status=you died.
-[10:50:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done

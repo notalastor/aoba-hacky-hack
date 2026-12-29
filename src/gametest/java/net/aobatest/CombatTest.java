@@ -338,6 +338,14 @@ public class CombatTest implements FabricClientGameTest {
 		cmd("item replace entity @a[name=!Dummy] hotbar.0 with firework_rocket 64");
 		cmd("item replace entity @a[name=!Dummy] hotbar.1 with firework_rocket 64");
 		context.waitTicks(20);
+		r("Travel before " + srv.computeOnServer(server -> {
+			for (var p : server.getPlayerList().getPlayers())
+				if (!p.getName().getString().equals("Dummy"))
+					return "hp=" + p.getHealth() + " at " + p.blockPosition().toShortString() + " in " + p.level().dimension().identifier()
+							+ " feet=" + p.level().getBlockState(p.blockPosition()) + " under=" + p.level().getBlockState(p.blockPosition().below())
+							+ " death=" + p.getCombatTracker().getDeathMessage().getString();
+			return "no player";
+		}));
 		on(mm.nethertravel);
 		for (int i = 1; i <= 20; i++) {
 			context.waitTicks(100);
