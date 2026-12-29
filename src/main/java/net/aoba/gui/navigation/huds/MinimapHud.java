@@ -61,7 +61,15 @@ public class MinimapHud extends HudWindow {
 		WorldMap module = Aoba.getInstance().moduleManager.worldmap;
 		MapData data = module.state.getValue() ? module.getData() : null;
 		if (getProperty(UIElement.IsVisibleProperty) && MC.player != null && data != null)
-			drawMap(renderer, module, data, partialTicks);
+			try {
+				drawMap(renderer, module, data, partialTicks);
+			} catch (RuntimeException e) {
+				// A broken map must not take the game down, or lock the player out on every rejoin.
+				com.mojang.logging.LogUtils.getLogger().error("Minimap failed, turning it off", e);
+				module.state.setValue(false);
+				MC.player.sendSystemMessage(net.minecraft.network.chat.Component
+						.literal("Minimap hit an error and was turned off. Please send latest.log."));
+			}
 		super.draw(renderer, partialTicks);
 	}
 
