@@ -55,6 +55,7 @@ import net.aoba.module.modules.movement.GuiMove;
 import net.aoba.module.modules.movement.HighJump;
 import net.aoba.module.modules.movement.Jesus;
 import net.aoba.module.modules.movement.Jetpack;
+import net.aoba.module.modules.movement.NetherTravel;
 import net.aoba.module.modules.movement.NoFall;
 import net.aoba.module.modules.movement.NoJumpDelay;
 import net.aoba.module.modules.movement.NoSlowdown;
@@ -191,6 +192,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public SpawnerESP spawneresp = new SpawnerESP();
 	public ChunkBorders chunkborders = new ChunkBorders();
 	public ChunkTrails chunktrails = new ChunkTrails();
+	public NetherTravel nethertravel = new NetherTravel();
 	public AutoWither autowither = new AutoWither();
 	public Lavacast lavacast = new Lavacast();
 	public LecternRoller lecternroller = new LecternRoller();
