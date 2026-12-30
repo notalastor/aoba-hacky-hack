@@ -78,7 +78,7 @@ public class CombatTest implements FabricClientGameTest {
 	private void spawnDummy() {
 		dummy = srv.computeOnServer(server -> {
 			CommonListenerCookie cookie = CommonListenerCookie
-					.createInitial(new GameProfile(UUID.randomUUID(), "Dummy"), false);
+					.createInitial(new GameProfile(UUID.nameUUIDFromBytes("Dummy".getBytes()), "Dummy"), false);
 			ServerPlayer p = new ServerPlayer(server, server.overworld(), cookie.gameProfile(),
 					cookie.clientInformation());
 			Connection connection = new Connection(PacketFlow.SERVERBOUND);

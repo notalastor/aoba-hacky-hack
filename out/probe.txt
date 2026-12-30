@@ -1,9 +1,0 @@
-[09:03:07] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[09:03:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START logouts
-[09:03:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Logout before spots=0
-[09:03:26] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Logout after leaving spots=1
-[09:03:26] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[09:03:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Logout after returning spots=1
-[09:03:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Logout far away spots=1
-[09:03:39] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[09:03:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
