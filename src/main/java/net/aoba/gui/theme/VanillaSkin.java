@@ -238,9 +238,9 @@ public final class VanillaSkin {
 		graphics.fill(x, y + 1, x + 1, y + height - 1, fade(colour(x, y, edge), alpha));
 		graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, fade(colour(x + width, y, edge), alpha));
 
-		// Corner brackets, as on the armor panel.
+		// Corner brackets, as on the armor panel; small icon buttons stay clean.
 		int arm = Math.min(6, height / 3);
-		for (int corner = 0; corner < 4; corner++) {
+		for (int corner = 0; width > 40 && corner < 4; corner++) {
 			boolean right = (corner & 1) != 0, bottom = corner > 1;
 			int cx = right ? x + width - 3 : x + 2, cy = bottom ? y + height - 3 : y + 2;
 			int color = fade(colour(cx, cy, off ? 0x60 : 0xFF), alpha);
