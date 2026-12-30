@@ -492,9 +492,9 @@ public class CombatTest implements FabricClientGameTest {
 				enable(m().chunktrails, true);
 			});
 			context.waitTicks(40);
-			shot("t1_hud");
+			shot("audit_t1_hud");
 			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
-			shot("t2_inventory");
+			shot("audit_t2_inventory");
 			screen(c -> null);
 			cmd("setblock 2 101 0 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:32}]}");
 			context.waitTicks(10);
@@ -502,25 +502,25 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			context.getInput().pressKey(o -> o.keyUse);
 			context.waitTicks(20);
-			shot("t3_chest");
+			shot("audit_t3_chest");
 			screen(c -> null);
 			cmd("setblock 2 101 0 furnace");
 			context.waitTicks(10);
 			context.getInput().pressKey(o -> o.keyUse);
 			context.waitTicks(20);
-			shot("t4_furnace");
+			shot("audit_t4_furnace");
 			screen(c -> null);
 			cmd("gamemode creative @a[name=!Dummy]");
 			context.waitTicks(10);
 			screen(c -> new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(c.player,
 					c.level.enabledFeatures(), false));
-			shot("t5_creative");
+			shot("audit_t5_creative");
 			screen(c -> new net.minecraft.client.gui.screens.PauseScreen(true));
-			shot("t6_pause");
+			shot("audit_t6_pause");
 			screen(c -> null);
 			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
 			context.waitTicks(30);
-			shot("t7_menu");
+			shot("audit_t7_menu");
 			context.runOnClient(c -> {
 				net.aoba.gui.theme.Theme.hudHueA.setValue(250f);
 				net.aoba.gui.theme.Theme.hudHueB.setValue(320f);
@@ -529,16 +529,16 @@ public class CombatTest implements FabricClientGameTest {
 				net.aoba.gui.theme.Theme.hudCycle.setValue(false);
 			});
 			context.waitTicks(20);
-			shot("t8_menu_colors");
+			shot("audit_t8_menu_colors");
 			screen(c -> null);
 			screen(c -> null);
-			shot("t9_hud_colors");
+			shot("audit_t9_hud_colors");
 			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
-			shot("t10_inventory_colors");
+			shot("audit_t10_inventory_colors");
 			screen(c -> null);
 			context.runOnClient(c -> net.aoba.gui.theme.Theme.hudCycle.setValue(true));
 			context.waitTicks(40);
-			shot("t11_cycle");
+			shot("audit_t11_cycle");
 		});
 	}
 
