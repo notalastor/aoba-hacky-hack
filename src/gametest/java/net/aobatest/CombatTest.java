@@ -571,12 +571,15 @@ public class CombatTest implements FabricClientGameTest {
 				shot("audit_n3_glare_hud" + i);
 			}
 			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < 12; i++) {
 				context.waitTicks(3);
 				shot("audit_n4_glare_inventory" + i);
 			}
 			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
-			shot("audit_n5_menu");
+			for (int i = 0; i < 6; i++) {
+				context.waitTicks(3);
+				shot("audit_n5_menu" + i);
+			}
 			screen(c -> null);
 		});
 	}
