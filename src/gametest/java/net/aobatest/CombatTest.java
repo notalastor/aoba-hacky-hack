@@ -404,6 +404,54 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private String mapCount(int cx, int cz) {
+		return context.computeOnClient(c -> {
+			var data = m().worldmap.getData();
+			int painted = 0, all = 0;
+			for (int x = cx - 8; x <= cx + 8; x++)
+				for (int z = cz - 8; z <= cz + 8; z++) {
+					all++;
+					var tile = data.tiles.get(net.aoba.map.MapData.key(x, z));
+					if (tile != null && java.util.Arrays.stream(tile.colors).anyMatch(v -> v != 0))
+						painted++;
+				}
+			return painted + "/" + all;
+		});
+	}
+
+	private void mapping() {
+		var mm = m();
+		test("mapping", () -> {
+			on(mm.worldmap);
+			on(mm.autoreconnect);
+			cmd("gamemode spectator @a[name=!Dummy]");
+			for (String dim : new String[] { "the_nether", "overworld" }) {
+				for (int x = 0; x <= 2000; x += 250) {
+					cmd("execute in minecraft:" + dim + " run tp @a[name=!Dummy] " + x + " 100 0 -90 30");
+					context.waitTicks(100);
+				}
+				r("Map " + dim + " painted at start=" + mapCount(0, 0) + " middle=" + mapCount(62, 0) + " end=" + mapCount(125, 0));
+			}
+			cmd("kick @a[name=!Dummy]");
+			context.waitTicks(40);
+			r("Map after kick screen=" + context.computeOnClient(c -> c.gui.screen() == null ? "none" : c.gui.screen().getClass().getSimpleName()));
+			context.waitTicks(400);
+			r("Map rejoined=" + context.computeOnClient(c -> c.player != null) + " players on server="
+					+ srv.computeOnServer(server -> server.getPlayerList().getPlayers().size()));
+			r("Map overworld after rejoin start=" + mapCount(0, 0) + " middle=" + mapCount(62, 0) + " end=" + mapCount(125, 0));
+			context.runOnClient(c -> c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap)));
+			context.waitTicks(40);
+			shot("audit_map_near");
+			context.runOnClient(c -> {
+				var screen = c.gui.screen();
+				screen.mouseScrolled(screen.width / 2.0, screen.height / 2.0, 0, -10);
+			});
+			context.waitTicks(100);
+			shot("audit_map_far");
+			context.runOnClient(c -> c.gui.setScreen(null));
+		});
+	}
+
 	private String block(int x, int y, int z) {
 		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
@@ -962,7 +1010,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			travel();
+			mapping();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
