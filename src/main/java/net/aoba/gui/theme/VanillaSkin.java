@@ -10,6 +10,9 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -201,6 +204,56 @@ public final class VanillaSkin {
 	public static void durability(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
 		if (stack.isBarVisible())
 			Theme.glow(Theme.on(graphics), x + 2, y + 13, stack.getBarWidth(), 1, 0xFF000000 | stack.getBarColor(), 0.6f);
+	}
+
+	// ---- title and pause buttons
+
+	/** Draws a button of the title or pause screen in the client design. */
+	public static boolean button(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height,
+			float alpha) {
+		String path = sprite.getPath();
+		if (!sprite.getNamespace().equals("minecraft") || !path.startsWith("widget/button"))
+			return false;
+		Screen screen = MC.gui.screen();
+		if (!(screen instanceof TitleScreen || screen instanceof PauseScreen))
+			return false;
+		boolean hovered = path.endsWith("highlighted"), off = path.endsWith("disabled");
+		int edge = off ? 0x60 : hovered ? 0xFF : 0xC0;
+
+		// The corners are left out for a slightly rounded shape.
+		int fill = fade(Theme.shade(hovered ? 0xE02C0E17 : 0xC8120508, false), alpha);
+		graphics.fill(x + 1, y, x + width - 1, y + height, fill);
+		graphics.fill(x, y + 1, x + 1, y + height - 1, fill);
+		graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, fill);
+
+		if (!off)
+			Theme.glow(Theme.on(graphics), x, y, width, height, fade(colour(x + width / 2, y, 255), alpha),
+					hovered ? 1.5f : 0.75f);
+		for (int sx = 1; sx < width - 1; sx += 4) {
+			int color = fade(colour(x + sx, y, edge), alpha);
+			int to = x + Math.min(width - 1, sx + 4);
+			graphics.fill(x + sx, y, to, y + 1, color);
+			graphics.fill(x + sx, y + height - 1, to, y + height, color);
+		}
+		graphics.fill(x, y + 1, x + 1, y + height - 1, fade(colour(x, y, edge), alpha));
+		graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, fade(colour(x + width, y, edge), alpha));
+
+		// Corner brackets, as on the armor panel.
+		int arm = Math.min(6, height / 3);
+		for (int corner = 0; corner < 4; corner++) {
+			boolean right = (corner & 1) != 0, bottom = corner > 1;
+			int cx = right ? x + width - 3 : x + 2, cy = bottom ? y + height - 3 : y + 2;
+			int color = fade(colour(cx, cy, off ? 0x60 : 0xFF), alpha);
+			graphics.fill(right ? cx - arm + 1 : cx, cy, right ? cx + 1 : cx + arm, cy + 1, color);
+			graphics.fill(cx, bottom ? cy - arm + 1 : cy, cx + 1, bottom ? cy + 1 : cy + arm, color);
+		}
+		if (alpha > 0.99f && !off)
+			Theme.glare(Theme.on(graphics), x + 1, y + 1, width - 2, height - 2, 2, scale(), false);
+		return true;
+	}
+
+	private static int fade(int argb, float alpha) {
+		return (argb & 0xFFFFFF) | (int) ((argb >>> 24) * Math.max(0, Math.min(1, alpha))) << 24;
 	}
 
 	// ---- hotbar
