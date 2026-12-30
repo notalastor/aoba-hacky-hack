@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -78,8 +79,7 @@ public class ModuleArrayListHud extends HudWindow {
 				case Left:
 					moduleStream.forEachOrdered(mod -> {
 						float yPosition = pos.y() + 10 + (iteration.get() * 20);
-						renderer.drawString(mod.getName(), pos.x(), yPosition,
-								GuiManager.foregroundColor.getValue(), font);
+						Theme.hudText(renderer, mod.getName(), pos.x(), yPosition, font);
 						iteration.incrementAndGet();
 					});
 					break;
@@ -87,9 +87,7 @@ public class ModuleArrayListHud extends HudWindow {
 					moduleStream.forEachOrdered(mod -> {
 						float yPosition = pos.y() + 10 + (iteration.get() * 20);
 						float centerTextWidth = Renderer2D.getStringWidth(mod.getName(), font) / 2.0f;
-						renderer.drawString(mod.getName(),
-								pos.x() + (pos.width() / 2.0f) - centerTextWidth, yPosition,
-								GuiManager.foregroundColor.getValue(), font);
+						Theme.hudText(renderer, mod.getName(), pos.x() + (pos.width() / 2.0f) - centerTextWidth, yPosition, font);
 						iteration.incrementAndGet();
 					});
 					break;
@@ -97,8 +95,7 @@ public class ModuleArrayListHud extends HudWindow {
 					moduleStream.forEachOrdered(mod -> {
 						float yPosition = pos.y() + 10 + (iteration.get() * 20);
 						float rightTextWidth = Renderer2D.getStringWidth(mod.getName(), font);
-						renderer.drawString(mod.getName(), pos.x() + pos.width() - rightTextWidth,
-								yPosition, GuiManager.foregroundColor.getValue(), font);
+						Theme.hudText(renderer, mod.getName(), pos.x() + pos.width() - rightTextWidth, yPosition, font);
 						iteration.incrementAndGet();
 					});
 					break;

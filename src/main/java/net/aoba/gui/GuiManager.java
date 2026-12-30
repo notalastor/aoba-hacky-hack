@@ -8,6 +8,7 @@
 
 package net.aoba.gui;
 
+import net.aoba.gui.theme.Theme;
 import net.aoba.settings.types.EnumSetting;
 import net.aoba.rendering.EspStyle;
 import java.util.ArrayList;
@@ -174,21 +175,21 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 
 	public static ShaderSetting buttonBackgroundColor = ShaderSetting.builder().id("ui_button_background_color")
 			.displayName("UI Button Background Color").description("Background color of buttons.")
-			.defaultValue(Shader.gradient(new Color(193, 18, 31), new Color(112, 8, 22), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(193, 18, 31), new Color(188, 12, 80), 90f)).build();
 
 	public static ShaderSetting buttonHoverBackgroundColor = ShaderSetting.builder()
 			.id("ui_button_hover_background_color").displayName("UI Button Hover Background Color")
 			.description("Background color of buttons when hovered.")
-			.defaultValue(Shader.gradient(new Color(228, 36, 60), new Color(140, 14, 30), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(228, 36, 60), new Color(224, 28, 100), 90f)).build();
 	
 	public static ShaderSetting buttonPressedBackgroundColor = ShaderSetting.builder()
 			.id("ui_button_pressed_background_color").displayName("UI Button Pressed Background Color")
 			.description("Background color of buttons when pressed.")
-			.defaultValue(Shader.gradient(new Color(255, 45, 117), new Color(160, 12, 62), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(255, 45, 117), new Color(242, 45, 150), 90f)).build();
 
 	public static ShaderSetting buttonBorderColor = ShaderSetting.builder().id("ui_button_border_color")
 			.displayName("UI Button Border Color").description("Border color of buttons.")
-			.defaultValue(Shader.gradient(new Color(230, 180, 34), new Color(150, 100, 18), 90f)).build();
+			.defaultValue(Shader.gradient(new Color(230, 180, 34), new Color(255, 160, 70), 90f)).build();
 
 	public static FloatSetting roundingRadius = FloatSetting.builder().id("hud_rounding_radius")
 			.displayName("Corner Rounding").description("The radius of the rounding on hud.").defaultValue(6f)
@@ -247,6 +248,7 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		SettingManager.registerGlobalSetting(fontSetting);
 		SettingManager.registerGlobalSetting(espStyle);
 		SettingManager.registerGlobalSetting(espStrength);
+		Theme.register();
 
 		SettingManager.registerSetting(clickGuiButton);
 		SettingManager.registerGlobalSetting(guiSounds);

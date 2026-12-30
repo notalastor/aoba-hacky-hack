@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
 import net.aoba.gui.navigation.HudWindow;
@@ -51,8 +52,7 @@ public class SpeedHud extends HudWindow {
 		boolean isVisible = getProperty(UIElement.IsVisibleProperty);
 		if (speedText != null && isVisible) {
 			Rectangle pos = position.getValue();
-			renderer.drawString(speedText, pos.x(), pos.y(),
-					GuiManager.foregroundColor.getValue(), GuiManager.fontSetting.getValue().getRenderer());
+			Theme.hudText(renderer, speedText, pos.x(), pos.y(), GuiManager.fontSetting.getValue().getRenderer());
 		}
 
 		super.draw(renderer, partialTicks);

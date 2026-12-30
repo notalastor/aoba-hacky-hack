@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import java.util.ArrayList;
 import java.util.List;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -130,13 +131,11 @@ public class ModuleSelectorHud extends HudWindow {
 			// For every category, draw a cell for it.
 			Font font = GuiManager.fontSetting.getValue().getRenderer();
 			for (int i = 0; i < categories.size(); i++) {
-				renderer.drawString(">>", x + width - 24, y + (ROW_HEIGHT * i) + 8,
-						GuiManager.foregroundColor.getValue(), font);
+				Theme.hudText(renderer, ">>", x + width - 24, y + (ROW_HEIGHT * i) + 8, font);
 
 				// Draws the name of the category dependent on whether it is selected.
 				if (index == i)
-					renderer.drawString("> " + categories.get(i).getName(), x + 8,
-							y + (ROW_HEIGHT * i) + 8, GuiManager.foregroundColor.getValue(), font);
+					Theme.hudText(renderer, "> " + categories.get(i).getName(), x + 8, y + (ROW_HEIGHT * i) + 8, font);
 				else
 					renderer.drawString(categories.get(i).getName(), x + 8, y + (ROW_HEIGHT * i) + 8,
 							DISABLED_MODULE_SHADER, font);
@@ -159,9 +158,7 @@ public class ModuleSelectorHud extends HudWindow {
 							renderer.drawString("> " + modules.get(i).getName(), x + width + 5,
 									y + (i * ROW_HEIGHT) + (index * ROW_HEIGHT) + 8, ENABLED_MODULE_SHADER, font);
 						} else {
-							renderer.drawString("> " + modules.get(i).getName(), x + width + 5,
-									y + (i * ROW_HEIGHT) + (index * ROW_HEIGHT) + 8,
-									GuiManager.foregroundColor.getValue(), font);
+							Theme.hudText(renderer, "> " + modules.get(i).getName(), x + width + 5, y + (i * ROW_HEIGHT) + (index * ROW_HEIGHT) + 8, font);
 						}
 					} else {
 						renderer.drawString(modules.get(i).getName(), x + width + 5,

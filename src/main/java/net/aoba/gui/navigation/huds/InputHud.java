@@ -8,6 +8,8 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
+import net.aoba.rendering.shaders.Shader;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
 import net.aoba.gui.components.GridComponent;
@@ -145,45 +147,50 @@ public class InputHud extends HudWindow {
 		super.update();
 
 		if(MC.player.input.keyPresses.forward()){
-			rectInputForward.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputForward.setProperty(UIElement.BackgroundProperty, pressed(0));
 		}else {
 			rectInputForward.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.player.input.keyPresses.left()){
-			rectInputLeft.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputLeft.setProperty(UIElement.BackgroundProperty, pressed(40));
 		}else {
 			rectInputLeft.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.player.input.keyPresses.backward()){
-			rectInputBackward.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputBackward.setProperty(UIElement.BackgroundProperty, pressed(80));
 		}else {
 			rectInputBackward.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.player.input.keyPresses.right()){
-			rectInputRight.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputRight.setProperty(UIElement.BackgroundProperty, pressed(120));
 		}else {
 			rectInputRight.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.player.input.keyPresses.jump()){
-			rectInputJump.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputJump.setProperty(UIElement.BackgroundProperty, pressed(160));
 		}else {
 			rectInputJump.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.mouseHandler.isLeftPressed()){
-			rectInputMouseLeft.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputMouseLeft.setProperty(UIElement.BackgroundProperty, pressed(200));
 		}else {
 			rectInputMouseLeft.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
 		
 		if(MC.mouseHandler.isRightPressed()){
-			rectInputMouseRight.bindProperty(UIElement.BackgroundProperty, GuiManager.buttonHoverBackgroundColor);
+			rectInputMouseRight.setProperty(UIElement.BackgroundProperty, pressed(240));
 		}else {
 			rectInputMouseRight.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
+	}
+
+	/** A held key lights up in the HUD colour. */
+	private static Shader pressed(int position) {
+		return Theme.solid(Theme.hud(position));
 	}
 }

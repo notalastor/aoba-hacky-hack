@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
 import net.aoba.gui.navigation.HudWindow;
@@ -31,8 +32,7 @@ public class FPSHud extends HudWindow {
 			Rectangle pos = position.getValue();
 			int fps = MC.getFps();
 			String fpsText = "FPS: " + fps;
-			renderer.drawString(fpsText, pos.x(), pos.y(),
-					GuiManager.foregroundColor.getValue(), GuiManager.fontSetting.getValue().getRenderer());
+			Theme.hudText(renderer, fpsText, pos.x(), pos.y(), GuiManager.fontSetting.getValue().getRenderer());
 		}
 		super.draw(renderer, partialTicks);
 	}
