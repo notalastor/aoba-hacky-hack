@@ -1,5 +1,6 @@
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,8 +30,11 @@ import net.minecraft.world.entity.monster.Enemy;
 public class MinimapHud extends HudWindow {
 	private static final int TEXTURE = 512;
 	private static final Shader MAP = Shader.image(new Color(255, 255, 255));
-	private static final Shader GOLD = Shader.solid(new Color(230, 180, 34));
-	private static final Shader GOLD_DARK = Shader.solid(new Color(150, 100, 18));
+	/** The rim follows the HUD gradient. */
+	private static Shader rim(float position) {
+		return Theme.solid(Theme.hud(position));
+	}
+
 	private static final Shader CRIMSON = Shader.solid(new Color(193, 18, 31));
 	private static final Shader WINE = Shader.solid(new Color(58, 13, 20));
 	private static final Shader PINK = Shader.solid(new Color(255, 45, 117));
@@ -185,7 +189,7 @@ public class MinimapHud extends HudWindow {
 
 	/** Gold rim, wine band and crimson inner line, with a gold stud on each diagonal. */
 	private static void drawFrame(Renderer2D renderer, float cx, float cy, float r, boolean round) {
-		Shader[] layers = { VOID, GOLD, GOLD_DARK, WINE, CRIMSON };
+		Shader[] layers = { VOID, rim(0), rim(90), WINE, CRIMSON };
 		float[] grow = { 9, 8, 6, 5, 2 };
 		for (int i = 0; i < layers.length; i++) {
 			float g = r + grow[i];
@@ -195,7 +199,7 @@ public class MinimapHud extends HudWindow {
 		float d = (r + 5) * (round ? 0.7071f : 1f);
 		for (int sx = -1; sx <= 1; sx += 2)
 			for (int sy = -1; sy <= 1; sy += 2)
-				diamond(renderer, cx + sx * d, cy + sy * d, 5, GOLD);
+				diamond(renderer, cx + sx * d, cy + sy * d, 5, rim(0));
 	}
 
 	private static void diamond(Renderer2D renderer, float x, float y, float r, Shader shader) {
@@ -318,7 +322,7 @@ public class MinimapHud extends HudWindow {
 			float reach = radius + 3;
 			double edge = round ? 1 : Math.max(Math.abs(dx), Math.abs(dy));
 			float x = cx + (float) (dx * reach / edge), y = cy + (float) (dy * reach / edge);
-			renderer.drawEllipse(x, y, 12, i == 0 ? GOLD : GOLD_DARK);
+			renderer.drawEllipse(x, y, 12, i == 0 ? rim(0) : rim(90));
 			renderer.drawEllipse(x, y, 11, i == 0 ? CRIMSON : VOID);
 			renderer.drawStringWithScale(letters[i], x - font.width(letters[i]), y - 8, BONE, 2f, font);
 		}

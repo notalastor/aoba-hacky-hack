@@ -187,6 +187,13 @@ public class InputHud extends HudWindow {
 		}else {
 			rectInputMouseRight.bindProperty(UIElement.BackgroundProperty, GuiManager.windowBackgroundColor);
 		}
+		rectInputForward.setProperty(UIElement.BorderProperty, pressed(0));
+		rectInputLeft.setProperty(UIElement.BorderProperty, pressed(40));
+		rectInputBackward.setProperty(UIElement.BorderProperty, pressed(80));
+		rectInputRight.setProperty(UIElement.BorderProperty, pressed(120));
+		rectInputJump.setProperty(UIElement.BorderProperty, pressed(160));
+		rectInputMouseLeft.setProperty(UIElement.BorderProperty, pressed(200));
+		rectInputMouseRight.setProperty(UIElement.BorderProperty, pressed(240));
 	}
 
 	/** A held key lights up in the HUD colour. */

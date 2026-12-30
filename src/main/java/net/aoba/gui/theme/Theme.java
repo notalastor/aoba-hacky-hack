@@ -176,6 +176,11 @@ public final class Theme {
 		return new Color((argb >> 16) & 255, (argb >> 8) & 255, argb & 255, (argb >>> 24) & 255);
 	}
 
+	/** How wide {@link Renderer2D#drawString} draws a text: it uses a scale of two. */
+	public static float width(String text, Font font) {
+		return Renderer2D.getStringWidth(text, font) * 2;
+	}
+
 	/** HUD text, coloured letter by letter along the gradient. */
 	public static void hudText(Renderer2D renderer, String text, float x, float y, Font font) {
 		if (!hudGradient.getValue()) {
@@ -185,7 +190,7 @@ public final class Theme {
 		int done = 0;
 		while (done < text.length()) {
 			int next = done + Character.charCount(text.codePointAt(done));
-			float at = x + Renderer2D.getStringWidth(text.substring(0, done), font);
+			float at = x + width(text.substring(0, done), font);
 			renderer.drawString(text.substring(done, next), at, y, solid(hud(at + y * 0.8f)), font);
 			done = next;
 		}
