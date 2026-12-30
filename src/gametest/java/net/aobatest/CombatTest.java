@@ -1044,7 +1044,10 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			logouts();
+			dump("net.minecraft.client.gui.GuiGraphicsExtractor", "blit", "text", "fill", "outline", "gradient");
+			dump("net.minecraft.client.gui.Hud", "hotbar", "slot");
+			dump("net.minecraft.client.gui.screens.inventory.AbstractContainerScreen", "extract", "label", "slot");
+			dump("net.minecraft.client.gui.screens.inventory.InventoryScreen", "extract");
 		}
 		context.waitTicks(60);
 		shot("audit_title");
