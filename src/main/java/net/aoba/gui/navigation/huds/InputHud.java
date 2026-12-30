@@ -99,8 +99,9 @@ public class InputHud extends HudWindow {
 			if (hud == this || hud == gui.minimapHud || hud == gui.armorHud || !hud.activated.getValue())
 				continue;
 			Rectangle r = hud.getActualSize();
+			// Text HUDs report a box narrower than their text.
 			float tall = Math.min(r.height(), 20);
-			if (r.x() >= right || r.x() + r.width() <= left || r.y() + tall <= top)
+			if (r.x() >= right || r.x() + Math.max(r.width(), 180) <= left || r.y() + tall <= top)
 				continue;
 			if (r.y() < free)
 				hud.position.setY(free);
