@@ -257,11 +257,11 @@ public class AobaClickScreen extends Screen {
 		if (measuring)
 			return;
 		int rgb = argb & 0xFFFFFF;
-		if (rgb != (GOLD & 0xFFFFFF) && rgb != (PINK & 0xFFFFFF)) {
+		if (scale < 2 || rgb != (GOLD & 0xFFFFFF) && rgb != (PINK & 0xFFFFFF)) {
 			renderer.drawStringWithScale(s, x, y, color(argb, x + y), scale, font);
 			return;
 		}
-		// Accent text runs through the gradient letter by letter.
+		// The large accent title runs through the gradient letter by letter.
 		float at = x;
 		for (int i = 0; i < s.length(); i++) {
 			String letter = s.substring(i, i + 1);

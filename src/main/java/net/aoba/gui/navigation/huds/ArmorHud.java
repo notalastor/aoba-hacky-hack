@@ -28,7 +28,7 @@ public class ArmorHud extends HudWindow {
 			EquipmentSlot.LEGS,
 			EquipmentSlot.FEET
 	};
-	private static final float ROW = 20, WIDTH = 120;
+	private static final float ROW = 20, WIDTH = 150;
 
 	public ArmorHud(int x, int y) {
 		super("ArmorHud", x, y, WIDTH, ROW * 4);
@@ -55,8 +55,8 @@ public class ArmorHud extends HudWindow {
 						int percent = (int) Math.round(100.0 * left / stack.getMaxDamage());
 						// The number is in the HUD colour, the percentage goes green to red.
 						String count = left + "  ";
-						Theme.hudText(renderer, count, pos.x() + 22, y + 5, font);
-						renderer.drawString(percent + "%", pos.x() + 22 + Renderer2D.getStringWidth(count, font), y + 5,
+						Theme.hudText(renderer, count, pos.x() + 22, y + 1, font);
+						renderer.drawString(percent + "%", pos.x() + 22 + Theme.width(count, font), y + 1,
 								Theme.solid(0xFF000000 | stack.getBarColor()), font);
 					}
 				}
