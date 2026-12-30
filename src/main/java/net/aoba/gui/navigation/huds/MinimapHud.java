@@ -204,6 +204,8 @@ public class MinimapHud extends HudWindow {
 	private static void drawFrame(Renderer2D renderer, float cx, float cy, float r, boolean round) {
 		Shader[] layers = { VOID, rim(0), rim(90), WINE, CRIMSON };
 		float[] grow = { 9, 8, 6, 5, 2 };
+		float rim = r + grow[1];
+		Theme.glow(renderer, cx - rim - 1, cy - rim - 1, rim * 2 + 2, rim * 2 + 2, round ? rim + 1 : 6, Theme.hud(0));
 		for (int i = 0; i < layers.length; i++) {
 			float g = r + grow[i];
 			// A fully rounded box is a circle with enough segments for large radii.

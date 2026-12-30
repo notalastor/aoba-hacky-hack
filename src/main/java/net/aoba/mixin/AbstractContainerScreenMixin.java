@@ -129,4 +129,11 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 			ci.cancel();
 		}
 	}
+
+	/** Neon on the durability bars in container slots. */
+	@Inject(method = "extractSlot", at = @At("TAIL"))
+	private void glowBar(net.minecraft.client.gui.GuiGraphicsExtractor graphics, net.minecraft.world.inventory.Slot slot,
+			int mouseX, int mouseY, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		net.aoba.gui.theme.VanillaSkin.durability(graphics, slot.getItem(), slot.x, slot.y);
+	}
 }

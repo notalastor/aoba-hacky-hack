@@ -70,12 +70,14 @@ public class InputHud extends HudWindow {
 
 	private void key(Renderer2D renderer, String label, float x, float y, float w, float h, boolean down) {
 		int color = Theme.hud(x + y);
+		Theme.glow(renderer, x, y, w, h, 5, color);
 		renderer.drawRoundedBox(x, y, w, h, 5,
 				Theme.solid(down ? color : Theme.shade(0xC8120508, false)));
 		renderer.drawRoundedBoxOutline(x, y, w, h, 5, 1.5f, Theme.solid(color));
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		renderer.drawShadowString(label, x + (w - Theme.width(label, font)) / 2, y + (h - 16) / 2,
 				Theme.solid(0xFFF4E9DC), Theme.solid(Theme.SHADOW), 2, font);
+		Theme.glare(Theme.on(renderer), x + 1, y + 1, w - 2, h - 2, 4, 1, false);
 	}
 
 	private void dockUnderMap() {

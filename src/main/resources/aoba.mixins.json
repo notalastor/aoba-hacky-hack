@@ -46,6 +46,7 @@
     "FramerateLimitTrackerMixin",
     "GuiMixin",
     "GuiGraphicsExtractorMixin",
+    "SlotDurabilityMixin",
     "GuiRendererMixin",
     "ScreenEffectRendererMixin",
     "ItemStackMixin",

@@ -13,6 +13,7 @@ import net.aoba.settings.Setting;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.FloatSetting;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
  * Two-colour gradients for the HUD and the client menu. Colours are built in
@@ -42,6 +43,18 @@ public final class Theme {
 			.displayName("Color Saturation").description("0 is grey.").defaultValue(0.16f).minValue(0f)
 			.maxValue(0.22f).step(0.01f).build();
 
+	public static final BooleanSetting neon = flag("ui_neon", "Neon Glow", false);
+	public static final FloatSetting neonBright = number("ui_neon_bright", "Neon Brightness", 0.8f, 0.1f, 1.5f, 0.1f);
+	public static final FloatSetting neonBloom = number("ui_neon_bloom", "Neon Bloom", 4f, 1f, 8f, 1f);
+	public static final BooleanSetting glare = flag("ui_glare", "Moving Glare", false);
+	public static final FloatSetting glareSize = number("ui_glare_size", "Glare Size", 140f, 20f, 500f, 10f);
+	public static final FloatSetting glareSpeed = number("ui_glare_speed", "Glare Speed", 600f, 100f, 2500f, 50f);
+	public static final FloatSetting glareBright = number("ui_glare_bright", "Glare Brightness", 0.3f, 0.05f, 0.8f, 0.05f);
+
+	/** The neon and glare settings, in menu order. */
+	public static final List<Setting<?>> EFFECTS = List.of(neon, neonBright, neonBloom, glare, glareSize, glareSpeed,
+			glareBright);
+
 	/** Every setting of the theme, in menu order. */
 	public static final List<Setting<?>> SETTINGS = List.of(hudHueA, hudHueB, hudCycle, hudGradient, clientHueA,
 			clientHueB, clientCycle, speed, brightness, saturation);
@@ -60,12 +73,18 @@ public final class Theme {
 				.minValue(0f).maxValue(360f).step(5f).build();
 	}
 
+	private static FloatSetting number(String id, String name, float value, float min, float max, float step) {
+		return FloatSetting.builder().id(id).displayName(name).defaultValue(value).minValue(min).maxValue(max)
+				.step(step).build();
+	}
+
 	private static BooleanSetting flag(String id, String name, boolean value) {
 		return BooleanSetting.builder().id(id).displayName(name).defaultValue(value).build();
 	}
 
 	public static void register() {
 		SETTINGS.forEach(SettingManager::registerGlobalSetting);
+		EFFECTS.forEach(SettingManager::registerGlobalSetting);
 	}
 
 	// ---- colours
@@ -167,6 +186,110 @@ public final class Theme {
 		return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
 	}
 
+	// ---- neon and glare
+
+	/** Fills a rectangle, whatever is drawing. */
+	public interface Rects {
+		void fill(float x, float y, float width, float height, int argb);
+	}
+
+	public static Rects on(Renderer2D renderer) {
+		return (x, y, w, h, c) -> renderer.drawBox(x, y, w, h, solid(c));
+	}
+
+	public static Rects on(GuiGraphicsExtractor graphics) {
+		return (x, y, w, h, c) -> graphics.fill(Math.round(x), Math.round(y), Math.round(x + w), Math.round(y + h), c);
+	}
+
+	private static int withAlpha(int argb, float alpha) {
+		// Coarse steps keep the number of cached shaders small.
+		return (argb & 0xFFFFFF) | (Math.max(0, Math.min(255, (int) (alpha * 255))) & 0xFC) << 24;
+	}
+
+	private static int glowAlpha(int argb, int ring, int rings) {
+		float fade = 1 - (ring - 1f) / rings;
+		return withAlpha(argb, neonBright.getValue() * 0.4f * fade * fade);
+	}
+
+	/** Light bleeding out of a box, drawn as fading rings. */
+	public static void glow(Renderer2D renderer, float x, float y, float w, float h, float radius, int argb) {
+		if (!neon.getValue())
+			return;
+		int rings = Math.round(neonBloom.getValue());
+		for (int k = 1; k <= rings; k++)
+			renderer.drawRoundedBoxOutline(x - k, y - k, w + k * 2, h + k * 2, radius + k, 1,
+					solid(glowAlpha(argb, k, rings)));
+	}
+
+	/** The same for the hotbar and slots, which are drawn by the game. */
+	public static void glow(Rects out, int x, int y, int w, int h, int argb, float strength) {
+		if (!neon.getValue())
+			return;
+		int rings = Math.max(1, Math.round(neonBloom.getValue() * strength));
+		for (int k = 1; k <= rings; k++) {
+			int color = glowAlpha(argb, k, rings);
+			out.fill(x - k, y - k, w + k * 2, 1, color);
+			out.fill(x - k, y + h + k - 1, w + k * 2, 1, color);
+			out.fill(x - k, y - k + 1, 1, h + k * 2 - 2, color);
+			out.fill(x + w + k - 1, y - k + 1, 1, h + k * 2 - 2, color);
+		}
+	}
+
+	/** How strongly the moving glare lights a point on screen, 0 to 1. */
+	public static float shine(float x, float y) {
+		if (!glare.getValue())
+			return 0;
+		float half = glareSize.getValue() / 2;
+		float t = 1 - Math.abs(x + y * 0.6f - glareHead()) / half;
+		return t > 0 ? t * t : 0;
+	}
+
+	private static float glareHead() {
+		double run = 3000 + glareSize.getValue();
+		return (float) (seconds() * glareSpeed.getValue() % run) - glareSize.getValue() / 2;
+	}
+
+	/**
+	 * The part of the glare crossing a box: a slanted band that runs from the first
+	 * colour into the second, like an aurora. {@code unit} turns the box's
+	 * coordinates into screen ones.
+	 */
+	public static void glare(Rects out, float x, float y, float w, float h, float cell, float unit, boolean client) {
+		if (!glare.getValue())
+			return;
+		float half = glareSize.getValue() / 2, head = glareHead(), strength = glareBright.getValue();
+		for (float cy = y; cy < y + h; cy += cell) {
+			float high = Math.min(cell, y + h - cy);
+			float middle = (cy + high / 2) * unit * 0.6f;
+			float from = (head - half - middle) / unit, to = (head + half - middle) / unit;
+			if (to < x || from > x + w)
+				continue;
+			// Cells stay on one grid so that the band does not shimmer as it moves.
+			float first = x + (float) Math.floor(Math.max(0, from - x) / cell) * cell;
+			for (float cx = first; cx < Math.min(x + w, to); cx += cell) {
+				float wide = Math.min(cell, x + w - cx);
+				float offset = ((cx + wide / 2) * unit + middle - head) / half;
+				float t = 1 - Math.abs(offset);
+				if (t <= 0)
+					continue;
+				float along = 130 * (offset + 1);
+				int color = mixWhite(client ? client(along) : hud(along), t * t * 0.6f);
+				int argb = withAlpha(color, strength * t * t);
+				if (argb >>> 24 > 0)
+					out.fill(cx, cy, wide, high, argb);
+			}
+		}
+	}
+
+	private static int mixWhite(int argb, float amount) {
+		int out = argb & 0xFF000000;
+		for (int shift = 0; shift < 24; shift += 8) {
+			int value = (argb >> shift) & 255;
+			out |= (int) (value + (255 - value) * amount) << shift;
+		}
+		return out;
+	}
+
 	// ---- drawing
 
 	public static Shader solid(int argb) {
@@ -194,8 +317,26 @@ public final class Theme {
 		while (done < text.length()) {
 			int next = done + Character.charCount(text.codePointAt(done));
 			float at = x + width(text.substring(0, done), font);
-			renderer.drawShadowString(text.substring(done, next), at, y, solid(hud(at + y * 0.8f)), solid(SHADOW), 2, font);
+			glowText(renderer, text.substring(done, next), at, y, hud(at + y * 0.8f), font);
 			done = next;
 		}
+	}
+
+	/** Text with a shadow, or with a halo of its own colour when neon is on. */
+	public static void glowText(Renderer2D renderer, String text, float x, float y, int argb, Font font) {
+		int color = mixWhite(argb, shine(x, y) * 0.8f);
+		if (!neon.getValue()) {
+			renderer.drawShadowString(text, x, y, solid(color), solid(SHADOW), 2, font);
+			return;
+		}
+		renderer.drawStringWithScale(text, x + 2, y + 2, solid(SHADOW), 2, font);
+		Shader halo = solid(withAlpha(argb, neonBright.getValue() * 0.18f));
+		float spread = 1 + neonBloom.getValue() * 0.35f;
+		for (int i = 0; i < 8; i++) {
+			double a = Math.PI / 4 * i;
+			renderer.drawStringWithScale(text, x + (float) Math.cos(a) * spread, y + (float) Math.sin(a) * spread, halo,
+					2, font);
+		}
+		renderer.drawStringWithScale(text, x, y, solid(color), 2, font);
 	}
 }

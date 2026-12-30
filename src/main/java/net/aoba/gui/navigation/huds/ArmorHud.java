@@ -63,6 +63,7 @@ public class ArmorHud extends HudWindow {
 				piece(renderer, graphics, font, MC.player.getItemBySlot(ARMOR_SLOTS[i]), x, row);
 				row += ROW;
 			}
+			Theme.glare(Theme.on(renderer), x + 2, y + 2, WIDTH - 4, HEIGHT - 4, 4, 1, false);
 		}
 
 		super.draw(renderer, partialTicks);
@@ -93,6 +94,7 @@ public class ArmorHud extends HudWindow {
 	}
 
 	private static void frame(Renderer2D renderer, float x, float y) {
+		Theme.glow(renderer, x, y, WIDTH, HEIGHT, 8, Theme.hud(y + HEIGHT / 2));
 		renderer.drawRoundedBoxOutline(x, y, WIDTH, HEIGHT, 8, 1.5f,
 				Shader.gradient(Theme.color(tone(y, 0xB0)), Theme.color(tone(y + HEIGHT, 0xB0)), 90));
 		// Corner brackets.
@@ -100,6 +102,8 @@ public class ArmorHud extends HudWindow {
 			boolean right = (corner & 1) != 0, bottom = corner > 1;
 			float cx = right ? x + WIDTH - 5 : x + 5, cy = bottom ? y + HEIGHT - 5 : y + 5;
 			Shader color = Theme.solid(Theme.hud(cx + cy));
+			Theme.glow(renderer, right ? cx - 12 : cx, bottom ? cy - 2 : cy, 12, 2, 1, Theme.hud(cx + cy));
+			Theme.glow(renderer, right ? cx - 2 : cx, bottom ? cy - 12 : cy, 2, 12, 1, Theme.hud(cx + cy));
 			renderer.drawBox(right ? cx - 12 : cx, bottom ? cy - 2 : cy, 12, 2, color);
 			renderer.drawBox(right ? cx - 2 : cx, bottom ? cy - 12 : cy, 2, 12, color);
 		}
@@ -121,11 +125,11 @@ public class ArmorHud extends HudWindow {
 		boolean low = left < 0.2f;
 		float bx = x + 50, by = y + 26, bw = WIDTH - 62;
 		String percent = Math.round(left * 100) + "%";
-		renderer.drawShadowString(percent, bx, y + 5, Theme.solid(low ? LOW : Theme.hud(bx + y)),
-				Theme.solid(Theme.SHADOW), 2, font);
+		Theme.glowText(renderer, percent, bx, y + 5, low ? LOW : Theme.hud(bx + y), font);
 
 		renderer.drawRoundedBox(bx, by, bw, 7, 3, Theme.solid(0xC0000000));
 		float fill = Math.max(4, bw * left);
+		Theme.glow(renderer, bx, by, fill, 7, 3, low ? LOW : Theme.hud(bx + fill / 2 + y));
 		renderer.drawRoundedBox(bx, by, fill, 7, 3, low ? Theme.solid(LOW) : across(bx, y, fill, 0xFF));
 		renderer.drawRoundedBoxOutline(bx - 1, by - 1, bw + 2, 9, 4, 1, Theme.solid(tone(bx + y, 0x80)));
 	}
