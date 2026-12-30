@@ -73,6 +73,7 @@ import net.aoba.module.modules.render.EntityESP;
 import net.aoba.module.modules.render.FocusFps;
 import net.aoba.module.modules.render.Fullbright;
 import net.aoba.module.modules.render.ItemESP;
+import net.aoba.module.modules.render.LogoutSpots;
 import net.aoba.module.modules.render.NoRender;
 import net.aoba.module.modules.render.POV;
 import net.aoba.module.modules.render.BlockESP;
@@ -194,6 +195,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public SpawnerESP spawneresp = new SpawnerESP();
 	public ChunkBorders chunkborders = new ChunkBorders();
 	public ChunkTrails chunktrails = new ChunkTrails();
+	public LogoutSpots logoutspots = new LogoutSpots();
 	public NetherTravel nethertravel = new NetherTravel();
 	public AutoWither autowither = new AutoWither();
 	public Lavacast lavacast = new Lavacast();
