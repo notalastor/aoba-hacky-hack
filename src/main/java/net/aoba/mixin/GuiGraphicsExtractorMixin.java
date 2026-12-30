@@ -23,14 +23,26 @@ public class GuiGraphicsExtractorMixin {
 	@Inject(method = "blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", at = @At("HEAD"), cancellable = true)
 	private void themeSprite(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
 			CallbackInfo ci) {
-		if (VanillaSkin.sprite((GuiGraphicsExtractor) (Object) this, pipeline, sprite, x, y, width, height))
+		GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
+		if (VanillaSkin.button(graphics, sprite, x, y, width, height, 1)
+				|| VanillaSkin.sprite(graphics, pipeline, sprite, x, y, width, height))
 			ci.cancel();
 	}
 
 	@Inject(method = "blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V", at = @At("HEAD"), cancellable = true)
 	private void themeTintedSprite(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
 			int color, CallbackInfo ci) {
-		if (VanillaSkin.sprite((GuiGraphicsExtractor) (Object) this, pipeline, sprite, x, y, width, height))
+		GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
+		if (VanillaSkin.button(graphics, sprite, x, y, width, height, (color >>> 24) / 255f)
+				|| VanillaSkin.sprite(graphics, pipeline, sprite, x, y, width, height))
+			ci.cancel();
+	}
+
+	/** Buttons fading in on the title screen. */
+	@Inject(method = "blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIF)V", at = @At("HEAD"), cancellable = true)
+	private void themeFadingButton(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
+			float alpha, CallbackInfo ci) {
+		if (VanillaSkin.button((GuiGraphicsExtractor) (Object) this, sprite, x, y, width, height, alpha))
 			ci.cancel();
 	}
 
