@@ -1,0 +1,184 @@
+package net.aoba.gui.theme;
+
+import static net.aoba.AobaClient.MC;
+
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
+
+/**
+ * The hotbar and container screens in the HUD colours. Containers are recoloured
+ * at run time from the game's (or resource pack's) own textures: a dark base
+ * layer and a white edge layer that is tinted along the HUD gradient.
+ */
+public final class VanillaSkin {
+	/** A recoloured texture, rebuilt when the HUD hue or saturation changes. */
+	private record Skin(Identifier base, Identifier edges, int width, int height, int key) {
+	}
+
+	private static final Map<Identifier, Skin> SKINS = new HashMap<>();
+	private static final int PANEL = 0xF0120508, SLOT = 0xFF2C0E17, HOLE = 0xFF0A0204;
+
+	private VanillaSkin() {
+	}
+
+	private static int key() {
+		// While colour changing, the dark layer keeps the first hue; only the edges move.
+		return Math.round(Theme.hudHueA.getValue()) * 100 + Math.round(Theme.saturation.getValue() * 100);
+	}
+
+	private static int dark(int argb) {
+		return Theme.hudCycle.getValue() ? argb : Theme.shade(argb, false);
+	}
+
+	// ---- containers
+
+	/** Draws the themed version of a container texture; false leaves vanilla to draw it. */
+	public static boolean container(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture, int x,
+			int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+		String path = texture.getPath();
+		if (!texture.getNamespace().equals("minecraft") || !path.startsWith("textures/gui/container/"))
+			return false;
+		Skin skin = skin(texture);
+		if (skin == null)
+			return false;
+		graphics.blit(pipeline, skin.base, x, y, u, v, width, height, textureWidth, textureHeight);
+		for (int sx = 0; sx < width; sx += 8)
+			graphics.blit(pipeline, skin.edges, x + sx, y, u + sx, v, Math.min(8, width - sx), height, textureWidth,
+					textureHeight, Theme.hud((x + sx) * 2 + y));
+		return true;
+	}
+
+	/** Creative inventory tabs are sprites; theme them too. */
+	public static boolean sprite(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x,
+			int y, int width, int height) {
+		if (!sprite.getNamespace().equals("minecraft"))
+			return false;
+		String path = sprite.getPath();
+		if (path.equals("hud/hotbar"))
+			hotbar(graphics, x, y);
+		else if (path.equals("hud/hotbar_selection"))
+			outline(graphics, x, y, width, height, 2, 255);
+		else if (path.equals("hud/hotbar_offhand_left"))
+			slot(graphics, x, y + 1, 22);
+		else if (path.equals("hud/hotbar_offhand_right"))
+			slot(graphics, x + 7, y + 1, 22);
+		else if (path.startsWith("container/creative_inventory/tab_")) {
+			Skin skin = skin(Identifier.fromNamespaceAndPath("minecraft", "textures/gui/sprites/" + path + ".png"));
+			if (skin == null)
+				return false;
+			graphics.blit(pipeline, skin.base, x, y, 0, 0, width, height, skin.width, skin.height);
+			graphics.blit(pipeline, skin.edges, x, y, 0, 0, width, height, skin.width, skin.height,
+					Theme.hud(x * 2 + y));
+		} else
+			return false;
+		return true;
+	}
+
+	private static Skin skin(Identifier source) {
+		int key = key() * 2 + (Theme.hudCycle.getValue() ? 1 : 0);
+		Skin skin = SKINS.get(source);
+		if (skin != null && skin.key == key)
+			return skin;
+		try (InputStream in = MC.getResourceManager().getResource(source).orElseThrow().open();
+				NativeImage image = NativeImage.read(in)) {
+			int w = image.getWidth(), h = image.getHeight();
+			String name = source.getPath().replace("textures/gui/", "").replace(".png", "");
+			Identifier baseId = Identifier.fromNamespaceAndPath("aoba", "dynamic/skin/" + name);
+			Identifier edgeId = Identifier.fromNamespaceAndPath("aoba", "dynamic/skin_edges/" + name);
+			DynamicTexture base = new DynamicTexture(() -> "aoba_skin", w, h, true);
+			DynamicTexture edges = new DynamicTexture(() -> "aoba_skin_edges", w, h, true);
+			for (int y = 0; y < h; y++)
+				for (int x = 0; x < w; x++)
+					recolour(image, x, y, base.getPixels(), edges.getPixels());
+			base.upload();
+			edges.upload();
+			MC.getTextureManager().register(baseId, base);
+			MC.getTextureManager().register(edgeId, edges);
+			skin = new Skin(baseId, edgeId, w, h, key);
+			SKINS.put(source, skin);
+			return skin;
+		} catch (Exception e) {
+			com.mojang.logging.LogUtils.getLogger().warn("Could not theme {}", source, e);
+			return null;
+		}
+	}
+
+	/** Grey vanilla shades become dark fills and coloured edges; anything coloured is kept. */
+	private static void recolour(NativeImage image, int x, int y, NativeImage base, NativeImage edges) {
+		int argb = image.getPixel(x, y);
+		int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+		int fill = argb, edge = 0;
+		if ((argb >>> 24) > 200 && Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) < 12) {
+			if (r >= 250) { // Lit edge.
+				fill = dark(PANEL);
+				edge = 0x70FFFFFF;
+			} else if (r >= 160) { // Panel.
+				fill = dark(PANEL);
+			} else if (r >= 120) { // Slot.
+				fill = dark(SLOT);
+			} else if (r >= 60) { // Shadow.
+				fill = dark(PANEL);
+				edge = 0x60FFFFFF;
+			} else if (r >= 20) { // Slot edge.
+				fill = dark(PANEL);
+				edge = 0x90FFFFFF;
+			} else if (black(image, x - 1, y) && black(image, x + 1, y) && black(image, x, y - 1)
+					&& black(image, x, y + 1)) { // Inside of the player preview.
+				fill = dark(HOLE);
+			} else { // Outline.
+				fill = dark(PANEL);
+				edge = 0xE0FFFFFF;
+			}
+		}
+		base.setPixel(x, y, fill);
+		edges.setPixel(x, y, edge);
+	}
+
+	private static boolean black(NativeImage image, int x, int y) {
+		if (x < 0 || y < 0 || x >= image.getWidth() || y >= image.getHeight())
+			return false;
+		int argb = image.getPixel(x, y);
+		return (argb >>> 24) > 200 && (argb & 0xE0E0E0) == 0;
+	}
+
+	// ---- hotbar
+
+	private static void hotbar(GuiGraphicsExtractor graphics, int x, int y) {
+		graphics.fill(x, y, x + 182, y + 22, Theme.shade(0xC8120508, false));
+		for (int i = 0; i < 9; i++) {
+			graphics.fill(x + 2 + i * 20, y + 2, x + 20 + i * 20, y + 20, Theme.shade(0xB02C0E17, false));
+			outline(graphics, x + 1 + i * 20, y + 1, 20, 20, 1, 90);
+		}
+		outline(graphics, x, y, 182, 22, 1, 255);
+	}
+
+	private static void slot(GuiGraphicsExtractor graphics, int x, int y, int size) {
+		graphics.fill(x, y, x + size, y + size, Theme.shade(0xC8120508, false));
+		outline(graphics, x, y, size, size, 1, 255);
+	}
+
+	/** A rectangle outline that follows the HUD gradient from left to right. */
+	private static void outline(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int thick,
+			int alpha) {
+		for (int sx = 0; sx < width; sx += 4) {
+			int to = x + Math.min(width, sx + 4);
+			int color = colour(x + sx, y, alpha);
+			graphics.fill(x + sx, y, to, y + thick, color);
+			graphics.fill(x + sx, y + height - thick, to, y + height, color);
+		}
+		graphics.fill(x, y + thick, x + thick, y + height - thick, colour(x, y, alpha));
+		graphics.fill(x + width - thick, y + thick, x + width, y + height - thick, colour(x + width, y, alpha));
+	}
+
+	private static int colour(int x, int y, int alpha) {
+		return (Theme.hud(x * 2 + y) & 0xFFFFFF) | alpha << 24;
+	}
+}

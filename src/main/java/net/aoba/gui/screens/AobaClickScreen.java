@@ -1,5 +1,6 @@
 package net.aoba.gui.screens;
 
+import net.aoba.gui.theme.Theme;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -196,7 +197,30 @@ public class AobaClickScreen extends Screen {
 
 	// ---- drawing helpers
 
+	/** Built-in accents follow the picked client gradient; the dark reds take its first hue. */
+	private static int themed(int argb, float position) {
+		int rgb = argb & 0xFFFFFF, a = argb & 0xFF000000;
+		if (rgb == (GOLD & 0xFFFFFF) || rgb == (PINK & 0xFFFFFF))
+			return a | (Theme.client(rgb == (PINK & 0xFFFFFF) ? position + 90 : position) & 0xFFFFFF);
+		if (rgb == (CRIMSON & 0xFFFFFF))
+			return a | (Theme.clientFill(position) & 0xFFFFFF);
+		for (int dark : new int[] { VOID, BAR, CARD, CARD_HOVER, LINE, TRACK, FADED })
+			if (rgb == (dark & 0xFFFFFF))
+				return Theme.shade(argb, true);
+		return argb;
+	}
+
 	private static Shader color(int argb) {
+		return color(argb, 0);
+	}
+
+	private static Shader color(int argb, float position) {
+		return raw(themed(argb, position));
+	}
+
+	private static Shader raw(int argb) {
+		if (SHADERS.size() > 4000)
+			SHADERS.clear();
 		return SHADERS.computeIfAbsent(argb, c -> Shader
 				.solid(new Color((c >> 16) & 255, (c >> 8) & 255, c & 255, (c >>> 24) & 255)));
 	}
@@ -215,18 +239,35 @@ public class AobaClickScreen extends Screen {
 	}
 
 	private void box(float x, float y, float w, float h, float r, int argb) {
-		if (!measuring)
-			renderer.drawRoundedBox(x, y, w, h, r, color(argb));
+		if (measuring)
+			return;
+		int rgb = argb & 0xFFFFFF;
+		boolean accent = rgb == (GOLD & 0xFFFFFF) || rgb == (PINK & 0xFFFFFF) || rgb == (CRIMSON & 0xFFFFFF);
+		renderer.drawRoundedBox(x, y, w, h, r, accent && w > 60
+				? Shader.gradient(Theme.color(themed(argb, x + y)), Theme.color(themed(argb, x + y + Math.min(w, 260))), 0)
+				: color(argb, x + y));
 	}
 
 	private void dot(float x, float y, float r, int argb) {
 		if (!measuring)
-			renderer.drawEllipse(x, y, r, color(argb));
+			renderer.drawEllipse(x, y, r, color(argb, x + y));
 	}
 
 	private void text(String s, float x, float y, int argb, float scale) {
-		if (!measuring)
-			renderer.drawStringWithScale(s, x, y, color(argb), scale, font);
+		if (measuring)
+			return;
+		int rgb = argb & 0xFFFFFF;
+		if (rgb != (GOLD & 0xFFFFFF) && rgb != (PINK & 0xFFFFFF)) {
+			renderer.drawStringWithScale(s, x, y, color(argb, x + y), scale, font);
+			return;
+		}
+		// Accent text runs through the gradient letter by letter.
+		float at = x;
+		for (int i = 0; i < s.length(); i++) {
+			String letter = s.substring(i, i + 1);
+			renderer.drawStringWithScale(letter, at, y, color(argb, at + y), scale, font);
+			at += font.width(letter) * scale;
+		}
 	}
 
 	private String fit(String s, float width, float scale) {
@@ -479,6 +520,11 @@ public class AobaClickScreen extends Screen {
 		cards.add(new Card("menu", "Menu", "Key, sounds and font", null, null, panel -> {
 			for (Setting<?> setting : List.<Setting<?>>of(gui.clickGuiButton, GuiManager.guiSounds,
 					GuiManager.guiAnimations, GuiManager.enableCustomTitle, GuiManager.fontSetting))
+				panel.setting(setting);
+		}));
+		cards.add(new Card("theme", "Gradient colors", "HUD and client, color changing", null, null, panel -> {
+			panel.note("Hue: 20 red, 85 gold, 145 green, 250 blue, 320 purple. All keep the same brightness.");
+			for (Setting<?> setting : Theme.SETTINGS)
 				panel.setting(setting);
 		}));
 		cards.add(new Card("look", "Colors and style", "HUD and map panel colors", null, null, panel -> {
@@ -803,7 +849,7 @@ public class AobaClickScreen extends Screen {
 			} else if (setting instanceof StringSetting string) {
 				field(id, name, string.getValue(), string::setValue);
 			} else if (setting instanceof ColorSetting tint) {
-				swatch(id, name, color(0xFF000000 | rgb(tint.getValue())), () -> {
+				swatch(id, name, raw(0xFF000000 | rgb(tint.getValue())), () -> {
 					int next = nextColor(rgb(tint.getValue()));
 					tint.setValue(new Color((next >> 16) & 255, (next >> 8) & 255, next & 255,
 							Math.round(tint.getValue().getAlpha() * 255)));

@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.theme.Theme;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
 import net.aoba.gui.navigation.HudWindow;
@@ -31,8 +32,7 @@ public class NetherCoordsHud extends HudWindow {
 			Rectangle pos = position.getValue();
 			String coordsText = String.format("X: %.1f, Y: %.1f, Z: %.1f", MC.player.getX() * 8, MC.player.getY(),
 					MC.player.getZ() * 8);
-			renderer.drawString(coordsText, pos.x(), pos.y(),
-					GuiManager.foregroundColor.getValue(), GuiManager.fontSetting.getValue().getRenderer());
+			Theme.hudText(renderer, coordsText, pos.x(), pos.y(), GuiManager.fontSetting.getValue().getRenderer());
 		}
 
 		super.draw(renderer, partialTicks);

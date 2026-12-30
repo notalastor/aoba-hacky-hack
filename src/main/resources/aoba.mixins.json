@@ -45,6 +45,7 @@
     "FoodDataMixin",
     "FramerateLimitTrackerMixin",
     "GuiMixin",
+    "GuiGraphicsExtractorMixin",
     "GuiRendererMixin",
     "ScreenEffectRendererMixin",
     "ItemStackMixin",

@@ -8,17 +8,18 @@
 
 package net.aoba.gui.navigation.huds;
 
+import net.aoba.gui.GuiManager;
 import net.aoba.gui.UIElement;
-import net.aoba.gui.components.GridComponent;
-import net.aoba.gui.components.ItemPreviewComponent;
 import net.aoba.gui.navigation.HudWindow;
-import net.aoba.gui.types.GridDefinition;
-import net.aoba.gui.types.GridDefinition.RelativeUnit;
-import net.aoba.gui.types.SizeToContent;
-import net.aoba.gui.types.Thickness;
+import net.aoba.gui.theme.Theme;
+import net.aoba.gui.types.Rectangle;
+import net.aoba.gui.types.ResizeMode;
+import net.aoba.rendering.Renderer2D;
+import net.minecraft.client.gui.Font;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
+/** The worn armor with the durability left on each piece. */
 public class ArmorHud extends HudWindow {
 
 	private static final EquipmentSlot[] ARMOR_SLOTS = {
@@ -27,36 +28,42 @@ public class ArmorHud extends HudWindow {
 			EquipmentSlot.LEGS,
 			EquipmentSlot.FEET
 	};
-
-	private final ItemPreviewComponent[] slots = new ItemPreviewComponent[ARMOR_SLOTS.length];
+	private static final float ROW = 20, WIDTH = 120;
 
 	public ArmorHud(int x, int y) {
-		super("ArmorHud", x, y);
-		setProperty(UIElement.MinWidthProperty, 16f);
-		setProperty(UIElement.MinHeightProperty, 64f);
-		setProperty(UIElement.PaddingProperty, new Thickness(0f));
-
-		GridComponent grid = new GridComponent();
-		for (int i = 0; i < ARMOR_SLOTS.length; i++) {
-			grid.addRowDefinition(new GridDefinition(1f, RelativeUnit.Relative));
-		}
-		for (int i = 0; i < ARMOR_SLOTS.length; i++) {
-			slots[i] = new ItemPreviewComponent();
-			grid.addChild(slots[i]);
-		}
-		setContent(grid);
-		setSizeToContent(SizeToContent.None);
+		super("ArmorHud", x, y, WIDTH, ROW * 4);
+		setProperty(UIElement.MinWidthProperty, WIDTH);
+		setProperty(UIElement.MaxWidthProperty, WIDTH);
+		setProperty(UIElement.MinHeightProperty, ROW * 4);
+		setProperty(UIElement.MaxHeightProperty, ROW * 4);
+		resizeMode = ResizeMode.None;
 	}
 
 	@Override
-	public void update() {
-		super.update();
-		if (MC.player == null)
-			return;
-
-		for (int i = 0; i < ARMOR_SLOTS.length; i++) {
-			ItemStack stack = MC.player.getItemBySlot(ARMOR_SLOTS[i]);
-			slots[i].setProperty(ItemPreviewComponent.ItemStackProperty, stack);
+	public void draw(Renderer2D renderer, float partialTicks) {
+		boolean isVisible = getProperty(UIElement.IsVisibleProperty);
+		if (isVisible && MC.player != null) {
+			Rectangle pos = position.getValue();
+			Font font = GuiManager.fontSetting.getValue().getRenderer();
+			float y = pos.y();
+			for (EquipmentSlot slot : ARMOR_SLOTS) {
+				ItemStack stack = MC.player.getItemBySlot(slot);
+				if (!stack.isEmpty()) {
+					renderer.drawItem(stack, pos.x() + 1, y + 1);
+					if (stack.isDamageableItem()) {
+						int left = stack.getMaxDamage() - stack.getDamageValue();
+						int percent = (int) Math.round(100.0 * left / stack.getMaxDamage());
+						// The number is in the HUD colour, the percentage goes green to red.
+						String count = left + "  ";
+						Theme.hudText(renderer, count, pos.x() + 22, y + 5, font);
+						renderer.drawString(percent + "%", pos.x() + 22 + Renderer2D.getStringWidth(count, font), y + 5,
+								Theme.solid(0xFF000000 | stack.getBarColor()), font);
+					}
+				}
+				y += ROW;
+			}
 		}
+
+		super.draw(renderer, partialTicks);
 	}
 }
