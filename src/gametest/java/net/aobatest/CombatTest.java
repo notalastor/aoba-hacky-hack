@@ -493,6 +493,12 @@ public class CombatTest implements FabricClientGameTest {
 			});
 			context.waitTicks(40);
 			shot("audit_t1_hud");
+			keys(true, "w", "jump");
+			context.waitTicks(3);
+			shot("audit_t1b_keys");
+			keys(false, "w", "jump");
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 10");
+			context.waitTicks(20);
 			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
 			shot("audit_t2_inventory");
 			screen(c -> null);
