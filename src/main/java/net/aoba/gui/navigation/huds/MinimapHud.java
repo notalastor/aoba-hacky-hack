@@ -60,6 +60,19 @@ public class MinimapHud extends HudWindow {
 		resizeMode = ResizeMode.WidthAndHeight;
 	}
 
+	private float infoBottom;
+
+	/** Middle of the free space right under the map and its text, or null while there is no map. */
+	public Rectangle underMap() {
+		WorldMap module = Aoba.getInstance().moduleManager.worldmap;
+		if (!activated.getValue() && !getProperty(UIElement.IsVisibleProperty) || !module.state.getValue()
+				|| infoBottom == 0 || enlarge > 0)
+			return null;
+		Rectangle pos = getActualSize();
+		float size = Math.min(pos.width(), pos.height() - 76);
+		return new Rectangle(pos.x() + size / 2, infoBottom + 8, 0f, 0f);
+	}
+
 	@Override
 	public void draw(Renderer2D renderer, float partialTicks) {
 		WorldMap module = Aoba.getInstance().moduleManager.worldmap;
@@ -347,6 +360,7 @@ public class MinimapHud extends HudWindow {
 			renderer.drawShadowString(line, cx - w / 2, y + 3, BONE, VOID, scale, font);
 			y += 10 * scale + 3;
 		}
+		infoBottom = y;
 	}
 
 	private static String title(String id) {

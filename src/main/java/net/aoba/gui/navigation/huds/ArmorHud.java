@@ -15,11 +15,13 @@ import net.aoba.gui.theme.Theme;
 import net.aoba.gui.types.Rectangle;
 import net.aoba.gui.types.ResizeMode;
 import net.aoba.rendering.Renderer2D;
+import net.aoba.rendering.shaders.Shader;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
-/** The worn armor with the durability left on each piece. */
+/** A framed panel with the worn armor and a durability bar for each piece. */
 public class ArmorHud extends HudWindow {
 
 	private static final EquipmentSlot[] ARMOR_SLOTS = {
@@ -28,42 +30,103 @@ public class ArmorHud extends HudWindow {
 			EquipmentSlot.LEGS,
 			EquipmentSlot.FEET
 	};
-	private static final float ROW = 20, WIDTH = 150;
+	private static final float ROW = 40, WIDTH = 132, HEIGHT = ROW * 4 + 12;
+	private static final int LOW = 0xFFFF4040;
 
 	public ArmorHud(int x, int y) {
-		super("ArmorHud", x, y, WIDTH, ROW * 4);
+		super("ArmorHud", x, y, WIDTH, HEIGHT);
 		setProperty(UIElement.MinWidthProperty, WIDTH);
 		setProperty(UIElement.MaxWidthProperty, WIDTH);
-		setProperty(UIElement.MinHeightProperty, ROW * 4);
-		setProperty(UIElement.MaxHeightProperty, ROW * 4);
+		setProperty(UIElement.MinHeightProperty, HEIGHT);
+		setProperty(UIElement.MaxHeightProperty, HEIGHT);
 		resizeMode = ResizeMode.None;
 	}
 
 	@Override
 	public void draw(Renderer2D renderer, float partialTicks) {
 		boolean isVisible = getProperty(UIElement.IsVisibleProperty);
-		if (isVisible && MC.player != null) {
+		if (isVisible && MC.player != null && wearsArmor()) {
+			keepInCorner();
 			Rectangle pos = position.getValue();
+			float x = pos.x(), y = pos.y();
+			// Drawn by the game so that it stays behind the item icons.
+			GuiGraphicsExtractor graphics = renderer.getDrawContext();
+			graphics.fill((int) x + 2, (int) y + 2, (int) (x + WIDTH) - 2, (int) (y + HEIGHT) - 2,
+					Theme.shade(0xC0120508, false));
+			frame(renderer, x, y);
+
 			Font font = GuiManager.fontSetting.getValue().getRenderer();
-			float y = pos.y();
-			for (EquipmentSlot slot : ARMOR_SLOTS) {
-				ItemStack stack = MC.player.getItemBySlot(slot);
-				if (!stack.isEmpty()) {
-					renderer.drawItem(stack, pos.x() + 1, y + 1);
-					if (stack.isDamageableItem()) {
-						int left = stack.getMaxDamage() - stack.getDamageValue();
-						int percent = (int) Math.round(100.0 * left / stack.getMaxDamage());
-						// The number is in the HUD colour, the percentage goes green to red.
-						String count = left + "  ";
-						Theme.hudText(renderer, count, pos.x() + 22, y + 1, font);
-						renderer.drawShadowString(percent + "%", pos.x() + 22 + Theme.width(count, font), y + 1,
-								Theme.solid(0xFF000000 | stack.getBarColor()), Theme.solid(Theme.SHADOW), 2, font);
-					}
-				}
-				y += ROW;
+			float row = y + 6;
+			for (int i = 0; i < ARMOR_SLOTS.length; i++) {
+				if (i > 0)
+					renderer.drawBox(x + 12, row, WIDTH - 24, 1, across(x + 12, row, WIDTH - 24, 0x90));
+				piece(renderer, graphics, font, MC.player.getItemBySlot(ARMOR_SLOTS[i]), x, row);
+				row += ROW;
 			}
 		}
 
 		super.draw(renderer, partialTicks);
+	}
+
+	private boolean wearsArmor() {
+		for (EquipmentSlot slot : ARMOR_SLOTS)
+			if (!MC.player.getItemBySlot(slot).isEmpty())
+				return true;
+		return false;
+	}
+
+	/** The old default spot becomes the bottom corner, and the panel never leaves the window. */
+	private void keepInCorner() {
+		float lowest = MC.getWindow().getScreenHeight() - HEIGHT - 8;
+		float y = position.getY();
+		if (y > lowest || position.getX() == 10 && y == 580)
+			position.setY(Math.max(0, lowest));
+	}
+
+	private static int tone(float position, int alpha) {
+		return (Theme.hud(position) & 0xFFFFFF) | alpha << 24;
+	}
+
+	/** A left to right run of the HUD gradient. */
+	private static Shader across(float x, float y, float width, int alpha) {
+		return Shader.gradient(Theme.color(tone(x + y, alpha)), Theme.color(tone(x + y + width, alpha)), 0);
+	}
+
+	private static void frame(Renderer2D renderer, float x, float y) {
+		renderer.drawRoundedBoxOutline(x, y, WIDTH, HEIGHT, 8, 1.5f,
+				Shader.gradient(Theme.color(tone(y, 0xB0)), Theme.color(tone(y + HEIGHT, 0xB0)), 90));
+		// Corner brackets.
+		for (int corner = 0; corner < 4; corner++) {
+			boolean right = (corner & 1) != 0, bottom = corner > 1;
+			float cx = right ? x + WIDTH - 5 : x + 5, cy = bottom ? y + HEIGHT - 5 : y + 5;
+			Shader color = Theme.solid(Theme.hud(cx + cy));
+			renderer.drawBox(right ? cx - 12 : cx, bottom ? cy - 2 : cy, 12, 2, color);
+			renderer.drawBox(right ? cx - 2 : cx, bottom ? cy - 12 : cy, 2, 12, color);
+		}
+	}
+
+	private static void piece(Renderer2D renderer, GuiGraphicsExtractor graphics, Font font, ItemStack stack, float x,
+			float y) {
+		if (stack.isEmpty())
+			return;
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(x + 11, y + 5);
+		graphics.pose().scale(1.875f, 1.875f);
+		graphics.item(stack, 0, 0);
+		graphics.pose().popMatrix();
+
+		float left = stack.isDamageableItem()
+				? (float) (stack.getMaxDamage() - stack.getDamageValue()) / stack.getMaxDamage()
+				: 1;
+		boolean low = left < 0.2f;
+		float bx = x + 50, by = y + 26, bw = WIDTH - 62;
+		String percent = Math.round(left * 100) + "%";
+		renderer.drawShadowString(percent, bx, y + 5, Theme.solid(low ? LOW : Theme.hud(bx + y)),
+				Theme.solid(Theme.SHADOW), 2, font);
+
+		renderer.drawRoundedBox(bx, by, bw, 7, 3, Theme.solid(0xC0000000));
+		float fill = Math.max(4, bw * left);
+		renderer.drawRoundedBox(bx, by, fill, 7, 3, low ? Theme.solid(LOW) : across(bx, y, fill, 0xFF));
+		renderer.drawRoundedBoxOutline(bx - 1, by - 1, bw + 2, 9, 4, 1, Theme.solid(tone(bx + y, 0x80)));
 	}
 }

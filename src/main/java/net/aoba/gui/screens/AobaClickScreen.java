@@ -503,7 +503,9 @@ public class AobaClickScreen extends Screen {
 						() -> {
 							hud.activated.setValue(!hud.activated.getValue());
 							(hud.activated.getValue() ? GuiSfx.ON : GuiSfx.OFF).play();
-						}, null));
+						}, hud == Aoba.getInstance().guiManager.inputHud
+								? panel -> panel.setting(net.aoba.gui.navigation.huds.InputHud.dock)
+								: null));
 			}
 		if (page.equals(SETTINGS) && !searching)
 			settingsCards(cards);
