@@ -461,6 +461,87 @@ public class CombatTest implements FabricClientGameTest {
 		return String.valueOf((int) context.computeOnClient(c -> m().logoutspots.count()));
 	}
 
+	private void screen(java.util.function.Function<Minecraft, net.minecraft.client.gui.screens.Screen> make) {
+		context.runOnClient(c -> c.gui.setScreen(make.apply(c)));
+		context.waitTicks(20);
+	}
+
+	private void themeShots() {
+		test("theme", () -> {
+			cmd("time set noon");
+			cmd("kill @e[type=zombie]");
+			cmd("gamemode survival @a[name=!Dummy]");
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 10");
+			cmd("clear @a[name=!Dummy]");
+			String[] worn = { "head diamond_helmet", "chest diamond_chestplate[damage=300]", "legs diamond_leggings[damage=440]",
+					"feet diamond_boots[damage=100]" };
+			for (String piece : worn)
+				cmd("item replace entity @a[name=!Dummy] armor." + piece.replace(" ", " with "));
+			give(0, "netherite_sword");
+			give(1, "golden_apple 64");
+			give(2, "ender_pearl 16");
+			cmd("item replace entity @a[name=!Dummy] weapon.offhand with totem_of_undying");
+			sel(1);
+			context.runOnClient(c -> {
+				var gui = Aoba.getInstance().guiManager;
+				for (var hud : java.util.List.of(gui.armorHud, gui.watermarkHud, gui.coordsHud, gui.fpsHud,
+						gui.moduleArrayListHud, gui.inputHud, gui.timeHud))
+					hud.activated.setValue(true);
+				enable(m().fullbright, true);
+				enable(m().logoutspots, true);
+				enable(m().chunktrails, true);
+			});
+			context.waitTicks(40);
+			shot("t1_hud");
+			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+			shot("t2_inventory");
+			screen(c -> null);
+			cmd("setblock 2 101 0 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:32}]}");
+			context.waitTicks(10);
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 30");
+			context.waitTicks(10);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(20);
+			shot("t3_chest");
+			screen(c -> null);
+			cmd("setblock 2 101 0 furnace");
+			context.waitTicks(10);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(20);
+			shot("t4_furnace");
+			screen(c -> null);
+			cmd("gamemode creative @a[name=!Dummy]");
+			context.waitTicks(10);
+			screen(c -> new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(c.player,
+					c.level.enabledFeatures(), false));
+			shot("t5_creative");
+			screen(c -> new net.minecraft.client.gui.screens.PauseScreen(true));
+			shot("t6_pause");
+			screen(c -> null);
+			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
+			context.waitTicks(30);
+			shot("t7_menu");
+			context.runOnClient(c -> {
+				net.aoba.gui.theme.Theme.hudHueA.setValue(250f);
+				net.aoba.gui.theme.Theme.hudHueB.setValue(320f);
+				net.aoba.gui.theme.Theme.clientHueA.setValue(145f);
+				net.aoba.gui.theme.Theme.clientHueB.setValue(250f);
+				net.aoba.gui.theme.Theme.hudCycle.setValue(false);
+			});
+			context.waitTicks(20);
+			shot("t8_menu_colors");
+			screen(c -> null);
+			screen(c -> null);
+			shot("t9_hud_colors");
+			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+			shot("t10_inventory_colors");
+			screen(c -> null);
+			context.runOnClient(c -> net.aoba.gui.theme.Theme.hudCycle.setValue(true));
+			context.waitTicks(40);
+			shot("t11_cycle");
+		});
+	}
+
 	private void logouts() {
 		var mm = m();
 		test("logouts", () -> {
@@ -1044,10 +1125,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			dump("net.minecraft.client.gui.GuiGraphicsExtractor", "blit", "text", "fill", "outline", "gradient");
-			dump("net.minecraft.client.gui.Hud", "hotbar", "slot");
-			dump("net.minecraft.client.gui.screens.inventory.AbstractContainerScreen", "extract", "label", "slot");
-			dump("net.minecraft.client.gui.screens.inventory.InventoryScreen", "extract");
+			themeShots();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
