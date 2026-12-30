@@ -46,6 +46,7 @@ public class AutoLog extends Module implements TickListener {
 			return;
 		if (MC.player.isAlive() && MC.player.getHealth() <= health.getValue()) {
 			state.setValue(false); // do not log out again on rejoin
+			Aoba.getInstance().moduleManager.autoreconnect.stayOut();
 			MC.player.connection.getConnection().disconnect(Component.literal("AutoLog: health was low"));
 		}
 	}

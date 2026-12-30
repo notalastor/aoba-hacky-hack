@@ -6,6 +6,7 @@ package net.aoba.module.modules.render;
 
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -70,6 +71,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	public final BooleanSetting items = bool("minimap_items", "Items", "White dots for dropped items.", true);
 	public final BooleanSetting caveMode = bool("minimap_cave", "Cave Mode",
 			"Switch to an underground view when you are below ground.", true);
+	public final BooleanSetting netherOverview = bool("minimap_nether_overview", "Nether Overview",
+			"One lasting Nether map. Off draws a separate slice for every height.", true);
 	public final BooleanSetting grid = bool("minimap_grid", "Chunk Grid", "Draw chunk borders on the map.", false);
 	public final BooleanSetting trails = bool("worldmap_trails", "Chunk Trails",
 			"Pink: newly generated. Green: generated earlier.", false);
@@ -109,6 +112,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 	private MapData data;
 	private String dataKey;
 	private final Set<Long> scanned = new HashSet<>();
+	/** Loaded chunks still to be drawn, so that everything seen ends up on the map. */
+	private final Set<Long> unpainted = new LinkedHashSet<>();
 	/** Called old only for lack of leftovers, so flowing liquid may still prove them new. */
 	private final Set<Long> guessed = new HashSet<>();
 	private int ticks, cursor, settle;
@@ -119,7 +124,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		setCategory(Category.of("Render"));
 		setDescription("Minimap, world map, radar and waypoints.");
 		for (var setting : new net.aoba.settings.Setting<?>[] { round, rotate, zoom, coords, biome, info, players,
-				hostiles, passives, items, mobHeads, sounds, animations, caveMode, grid, trails, palettes, inWorld, deathPoints, openKey, waypointKey,
+				hostiles, passives, items, mobHeads, sounds, animations, caveMode, netherOverview, grid, trails, palettes, inWorld, deathPoints, openKey, waypointKey,
 				listKey, zoomInKey, zoomOutKey, enlargeKey })
 			addSetting(setting);
 	}
@@ -193,6 +198,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		dataKey = null;
 		MobHeads.clear();
 		scanned.clear();
+		unpainted.clear();
 		guessed.clear();
 	}
 
@@ -236,7 +242,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			cursor = (cursor + 1) % (side * side);
 			scan(map, cx - radius + cursor % side, cz - radius + cursor / side);
 		}
-		if (ticks % 1200 == 0)
+		paintQueued(map);
+		if (ticks % 400 == 0)
 			map.save();
 	}
 
@@ -244,10 +251,34 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		return layer != MapData.SURFACE;
 	}
 
+	/** Draws waiting chunks for a few milliseconds a tick. */
+	private void paintQueued(MapData map) {
+		long end = System.nanoTime() + 4_000_000L;
+		var waiting = unpainted.iterator();
+		while (waiting.hasNext() && System.nanoTime() < end) {
+			long key = waiting.next();
+			waiting.remove();
+			scan(map, (int) key, (int) (key >> 32));
+		}
+	}
+
+	private boolean overview() {
+		return netherOverview.getValue() && MC.level.dimensionType().hasCeiling();
+	}
+
+	/** What to tell the scanner for the layer being drawn. */
+	private int scanHeight() {
+		if (inCave())
+			return MC.player.getBlockY();
+		return overview() ? MapScanner.OVERVIEW : Integer.MIN_VALUE;
+	}
+
 	private void updateLayer() {
 		BlockPos pos = MC.player.blockPosition();
 		boolean below;
-		if (MC.level.dimensionType().hasCeiling()) {
+		if (overview()) {
+			below = false;
+		} else if (MC.level.dimensionType().hasCeiling()) {
 			below = pos.getY() < 127; // Above the Nether roof the surface view is right.
 		} else {
 			int cover = MC.level.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) - pos.getY();
@@ -268,8 +299,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			return;
 		LevelChunk chunk = MC.level.getChunk(cx, cz);
 		MapData.Tile tile = map.tiles(layer).computeIfAbsent(MapData.key(cx, cz), k -> new MapData.Tile());
-		int caveY = inCave() ? MC.player.getBlockY() : Integer.MIN_VALUE;
-		if (MapScanner.paint(MC.level, chunk, tile, caveY))
+		if (MapScanner.paint(MC.level, chunk, tile, scanHeight()))
 			map.touch(layer, cx, cz);
 	}
 
@@ -355,8 +385,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
 		long key = MapData.key(cx, cz);
 		MapData.Tile tile = map.tiles.computeIfAbsent(key, k -> new MapData.Tile());
-		if (!MC.level.dimensionType().hasCeiling() && MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
-			map.touch(MapData.SURFACE, cx, cz);
+		unpainted.add(key);
 		// A trail verdict is only trustworthy the first time a chunk is seen.
 		if (scanned.add(key) && tile.trail == MapData.UNKNOWN) {
 			if (hasFlowedLiquid(chunk)) {
@@ -385,8 +414,8 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 		int cx = chunk.getPos().x(), cz = chunk.getPos().z();
 		MapData.Tile tile = map.tiles.get(MapData.key(cx, cz));
 		// Pick up block changes made while loaded.
-		if (tile != null && !MC.level.dimensionType().hasCeiling()
-				&& MapScanner.paint(MC.level, chunk, tile, Integer.MIN_VALUE))
+		if (tile != null && (!MC.level.dimensionType().hasCeiling() || overview()) && MapScanner.paint(MC.level,
+				chunk, tile, overview() ? MapScanner.OVERVIEW : Integer.MIN_VALUE))
 			map.touch(MapData.SURFACE, cx, cz);
 	}
 

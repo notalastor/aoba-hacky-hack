@@ -89,6 +89,7 @@ import net.aoba.module.modules.world.LecternRoller;
 import net.aoba.module.modules.world.oresim.OreSim;
 import net.aoba.module.modules.world.AutoExtinguish;
 import net.aoba.module.modules.misc.AutoLog;
+import net.aoba.module.modules.misc.AutoReconnect;
 import net.aoba.module.modules.render.LavaWarning;
 import net.aoba.module.modules.world.BonemealAura;
 import net.aoba.module.modules.render.SpawnerESP;
@@ -187,6 +188,7 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public BaritoneMenu baritonemenu = new BaritoneMenu();
 	public AutoExtinguish autoextinguish = new AutoExtinguish();
 	public AutoLog autolog = new AutoLog();
+	public AutoReconnect autoreconnect = new AutoReconnect();
 	public LavaWarning lavawarning = new LavaWarning();
 	public BonemealAura bonemealaura = new BonemealAura();
 	public SpawnerESP spawneresp = new SpawnerESP();

@@ -14,23 +14,26 @@ public final class MapScanner {
 	private MapScanner() {
 	}
 
+	/** Pass as caveY for one lasting picture of the Nether's open middle, whatever height the player is at. */
+	public static final int OVERVIEW = Integer.MIN_VALUE + 1;
+
 	/**
 	 * @param caveY the player's height for the underground view, or
 	 *              Integer.MIN_VALUE to map the surface
 	 * @return true if the tile changed
 	 */
 	public static boolean paint(ClientLevel level, LevelChunk chunk, MapData.Tile tile, int caveY) {
-		boolean cave = caveY != Integer.MIN_VALUE;
+		boolean cave = caveY != Integer.MIN_VALUE, overview = caveY == OVERVIEW;
 		boolean changed = false;
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (int lz = 0; lz < 16; lz++) {
 			for (int lx = 0; lx < 16; lx++) {
 				int x = chunk.getPos().getMinBlockX() + lx, z = chunk.getPos().getMinBlockZ() + lz;
-				int top = cave ? caveY + 3 : chunk.getHeight(Heightmap.Types.WORLD_SURFACE, lx, lz);
+				int top = overview ? 75 : cave ? caveY + 3 : chunk.getHeight(Heightmap.Types.WORLD_SURFACE, lx, lz);
 				int rgb = 0, height = 0;
 				// In the underground view, first get out of the rock above the open space.
 				boolean open = !cave;
-				int lowest = cave ? Math.max(level.getMinY(), caveY - 32) : level.getMinY();
+				int lowest = overview ? 30 : cave ? Math.max(level.getMinY(), caveY - 32) : level.getMinY();
 				for (int y = top; y >= lowest; y--) {
 					BlockState state = chunk.getBlockState(pos.set(x, y, z));
 					if (!open) {
@@ -52,7 +55,9 @@ public final class MapScanner {
 						rgb = state.getMapColor(level, pos).col;
 					break;
 				}
-				if (rgb != 0 && cave) // Deeper floors are darker.
+				if (rgb != 0 && overview)
+					rgb = scale(rgb, Math.max(0.6f, 1f - Math.max(0, 75 - height) / 110f));
+				else if (rgb != 0 && cave) // Deeper floors are darker.
 					rgb = scale(rgb, Math.max(0.35f, 1f - Math.max(0, caveY - height) / 40f));
 				int i = lz * 16 + lx;
 				if (tile.colors[i] != rgb || tile.heights[i] != (short) height) {

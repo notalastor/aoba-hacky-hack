@@ -106,6 +106,10 @@ public abstract class MinecraftMixin {
 
 	@Inject(at = @At("TAIL"), method = "tick()V")
 	public void onPostTick(CallbackInfo info) {
+		// Also runs outside a world, where module tick events don't.
+		var aoba = Aoba.getInstance();
+		if (aoba != null && aoba.moduleManager != null)
+			aoba.moduleManager.autoreconnect.tick();
 		if (level != null && player != null) {
 			TickEvent.Post updateEvent = new TickEvent.Post();
 			Aoba.getInstance().eventManager.Fire(updateEvent);
