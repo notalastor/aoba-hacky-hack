@@ -243,6 +243,8 @@ public class AobaClickScreen extends Screen {
 			return;
 		int rgb = argb & 0xFFFFFF;
 		boolean accent = rgb == (GOLD & 0xFFFFFF) || rgb == (PINK & 0xFFFFFF) || rgb == (CRIMSON & 0xFFFFFF);
+		if (accent && (argb >>> 24) > 150)
+			Theme.glow(renderer, x, y, w, h, r, themed(argb, x + y));
 		renderer.drawRoundedBox(x, y, w, h, r, accent && w > 60
 				? Shader.gradient(Theme.color(themed(argb, x + y)), Theme.color(themed(argb, x + y + Math.min(w, 260))), 0)
 				: color(argb, x + y));
@@ -373,6 +375,7 @@ public class AobaClickScreen extends Screen {
 		drawHeader();
 		drawSidebar();
 		drawContent();
+		Theme.glare(Theme.on(renderer), 0, 0, W, H, 6, zoom, true);
 
 		graphics.pose().popMatrix();
 
@@ -527,6 +530,10 @@ public class AobaClickScreen extends Screen {
 		cards.add(new Card("theme", "Gradient colors", "HUD and client, color changing", null, null, panel -> {
 			panel.note("Hue: 20 red, 85 gold, 145 green, 250 blue, 320 purple. All keep the same brightness.");
 			for (Setting<?> setting : Theme.SETTINGS)
+				panel.setting(setting);
+		}));
+		cards.add(new Card("effects", "Neon and glare", "Glow and a moving shine", null, null, panel -> {
+			for (Setting<?> setting : Theme.EFFECTS)
 				panel.setting(setting);
 		}));
 		cards.add(new Card("look", "Colors and style", "HUD and map panel colors", null, null, panel -> {

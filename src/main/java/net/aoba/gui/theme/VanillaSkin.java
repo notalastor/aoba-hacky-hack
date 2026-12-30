@@ -12,6 +12,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * The hotbar and container screens in the HUD colours. Containers are recoloured
@@ -20,7 +21,7 @@ import net.minecraft.resources.Identifier;
  */
 public final class VanillaSkin {
 	/** A recoloured texture, rebuilt when the HUD hue or saturation changes. */
-	private record Skin(Identifier base, Identifier edges, int width, int height, int key) {
+	private record Skin(Identifier base, Identifier edges, Identifier glow, int width, int height, int key) {
 	}
 
 	private static final Map<Identifier, Skin> SKINS = new HashMap<>();
@@ -31,7 +32,8 @@ public final class VanillaSkin {
 
 	private static int key() {
 		// While colour changing, the dark layer keeps the first hue; only the edges move.
-		return Math.round(Theme.hudHueA.getValue()) * 100 + Math.round(Theme.saturation.getValue() * 100);
+		return (Math.round(Theme.hudHueA.getValue()) * 100 + Math.round(Theme.saturation.getValue() * 100)) * 16
+				+ Math.round(Theme.neonBloom.getValue());
 	}
 
 	private static int dark(int argb) {
@@ -50,10 +52,22 @@ public final class VanillaSkin {
 		if (skin == null)
 			return false;
 		graphics.blit(pipeline, skin.base, x, y, u, v, width, height, textureWidth, textureHeight);
+		if (Theme.neon.getValue()) {
+			int alpha = Math.min(255, (int) (Theme.neonBright.getValue() * 200));
+			for (int sx = 0; sx < width; sx += 8)
+				graphics.blit(pipeline, skin.glow, x + sx, y, u + sx, v, Math.min(8, width - sx), height, textureWidth,
+						textureHeight, Theme.hud((x + sx) * 2 + y) & 0xFFFFFF | alpha << 24);
+		}
 		for (int sx = 0; sx < width; sx += 8)
 			graphics.blit(pipeline, skin.edges, x + sx, y, u + sx, v, Math.min(8, width - sx), height, textureWidth,
 					textureHeight, Theme.hud((x + sx) * 2 + y));
+		Theme.glare(Theme.on(graphics), x, y, width, height, 3, scale(), false);
 		return true;
+	}
+
+	/** Game GUI units to the window units the glare runs in. */
+	private static float scale() {
+		return MC.getWindow().getGuiScale();
 	}
 
 	/** Creative inventory tabs are sprites; theme them too. */
@@ -98,17 +112,51 @@ public final class VanillaSkin {
 			for (int y = 0; y < h; y++)
 				for (int x = 0; x < w; x++)
 					recolour(image, x, y, base.getPixels(), edges.getPixels());
+			Identifier glowId = Identifier.fromNamespaceAndPath("aoba", "dynamic/skin_glow/" + name);
+			DynamicTexture glow = new DynamicTexture(() -> "aoba_skin_glow", w, h, true);
+			bloom(edges.getPixels(), glow.getPixels(), Math.round(Theme.neonBloom.getValue()));
 			base.upload();
 			edges.upload();
+			glow.upload();
+			MC.getTextureManager().register(glowId, glow);
 			MC.getTextureManager().register(baseId, base);
 			MC.getTextureManager().register(edgeId, edges);
-			skin = new Skin(baseId, edgeId, w, h, key);
+			skin = new Skin(baseId, edgeId, glowId, w, h, key);
 			SKINS.put(source, skin);
 			return skin;
 		} catch (Exception e) {
 			com.mojang.logging.LogUtils.getLogger().warn("Could not theme {}", source, e);
 			return null;
 		}
+	}
+
+	/** Blurs the edge layer into the soft light around it. */
+	private static void bloom(NativeImage edges, NativeImage glow, int radius) {
+		int w = edges.getWidth(), h = edges.getHeight();
+		float[] light = new float[w * h];
+		for (int y = 0; y < h; y++)
+			for (int x = 0; x < w; x++)
+				light[y * w + x] = edges.getPixel(x, y) >>> 24;
+		for (int pass = 0; pass < 2; pass++) {
+			light = blur(light, w, h, radius, 1, w);
+			light = blur(light, w, h, radius, w, h);
+		}
+		for (int y = 0; y < h; y++)
+			for (int x = 0; x < w; x++)
+				glow.setPixel(x, y, Math.min(255, (int) (light[y * w + x] * 1.8f)) << 24 | 0xFFFFFF);
+	}
+
+	/** A box blur along one axis: {@code step} apart, {@code length} to a line. */
+	private static float[] blur(float[] in, int w, int h, int radius, int step, int length) {
+		float[] out = new float[in.length];
+		for (int i = 0; i < in.length; i++) {
+			int at = step == 1 ? i % w : i / w;
+			float sum = 0;
+			for (int k = Math.max(-radius, -at); k <= Math.min(radius, length - 1 - at); k++)
+				sum += in[i + k * step];
+			out[i] = sum / (radius * 2 + 1);
+		}
+		return out;
 	}
 
 	/** Grey vanilla shades become dark fills and coloured edges; anything coloured is kept. */
@@ -149,6 +197,12 @@ public final class VanillaSkin {
 		return (argb >>> 24) > 200 && (argb & 0xE0E0E0) == 0;
 	}
 
+	/** Neon around the durability bar of an item in a slot. */
+	public static void durability(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
+		if (stack.isBarVisible())
+			Theme.glow(Theme.on(graphics), x + 2, y + 13, stack.getBarWidth(), 1, 0xFF000000 | stack.getBarColor(), 0.6f);
+	}
+
 	// ---- hotbar
 
 	private static void hotbar(GuiGraphicsExtractor graphics, int x, int y) {
@@ -158,6 +212,7 @@ public final class VanillaSkin {
 			outline(graphics, x + 1 + i * 20, y + 1, 20, 20, 1, 90);
 		}
 		outline(graphics, x, y, 182, 22, 1, 255);
+		Theme.glare(Theme.on(graphics), x, y, 182, 22, 2, scale(), false);
 	}
 
 	private static void slot(GuiGraphicsExtractor graphics, int x, int y, int size) {
@@ -168,6 +223,7 @@ public final class VanillaSkin {
 	/** A rectangle outline that follows the HUD gradient from left to right. */
 	private static void outline(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int thick,
 			int alpha) {
+		Theme.glow(Theme.on(graphics), x, y, width, height, colour(x + width / 2, y, 255), alpha == 255 ? 1 : 0.4f);
 		for (int sx = 0; sx < width; sx += 4) {
 			int to = x + Math.min(width, sx + 4);
 			int color = colour(x + sx, y, alpha);
