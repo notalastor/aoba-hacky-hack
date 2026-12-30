@@ -1,0 +1,8 @@
+[07:26:07] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[07:26:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START mapping
+[07:27:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Map the_nether painted at start=144/289 middle=157/289 end=155/289
+[07:28:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Map overworld painted at start=157/289 middle=157/289 end=157/289
+[07:28:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Map after kick screen=DisconnectedScreen
+[07:29:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Map rejoined=true players on server=2
+[07:29:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Map overworld after rejoin start=157/289 middle=157/289 end=157/289
+[07:29:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
