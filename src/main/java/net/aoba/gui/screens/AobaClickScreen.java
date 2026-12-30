@@ -375,7 +375,7 @@ public class AobaClickScreen extends Screen {
 		drawHeader();
 		drawSidebar();
 		drawContent();
-		Theme.glare(Theme.on(renderer), 0, 0, W, H, 6, zoom, true);
+		Theme.glare(Theme.on(renderer), 0, 0, W, H, 6, zoom * minecraft.getWindow().getGuiScale(), true);
 
 		graphics.pose().popMatrix();
 
