@@ -56,8 +56,8 @@ public class ArmorHud extends HudWindow {
 						// The number is in the HUD colour, the percentage goes green to red.
 						String count = left + "  ";
 						Theme.hudText(renderer, count, pos.x() + 22, y + 1, font);
-						renderer.drawString(percent + "%", pos.x() + 22 + Theme.width(count, font), y + 1,
-								Theme.solid(0xFF000000 | stack.getBarColor()), font);
+						renderer.drawShadowString(percent + "%", pos.x() + 22 + Theme.width(count, font), y + 1,
+								Theme.solid(0xFF000000 | stack.getBarColor()), Theme.solid(Theme.SHADOW), 2, font);
 					}
 				}
 				y += ROW;
