@@ -20,11 +20,20 @@ public final class MapRenderer implements AutoCloseable {
 	/** World block at pixel (0, 0). */
 	public int originX, originZ;
 
+	/** Blocks per pixel. */
+	private final int step;
+
 	public MapRenderer(int size) {
+		this(size, 1);
+	}
+
+	/** Covers size blocks a side with one pixel for every step blocks, for zoomed out views. */
+	public MapRenderer(int size, int step) {
+		this.step = step;
 		this.size = size;
 		String name = "aoba_map_" + nextId++;
 		id = Identifier.fromNamespaceAndPath("aoba", "dynamic/" + name);
-		texture = new DynamicTexture(() -> name, size, size, true);
+		texture = new DynamicTexture(() -> name, size / step, size / step, true);
 		MC.getTextureManager().register(id, texture);
 	}
 
@@ -43,8 +52,8 @@ public final class MapRenderer implements AutoCloseable {
 				byte trail = trails && ground != null ? ground.trail : MapData.UNKNOWN;
 				int x0 = Math.max(originX, cx << 4), x1 = Math.min(endX, (cx << 4) + 16);
 				int z0 = Math.max(originZ, cz << 4), z1 = Math.min(endZ, (cz << 4) + 16);
-				for (int z = z0; z < z1; z++) {
-					for (int x = x0; x < x1; x++) {
+				for (int z = z0; z < z1; z += step) {
+					for (int x = x0; x < x1; x += step) {
 						int argb = VOID;
 						if (tile != null) {
 							int lx = x & 15, lz = z & 15, i = lz * 16 + lx;
@@ -64,9 +73,9 @@ public final class MapRenderer implements AutoCloseable {
 								rgb = MapScanner.mix(rgb, trail == MapData.NEW ? 0xFF2D75 : 0x3CC878, 0.3f);
 							argb = 0xFF000000 | rgb;
 						}
-						if (grid && ((x & 15) == 0 || (z & 15) == 0))
+						if (grid && step == 1 && ((x & 15) == 0 || (z & 15) == 0))
 							argb = 0xFF000000 | MapScanner.mix(argb, 0xE6B422, 0.35f);
-						image.setPixel(x - originX, z - originZ, argb);
+						image.setPixel((x - originX) / step, (z - originZ) / step, argb);
 					}
 				}
 			}

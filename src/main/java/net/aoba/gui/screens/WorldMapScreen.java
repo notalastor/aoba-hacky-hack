@@ -46,7 +46,7 @@ public class WorldMapScreen extends Screen {
 	private static final Shader PINK = Shader.solid(new Color(255, 45, 117));
 	private static final Shader BONE = Shader.solid(new Color(244, 233, 220));
 
-	private record Region(MapRenderer texture, int revision) {
+	private record Region(MapRenderer texture, int revision, int step) {
 	}
 
 	private record Item(String label, Runnable action) {
@@ -69,6 +69,8 @@ public class WorldMapScreen extends Screen {
 	private double zoomX, zoomY;
 	private float menuX, menuY, menuOpen, intro;
 	private int layer;
+	/** The world map opens on the surface; the slice the player is in is one click away. */
+	private boolean showCave;
 	private boolean dragging, recentering, trails, grid, zoomedAtCursor;
 	private long lastFrame = System.nanoTime(), lastDrag;
 
@@ -106,10 +108,10 @@ public class WorldMapScreen extends Screen {
 		intro = animate ? intro + (1f - intro) * (1f - (float) Math.exp(-10f * dt)) : 1f;
 		menuOpen = animate ? menuOpen + (1f - menuOpen) * (1f - (float) Math.exp(-18f * dt)) : 1f;
 
-		if (data != shown || layer != module.layer || trails != module.trails.getValue() || grid != module.grid.getValue()) {
+		if (data != shown || layer != viewed() || trails != module.trails.getValue() || grid != module.grid.getValue()) {
 			release();
 			shown = data;
-			layer = module.layer;
+			layer = viewed();
 			trails = module.trails.getValue();
 			grid = module.grid.getValue();
 		}
@@ -183,9 +185,16 @@ public class WorldMapScreen extends Screen {
 		return held.contains(letter) || held.contains(arrow);
 	}
 
+	private int viewed() {
+		return showCave ? module.layer : MapData.SURFACE;
+	}
+
 	private void drawTiles(Renderer2D renderer, MapData data) {
-		// One texture per visible region; build at most two per frame.
-		int budget = 2;
+		// One texture per visible region, coarser the further out, built for a few milliseconds a frame.
+		int step = scale >= 0.75f ? 1 : scale >= 0.375f ? 2 : scale >= 0.1875f ? 4 : 8;
+		long end = System.nanoTime() + 8_000_000L;
+		boolean built = false;
+		Set<Long> visible = new HashSet<>();
 		int x0 = (int) Math.floor((centerX - width / 2.0 / scale) / REGION);
 		int x1 = (int) Math.floor((centerX + width / 2.0 / scale) / REGION);
 		int z0 = (int) Math.floor((centerZ - height / 2.0 / scale) / REGION);
@@ -196,12 +205,19 @@ public class WorldMapScreen extends Screen {
 				Integer revision = data.regions(layer).get(key);
 				if (revision == null)
 					continue;
+				visible.add(key);
 				Region region = regions.get(key);
-				if ((region == null || region.revision != revision) && budget > 0) {
-					budget--;
-					MapRenderer texture = region == null ? new MapRenderer(REGION) : region.texture;
+				boolean stale = region == null || region.revision != revision || region.step != step;
+				if (stale && (!built || System.nanoTime() < end)) {
+					built = true;
+					MapRenderer texture = region != null && region.step == step ? region.texture : null;
+					if (texture == null) {
+						if (region != null)
+							region.texture.close();
+						texture = new MapRenderer(REGION, step);
+					}
 					texture.compose(data.tiles(layer), data.tiles, rx * REGION, rz * REGION, trails, grid);
-					region = new Region(texture, revision);
+					region = new Region(texture, revision, step);
 					regions.put(key, region);
 				}
 				if (region != null)
@@ -209,6 +225,14 @@ public class WorldMapScreen extends Screen {
 							screenY(rz * (double) REGION), REGION * scale, REGION * scale, MAP);
 			}
 		}
+		// Full detail textures are a megabyte each, so drop what has scrolled out of sight.
+		if (regions.size() > visible.size() + 64)
+			regions.entrySet().removeIf(entry -> {
+				if (visible.contains(entry.getKey()))
+					return false;
+				entry.getValue().texture.close();
+				return true;
+			});
 	}
 
 	private void drawBars(Renderer2D renderer, Font font, MapData data, int mouseX, int mouseY) {
@@ -218,7 +242,7 @@ public class WorldMapScreen extends Screen {
 		String info = bx + ", " + (tile == null ? "?" : tile.heights[(bz & 15) * 16 + (bx & 15)]) + ", " + bz;
 		renderer.drawBox(0, slide, width, 22, BAR);
 		renderer.drawBox(0, slide + 22, width, 1, GOLD);
-		if (module.inCave())
+		if (layer != MapData.SURFACE)
 			info += "   Cave view";
 		renderer.drawStringWithScale(info, 8, slide + 7, GOLD, 1f, font);
 
@@ -230,7 +254,10 @@ public class WorldMapScreen extends Screen {
 		x = button(renderer, font, "Waypoints", x, slide + 4, mouseX, mouseY,
 				() -> minecraft.gui.setScreen(WaypointScreen.list(module)));
 		x = button(renderer, font, "Set: " + data.currentSet, x, slide + 4, mouseX, mouseY, () -> data.cycleSet(1));
-		button(renderer, font, "Centre", x, slide + 4, mouseX, mouseY, () -> recentering = true);
+		x = button(renderer, font, "Centre", x, slide + 4, mouseX, mouseY, () -> recentering = true);
+		if (module.inCave())
+			button(renderer, font, showCave ? "View: Cave" : "View: Surface", x, slide + 4, mouseX, mouseY,
+					() -> showCave = !showCave);
 
 		String help = "Drag or WASD: move   Scroll: zoom   Space: centre   Right-click: menu";
 		renderer.drawStringWithScale(help, (width - font.width(help)) / 2f, height - 12 - slide, BONE, 1f, font);
@@ -366,7 +393,7 @@ public class WorldMapScreen extends Screen {
 		zoomedAtCursor = true;
 		zoomX = mouseX;
 		zoomY = mouseY;
-		float next = (float) Math.max(0.25, Math.min(8, targetScale * Math.pow(1.25, scrollY)));
+		float next = (float) Math.max(1 / 32.0, Math.min(8, targetScale * Math.pow(1.25, scrollY)));
 		if (next != targetScale)
 			(scrollY > 0 ? MapSfx.ZOOM_IN : MapSfx.ZOOM_OUT).play();
 		targetScale = next;
