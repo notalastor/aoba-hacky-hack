@@ -452,6 +452,40 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void leave() {
+		srv.runOnServer(server -> server.getPlayerList().remove(dummy));
+		context.waitTicks(30);
+	}
+
+	private String spotCount() {
+		return String.valueOf((int) context.computeOnClient(c -> m().logoutspots.count()));
+	}
+
+	private void logouts() {
+		var mm = m();
+		test("logouts", () -> {
+			cmd("gamemode creative @a[name=!Dummy]");
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 10");
+			placeDummy(6.5, 0.5);
+			on(mm.logoutspots);
+			context.waitTicks(40);
+			r("Logout before spots=" + spotCount());
+			leave();
+			r("Logout after leaving spots=" + spotCount());
+			shot("audit_logout");
+			spawnDummy();
+			r("Logout after returning spots=" + spotCount());
+			// Walking out of sight and leaving later is not a logout spot.
+			placeDummy(6.5, 0.5);
+			cmd("tp Dummy 900.5 101 900.5");
+			context.waitTicks(100);
+			leave();
+			r("Logout far away spots=" + spotCount());
+			off(mm.logoutspots);
+			spawnDummy();
+		});
+	}
+
 	private String block(int x, int y, int z) {
 		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
 				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
@@ -1010,7 +1044,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			mapping();
+			logouts();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
