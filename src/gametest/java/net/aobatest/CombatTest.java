@@ -545,6 +545,39 @@ public class CombatTest implements FabricClientGameTest {
 			context.runOnClient(c -> net.aoba.gui.theme.Theme.hudCycle.setValue(true));
 			context.waitTicks(40);
 			shot("audit_t11_cycle");
+			context.runOnClient(c -> {
+				net.aoba.gui.theme.Theme.hudCycle.setValue(false);
+				net.aoba.gui.theme.Theme.hudHueA.setValue(20f);
+				net.aoba.gui.theme.Theme.hudHueB.setValue(85f);
+				net.aoba.gui.theme.Theme.clientHueA.setValue(20f);
+				net.aoba.gui.theme.Theme.clientHueB.setValue(85f);
+				net.aoba.gui.theme.Theme.neon.setValue(true);
+			});
+			cmd("item replace entity @a[name=!Dummy] hotbar.3 with diamond_pickaxe[damage=900]");
+			cmd("gamemode survival @a[name=!Dummy]");
+			context.waitTicks(30);
+			shot("audit_n1_neon_hud");
+			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+			shot("audit_n2_neon_inventory");
+			screen(c -> null);
+			context.runOnClient(c -> {
+				net.aoba.gui.theme.Theme.glare.setValue(true);
+				net.aoba.gui.theme.Theme.glareSize.setValue(300f);
+				net.aoba.gui.theme.Theme.glareBright.setValue(0.6f);
+				net.aoba.gui.theme.Theme.glareSpeed.setValue(1500f);
+			});
+			for (int i = 0; i < 4; i++) {
+				context.waitTicks(3);
+				shot("audit_n3_glare_hud" + i);
+			}
+			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+			for (int i = 0; i < 4; i++) {
+				context.waitTicks(3);
+				shot("audit_n4_glare_inventory" + i);
+			}
+			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
+			shot("audit_n5_menu");
+			screen(c -> null);
 		});
 	}
 
