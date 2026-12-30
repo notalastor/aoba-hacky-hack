@@ -80,6 +80,8 @@ public class HudMoveScreen extends Screen {
 		if (dragged == null)
 			return false;
 		float s = scale();
+		if (dragged instanceof net.aoba.gui.navigation.huds.InputHud)
+			net.aoba.gui.navigation.huds.InputHud.dock.setValue(false);
 		dragged.position.setX(dragged.position.getX() + (float) dx / s);
 		dragged.position.setY(dragged.position.getY() + (float) dy / s);
 		keepOnScreen(dragged);

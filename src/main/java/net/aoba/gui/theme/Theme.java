@@ -48,6 +48,9 @@ public final class Theme {
 
 	private static final Map<Integer, Shader> SOLIDS = new HashMap<>();
 
+	/** Keeps HUD text readable against the sky. */
+	public static final int SHADOW = 0xB0000000;
+
 	private Theme() {
 	}
 
@@ -184,14 +187,14 @@ public final class Theme {
 	/** HUD text, coloured letter by letter along the gradient. */
 	public static void hudText(Renderer2D renderer, String text, float x, float y, Font font) {
 		if (!hudGradient.getValue()) {
-			renderer.drawString(text, x, y, GuiManager.foregroundColor.getValue(), font);
+			renderer.drawShadowString(text, x, y, GuiManager.foregroundColor.getValue(), solid(SHADOW), 2, font);
 			return;
 		}
 		int done = 0;
 		while (done < text.length()) {
 			int next = done + Character.charCount(text.codePointAt(done));
 			float at = x + width(text.substring(0, done), font);
-			renderer.drawString(text.substring(done, next), at, y, solid(hud(at + y * 0.8f)), font);
+			renderer.drawShadowString(text.substring(done, next), at, y, solid(hud(at + y * 0.8f)), solid(SHADOW), 2, font);
 			done = next;
 		}
 	}
