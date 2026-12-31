@@ -472,10 +472,34 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 10");
 			context.waitTicks(20);
 			screen(c -> new net.minecraft.client.gui.screens.PauseScreen(true));
-			shot("audit_p1_pause");
-			context.runOnClient(c -> net.aoba.gui.theme.Theme.neon.setValue(true));
-			context.waitTicks(5);
-			shot("audit_p2_pause_neon");
+			context.clickScreenButton("menu.options");
+			context.waitTicks(20);
+			shot("audit_a1_options");
+			context.clickScreenButton("options.video");
+			context.waitTicks(20);
+			shot("audit_a2_video");
+			screen(c -> null);
+			context.runOnClient(c -> c.player.getRecipeBook().setOpen(net.minecraft.world.inventory.RecipeBookType.CRAFTING, true));
+			screen(c -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player));
+			shot("audit_a3_recipebook");
+			screen(c -> null);
+			context.runOnClient(c -> {
+				var gui = Aoba.getInstance().guiManager;
+				gui.armorHud.size.setValue(1.5f);
+				gui.inputHud.size.setValue(1.5f);
+				gui.watermarkHud.size.setValue(2f);
+				gui.minimapHud.size.setValue(1f);
+			});
+			context.waitTicks(20);
+			shot("audit_a4_sizes");
+			screen(c -> new net.aoba.gui.screens.HudMoveScreen(null));
+			shot("audit_a5_edithud");
+			// Scroll over the armor panel: it should grow by half a step.
+			context.getInput().setCursorPos(60, 620);
+			context.getInput().scroll(1);
+			context.waitTicks(10);
+			shot("audit_a6_scrolled");
+			context.runOnClient(c -> System.out.println("PROBE R armor size " + Aoba.getInstance().guiManager.armorHud.scale()));
 			screen(c -> null);
 		});
 	}
@@ -1063,27 +1087,18 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			context.runOnClient(c -> c.getResourceManager().listResources("textures/gui", id -> id.getPath().endsWith(".png")).forEach((id, res) -> {
-				String path = id.getPath().substring("textures/gui/".length());
-				if (id.getNamespace().equals("minecraft") && !path.startsWith("sprites/hud/") && !path.startsWith("sprites/container/slot")) {
-					String meta = "";
-					try {
-						var m = c.getResourceManager().getResource(id.withPath(id.getPath() + ".mcmeta"));
-						if (m.isPresent()) try (var in = m.get().open()) { meta = new String(in.readAllBytes()).replaceAll("\\s+", ""); }
-						try (var in = res.open(); var img = com.mojang.blaze3d.platform.NativeImage.read(in)) {
-							System.out.println("PROBE R TEX " + path + " " + img.getWidth() + "x" + img.getHeight() + " " + meta);
-						}
-					} catch (Exception e) {
-						System.out.println("PROBE R TEX " + path + " ERR");
-					}
-				}
-			}));
+			themeShots();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
 		context.runOnClient(c -> net.aoba.gui.theme.Theme.neon.setValue(false));
 		context.waitTicks(10);
 		shot("audit_title_plain");
+		screen(c -> new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(new net.minecraft.client.gui.screens.TitleScreen()));
+		shot("audit_b1_singleplayer");
+		screen(c -> new net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen(new net.minecraft.client.gui.screens.TitleScreen()));
+		context.waitTicks(40);
+		shot("audit_b2_multiplayer");
 		log("done");
 	}
 }
