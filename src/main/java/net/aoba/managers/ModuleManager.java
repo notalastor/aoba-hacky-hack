@@ -129,6 +129,13 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public AutoOminousBottle autoOminousBottle = new AutoOminousBottle();
 	public AutoShear autoShear = new AutoShear();
 	public AutoSign autosign = new AutoSign();
+	public net.aoba.module.modules.combat.AutoArmor autoArmor = new net.aoba.module.modules.combat.AutoArmor();
+	public net.aoba.module.modules.combat.AutoPot autoPot = new net.aoba.module.modules.combat.AutoPot();
+	public net.aoba.module.modules.combat.AutoTrap autoTrap = new net.aoba.module.modules.combat.AutoTrap();
+	public net.aoba.module.modules.combat.AutoWeb autoWeb = new net.aoba.module.modules.combat.AutoWeb();
+	public net.aoba.module.modules.combat.HoleFill holeFill = new net.aoba.module.modules.combat.HoleFill();
+	public net.aoba.module.modules.combat.KeyPearl keyPearl = new net.aoba.module.modules.combat.KeyPearl();
+	public net.aoba.module.modules.combat.PopCounter popCounter = new net.aoba.module.modules.combat.PopCounter();
 	public AutoTotem autoTotem = new AutoTotem();
 	public net.aoba.module.modules.world.AutoBuild autobuild = new net.aoba.module.modules.world.AutoBuild();
 	public net.aoba.module.modules.world.AutoMine automine = new net.aoba.module.modules.world.AutoMine();
