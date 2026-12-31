@@ -336,6 +336,30 @@ public final class VanillaSkin {
 		graphics.fill(x, y, x + width, y + height, color);
 	}
 
+	/** Sodium's teal accents, turned into the gradient; other colours stay. */
+	public static int sodiumAccent(int argb, int x, int y) {
+		int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+		if (Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) < 24)
+			return argb;
+		return colour(x, y, argb >>> 24);
+	}
+
+	/** A rectangle of Sodium's video settings, in the client's design. */
+	public static void sodiumRect(GuiGraphicsExtractor graphics, int x1, int y1, int x2, int y2, int argb) {
+		int alpha = argb >>> 24, width = x2 - x1, height = y2 - y1;
+		int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+		if (Math.max(r, Math.max(g, b)) >= 64 || alpha < 0x30) {
+			graphics.fill(x1, y1, x2, y2, sodiumAccent(argb, x1 + width / 2, y1));
+			return;
+		}
+		boolean lit = alpha >= 0xD0;
+		// Rows and buttons get the framed look; large areas are only tinted.
+		if (width >= 40 && height >= 14 && height <= 40)
+			panel(graphics, x1, y1, width, height, lit, false, false, alpha < 0x80 ? 0.6f : 1f);
+		else
+			graphics.fill(x1, y1, x2, y2, Theme.shade(alpha << 24 | 0x1C080B, false));
+	}
+
 	private static int fade(int argb, float alpha) {
 		return (argb & 0xFFFFFF) | (int) ((argb >>> 24) * Math.max(0, Math.min(1, alpha))) << 24;
 	}
