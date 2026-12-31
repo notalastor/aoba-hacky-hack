@@ -1,14 +1,15 @@
 {
-  "required": false,
-  "package": "net.aoba.mixin.sodium",
-  "compatibilityLevel": "JAVA_21",
-  "client": [
-    "SodiumAbstractBlockRenderContextMixin",
-    "SodiumBlockRendererMixin",
-    "SodiumFluidRendererImplMixin",
-    "SodiumLightDataAccessMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+	"required": false,
+	"package": "net.aoba.mixin.sodium",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"SodiumAbstractBlockRenderContextMixin",
+		"SodiumGuiWidgetMixin",
+		"SodiumBlockRendererMixin",
+		"SodiumFluidRendererImplMixin",
+		"SodiumLightDataAccessMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }
