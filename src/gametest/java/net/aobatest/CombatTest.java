@@ -1063,7 +1063,21 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			themeShots();
+			context.runOnClient(c -> c.getResourceManager().listResources("textures/gui", id -> id.getPath().endsWith(".png")).forEach((id, res) -> {
+				String path = id.getPath().substring("textures/gui/".length());
+				if (id.getNamespace().equals("minecraft") && !path.startsWith("sprites/hud/") && !path.startsWith("sprites/container/slot")) {
+					String meta = "";
+					try {
+						var m = c.getResourceManager().getResource(id.withPath(id.getPath() + ".mcmeta"));
+						if (m.isPresent()) try (var in = m.get().open()) { meta = new String(in.readAllBytes()).replaceAll("\\s+", ""); }
+						try (var in = res.open(); var img = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+							System.out.println("PROBE R TEX " + path + " " + img.getWidth() + "x" + img.getHeight() + " " + meta);
+						}
+					} catch (Exception e) {
+						System.out.println("PROBE R TEX " + path + " ERR");
+					}
+				}
+			}));
 		}
 		context.waitTicks(60);
 		shot("audit_title");
