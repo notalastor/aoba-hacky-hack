@@ -1099,6 +1099,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(60);
 			cmd("time set midnight");
 			
+			themeShots();
 		}
 		context.waitTicks(60);
 		shot("audit_title");
