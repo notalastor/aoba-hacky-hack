@@ -45,7 +45,9 @@ public class HudMoveScreen extends Screen {
 	private int[] box(HudWindow hud) {
 		Rectangle r = hud.screenBounds();
 		float s = scale();
-		return new int[] { (int) (r.x() * s), (int) (r.y() * s), Math.max(30, (int) (r.width() * s)),
+		// Text elements report a box much narrower than their text.
+		int least = r.height() / hud.scale() <= 60 ? (int) (90 * hud.scale()) : 30;
+		return new int[] { (int) (r.x() * s), (int) (r.y() * s), Math.max(least, (int) (r.width() * s)),
 				Math.max(12, (int) (r.height() * s)) };
 	}
 
