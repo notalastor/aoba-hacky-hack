@@ -1,0 +1,5 @@
+[10:10:18] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[10:10:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START theme
+[10:10:34] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE R before ui_theme_hud_hue_a=20.0 ui_theme_hud_hue_b=85.0 ui_theme_hud_cycle=false ui_theme_hud_text=true ui_theme_client_hue_a=20.0 ui_theme_client_hue_b=85.0 ui_theme_client_cycle=false ui_theme_speed=40.0 ui_theme_brightness=0.72 ui_theme_saturation=0.16
+[10:10:55] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE R after ui_theme_hud_hue_a=250.0 ui_theme_hud_hue_b=320.0 ui_theme_hud_cycle=false ui_theme_hud_text=true ui_theme_client_hue_a=20.0 ui_theme_client_hue_b=85.0 ui_theme_client_cycle=false ui_theme_speed=40.0 ui_theme_brightness=0.72 ui_theme_saturation=0.16
+[10:11:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
