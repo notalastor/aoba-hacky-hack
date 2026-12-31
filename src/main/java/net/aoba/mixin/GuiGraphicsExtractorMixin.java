@@ -24,7 +24,7 @@ public class GuiGraphicsExtractorMixin {
 	private void themeSprite(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
 			CallbackInfo ci) {
 		GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
-		if (VanillaSkin.button(graphics, sprite, x, y, width, height, 1)
+		if (VanillaSkin.widget(graphics, pipeline, sprite, x, y, width, height, 1)
 				|| VanillaSkin.sprite(graphics, pipeline, sprite, x, y, width, height))
 			ci.cancel();
 	}
@@ -33,16 +33,16 @@ public class GuiGraphicsExtractorMixin {
 	private void themeTintedSprite(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
 			int color, CallbackInfo ci) {
 		GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
-		if (VanillaSkin.button(graphics, sprite, x, y, width, height, (color >>> 24) / 255f)
+		if (VanillaSkin.widget(graphics, pipeline, sprite, x, y, width, height, (color >>> 24) / 255f)
 				|| VanillaSkin.sprite(graphics, pipeline, sprite, x, y, width, height))
 			ci.cancel();
 	}
 
-	/** Buttons fading in on the title screen. */
+	/** Widgets drawn with a fade. */
 	@Inject(method = "blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIF)V", at = @At("HEAD"), cancellable = true)
 	private void themeFadingButton(RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height,
 			float alpha, CallbackInfo ci) {
-		if (VanillaSkin.button((GuiGraphicsExtractor) (Object) this, sprite, x, y, width, height, alpha))
+		if (VanillaSkin.widget((GuiGraphicsExtractor) (Object) this, pipeline, sprite, x, y, width, height, alpha))
 			ci.cancel();
 	}
 
@@ -57,7 +57,9 @@ public class GuiGraphicsExtractorMixin {
 	/** Container titles are dark grey, which cannot be read on the dark panel. */
 	@ModifyVariable(method = "text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/util/FormattedCharSequence;IIIZ)V", at = @At("HEAD"), argsOnly = true, ordinal = 2)
 	private int lightLabels(int color) {
-		return color == 0xFF404040 && Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?>
+		var screen = Minecraft.getInstance().gui.screen();
+		return color == 0xFF404040 && (screen instanceof AbstractContainerScreen<?>
+				|| screen instanceof net.minecraft.client.gui.screens.advancements.AdvancementsScreen)
 				? 0xFFF4E9DC
 				: color;
 	}

@@ -13,7 +13,6 @@ import static net.aoba.AobaClient.MC;
 import java.util.function.Consumer;
 
 import net.aoba.Aoba;
-import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Colors;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.aoba.rendering.Renderer2D;
@@ -58,14 +57,10 @@ public class AobaImageButtonWidget extends AbstractButton {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		if (background) {
-			Shader bgEffect = isHovered() ? GuiManager.buttonHoverBackgroundColor.getValue()
-					: GuiManager.buttonBackgroundColor.getValue();
-			Shader bdEffect = GuiManager.buttonBorderColor.getValue();
-
+			net.aoba.gui.theme.VanillaSkin.panel(graphics, getX(), getY(), width, height, isHovered(), !active,
+					false, 1);
 			Renderer2D renderer = Aoba.getInstance().render2D;
 			renderer.beginFrame(graphics, MC.getDeltaTracker());
-			renderer.drawOutlinedRoundedBox(getX(), getY(), width, height,
-					GuiManager.roundingRadius.getValue(), bdEffect, bgEffect);
 			renderer.drawTexturedQuad(image, getX(), getY(), width, height, IMAGE_SHADER);
 		}
 	}

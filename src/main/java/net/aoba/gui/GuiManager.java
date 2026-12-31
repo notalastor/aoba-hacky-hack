@@ -553,7 +553,10 @@ public class GuiManager implements KeyDownListener, TickListener, Render2DListen
 		// Render HUDS
 		if (!clickGuiOpen) {
 			for (Window hud : pinnedHuds.values()) {
-				hud.draw(renderer, tickDelta);
+				if (hud instanceof HudWindow window)
+					window.drawScaled(renderer, tickDelta);
+				else
+					hud.draw(renderer, tickDelta);
 			}
 		}
 
