@@ -1092,7 +1092,22 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> dummy.setHealth(1000));
 			context.waitTicks(60);
 			cmd("time set midnight");
-			themeShots();
+			for (String n : new String[] { "widgets.AbstractWidget", "widgets.FlatButtonWidget", "widgets.ScrollbarWidget", "Colors", "ButtonTheme", "ColorTheme", "options.control.ControlElement", "VideoSettingsScreen", "widgets.OptionListWidget" }) {
+				String full = "net.caffeinemc.mods.sodium.client.gui." + n;
+				try {
+					Class<?> k = Class.forName(full, false, getClass().getClassLoader());
+					r("CLASS " + n + " extends " + k.getSuperclass());
+					for (var f : k.getDeclaredFields()) {
+						String v = "";
+						if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) try { f.setAccessible(true); v = " = " + (f.getType() == int.class ? Integer.toHexString(f.getInt(null)) : String.valueOf(f.get(null))); } catch (Throwable e) {}
+						r("  F " + f.getType().getSimpleName() + " " + f.getName() + v);
+					}
+					for (var m : k.getDeclaredMethods())
+						r("  M " + m.getReturnType().getSimpleName() + " " + m.getName() + java.util.Arrays.stream(m.getParameterTypes()).map(Class::getSimpleName).toList());
+				} catch (Throwable e) {
+					r("CLASS " + n + " " + e);
+				}
+			}
 		}
 		context.waitTicks(60);
 		shot("audit_title");
