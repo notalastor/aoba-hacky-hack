@@ -1,8 +1,0 @@
-[21:26:27] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[21:26:39] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START armorx
-[21:26:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Armor worn=minecraft:netherite_helmet / minecraft:diamond_chestplate
-[21:26:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START pot
-[21:26:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pot health before=7.0 pitch=0.0
-[21:26:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pot health after=20.0 pitch=0.0
-[21:26:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pot hotbar0=minecraft:air slot=8
-[21:27:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done

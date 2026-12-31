@@ -585,35 +585,77 @@ public class CombatTest implements FabricClientGameTest {
 				.getBlock().getDescriptionId().replace("block.minecraft.", ""));
 	}
 
+	private String where() {
+		return srv.computeOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
+				.map(x -> String.format("x=%.1f z=%.1f", x.getX(), x.getZ())).findFirst().orElse("?"));
+	}
+
+	private void throwPearl(String label, boolean wind, String aimMode) {
+		var mm = m();
+		String me = "@a[name=!Dummy]";
+		cmd("clear " + me);
+		cmd("effect give " + me + " resistance 60 4 true");
+		cmd("tp " + me + " 0.5 101 0.5 -90 -5");
+		cmd("give " + me + " ender_pearl 4");
+		cmd("give " + me + " wind_charge 4");
+		context.runOnClient(c -> {
+			c.player.getInventory().setSelectedSlot(8);
+			for (Setting<?> st : mm.keyPearl.getSettings()) {
+				if (st.ID.equals("keypearl_wind"))
+					((Setting<Boolean>) st).setValue(wind);
+				if (st.ID.equals("keypearl_aim"))
+					((Setting<net.aoba.module.modules.combat.KeyPearl.Aim>) st)
+							.setValue(net.aoba.module.modules.combat.KeyPearl.Aim.valueOf(aimMode));
+			}
+		});
+		context.waitTicks(30);
+		on(mm.keyPearl);
+		context.waitTicks(100);
+		r("Pearl " + label + " at " + where() + " pearls=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.ENDER_PEARL))
+				+ " charges=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.WIND_CHARGE))
+				+ " yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " pitch=" + context.computeOnClient(c -> c.player.getXRot())
+				+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+	}
+
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("armorx", () -> {
-			cmd("gamemode survival " + me);
-			cmd("clear " + me);
-			cmd("give " + me + " iron_chestplate");
-			cmd("give " + me + " diamond_chestplate");
-			cmd("give " + me + " netherite_helmet");
-			cmd("item replace entity " + me + " armor.head with leather_helmet");
-			context.waitTicks(10);
-			on(mm.autoArmor);
-			context.waitTicks(60);
-			r("Armor worn=" + context.computeOnClient(c -> c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()
-					+ " / " + c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem()));
-			off(mm.autoArmor);
+		test("pearls", () -> {
+			cmd("fill -12 100 -4 90 100 4 stone");
+			throwPearl("plain", false, "CROSSHAIR");
+			throwPearl("plain2", false, "CROSSHAIR");
+			throwPearl("wind", true, "CROSSHAIR");
+			throwPearl("wind2", true, "CROSSHAIR");
+			cmd("fill -12 100 -12 40 100 30 stone");
+			placeDummy(20.5, 14.5);
+			throwPearl("atPlayer(dummy 20.5,14.5)", false, "PLAYER");
 		});
-		test("pot", () -> {
+		test("web", () -> {
 			cmd("clear " + me);
-			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
-			cmd("item replace entity " + me + " inventory.0 with splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
-			srv.runOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
-					.forEach(x -> x.setHealth(6)));
+			cmd("give " + me + " cobweb 8");
+			placeDummy(3.5, -2.5);
+			on(mm.autoWeb);
+			for (int i = 0; i < 20; i++) {
+				double z = -2.5 + i * 0.25;
+				cmd("tp Dummy 3.5 101 " + z);
+				context.waitTicks(1);
+			}
 			context.waitTicks(10);
-			r("Pot health before=" + context.computeOnClient(c -> c.player.getHealth()) + " pitch=" + context.computeOnClient(c -> c.player.getXRot()));
+			StringBuilder webs = new StringBuilder();
+			for (int z = -3; z <= 4; z++)
+				webs.append(z).append(":").append(at(3, 101, z)).append(" ");
+			r("Web moving " + webs);
+			off(mm.autoWeb);
+		});
+		test("fire", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:long_fire_resistance'}]");
+			cmd("setblock 0 101 0 fire");
+			cmd("tp " + me + " 0.5 101 0.5");
+			context.waitTicks(5);
 			on(mm.autoPot);
-			context.waitTicks(60);
-			r("Pot health after=" + context.computeOnClient(c -> c.player.getHealth()) + " pitch=" + context.computeOnClient(c -> c.player.getXRot()));
-			r("Pot hotbar0=" + context.computeOnClient(c -> String.valueOf(c.player.getInventory().getItem(0).getItem())) + " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+			context.waitTicks(40);
+			r("Fire resistance=" + context.computeOnClient(c -> c.player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)));
 			off(mm.autoPot);
 		});
 	}
