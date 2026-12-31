@@ -1,0 +1,2 @@
+[09:31:15] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[09:31:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
