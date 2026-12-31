@@ -40,7 +40,7 @@ public final class VanillaSkin {
 	}
 
 	private static int dark(int argb) {
-		return Theme.hudCycle.getValue() ? argb : Theme.shade(argb, false);
+		return Theme.still(argb);
 	}
 
 	// ---- containers

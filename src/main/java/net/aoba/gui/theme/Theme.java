@@ -26,13 +26,14 @@ public final class Theme {
 	/** Width of one colour A to colour B run, in screen units. */
 	private static final float SPAN = 260;
 
-	public static final FloatSetting hudHueA = hue("ui_theme_hud_hue_a", "HUD Color 1", RED);
-	public static final FloatSetting hudHueB = hue("ui_theme_hud_hue_b", "HUD Color 2", GOLD_HUE);
-	public static final BooleanSetting hudCycle = flag("ui_theme_hud_cycle", "HUD Color Changing", false);
+	public static final BooleanSetting linked = flag("ui_theme_linked", "Same Colors Everywhere", true);
+	public static final FloatSetting hudHueA = hue("ui_theme_hud_hue_a", "Color 1", RED);
+	public static final FloatSetting hudHueB = hue("ui_theme_hud_hue_b", "Color 2", GOLD_HUE);
+	public static final BooleanSetting hudCycle = flag("ui_theme_hud_cycle", "Color Changing", false);
 	public static final BooleanSetting hudGradient = flag("ui_theme_hud_text", "Gradient HUD Text", true);
-	public static final FloatSetting clientHueA = hue("ui_theme_client_hue_a", "Client Color 1", RED);
-	public static final FloatSetting clientHueB = hue("ui_theme_client_hue_b", "Client Color 2", GOLD_HUE);
-	public static final BooleanSetting clientCycle = flag("ui_theme_client_cycle", "Client Color Changing", false);
+	public static final FloatSetting clientHueA = hue("ui_theme_client_hue_a", "Client Menu Color 1", RED);
+	public static final FloatSetting clientHueB = hue("ui_theme_client_hue_b", "Client Menu Color 2", GOLD_HUE);
+	public static final BooleanSetting clientCycle = flag("ui_theme_client_cycle", "Client Menu Color Changing", false);
 	public static final FloatSetting speed = FloatSetting.builder().id("ui_theme_speed")
 			.displayName("Color Change Speed").description("Degrees of hue per second.").defaultValue(40f)
 			.minValue(5f).maxValue(180f).step(5f).build();
@@ -56,8 +57,8 @@ public final class Theme {
 			glareBright);
 
 	/** Every setting of the theme, in menu order. */
-	public static final List<Setting<?>> SETTINGS = List.of(hudHueA, hudHueB, hudCycle, hudGradient, clientHueA,
-			clientHueB, clientCycle, speed, brightness, saturation);
+	public static final List<Setting<?>> SETTINGS = List.of(linked, hudHueA, hudHueB, hudCycle, hudGradient,
+			clientHueA, clientHueB, clientCycle, speed, brightness, saturation);
 
 	private static final Map<Integer, Shader> SOLIDS = new HashMap<>();
 
@@ -113,15 +114,32 @@ public final class Theme {
 		return accent(blend(position, hudHueA.getValue(), hudHueB.getValue(), hudCycle.getValue()));
 	}
 
+	/** Whether the client menu shows the same pair of colours as everything else. */
+	public static boolean isClientOnly(Setting<?> setting) {
+		return setting == clientHueA || setting == clientHueB || setting == clientCycle;
+	}
+
+	private static float hueA(boolean client) {
+		return (client && !linked.getValue() ? clientHueA : hudHueA).getValue();
+	}
+
+	private static float hueB(boolean client) {
+		return (client && !linked.getValue() ? clientHueB : hudHueB).getValue();
+	}
+
+	private static boolean cycles(boolean client) {
+		return (client && !linked.getValue() ? clientCycle : hudCycle).getValue();
+	}
+
 	/** Client menu colour at a position. */
 	public static int client(float position) {
-		return accent(blend(position, clientHueA.getValue(), clientHueB.getValue(), clientCycle.getValue()));
+		return accent(blend(position, hueA(true), hueB(true), cycles(true)));
 	}
 
 	/** A darker fill of the same gradient, for surfaces with light text on them. */
 	public static int clientFill(float position) {
 		return oklch(brightness.getValue() - 0.2f, saturation.getValue(),
-				blend(position, clientHueA.getValue(), clientHueB.getValue(), clientCycle.getValue()));
+				blend(position, hueA(true), hueB(true), cycles(true)));
 	}
 
 	private static int accent(float hue) {
@@ -130,8 +148,8 @@ public final class Theme {
 
 	/** The first hue of the HUD or the client, following colour changing. */
 	private static float baseHue(boolean client) {
-		float hue = client ? clientHueA.getValue() : hudHueA.getValue();
-		if (client ? clientCycle.getValue() : hudCycle.getValue())
+		float hue = hueA(client);
+		if (cycles(client))
 			hue += (float) (seconds() * speed.getValue());
 		return hue % 360;
 	}
@@ -141,6 +159,13 @@ public final class Theme {
 		double[] lch = toOklch(argb);
 		double chroma = lch[1] * Math.min(1.0, saturation.getValue() / 0.16);
 		return (argb & 0xFF000000) | (oklch(lch[0], chroma, baseHue(client)) & 0xFFFFFF);
+	}
+
+	/** {@link #shade} for the HUD that holds still while the colours are changing. */
+	public static int still(int argb) {
+		double[] lch = toOklch(argb);
+		double chroma = lch[1] * Math.min(1.0, saturation.getValue() / 0.16);
+		return (argb & 0xFF000000) | (oklch(lch[0], chroma, hudHueA.getValue()) & 0xFFFFFF);
 	}
 
 	/** OKLCh to opaque ARGB; chroma is lowered until the colour fits the screen. */
