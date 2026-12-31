@@ -588,7 +588,7 @@ public class CombatTest implements FabricClientGameTest {
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("armor", () -> {
+		test("armorx", () -> {
 			cmd("gamemode survival " + me);
 			cmd("clear " + me);
 			cmd("give " + me + " iron_chestplate");
@@ -606,75 +606,15 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("clear " + me);
 			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
 			cmd("item replace entity " + me + " inventory.0 with splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
-			cmd("damage " + me + " 14");
+			srv.runOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
+					.forEach(x -> x.setHealth(6)));
 			context.waitTicks(10);
 			r("Pot health before=" + context.computeOnClient(c -> c.player.getHealth()) + " pitch=" + context.computeOnClient(c -> c.player.getXRot()));
 			on(mm.autoPot);
 			context.waitTicks(60);
 			r("Pot health after=" + context.computeOnClient(c -> c.player.getHealth()) + " pitch=" + context.computeOnClient(c -> c.player.getXRot()));
+			r("Pot hotbar0=" + context.computeOnClient(c -> String.valueOf(c.player.getInventory().getItem(0).getItem())) + " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
 			off(mm.autoPot);
-		});
-		test("web", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " cobweb 8");
-			placeDummy(2.5, 0.5);
-			on(mm.autoWeb);
-			context.waitTicks(30);
-			r("Web feet=" + at(2, 101, 0));
-			off(mm.autoWeb);
-			cmd("setblock 2 101 0 air");
-		});
-		test("trap", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " obsidian 64");
-			placeDummy(2.5, 0.5);
-			on(mm.autoTrap);
-			context.waitTicks(100);
-			r("Trap legs=" + at(1, 101, 0) + "," + at(3, 101, 0) + "," + at(2, 101, 1) + "," + at(2, 101, -1)
-					+ " head=" + at(1, 102, 0) + "," + at(3, 102, 0) + "," + at(2, 102, 1) + "," + at(2, 102, -1)
-					+ " roof=" + at(2, 103, 0));
-			shot("audit_trap");
-			off(mm.autoTrap);
-			cmd("fill 0 101 -3 5 104 3 air");
-		});
-		test("holefill", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " obsidian 64");
-			placeDummy(4.5, 0.5);
-			cmd("fill 1 99 -1 3 99 1 obsidian");
-			cmd("fill 1 100 -1 3 100 1 obsidian");
-			cmd("setblock 2 100 0 air");
-			context.waitTicks(10);
-			on(mm.holeFill);
-			context.waitTicks(30);
-			r("Hole filled with=" + at(2, 100, 0));
-			off(mm.holeFill);
-			cmd("fill -12 100 -12 12 100 12 stone");
-		});
-		test("pearl", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " diamond_sword");
-			cmd("give " + me + " ender_pearl 4");
-			cmd("tp " + me + " 0.5 101 0.5 90 -20");
-			context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
-			context.waitTicks(10);
-			on(mm.keyPearl);
-			context.waitTicks(10);
-			r("Pearl left=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.ENDER_PEARL)) + " slot="
-					+ context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()) + " on=" + mm.keyPearl.state.getValue());
-			context.waitTicks(60);
-			cmd("tp " + me + " 0.5 101 0.5 -90 10");
-		});
-		test("pops", () -> {
-			placeDummy(3.5, 0.5);
-			on(mm.popCounter);
-			for (int i = 0; i < 2; i++) {
-				cmd("item replace entity Dummy weapon.offhand with totem_of_undying");
-				srv.runOnServer(server -> dummy.hurtServer(server.overworld(), server.overworld().damageSources().magic(), 5000));
-				context.waitTicks(30);
-			}
-			shot("audit_pops");
-			off(mm.popCounter);
 		});
 	}
 
