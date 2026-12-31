@@ -209,6 +209,12 @@ public final class VanillaSkin {
 		return true;
 	}
 
+	/** Neon around the durability bar of an item in a slot. */
+	public static void durability(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
+		if (stack.isBarVisible())
+			Theme.glow(Theme.on(graphics), x + 2, y + 13, stack.getBarWidth(), 1, 0xFF000000 | stack.getBarColor(), 0.6f);
+	}
+
 	// ---- menu widgets
 
 	/** Set while a vanilla icon is redrawn with a tint, so it is not themed twice. */
