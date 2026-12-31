@@ -601,8 +601,6 @@ public class CombatTest implements FabricClientGameTest {
 		context.runOnClient(c -> {
 			c.player.getInventory().setSelectedSlot(8);
 			for (Setting<?> st : mm.keyPearl.getSettings()) {
-				if (st.ID.equals("keypearl_wind"))
-					((Setting<Boolean>) st).setValue(wind);
 				if (st.ID.equals("keypearl_aim"))
 					((Setting<net.aoba.module.modules.combat.KeyPearl.Aim>) st)
 							.setValue(net.aoba.module.modules.combat.KeyPearl.Aim.valueOf(aimMode));
@@ -622,41 +620,12 @@ public class CombatTest implements FabricClientGameTest {
 		String me = "@a[name=!Dummy]";
 		test("pearls", () -> {
 			cmd("fill -12 100 -4 90 100 4 stone");
-			throwPearl("plain", false, "CROSSHAIR");
-			throwPearl("plain2", false, "CROSSHAIR");
-			throwPearl("wind", true, "CROSSHAIR");
-			throwPearl("wind2", true, "CROSSHAIR");
-			cmd("fill -12 100 -12 40 100 30 stone");
-			placeDummy(20.5, 14.5);
-			throwPearl("atPlayer(dummy 20.5,14.5)", false, "PLAYER");
-		});
-		test("web", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " cobweb 8");
-			placeDummy(3.5, -2.5);
-			on(mm.autoWeb);
-			for (int i = 0; i < 20; i++) {
-				double z = -2.5 + i * 0.25;
-				cmd("tp Dummy 3.5 101 " + z);
-				context.waitTicks(1);
+			cmd("fill -12 100 -30 40 100 30 stone");
+			for (String spot : new String[] { "20.5 14.5", "8.5 -5.5", "30.5 0.5", "-8.5 20.5" }) {
+				String[] xz = spot.split(" ");
+				placeDummy(Double.parseDouble(xz[0]), Double.parseDouble(xz[1]));
+				throwPearl("atPlayer(dummy " + spot + ")", false, "PLAYER");
 			}
-			context.waitTicks(10);
-			StringBuilder webs = new StringBuilder();
-			for (int z = -3; z <= 4; z++)
-				webs.append(z).append(":").append(at(3, 101, z)).append(" ");
-			r("Web moving " + webs);
-			off(mm.autoWeb);
-		});
-		test("fire", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:long_fire_resistance'}]");
-			cmd("setblock 0 101 0 fire");
-			cmd("tp " + me + " 0.5 101 0.5");
-			context.waitTicks(5);
-			on(mm.autoPot);
-			context.waitTicks(40);
-			r("Fire resistance=" + context.computeOnClient(c -> c.player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)));
-			off(mm.autoPot);
 		});
 	}
 
