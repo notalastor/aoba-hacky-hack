@@ -173,7 +173,9 @@ public final class VanillaSkin {
 		int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
 		int fill = argb, edge = 0;
 		if ((argb >>> 24) > 200 && Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) < 12) {
-			if (r >= 250) { // Lit edge.
+			if (flat(image, x, y)) { // Only lines get the accent; areas stay dark.
+				fill = dark(r < 20 ? HOLE : r >= 120 && r < 160 ? SLOT : PANEL);
+			} else if (r >= 250) { // Lit edge.
 				fill = dark(PANEL);
 				edge = 0x70FFFFFF;
 			} else if (r >= 160) { // Panel.
@@ -186,9 +188,6 @@ public final class VanillaSkin {
 			} else if (r >= 20) { // Slot edge.
 				fill = dark(PANEL);
 				edge = 0x90FFFFFF;
-			} else if (black(image, x - 1, y) && black(image, x + 1, y) && black(image, x, y - 1)
-					&& black(image, x, y + 1)) { // Inside of the player preview.
-				fill = dark(HOLE);
 			} else { // Outline.
 				fill = dark(PANEL);
 				edge = 0xE0FFFFFF;
@@ -198,17 +197,16 @@ public final class VanillaSkin {
 		edges.setPixel(x, y, edge);
 	}
 
-	private static boolean black(NativeImage image, int x, int y) {
-		if (x < 0 || y < 0 || x >= image.getWidth() || y >= image.getHeight())
+	/** Whether a pixel sits inside a plain area rather than on a line. */
+	private static boolean flat(NativeImage image, int x, int y) {
+		if (x < 2 || y < 2 || x >= image.getWidth() - 2 || y >= image.getHeight() - 2)
 			return false;
 		int argb = image.getPixel(x, y);
-		return (argb >>> 24) > 200 && (argb & 0xE0E0E0) == 0;
-	}
-
-	/** Neon around the durability bar of an item in a slot. */
-	public static void durability(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y) {
-		if (stack.isBarVisible())
-			Theme.glow(Theme.on(graphics), x + 2, y + 13, stack.getBarWidth(), 1, 0xFF000000 | stack.getBarColor(), 0.6f);
+		for (int i = 1; i <= 2; i++)
+			if (image.getPixel(x - i, y) != argb || image.getPixel(x + i, y) != argb || image.getPixel(x, y - i) != argb
+					|| image.getPixel(x, y + i) != argb)
+				return false;
+		return true;
 	}
 
 	// ---- menu widgets
@@ -228,7 +226,7 @@ public final class VanillaSkin {
 
 		if (path.startsWith("widget/button") || path.startsWith("widget/realms_button")
 				|| path.startsWith("friends/button"))
-			panel(graphics, x, y, width, height, lit, off, width > 40, alpha);
+			panel(graphics, x, y, width, height, lit, off, width >= 98, alpha);
 		else if (path.startsWith("widget/slider_handle"))
 			block(graphics, x, y, width, height, lit, alpha);
 		else if (path.startsWith("widget/slider") || path.contains("text_field"))
@@ -256,7 +254,7 @@ public final class VanillaSkin {
 				|| path.equals("container/bundle/slot_background") || path.equals("toast/advancement")
 				|| path.equals("toast/recipe") || path.equals("toast/system") || path.equals("toast/tutorial")
 				|| path.equals("toast/now_playing"))
-			panel(graphics, x, y, width, height, false, false, width > 40, alpha);
+			panel(graphics, x, y, width, height, false, false, width >= 98, alpha);
 		else if (path.startsWith("recipe_book/slot_"))
 			panel(graphics, x, y, width, height, !path.contains("uncraftable"), path.contains("uncraftable"), false,
 					alpha);
