@@ -485,12 +485,17 @@ public class CombatTest implements FabricClientGameTest {
 			screen(c -> null);
 			context.runOnClient(c -> {
 				var gui = Aoba.getInstance().guiManager;
+				for (var hud : java.util.List.of(gui.armorHud, gui.watermarkHud, gui.coordsHud, gui.fpsHud, gui.inputHud))
+					hud.activated.setValue(true);
+				enable(m().worldmap, true);
 				gui.armorHud.size.setValue(1.5f);
 				gui.inputHud.size.setValue(1.5f);
 				gui.watermarkHud.size.setValue(2f);
 				gui.minimapHud.size.setValue(1f);
 			});
-			context.waitTicks(20);
+			cmd("item replace entity @a[name=!Dummy] armor.head with diamond_helmet");
+			cmd("item replace entity @a[name=!Dummy] armor.chest with diamond_chestplate[damage=300]");
+			context.waitTicks(40);
 			shot("audit_a4_sizes");
 			screen(c -> new net.aoba.gui.screens.HudMoveScreen(null));
 			shot("audit_a5_edithud");
