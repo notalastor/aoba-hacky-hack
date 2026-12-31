@@ -1,0 +1,4 @@
+[09:21:15] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[09:21:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START theme
+[09:21:39] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE R armor size 2.0
+[09:21:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
