@@ -499,7 +499,7 @@ public class CombatTest implements FabricClientGameTest {
 		}
 		context.getInput().setCursorPos(p[0], p[1]);
 		context.waitTicks(3);
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);
 	}
 
