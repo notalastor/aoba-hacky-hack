@@ -20,8 +20,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 
 /**
- * Throws splash potions at your own feet: healing when your health is low, and strength or
- * speed when they have run out. Your view really does look down for the throw.
+ * Throws splash potions at your own feet: healing when your health is low, fire resistance
+ * when you are burning, and strength or speed when they have run out. Your view really does look down for the throw.
  */
 public class AutoPot extends Module implements TickListener {
 	private final FloatSetting health = FloatSetting.builder().id("autopot_health").displayName("Health")
@@ -93,6 +93,11 @@ public class AutoPot extends Module implements TickListener {
 			int heal = hotbar(MobEffects.INSTANT_HEALTH);
 			if (heal >= 0)
 				return heal;
+		}
+		if (MC.player.isOnFire() && !MC.player.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+			int fire = hotbar(MobEffects.FIRE_RESISTANCE);
+			if (fire >= 0)
+				return fire;
 		}
 		if (buffs.getValue()) {
 			if (!MC.player.hasEffect(MobEffects.STRENGTH) && hotbar(MobEffects.STRENGTH) >= 0)
