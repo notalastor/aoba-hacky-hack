@@ -501,6 +501,9 @@ public class CombatTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);
+		if (id.contains("hue"))
+			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(5);
 	}
 
 	private void values(String when) {
@@ -558,6 +561,22 @@ public class CombatTest implements FabricClientGameTest {
 			slide("ui_theme_hud_hue_b", 0.89);
 			values("after");
 			everywhere("b");
+			// Colour changing on, by clicking its switch: containers and menu should both move on.
+			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
+			slide("ui_theme_hud_cycle", 0.95);
+			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(10);
+			values("cycling");
+			everywhere("c");
+			// Unlinked: the client menu gets its own pair again.
+			context.runOnClient(c -> {
+				net.aoba.gui.theme.Theme.hudCycle.setValue(false);
+				net.aoba.gui.theme.Theme.linked.setValue(false);
+			});
+			screen(c -> new net.aoba.gui.screens.AobaClickScreen());
+			slide("ui_theme_client_hue_a", 0.40);
+			values("unlinked");
+			shot("audit_d0_unlinked");
 		});
 	}
 
