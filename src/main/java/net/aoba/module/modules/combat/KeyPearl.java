@@ -5,7 +5,6 @@ import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.TickListener;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
-import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.EnumSetting;
 import net.aoba.utils.FindItemResult;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -18,8 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Bind a key to it: one press throws an ender pearl and puts your item back. It can aim at
- * the closest player, and can follow the pearl with a wind charge to send it further. Your
- * view really does turn for both.
+ * the closest player. Your view really does turn to aim.
  */
 public class KeyPearl extends Module implements TickListener {
 	public enum Aim {
@@ -28,11 +26,6 @@ public class KeyPearl extends Module implements TickListener {
 
 	private final EnumSetting<Aim> aim = EnumSetting.<Aim>builder().id("keypearl_aim").displayName("Aim")
 			.description("Throw where you look, or at the closest player.").defaultValue(Aim.CROSSHAIR).build();
-	private final BooleanSetting windCatch = BooleanSetting.builder().id("keypearl_wind")
-			.displayName("Wind Charge Boost")
-			.description("Hit your own pearl with a wind charge right after throwing it. Works with Crosshair aim.")
-			.defaultValue(false).build();
-
 	private int step;
 	private int previous = -1;
 	private float yaw, pitch;
@@ -43,7 +36,6 @@ public class KeyPearl extends Module implements TickListener {
 		setCategory(Category.of("Combat"));
 		setDescription("Bind a key to it: throws an ender pearl, then switches back.");
 		addSetting(aim);
-		addSetting(windCatch);
 	}
 
 	@Override
@@ -133,25 +125,11 @@ public class KeyPearl extends Module implements TickListener {
 			}
 		}
 		if (step == 1) {
-			Vec3 eye = MC.player.getEyePosition();
-			Vec3 flight = PearlMath.direction(MC.player.getYRot(), MC.player.getXRot()).scale(PearlMath.SPEED)
-					.add(ownMotion());
 			if (!use(findInHotbar(Items.ENDER_PEARL))) {
 				stop(null);
 				return;
 			}
-			step = 3;
-			if (windCatch.getValue() && aim.getValue() == Aim.CROSSHAIR
-					&& findInHotbar(Items.WIND_CHARGE).found()) {
-				float[] angles = PearlMath.catchAim(eye, flight, eye, ownMotion());
-				if (angles != null) {
-					look(angles);
-					step = 2;
-				}
-			}
-		} else if (step == 2) {
-			use(findInHotbar(Items.WIND_CHARGE));
-			step = 3;
+			step = 2;
 		} else {
 			state.setValue(false);
 		}

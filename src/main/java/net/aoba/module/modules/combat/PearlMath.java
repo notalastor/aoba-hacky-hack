@@ -45,46 +45,34 @@ final class PearlMath {
 	}
 
 	/**
-	 * The {yaw, pitch} that lands a pearl beside a point moving at {@code step} a tick,
-	 * or null when it cannot be reached. The flattest throw that gets there wins.
+	 * The {yaw, pitch} that brings a pearl down nearest a point moving at {@code step} a tick,
+	 * or null when it cannot get close. A pearl takes you to where it was on the tick before it
+	 * hit something, so that is the spot that is compared.
 	 */
 	static float[] aimAt(Vec3 eye, Vec3 own, Vec3 target, Vec3 step) {
-		for (float pitch = 0, turn = 0; turn < 180; turn++) {
-			// Level throws first, then further up and further down in turn.
-			pitch = (turn % 2 == 0 ? 1 : -1) * (float) Math.ceil(turn / 2) * 0.75f;
+		float[] best = null;
+		double bestScore = Double.MAX_VALUE;
+		for (float pitch = -45; pitch <= 60; pitch += 0.5f) {
 			Vec3 ahead = target;
-			float yaw = 0;
+			// Three rounds: throw, see how long it flew, lead the target by that much.
 			for (int round = 0; round < 3; round++) {
-				yaw = yaw(ahead.subtract(eye));
-				Vec3[] path = path(eye, direction(yaw, pitch).scale(SPEED).add(own));
-				for (int tick = 1; tick <= FLIGHT; tick++) {
-					ahead = target.add(step.x * tick, 0, step.z * tick);
-					if (path[tick].distanceToSqr(ahead) < 2.5)
-						return new float[] { yaw(ahead.subtract(eye)), pitch };
-					if (blocked(path[tick - 1], path[tick]))
-						break;
+				float yaw = yaw(ahead.subtract(eye));
+				Vec3[] path = path(eye.subtract(0, 0.1, 0), direction(yaw, pitch).scale(SPEED).add(own));
+				int hit = 1;
+				while (hit <= FLIGHT && !blocked(path[hit - 1], path[hit]))
+					hit++;
+				if (hit > FLIGHT)
+					break;
+				ahead = target.add(step.x * hit, 0, step.z * hit);
+				double miss = path[hit - 1].distanceTo(ahead);
+				// Among throws that land close, the quickest one.
+				double score = Math.max(miss, 1.5) * 1000 + hit;
+				if (round == 2 && miss < 4 && score < bestScore) {
+					bestScore = score;
+					best = new float[] { yaw, pitch };
 				}
 			}
 		}
-		return null;
-	}
-
-	/**
-	 * The {yaw, pitch} for a wind charge, thrown a tick after the pearl, to run into it.
-	 * Wind charges fly straight and keep their speed, so they catch a slowing pearl up.
-	 */
-	static float[] catchAim(Vec3 pearlFrom, Vec3 pearlVelocity, Vec3 eye, Vec3 own) {
-		Vec3[] path = path(pearlFrom, pearlVelocity);
-		for (int tick = 1; tick < FLIGHT; tick++) {
-			if (blocked(path[tick - 1], path[tick]))
-				break;
-			// The charge has been flying one tick less than the pearl.
-			Vec3 needed = path[tick + 1].subtract(eye).scale(1.0 / tick).subtract(own);
-			if (needed.length() <= SPEED) {
-				Vec3 to = needed.normalize();
-				return new float[] { yaw(to), pitch(to) };
-			}
-		}
-		return null;
+		return best;
 	}
 }
