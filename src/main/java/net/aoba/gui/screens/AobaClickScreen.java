@@ -527,18 +527,19 @@ public class AobaClickScreen extends Screen {
 					GuiManager.guiAnimations, GuiManager.enableCustomTitle, GuiManager.fontSetting))
 				panel.setting(setting);
 		}));
-		cards.add(new Card("theme", "Gradient colors", "HUD and client, color changing", null, null, panel -> {
+		cards.add(new Card("theme", "Gradient colors", "The colors of the whole client", null, null, panel -> {
 			panel.note("Hue: 20 red, 85 gold, 145 green, 250 blue, 320 purple. All keep the same brightness.");
 			for (Setting<?> setting : Theme.SETTINGS)
-				panel.setting(setting);
+				if (!Theme.linked.getValue() || !Theme.isClientOnly(setting))
+					panel.setting(setting);
 		}));
 		cards.add(new Card("effects", "Neon and glare", "Glow and a moving shine", null, null, panel -> {
 			for (Setting<?> setting : Theme.EFFECTS)
 				panel.setting(setting);
 		}));
-		cards.add(new Card("look", "Colors and style", "HUD and map panel colors", null, null, panel -> {
-			for (Setting<?> setting : List.<Setting<?>>of(GuiManager.foregroundColor, GuiManager.foregroundHeaderColor,
-					GuiManager.foregroundAccentColor, GuiManager.windowBorderColor, GuiManager.windowBackgroundColor,
+		cards.add(new Card("look", "Old panel style", "Module selector and tooltips", null, null, panel -> {
+			for (Setting<?> setting : List.<Setting<?>>of(GuiManager.foregroundColor,
+					GuiManager.windowBorderColor, GuiManager.windowBackgroundColor,
 					GuiManager.roundingRadius, GuiManager.lineThickness))
 				panel.setting(setting);
 		}));
