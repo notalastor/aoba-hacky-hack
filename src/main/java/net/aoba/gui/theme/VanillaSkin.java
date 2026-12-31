@@ -49,7 +49,12 @@ public final class VanillaSkin {
 	public static boolean container(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier texture, int x,
 			int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
 		String path = texture.getPath();
-		if (!texture.getNamespace().equals("minecraft") || !path.startsWith("textures/gui/container/"))
+		if (!texture.getNamespace().equals("minecraft") || !path.startsWith("textures/gui/"))
+			return false;
+		if (backdrop(graphics, path, x, y, width, height))
+			return true;
+		if (!path.startsWith("textures/gui/container/") && !path.equals("textures/gui/recipe_book.png")
+				&& !path.equals("textures/gui/advancements/window.png"))
 			return false;
 		Skin skin = skin(texture);
 		if (skin == null)
@@ -206,29 +211,97 @@ public final class VanillaSkin {
 			Theme.glow(Theme.on(graphics), x + 2, y + 13, stack.getBarWidth(), 1, 0xFF000000 | stack.getBarColor(), 0.6f);
 	}
 
-	// ---- title and pause buttons
+	// ---- menu widgets
 
-	/** Draws a button of the title or pause screen in the client design. */
-	public static boolean button(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height,
-			float alpha) {
+	/** Set while a vanilla icon is redrawn with a tint, so it is not themed twice. */
+	private static boolean tinting;
+
+	/** Draws a menu widget sprite in the client design; false leaves vanilla to draw it. */
+	public static boolean widget(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x,
+			int y, int width, int height, float alpha) {
+		if (tinting || !sprite.getNamespace().equals("minecraft"))
+			return false;
 		String path = sprite.getPath();
-		if (!sprite.getNamespace().equals("minecraft") || !path.startsWith("widget/button"))
+		if (path.startsWith("hud/"))
 			return false;
-		Screen screen = MC.gui.screen();
-		if (!(screen instanceof TitleScreen || screen instanceof PauseScreen))
+		boolean lit = path.endsWith("highlighted") || path.endsWith("selected"), off = path.endsWith("disabled");
+
+		if (path.startsWith("widget/button") || path.startsWith("widget/realms_button")
+				|| path.startsWith("friends/button"))
+			panel(graphics, x, y, width, height, lit, off, width > 40, alpha);
+		else if (path.startsWith("widget/slider_handle"))
+			block(graphics, x, y, width, height, lit, alpha);
+		else if (path.startsWith("widget/slider") || path.contains("text_field"))
+			panel(graphics, x, y, width, height, lit, off, false, alpha);
+		else if (path.startsWith("widget/checkbox")) {
+			panel(graphics, x, y, width, height, path.endsWith("highlighted"), false, false, alpha);
+			if (path.contains("selected"))
+				block(graphics, x + 4, y + 4, width - 8, height - 8, true, alpha);
+		} else if (path.startsWith("widget/tab")) {
+			panel(graphics, x, y, width, height, path.contains("highlighted") || path.contains("selected"), false,
+					false, alpha);
+			if (path.contains("selected"))
+				block(graphics, x + 4, y + height - 3, width - 8, 2, true, alpha);
+		} else if (path.equals("widget/scroller_background"))
+			graphics.fill(x, y, x + width, y + height, fade(Theme.shade(0xC8120508, false), alpha));
+		else if (path.endsWith("scroller") || path.endsWith("scroller_disabled"))
+			block(graphics, x, y, width, height, !off, alpha);
+		else if (path.equals("tooltip/background")) // The sprite has a wide clear margin.
+			graphics.fill(x + 8, y + 8, x + width - 8, y + height - 8, fade(Theme.shade(0xF4120508, false), alpha));
+		else if (path.equals("tooltip/frame"))
+			outline(graphics, x + 9, y + 9, width - 18, height - 18, 1, (int) (255 * alpha));
+		else if (path.equals("popup/background") || path.startsWith("friends/background")
+				|| path.equals("friends/toast_background") || path.equals("social_interactions/background")
+				|| path.equals("recipe_book/overlay_recipe") || path.startsWith("container/inventory/effect_background")
+				|| path.equals("container/bundle/slot_background") || path.equals("toast/advancement")
+				|| path.equals("toast/recipe") || path.equals("toast/system") || path.equals("toast/tutorial")
+				|| path.equals("toast/now_playing"))
+			panel(graphics, x, y, width, height, false, false, width > 40, alpha);
+		else if (path.startsWith("recipe_book/slot_"))
+			panel(graphics, x, y, width, height, !path.contains("uncraftable"), path.contains("uncraftable"), false,
+					alpha);
+		else if (path.startsWith("recipe_book/tab") || path.equals("gamemode_switcher/slot")
+				|| path.startsWith("container/stonecutter/recipe")
+				|| path.startsWith("container/enchanting_table/enchantment_slot")
+				|| path.startsWith("container/beacon/button") || path.startsWith("container/loom/pattern"))
+			panel(graphics, x, y, width, height, lit, off, false, alpha);
+		else if (path.equals("gamemode_switcher/selection"))
+			outline(graphics, x, y, width, height, 2, (int) (255 * alpha));
+		else if (path.startsWith("widget/page_") || path.startsWith("widget/cross_button")
+				|| path.endsWith("locked_button") || path.contains("locked_button_")
+				|| path.startsWith("recipe_book/") || path.startsWith("social_interactions/"))
+			tinted(graphics, pipeline, sprite, x, y, width, height, alpha);
+		else
 			return false;
-		boolean hovered = path.endsWith("highlighted"), off = path.endsWith("disabled");
-		int edge = off ? 0x60 : hovered ? 0xFF : 0xC0;
+		return true;
+	}
+
+	/** Icons keep their shape and shading and take on the theme colour. */
+	private static void tinted(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y,
+			int width, int height, float alpha) {
+		tinting = true;
+		try {
+			graphics.blitSprite(pipeline, sprite, x, y, width, height,
+					fade(Theme.hud(x * 2 + y) | 0xFF000000, alpha));
+		} finally {
+			tinting = false;
+		}
+	}
+
+	/** The framed dark box every button, field and popup is made of. */
+	public static void panel(GuiGraphicsExtractor graphics, int x, int y, int width, int height, boolean lit,
+			boolean off, boolean brackets, float alpha) {
+		int edge = off ? 0x60 : lit ? 0xFF : 0xB0;
 
 		// The corners are left out for a slightly rounded shape.
-		int fill = fade(Theme.shade(hovered ? 0xE02C0E17 : 0xC8120508, false), alpha);
+		int fill = fade(Theme.shade(lit ? 0xE8361019 : 0xD8120508, false), alpha);
 		graphics.fill(x + 1, y, x + width - 1, y + height, fill);
 		graphics.fill(x, y + 1, x + 1, y + height - 1, fill);
 		graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, fill);
 
 		if (!off)
 			Theme.glow(Theme.on(graphics), x, y, width, height, fade(colour(x + width / 2, y, 255), alpha),
-					hovered ? 1.5f : 0.75f);
+					lit ? 1.5f : 0.75f);
 		for (int sx = 1; sx < width - 1; sx += 4) {
 			int color = fade(colour(x + sx, y, edge), alpha);
 			int to = x + Math.min(width - 1, sx + 4);
@@ -238,9 +311,9 @@ public final class VanillaSkin {
 		graphics.fill(x, y + 1, x + 1, y + height - 1, fade(colour(x, y, edge), alpha));
 		graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, fade(colour(x + width, y, edge), alpha));
 
-		// Corner brackets, as on the armor panel; small icon buttons stay clean.
+		// Corner brackets, as on the armor panel.
 		int arm = Math.min(6, height / 3);
-		for (int corner = 0; width > 40 && corner < 4; corner++) {
+		for (int corner = 0; brackets && corner < 4; corner++) {
 			boolean right = (corner & 1) != 0, bottom = corner > 1;
 			int cx = right ? x + width - 3 : x + 2, cy = bottom ? y + height - 3 : y + 2;
 			int color = fade(colour(cx, cy, off ? 0x60 : 0xFF), alpha);
@@ -249,11 +322,41 @@ public final class VanillaSkin {
 		}
 		if (alpha > 0.99f && !off)
 			Theme.glare(Theme.on(graphics), x + 1, y + 1, width - 2, height - 2, 2, scale(), false);
-		return true;
+	}
+
+	/** A solid accent piece: slider handles, scroll bars and ticks. */
+	private static void block(GuiGraphicsExtractor graphics, int x, int y, int width, int height, boolean lit,
+			float alpha) {
+		int color = fade(colour(x, y, lit ? 0xFF : 0xC0), alpha);
+		Theme.glow(Theme.on(graphics), x, y, width, height, color, 0.75f);
+		graphics.fill(x, y, x + width, y + height, color);
 	}
 
 	private static int fade(int argb, float alpha) {
 		return (argb & 0xFFFFFF) | (int) ((argb >>> 24) * Math.max(0, Math.min(1, alpha))) << 24;
+	}
+
+	// ---- menu backgrounds
+
+	/** The dirt-like backdrops and separator strips of the menus. */
+	private static boolean backdrop(GuiGraphicsExtractor graphics, String path, int x, int y, int width, int height) {
+		Screen screen = MC.gui.screen();
+		// The title and pause screens keep their own background.
+		if (screen instanceof TitleScreen || screen instanceof PauseScreen)
+			return false;
+		if (path.endsWith("menu_list_background.png"))
+			graphics.fill(x, y, x + width, y + height, Theme.shade(0x80120508, false));
+		else if (path.endsWith("menu_background.png"))
+			graphics.fill(x, y, x + width, y + height, Theme.shade(0x9C120508, false));
+		else if (path.endsWith("tab_header_background.png"))
+			graphics.fill(x, y, x + width, y + height, Theme.shade(0xE0120508, false));
+		else if (path.endsWith("_separator.png")) {
+			for (int sx = 0; sx < width; sx += 4)
+				graphics.fill(x + sx, y, x + Math.min(width, sx + 4), y + 1, colour(x + sx, y, 0xE0));
+			Theme.glow(Theme.on(graphics), x, y, width, 1, colour(x + width / 2, y, 255), 0.75f);
+		} else
+			return false;
+		return true;
 	}
 
 	// ---- hotbar

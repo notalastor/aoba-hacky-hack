@@ -85,7 +85,7 @@ public class InputHud extends HudWindow {
 		Rectangle spot = map.underMap();
 		if (spot == null)
 			return;
-		position.setX(Math.max(0, spot.x() - WIDTH / 2));
+		position.setX(Math.max(0, spot.x() - WIDTH * scale() / 2));
 		position.setY(spot.y());
 		makeRoom();
 	}
@@ -93,14 +93,14 @@ public class InputHud extends HudWindow {
 	/** Moves other HUD texts that would sit on the keys to below them. */
 	private void makeRoom() {
 		Rectangle keys = position.getValue();
-		float left = keys.x(), right = left + WIDTH, top = keys.y(), free = top + HEIGHT + 4;
+		float left = keys.x(), right = left + WIDTH * scale(), top = keys.y(), free = top + HEIGHT * scale() + 4;
 		var gui = Aoba.getInstance().guiManager;
 		List<HudWindow> others = new ArrayList<>(gui.huds);
 		others.sort(Comparator.comparing(hud -> hud.position.getY()));
 		for (HudWindow hud : others) {
 			if (hud == this || hud == gui.minimapHud || hud == gui.armorHud || !hud.activated.getValue())
 				continue;
-			Rectangle r = hud.getActualSize();
+			Rectangle r = hud.screenBounds();
 			// Text HUDs report a box narrower than their text.
 			float tall = Math.min(r.height(), 20);
 			if (r.x() >= right || r.x() + Math.max(r.width(), 180) <= left || r.y() + tall <= top)

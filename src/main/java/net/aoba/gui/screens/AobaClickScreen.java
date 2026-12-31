@@ -604,7 +604,7 @@ public class AobaClickScreen extends Screen {
 		clip(x - 4, y - 2, w + 8, h + 2);
 		float[] columns = new float[COLUMNS];
 		if (page.equals(HUD) && search.isEmpty()) {
-			button("move", "Move HUD elements", x, top, CARD_W, () -> {
+			button("move", "Edit HUD", x, top, CARD_W, () -> {
 				GuiSfx.CLICK.play();
 				minecraft.gui.setScreen(new HudMoveScreen(this));
 			});

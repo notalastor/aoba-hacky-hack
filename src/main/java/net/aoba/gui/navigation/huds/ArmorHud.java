@@ -78,7 +78,7 @@ public class ArmorHud extends HudWindow {
 
 	/** The old default spot becomes the bottom corner, and the panel never leaves the window. */
 	private void keepInCorner() {
-		float lowest = MC.getWindow().getScreenHeight() - HEIGHT - 8;
+		float lowest = MC.getWindow().getScreenHeight() - HEIGHT * scale() - 8;
 		float y = position.getY();
 		if (y > lowest || position.getX() == 10 && y == 580)
 			position.setY(Math.max(0, lowest));

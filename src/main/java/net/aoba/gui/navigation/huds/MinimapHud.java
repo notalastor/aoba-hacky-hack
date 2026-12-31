@@ -70,7 +70,7 @@ public class MinimapHud extends HudWindow {
 			return null;
 		Rectangle pos = getActualSize();
 		float size = Math.min(pos.width(), pos.height() - 76);
-		return new Rectangle(pos.x() + size / 2, infoBottom + 8, 0f, 0f);
+		return new Rectangle(pos.x() + size / 2 * scale(), pos.y() + (infoBottom - pos.y()) * scale() + 8, 0f, 0f);
 	}
 
 	@Override

@@ -8,6 +8,7 @@
 
 package net.aoba.gui.navigation;
 
+import net.aoba.settings.types.FloatSetting;
 import net.aoba.Aoba;
 import net.aoba.gui.UIElement;
 import net.aoba.gui.colors.Color;
@@ -35,6 +36,38 @@ public class HudWindow extends Window {
 				.onUpdate(this::onActivatedChanged).build();
 
 		SettingManager.registerSetting(activated);
+
+		size = FloatSetting.builder().id(ID + "_size").defaultValue(1f).minValue(0.5f).maxValue(3f).step(0.5f)
+				.build();
+		SettingManager.registerGlobalSetting(size);
+	}
+
+	/**
+	 * How much bigger than normal this element is drawn, around its top left
+	 * corner. Half steps keep the pixel font sharp.
+	 */
+	public final FloatSetting size;
+
+	public float scale() {
+		return size.getValue();
+	}
+
+	/** Draws the element at its chosen size. */
+	public void drawScaled(Renderer2D renderer, float partialTicks) {
+		var pose = renderer.getDrawContext().pose();
+		float x = position.getX(), y = position.getY();
+		pose.pushMatrix();
+		pose.translate(x, y);
+		pose.scale(scale(), scale());
+		pose.translate(-x, -y);
+		draw(renderer, partialTicks);
+		pose.popMatrix();
+	}
+
+	/** The area covered on screen, size included. */
+	public Rectangle screenBounds() {
+		Rectangle r = getActualSize();
+		return new Rectangle(r.x(), r.y(), r.width() * scale(), r.height() * scale());
 	}
 
 	private void onActivatedChanged(Boolean state) {
