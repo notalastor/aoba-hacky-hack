@@ -739,6 +739,580 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void newCombat() {
+		var mm = m();
+		String me = "@a[name=!Dummy]";
+		// A dummy that keeps moving, with every placing and hand-using module on at once.
+		test("together", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " diamond_sword");
+			cmd("give " + me + " obsidian 64");
+			cmd("give " + me + " cobweb 64");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strength'}]");
+			cmd("give " + me + " iron_helmet");
+			cmd("effect give " + me + " resistance 60 4 true");
+			context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+			placeDummy(2.5, -3.0);
+			context.waitTicks(10);
+			srv.runOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
+					.forEach(x -> x.setHealth(6)));
+			on(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
+			int webbed = 0;
+			for (int i = 0; i < 40; i++) {
+				double z = -3.0 + i * 0.14;
+				cmd("tp Dummy 2.5 101 " + z);
+				context.waitTicks(1);
+			}
+			context.waitTicks(100);
+			int webs = 0, obsidian = 0;
+			for (int x = 0; x <= 7; x++)
+				for (int y = 101; y <= 103; y++)
+					for (int z = -6; z <= 8; z++) {
+						String b = at(x, y, z);
+						webs += b.equals("cobweb") ? 1 : 0;
+						obsidian += b.equals("obsidian") ? 1 : 0;
+					}
+			int end = (int) Math.floor(-3.0 + 39 * 0.14);
+			r("Together webs=" + webs + " obsidian=" + obsidian + " around final=" + at(1, 101, end) + "," + at(3, 101, end)
+					+ "," + at(2, 101, end + 1) + "," + at(2, 101, end - 1) + " roof=" + at(2, 103, end) + " feet=" + at(2, 101, end));
+			r("Together health=" + myHp() + " helmet=" + context.computeOnClient(c -> String.valueOf(c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()))
+					+ " " + slotAndPitch());
+			off(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
+		});
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private static void setMode(Setting<?> setting, String name) {
+		Enum current = (Enum) setting.getValue();
+		((Setting) setting).setValue(Enum.valueOf(current.getDeclaringClass(), name));
+	}
+
+	private void logouts() {
+		var mm = m();
+		test("logouts", () -> {
+			cmd("gamemode creative @a[name=!Dummy]");
+			cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 10");
+			placeDummy(6.5, 0.5);
+			on(mm.logoutspots);
+			context.waitTicks(40);
+			r("Logout before spots=" + spotCount());
+			leave();
+			r("Logout after leaving spots=" + spotCount());
+			shot("audit_logout");
+			spawnDummy();
+			r("Logout after returning spots=" + spotCount());
+			// Walking out of sight and leaving later is not a logout spot.
+			placeDummy(6.5, 0.5);
+			cmd("tp Dummy 900.5 101 900.5");
+			context.waitTicks(100);
+			leave();
+			r("Logout far away spots=" + spotCount());
+			off(mm.logoutspots);
+			spawnDummy();
+		});
+	}
+
+	private String block(int x, int y, int z) {
+		return srv.computeOnServer(server -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
+				.getKey(server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getBlock()).getPath());
+	}
+
+	private void give(int slot, String what) {
+		cmd("item replace entity @a[name=!Dummy] hotbar." + slot + " with " + what);
+		context.waitTicks(3);
+	}
+
+	private void tp(double x, double y, double z, float yaw, float pitch) {
+		cmd("tp @a[name=!Dummy] " + x + " " + y + " " + z + " " + yaw + " " + pitch);
+		context.waitTicks(8);
+	}
+
+	private void reset() {
+		keys(false, "w", "jump", "use", "attack", "shift");
+		context.runOnClient(c -> {
+			c.gui.setScreen(null);
+			c.mouseHandler.grabMouse();
+		});
+		context.runOnClient(c -> {
+			for (Module x : m().modules)
+				if (x != m().autoTotem)
+					enable(x, false);
+			Aoba.getInstance().rotationManager.setGoal(null);
+			if (c.gui.screen() != null)
+				c.player.closeContainer();
+			if (c.player.getHealth() <= 0) {
+				c.player.respawn();
+				c.gui.setScreen(null);
+			}
+		});
+		cmd("gamemode survival @a[name=!Dummy]");
+		cmd("kill @e[type=!player]");
+		cmd("fill -12 101 -12 12 112 12 air");
+		cmd("fill -12 98 -12 12 100 12 stone");
+		cmd("tp Dummy 30.5 101 30.5");
+		cmd("clear @a[name=!Dummy]");
+		cmd("effect clear @a[name=!Dummy]");
+		cmd("effect give @a[name=!Dummy] instant_health 1 10");
+		cmd("effect give @a[name=!Dummy] saturation 1 10");
+		cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 0");
+		context.runOnClient(c -> c.player.getInventory().setSelectedSlot(8));
+		context.waitTicks(25);
+		cmd("kill @e[type=item]");
+	}
+
+	private final java.util.List<String> only = java.util.List.of();
+
+	private void test(String name, Runnable body) {
+		log("START " + name);
+		reset();
+		try {
+			body.run();
+		} catch (Throwable e) {
+			log("ERR " + name + " " + e);
+		}
+	}
+
+	private void r(String s) {
+		log("R " + s);
+	}
+
+	private double walk(int ticks) {
+		double x = pos()[0];
+		keys(true, "w");
+		context.waitTicks(ticks);
+		keys(false, "w");
+		context.waitTicks(3);
+		return pos()[0] - x;
+	}
+
+	private double jumpHeight() {
+		double base = pos()[1], top = base;
+		keys(true, "jump");
+		for (int i = 0; i < 12; i++) {
+			context.waitTicks(1);
+			top = Math.max(top, pos()[1]);
+			if (i == 1)
+				keys(false, "jump");
+		}
+		context.waitTicks(8);
+		return top - base;
+	}
+
+
+	@SuppressWarnings("unchecked")
+	private static void mode(Module module, String id, String name) {
+		for (Setting<?> s : module.getSettings())
+			if (s.ID.equals(id)) {
+				for (Object e : ((Enum<?>) s.getValue()).getDeclaringClass().getEnumConstants())
+					if (((Enum<?>) e).name().equals(name))
+						((Setting<Object>) s).setValue(e);
+				return;
+			}
+		log("NO SETTING " + id);
+	}
+
+	private String look() {
+		return context.computeOnClient(c -> "look=" + Math.round(net.minecraft.util.Mth.wrapDegrees(c.player.getYRot())) + "/" + Math.round(c.player.getXRot()));
+	}
+
+
+
+
+	private void shot(String name) {
+		context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1280, 720));
+	}
+
+
+	private void sel(int slot) {
+		context.runOnClient(c -> c.player.getInventory().setSelectedSlot(slot));
+		context.waitTicks(3);
+	}
+
+	private int have(net.minecraft.world.item.Item item) {
+		return context.computeOnClient(c -> count(c, item));
+	}
+
+	private boolean clientBool(java.util.function.Function<Minecraft, Boolean> f) {
+		return context.computeOnClient(c -> f.apply(c));
+	}
+
+	private Object field(Object o, String name) {
+		try {
+			var f = o.getClass().getDeclaredField(name);
+			f.setAccessible(true);
+			return f.get(o);
+		} catch (ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private float num(String name) {
+		return context.computeOnClient(c -> (Float) field(c.gui.screen(), name));
+	}
+
+	/** Moves the cursor to a point in menu coordinates. */
+	private void cursor(float x, float y) {
+		double[] p = context.computeOnClient(c -> {
+			Object s = c.gui.screen();
+			float z = (Float) field(s, "zoom"), ox = (Float) field(s, "originX"), oy = (Float) field(s, "originY");
+			double g = c.getWindow().getGuiScale();
+			return new double[] { (ox + x * z) * g, (oy + y * z) * g };
+		});
+		context.getInput().setCursorPos(p[0], p[1]);
+		context.waitTicks(2);
+	}
+
+	private String dummyLife() {
+		return srv.computeOnServer(server -> String.valueOf(dummy.getHealth()));
+	}
+
+	private void dump(String cls, String... needles) {
+		try {
+			Class<?> c = Class.forName(cls);
+			java.util.List<String> out = new java.util.ArrayList<>();
+			for (var method : c.getDeclaredMethods())
+				for (String n : needles)
+					if (method.getName().toLowerCase().contains(n)) {
+						out.add(method.getName() + java.util.Arrays.toString(method.getParameterTypes()).replace("class ", ""));
+						break;
+					}
+			r("DUMP " + cls + " " + out);
+		} catch (ClassNotFoundException e) {
+			r("DUMP missing " + cls);
+		}
+	}
+
+	private int players() {
+		return context.computeOnClient(c -> {
+			int n = 0;
+			for (var e : c.level.entitiesForRendering())
+				if (e instanceof net.minecraft.world.entity.player.Player)
+					n++;
+			return n;
+		});
+	}
+
+
+
+	private static Object field2(Class<?> owner, Object o, String name) {
+		try {
+			var f = owner.getDeclaredField(name);
+			f.setAccessible(true);
+			return f.get(o);
+		} catch (ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+
+
+	private void fields(String cls) {
+		try {
+			Class<?> c = Class.forName(cls);
+			java.util.List<String> out = new java.util.ArrayList<>();
+			for (var fld : c.getDeclaredFields())
+				out.add(fld.getType().getSimpleName() + " " + fld.getName());
+			for (var method : c.getDeclaredMethods())
+				out.add(method.getName() + "/" + method.getParameterCount());
+			r("DUMP " + cls + " " + out);
+		} catch (ClassNotFoundException e) {
+			r("DUMP missing " + cls);
+		}
+	}
+
+	private int solid(int x1, int y1, int z1, int x2, int y2, int z2) {
+		return srv.computeOnServer(server -> {
+			int n = 0;
+			for (var p : net.minecraft.core.BlockPos.betweenClosed(x1, y1, z1, x2, y2, z2))
+				if (!server.overworld().getBlockState(p).isAir())
+					n++;
+			return n;
+		});
+	}
+
+
+	/** Writes a .litematic the way Litematica does, with a negative z size to cover that case. */
+	private void writeHouse(java.nio.file.Path path, java.util.Map<net.minecraft.core.BlockPos, String> blocks, int w, int h, int l) {
+		java.util.List<String> palette = new java.util.ArrayList<>(java.util.List.of("minecraft:air"));
+		for (String b : blocks.values())
+			if (!palette.contains(b))
+				palette.add(b);
+		int bits = Math.max(2, 32 - Integer.numberOfLeadingZeros(palette.size() - 1));
+		long[] data = new long[(w * h * l * bits + 63) / 64];
+		for (var e : blocks.entrySet()) {
+			long start = (long) (e.getKey().getY() * w * l + e.getKey().getZ() * w + e.getKey().getX()) * bits;
+			long id = palette.indexOf(e.getValue());
+			int word = (int) (start >> 6), shift = (int) (start & 63);
+			data[word] |= id << shift;
+			if (shift + bits > 64)
+				data[word + 1] |= id >>> (64 - shift);
+		}
+		var list = new net.minecraft.nbt.ListTag();
+		for (String b : palette) {
+			var tag = new net.minecraft.nbt.CompoundTag();
+			int i = b.indexOf('[');
+			tag.putString("Name", i < 0 ? b : b.substring(0, i));
+			if (i >= 0) {
+				var props = new net.minecraft.nbt.CompoundTag();
+				for (String kv : b.substring(i + 1, b.length() - 1).split(",")) {
+					String[] p = kv.split("=");
+					props.putString(p[0], p[1]);
+				}
+				tag.put("Properties", props);
+			}
+			list.add(tag);
+		}
+		java.util.function.BiFunction<int[], Void, net.minecraft.nbt.CompoundTag> vec = (v, n) -> {
+			var tag = new net.minecraft.nbt.CompoundTag();
+			tag.putInt("x", v[0]);
+			tag.putInt("y", v[1]);
+			tag.putInt("z", v[2]);
+			return tag;
+		};
+		var region = new net.minecraft.nbt.CompoundTag();
+		region.put("Position", vec.apply(new int[] { 0, 0, l - 1 }, null));
+		region.put("Size", vec.apply(new int[] { w, h, -l }, null));
+		region.put("BlockStatePalette", list);
+		region.putLongArray("BlockStates", data);
+		var regions = new net.minecraft.nbt.CompoundTag();
+		regions.put("main", region);
+		var root = new net.minecraft.nbt.CompoundTag();
+		root.put("Regions", regions);
+		try {
+			java.nio.file.Files.createDirectories(path.getParent());
+			net.minecraft.nbt.NbtIo.writeCompressed(root, path);
+		} catch (java.io.IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private void printer() {
+		var mm = m();
+		java.util.Map<net.minecraft.core.BlockPos, String> house = new java.util.LinkedHashMap<>();
+		for (int x = 0; x < 5; x++)
+			for (int z = 0; z < 5; z++)
+				house.put(new net.minecraft.core.BlockPos(x, 0, z), "minecraft:cobblestone");
+		for (int y = 1; y <= 2; y++)
+			for (int i = 0; i < 5; i++) {
+				house.put(new net.minecraft.core.BlockPos(i, y, 0), "minecraft:oak_planks");
+				house.put(new net.minecraft.core.BlockPos(i, y, 4), "minecraft:oak_planks");
+				house.put(new net.minecraft.core.BlockPos(4, y, i), "minecraft:oak_planks");
+			}
+		house.put(new net.minecraft.core.BlockPos(1, 1, 1), "minecraft:oak_log[axis=x]");
+		house.put(new net.minecraft.core.BlockPos(1, 1, 2), "minecraft:oak_log[axis=z]");
+		house.put(new net.minecraft.core.BlockPos(1, 1, 3), "minecraft:oak_log[axis=y]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 1), "minecraft:stone_slab[type=bottom]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 2), "minecraft:stone_slab[type=top]");
+		house.put(new net.minecraft.core.BlockPos(2, 1, 3), "minecraft:stone_slab[type=double]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 1), "minecraft:oak_stairs[facing=east,half=bottom]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 2), "minecraft:furnace[facing=west]");
+		house.put(new net.minecraft.core.BlockPos(3, 1, 3), "minecraft:repeater[facing=west,delay=3]");
+		house.put(new net.minecraft.core.BlockPos(3, 2, 1), "minecraft:wall_torch[facing=west]");
+		house.put(new net.minecraft.core.BlockPos(0, 1, 2), "minecraft:oak_door[facing=east,half=lower,hinge=left]");
+		house.put(new net.minecraft.core.BlockPos(0, 2, 2), "minecraft:oak_door[facing=east,half=upper,hinge=left]");
+		test("printer", () -> {
+			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("house.litematic"), house, 5, 3, 5));
+			cmd("fill -10 101 -10 14 110 10 air");
+			cmd("fill -10 100 -10 14 100 10 stone");
+			give(0, "cobblestone 64");
+			give(1, "oak_planks 64");
+			give(2, "oak_log 8");
+			give(3, "stone_slab 8");
+			give(4, "oak_stairs 4");
+			give(5, "furnace 1");
+			give(6, "repeater 1");
+			give(7, "torch 4");
+			cmd("item replace entity @a[name=!Dummy] inventory.11 with oak_door 1");
+			sel(0);
+			tp(-1.5, 101, 2.5, -90, 30);
+			context.runOnClient(c -> {
+				set(mm.autobuild, "autobuild_file", "house.litematic");
+				set(mm.autobuild, "autobuild_placement", "house.litematic|0,101,0,0");
+			});
+			on(mm.autobuild);
+			// A player walking around it: west (door side), south, north, east, then inside.
+			double[][] stops = { { -1.5, 101, 2.5 }, { 2.5, 101, 6.5 }, { 2.5, 101, -1.5 }, { 6.5, 101, 2.5 }, { -1.5, 101, 2.5 },
+					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 },
+					{ 0.5, 104, 2.5 }, { 4.5, 104, 2.5 }, { 2.5, 104, 0.5 }, { 2.5, 104, 4.5 }, { 2.5, 102, 2.5 }, { 3.5, 103, 2.5 } };
+			for (double[] stop : stops) {
+				cmd("tp @a[name=!Dummy] " + stop[0] + " " + stop[1] + " " + stop[2]);
+				context.waitTicks(80);
+				r("Printer at " + stop[0] + "," + stop[2] + " left=" + context.computeOnClient(c -> ((java.util.List<?>) field(mm.autobuild, "todo")).size())
+						+ " on=" + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status"));
+			}
+			r("Printer report " + srv.computeOnServer(server -> {
+				StringBuilder bad = new StringBuilder();
+				int right = 0;
+				for (var e : house.entrySet()) {
+					var at = e.getKey().offset(0, 101, 0);
+					String got = server.overworld().getBlockState(at).toString();
+					String want = e.getValue();
+					boolean ok = got.contains("{" + (want.contains("[") ? want.substring(0, want.indexOf('[')) : want) + "}");
+					if (ok && want.contains("["))
+						for (String kv : want.substring(want.indexOf('[') + 1, want.length() - 1).split(","))
+							ok &= got.matches(".*[\\[,]" + kv + "[,\\]].*");
+					if (ok)
+						right++;
+					else
+						bad.append(e.getKey().toShortString()).append(" want ").append(want).append(" got ").append(got).append(" ; ");
+				}
+				return "right=" + right + "/" + house.size() + " " + bad;
+			}));
+			cmd("tp @a[name=!Dummy] -4.5 105 -3.5 -50 30");
+			context.waitTicks(20);
+			shot("audit_house");
+		});
+	}
+
+	private void eat() {
+		var mm = m();
+		test("eat", () -> {
+			cmd("fill -6 101 -6 6 106 6 air");
+			cmd("fill -6 100 -6 6 100 6 stone");
+			cmd("difficulty normal");
+			on(mm.autoeat);
+			String[] cases = { "open", "chest", "inventory-food", "offhand", "screen" };
+			for (String name : cases) {
+				off(mm.autoeat);
+				context.runOnClient(c -> c.gui.setScreen(null));
+				cmd("clear @a[name=!Dummy]");
+				cmd("setblock 0 101 2 air");
+				if (name.equals("chest"))
+					cmd("setblock 0 101 2 chest");
+				tp(0.5, 101, 0.5, 0, 35);
+				String slot = name.equals("inventory-food") ? "inventory.11" : name.equals("offhand") ? "weapon.offhand" : "hotbar.3";
+				cmd("item replace entity @a[name=!Dummy] " + slot + " with bread 8");
+				sel(0);
+				srv.runOnServer(server -> {
+					var f = player(server).getFoodData();
+					f.setFoodLevel(6);
+					f.setSaturation(0);
+				});
+				context.waitTicks(10);
+				if (name.equals("screen"))
+					context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(c.player)));
+				on(mm.autoeat);
+				context.waitTicks(160);
+				r("Eat " + name + " food=" + srv.computeOnServer(server -> player(server).getFoodData().getFoodLevel())
+						+ " breadLeft=" + have(net.minecraft.world.item.Items.BREAD)
+						+ " screen=" + context.computeOnClient(c -> String.valueOf(c.gui.screen()))
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
+			}
+			off(mm.autoeat);
+		});
+	}
+
+	private void afk() {
+		var mm = m();
+		test("afk", () -> {
+			cmd("kill @e[type=zombie]");
+			cmd("time set midnight");
+			cmd("difficulty normal");
+			cmd("fill -8 100 -8 8 106 8 air");
+			cmd("fill -8 100 -8 8 100 8 stone");
+			// Stone on three sides, all to be mined.
+			cmd("fill -3 101 -3 3 103 -2 stone");
+			cmd("fill -3 101 2 3 103 3 stone");
+			cmd("fill -3 101 -1 -2 103 1 stone");
+			cmd("clear @a[name=!Dummy]");
+			give(0, "netherite_sword");
+			give(1, "netherite_pickaxe");
+			give(2, "bread 16");
+			for (String piece : new String[] { "head diamond_helmet", "chest diamond_chestplate", "legs diamond_leggings", "feet diamond_boots" })
+				cmd("item replace entity @a[name=!Dummy] armor." + piece.replace(" ", " with "));
+			sel(1);
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> set(mm.killaura, "killaura_target_entities",
+					java.util.Set.of(net.minecraft.world.entity.EntityTypes.ZOMBIE)));
+			srv.runOnServer(server -> {
+				var f = player(server).getFoodData();
+				f.setFoodLevel(4);
+				f.setSaturation(0);
+				player(server).setHealth(20);
+			});
+			context.waitTicks(10);
+			// The whole run happens behind the pause menu, as when a player tabs out on a server.
+			context.runOnClient(c -> c.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true)));
+			on(mm.killaura);
+			on(mm.automine);
+			on(mm.autoeat);
+			for (int round = 1; round <= 10; round++) {
+				if (round == 2 || round == 4 || round == 6)
+					cmd("summon zombie 2.0 101 0.5");
+				if (round == 5)
+					srv.runOnServer(server -> {
+						player(server).getFoodData().setFoodLevel(10);
+						player(server).getFoodData().setSaturation(0);
+					});
+				context.waitTicks(50);
+				r("Afk " + round + " " + srv.computeOnServer(server -> {
+					int stone = 0;
+					for (int x = -3; x <= 3; x++)
+						for (int y = 101; y <= 103; y++)
+							for (int z = -3; z <= 3; z++)
+								if (!server.overworld().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir())
+									stone++;
+					int zombies = server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ZOMBIE, z -> z.isAlive()).size();
+					return "stone=" + stone + " zombies=" + zombies + " food=" + player(server).getFoodData().getFoodLevel()
+							+ " hp=" + player(server).getHealth();
+				}) + " automine=" + mm.automine.state.getValue()
+						+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot())
+						+ " screen=" + context.computeOnClient(c -> c.gui.screen() == null ? "none" : c.gui.screen().getClass().getSimpleName()));
+			}
+			off(mm.automine);
+			cmd("kill @e[type=zombie]");
+			cmd("kill @e[type=item]");
+			cmd("fill -20 100 -20 20 106 20 air");
+			cmd("fill -20 100 -20 20 100 20 stone");
+			// Tunnel mode has to walk with the pause menu open.
+			cmd("fill 2 101 -1 14 102 1 stone");
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> {
+				c.gui.setScreen(null);
+				c.player.setYRot(-90);
+				set(mm.automine, "automine_mode", net.aoba.module.modules.world.AutoMine.Mode.TUNNEL);
+				c.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+			});
+			on(mm.automine);
+			context.waitTicks(120);
+			r("Tunnel x=" + context.computeOnClient(c -> c.player.getX()) + " on=" + mm.automine.state.getValue());
+			off(mm.automine);
+			// Baritone mining: scattered blocks, with a zombie dropped in on the way.
+			cmd("fill -20 101 -20 20 104 20 air");
+			for (int i = 0; i < 10; i++)
+				cmd("setblock " + (4 + i) + " 101 " + (i % 2 == 0 ? 6 : -6) + " diamond_block");
+			tp(0.5, 101, 0.5, -90, 20);
+			context.runOnClient(c -> net.aoba.map.Pathing.command("mine diamond_block"));
+			for (int round = 1; round <= 12; round++) {
+				if (round == 3)
+					srv.runOnServer(server -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+							"execute at @a[name=!Dummy] run summon zombie ~1.5 ~ ~"));
+				context.waitTicks(round == 3 ? 5 : 40);
+				r("Baritone " + round + " " + srv.computeOnServer(server -> {
+					int left = 0;
+					for (int i = 0; i < 10; i++)
+						if (!server.overworld().getBlockState(new net.minecraft.core.BlockPos(4 + i, 101, i % 2 == 0 ? 6 : -6)).isAir())
+							left++;
+					return "left=" + left + " zombies=" + server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ZOMBIE, z -> z.isAlive()).size();
+				}) + " paused=" + context.computeOnClient(c -> {
+					try {
+						var f = net.aoba.map.BaritonePause.class.getDeclaredField("paused");
+						f.setAccessible(true);
+						return String.valueOf(f.get(null));
+					} catch (ReflectiveOperationException e) {
+						return e.toString();
+					}
+				}) + " at=" + at());
+			}
+			context.runOnClient(c -> net.aoba.map.Pathing.command("stop"));
+			context.runOnClient(c -> c.gui.setScreen(null));
+			off(mm.killaura);
+			off(mm.autoeat);
+		});
+	}
+
 	private float food() {
 		context.waitTicks(3);
 		return srv.computeOnServer(server -> {
