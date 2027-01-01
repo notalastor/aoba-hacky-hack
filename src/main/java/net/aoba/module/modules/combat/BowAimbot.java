@@ -195,7 +195,7 @@ public class BowAimbot extends Module implements SubtickListener {
 					if (!allowed.contains(entity.getType()))
 						continue;
 
-					if (!shouldTarget(living))
+					if (Friends.is(living) || !shouldTarget(living))
 						continue;
 
 					hitList.add(living);

@@ -16,7 +16,7 @@ final class CombatTargets {
 		AbstractClientPlayer best = null;
 		double bestSqr = range * range;
 		for (AbstractClientPlayer other : AobaClient.MC.level.players()) {
-			if (other == AobaClient.MC.player || !other.isAlive() || other.isSpectator() || other.isCreative())
+			if (other == AobaClient.MC.player || Friends.is(other) || !other.isAlive() || other.isSpectator() || other.isCreative())
 				continue;
 			double sqr = other.distanceToSqr(AobaClient.MC.player);
 			if (sqr <= bestSqr) {

@@ -151,6 +151,8 @@ public class TriggerBot extends Module implements SubtickListener, TickListener 
 			// Filter out entities which are NOT allowed to be hit.
 			if (!targetEntities.getValue().contains(ent.getType()))
 				return;
+			if (Friends.is(ent))
+				return;
 			if (ent instanceof Player player) {
 				if (ignoreNPCs.getValue() && EntityUtils.isNPC(player))
 					return;

@@ -37,6 +37,7 @@ import net.aoba.utils.entity.EntityUtils;
 import net.aoba.utils.entity.TargetPriority;
 import net.aoba.utils.player.InteractionUtils;
 import net.aoba.utils.types.Range;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -218,7 +219,7 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 					if (living.getBoundingBox().distanceToSqr(MC.player.getEyePosition()) > reach * reach)
 						continue;
 
-					if (!shouldTarget(living, partialTick))
+					if (Friends.is(living) || !shouldTarget(living, partialTick))
 						continue;
 
 					hitList.add(living);
@@ -289,7 +290,8 @@ public class KillAura extends Module implements SubtickListener, TickListener {
 		// A hit while rising can't be a critical, so wait for the way down.
 		if (timeCrits.getValue() && !MC.player.onGround() && MC.player.getDeltaMovement().y > 0
 				&& !MC.player.isInWater() && !MC.player.getAbilities().flying && !MC.player.isFallFlying()
-				&& !MC.player.onClimbable())
+				&& !MC.player.onClimbable() && !MC.player.hasEffect(MobEffects.LEVITATION)
+				&& !MC.player.hasEffect(MobEffects.BLINDNESS))
 			return;
 
 		if (MC.player.getAttackStrengthScale(0) != 1 || timeSinceAttackMs < nextAttackDelayMs)
