@@ -1,0 +1,6 @@
+[12:40:57] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[12:41:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START boxes
+[12:41:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R boxes spots=1
+[12:41:12] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[12:41:21] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tabs
+[12:41:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
