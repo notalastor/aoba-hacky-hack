@@ -14,21 +14,21 @@ import net.aoba.event.events.TickEvent.Post;
 import net.aoba.event.events.TickEvent.Pre;
 import net.aoba.event.listeners.SendPacketListener;
 import net.aoba.event.listeners.TickListener;
-import net.aoba.managers.rotation.Rotation;
 import net.aoba.mixin.interfaces.IServerboundMovePlayerPacket;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
+import net.aoba.utils.FindItemResult;
+import net.aoba.utils.player.CombatHand;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.EnumSetting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -41,7 +41,7 @@ public class NoFall extends Module implements TickListener, SendPacketListener {
 	}
 
 	private final EnumSetting<Mode> mode = EnumSetting.<Mode>builder().id("nofall_mode").displayName("Mode")
-			.description("Controls how NoFall will react to fall damage.").defaultValue(Mode.Packet).build();
+			.description("Packet tells the server you are on the ground. Bucket pours water under you.").defaultValue(Mode.Packet).build();
 
 	private final BooleanSetting ignoreElytra = BooleanSetting.builder().id("nofall_ignore_elytra").displayName("Ignore Elytra")
 			.description("Does not trigger NoFall when the player is flying with an elytra.").defaultValue(false)
@@ -50,6 +50,12 @@ public class NoFall extends Module implements TickListener, SendPacketListener {
 	private final BooleanSetting ignoreMace = BooleanSetting.builder().id("nofall_ignore_mace")
 			.displayName("Ignore Mace").description("Does not trigger NoFall when a mace is in the players hand.")
 			.defaultValue(true).build();
+
+	/** The hotbar slot of the bucket while a clutch is under way, or -1. */
+	private int clutchSlot = -1;
+	private boolean poured;
+	private int waited;
+	private float pitchBefore;
 
 	public NoFall() {
 		super("No-Fall");
@@ -65,6 +71,7 @@ public class NoFall extends Module implements TickListener, SendPacketListener {
 	public void onDisable() {
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(SendPacketListener.class, this);
+		finishClutch();
 	}
 
 	@Override
@@ -104,47 +111,72 @@ public class NoFall extends Module implements TickListener, SendPacketListener {
 		}
 	}
 
+	/**
+	 * The water clutch: look down, pour the bucket just before landing, scoop the water up again.
+	 * Your view really does look down while it happens.
+	 */
 	@Override
 	public void onTick(Pre event) {
-		if (mode.getValue() != Mode.Bucket)
+		if (MC.player == null || MC.level == null || MC.gameMode == null)
 			return;
-
-		if (MC.player.onGround())
+		if (mode.getValue() != Mode.Bucket) {
+			finishClutch();
 			return;
-
-		if (!willPlayerLandInWater()) {
-
-			ClipContext context = new ClipContext(MC.player.position(), MC.player.position().subtract(0, 5, 0),
-					ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, MC.player);
-			BlockHitResult result = MC.level.clip(context);
-
-			if (result != null && result.getType() == HitResult.Type.BLOCK) {
-				BlockPos targetPos = result.getBlockPos().above();
-
-				float rotationDegreesPerTick = 30f;
-				Rotation rotation = Rotation.getPlayerRotationDeltaFromPosition(Vec3.atCenterOf(targetPos));
-
-				float maxYawRotationDelta = Math.clamp((float) -rotation.yaw(), -rotationDegreesPerTick,
-						rotationDegreesPerTick);
-				float maxPitchRotation = Math.clamp((float) -rotation.pitch(), -rotationDegreesPerTick,
-						rotationDegreesPerTick);
-
-				Rotation newRotation = new Rotation(MC.player.getYRot() + maxYawRotationDelta,
-						MC.player.getXRot() + maxPitchRotation);
-				MC.player.setYRot((float) newRotation.yaw());
-				MC.player.setXRot((float) newRotation.pitch());
-
-				SwingAnimation swingAnimation = MC.player.getMainHandItem().getInteractAnimation();
-				InteractionResult actionResult = MC.gameMode.useItemOn(MC.player, InteractionHand.MAIN_HAND, result);
-
-				if (actionResult.consumesAction()) {
-					if (actionResult instanceof InteractionResult.Success success
-							&& success.swingSource() == InteractionResult.SwingSource.PREDICTED)
-						MC.player.swing(InteractionHand.MAIN_HAND, swingAnimation, false);
-					MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
-				}
-			}
 		}
+		if (clutchSlot >= 0) {
+			CombatHand.claim(this);
+			CombatHand.borrow(clutchSlot);
+			if (poured) {
+				// Down and wet: take the water back, or give up after a second.
+				if (MC.player.isInWater() || MC.player.onGround()) {
+					if (MC.player.getMainHandItem().is(Items.BUCKET))
+						MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
+					finishClutch();
+				} else if (++waited > 20) {
+					finishClutch();
+				}
+				return;
+			}
+			if (MC.player.onGround() || MC.player.isInWater()) {
+				finishClutch();
+				return;
+			}
+			Vec3 eye = MC.player.getEyePosition();
+			BlockHitResult ground = MC.level.clip(new ClipContext(eye,
+					eye.subtract(0, MC.player.blockInteractionRange() - 0.1, 0), ClipContext.Block.OUTLINE,
+					ClipContext.Fluid.NONE, MC.player));
+			if (ground.getType() == HitResult.Type.BLOCK) {
+				MC.gameMode.useItem(MC.player, InteractionHand.MAIN_HAND);
+				poured = true;
+				waited = 0;
+			}
+			return;
+		}
+		// Water boils away in the Nether.
+		if (MC.player.onGround() || MC.player.isInWater() || MC.player.isFallFlying()
+				|| MC.player.getAbilities().flying || MC.player.fallDistance < 3.5
+				|| MC.level.dimension() == Level.NETHER || willPlayerLandInWater()
+				|| ignoreMace.getValue() && MC.player.getMainHandItem().is(Items.MACE))
+			return;
+		FindItemResult bucket = findInHotbar(Items.WATER_BUCKET);
+		if (!bucket.found() || !bucket.isHotbar())
+			return;
+		clutchSlot = bucket.slot();
+		pitchBefore = MC.player.getXRot();
+		poured = false;
+		CombatHand.claim(this);
+		CombatHand.borrow(clutchSlot);
+		MC.player.setXRot(90f);
+	}
+
+	private void finishClutch() {
+		if (clutchSlot < 0)
+			return;
+		clutchSlot = -1;
+		if (MC.player != null)
+			MC.player.setXRot(pitchBefore);
+		CombatHand.giveBack();
+		CombatHand.release(this);
 	}
 
 	@Override
