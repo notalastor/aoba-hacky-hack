@@ -323,6 +323,7 @@ public class AutoPilot extends TickModule implements ModulePanel {
 					// Close enough: the normal flight brings it down.
 					cruise.begin(goalX, goalZ);
 					engine = Engine.LANDING;
+					status = "Landing.";
 					return;
 				}
 				MC.player.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
