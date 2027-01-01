@@ -9,7 +9,6 @@ import net.aoba.event.events.PlaySoundEvent;
 import net.aoba.event.events.Render3DEvent;
 import net.aoba.event.listeners.PlaySoundListener;
 import net.aoba.event.listeners.Render3DListener;
-import net.aoba.gui.theme.Theme;
 import net.aoba.module.TickModule;
 import net.aoba.utils.entity.FakePlayerEntity;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -25,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 public class AntiVanish extends TickModule implements Render3DListener, PlaySoundListener {
 	private final Set<UUID> told = new HashSet<>();
 	private final Set<Player> shown = new HashSet<>();
+	private final net.aoba.rendering.MarkerStyle style = new net.aoba.rendering.MarkerStyle(this);
 	private int soundWait;
 
 	public AntiVanish() {
@@ -88,6 +88,6 @@ public class AntiVanish extends TickModule implements Render3DListener, PlaySoun
 	@Override
 	public void onRender(Render3DEvent event) {
 		for (Player player : shown)
-			event.getRenderer().drawBox(player.getBoundingBox(), Theme.solid(Theme.hud(0)), 2f);
+			style.draw(event.getRenderer(), player.getBoundingBox());
 	}
 }

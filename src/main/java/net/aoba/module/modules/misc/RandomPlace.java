@@ -26,7 +26,7 @@ public class RandomPlace extends Module {
     public RandomPlace() {
         super("RandomPlace");
 
-        setCategory(Category.of("Misc"));
+        setCategory(Category.of("World"));
         setDescription("Place a random block from the hotbar.");
 
         addSetting(allowed_slots);

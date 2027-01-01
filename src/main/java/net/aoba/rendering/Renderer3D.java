@@ -139,6 +139,11 @@ public class Renderer3D extends AbstractRenderer {
 	}
 
 	public void drawBox(AABB box, Shader shader, float lineThickness) {
+		drawBox(box, shader, shader, lineThickness);
+	}
+
+	/** A box whose faces and edges are painted separately, so the faces can be see-through. */
+	public void drawBox(AABB box, Shader shader, Shader edges, float lineThickness) {
 		ensureBatch(shader);
 
 		AABB b = box.move(camera.position().scale(-1));
@@ -164,6 +169,7 @@ public class Renderer3D extends AbstractRenderer {
 		tri(currentBuilder, matrix4f, x0, y0, z0, 0, 0, x0, y0, z1, 1, 0, x0, y1, z1, 1, 1);
 		tri(currentBuilder, matrix4f, x0, y0, z0, 0, 0, x0, y1, z1, 1, 1, x0, y1, z0, 0, 1);
 
+		ensureBatch(edges);
 		edge(currentBuilder, matrix4f, camera, box.minX, box.minY, box.minZ, box.maxX, box.minY, box.minZ, lineThickness);
 		edge(currentBuilder, matrix4f, camera, box.maxX, box.minY, box.minZ, box.maxX, box.minY, box.maxZ, lineThickness);
 		edge(currentBuilder, matrix4f, camera, box.maxX, box.minY, box.maxZ, box.minX, box.minY, box.maxZ, lineThickness);
