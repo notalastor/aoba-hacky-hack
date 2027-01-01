@@ -664,7 +664,7 @@ public class CombatTest implements FabricClientGameTest {
 		test("boxes", () -> {
 			arena();
 			placeDummy(4.5, -1.5);
-			on(mm.logoutSpots);
+			on(mm.logoutspots);
 			context.waitTicks(30);
 			srv.runOnServer(server -> server.getPlayerList().remove(dummy));
 			context.waitTicks(20);
@@ -672,8 +672,8 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("fill 7 101 -6 7 104 4 bricks");
 			context.waitTicks(20);
 			shot("audit_logout");
-			r("boxes spots=" + context.computeOnClient(c -> mm.logoutSpots.count()));
-			off(mm.logoutSpots);
+			r("boxes spots=" + context.computeOnClient(c -> mm.logoutspots.count()));
+			off(mm.logoutspots);
 			spawnDummy();
 			placeDummy(4.5, 1.5);
 			cmd("effect give Dummy invisibility 60 0 true");
