@@ -1,7 +1,0 @@
-[21:56:50] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[21:56:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START pearls
-[21:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pearl atPlayer(dummy 20.5 14.5) at x=19.6 z=13.5 pearls=3 charges=4 yaw=-90.0 pitch=-5.0 slot=8
-[21:57:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pearl atPlayer(dummy 8.5 -5.5) at x=7.4 z=-4.7 pearls=3 charges=4 yaw=-90.0 pitch=-5.0 slot=8
-[21:57:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pearl atPlayer(dummy 30.5 0.5) at x=28.5 z=0.3 pearls=3 charges=4 yaw=-90.0 pitch=-5.0 slot=8
-[21:57:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Pearl atPlayer(dummy -8.5 20.5) at x=-8.1 z=19.3 pearls=3 charges=4 yaw=-90.0 pitch=-5.0 slot=8
-[21:57:41] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done

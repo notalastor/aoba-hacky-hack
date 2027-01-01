@@ -618,14 +618,43 @@ public class CombatTest implements FabricClientGameTest {
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("pearls", () -> {
-			cmd("fill -12 100 -4 90 100 4 stone");
-			cmd("fill -12 100 -30 40 100 30 stone");
-			for (String spot : new String[] { "20.5 14.5", "8.5 -5.5", "30.5 0.5", "-8.5 20.5" }) {
-				String[] xz = spot.split(" ");
-				placeDummy(Double.parseDouble(xz[0]), Double.parseDouble(xz[1]));
-				throwPearl("atPlayer(dummy " + spot + ")", false, "PLAYER");
+		test("friends", () -> {
+			cmd("gamemode survival Dummy");
+			context.runOnClient(c -> {
+				for (Setting<?> st : mm.friends.getSettings())
+					((Setting<String>) st).setValue("");
+			});
+			cmd("clear " + me);
+			cmd("give " + me + " cobweb 8");
+			placeDummy(2.5, 0.5);
+			on(mm.friends);
+			context.waitTicks(5);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
+			context.waitTicks(10);
+			r("Friend isFriend=" + context.computeOnClient(c -> net.aoba.module.modules.combat.Friends.is(
+					c.level.players().stream().filter(x -> x != c.player).findFirst().orElse(null))));
+			on(mm.autoWeb);
+			context.waitTicks(30);
+			r("Friend web at feet=" + at(2, 101, 0));
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
+			context.waitTicks(30);
+			r("Unfriended web at feet=" + at(2, 101, 0));
+			off(mm.autoWeb, mm.friends);
+			cmd("setblock 2 101 0 air");
+		});
+		test("eating", () -> {
+			placeDummy(3.5, 0.5);
+			on(mm.popCounter);
+			cmd("item replace entity Dummy weapon.mainhand with golden_apple 4");
+			context.waitTicks(10);
+			srv.runOnServer(server -> dummy.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND));
+			for (int i = 0; i < 50; i++) {
+				srv.runOnServer(server -> dummy.doTick());
+				context.waitTicks(1);
 			}
+			context.waitTicks(20);
+			shot("audit_eating");
+			off(mm.popCounter);
 		});
 	}
 
