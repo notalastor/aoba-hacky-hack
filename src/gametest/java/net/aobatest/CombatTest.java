@@ -631,6 +631,7 @@ public class CombatTest implements FabricClientGameTest {
 			on(mm.friends);
 			context.waitTicks(5);
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
+			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
 			context.waitTicks(10);
 			r("Friend isFriend=" + context.computeOnClient(c -> net.aoba.module.modules.combat.Friends.is(
 					c.level.players().stream().filter(x -> x != c.player).findFirst().orElse(null))));
@@ -638,6 +639,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(30);
 			r("Friend web at feet=" + at(2, 101, 0));
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
+			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
 			context.waitTicks(30);
 			r("Unfriended web at feet=" + at(2, 101, 0));
 			off(mm.autoWeb, mm.friends);

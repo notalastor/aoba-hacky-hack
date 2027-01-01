@@ -1,7 +1,0 @@
-[05:58:04] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[05:58:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START friends
-[05:58:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Friend isFriend=false
-[05:58:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Friend web at feet=cobweb
-[05:58:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Unfriended web at feet=cobweb
-[05:58:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START eating
-[05:58:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
