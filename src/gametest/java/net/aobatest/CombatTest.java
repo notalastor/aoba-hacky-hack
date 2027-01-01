@@ -615,50 +615,155 @@ public class CombatTest implements FabricClientGameTest {
 				+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
 	}
 
+	private float hp() {
+		return srv.computeOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
+				.map(net.minecraft.server.level.ServerPlayer::getHealth).findFirst().orElse(-1f));
+	}
+
+	private float dummyHp() {
+		return srv.computeOnServer(server -> dummy.getHealth());
+	}
+
+	private String slotAndPitch() {
+		return context.computeOnClient(c -> "slot=" + c.player.getInventory().getSelectedSlot() + " pitch=" + c.player.getXRot());
+	}
+
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("friends", () -> {
-			cmd("gamemode survival Dummy");
-			context.runOnClient(c -> {
-				for (Setting<?> st : mm.friends.getSettings())
-					if (st.ID.equals("friends_names"))
-						((Setting<String>) st).setValue("");
-			});
-			cmd("clear " + me);
-			cmd("give " + me + " cobweb 8");
-			placeDummy(2.5, 0.5);
-			on(mm.friends);
-			context.waitTicks(5);
-			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
-			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
-			context.waitTicks(10);
-			r("Friend isFriend=" + context.computeOnClient(c -> net.aoba.module.modules.combat.Friends.is(
-					c.level.players().stream().filter(x -> x != c.player).findFirst().orElse(null))));
-			on(mm.autoWeb);
-			context.waitTicks(30);
-			r("Friend web at feet=" + at(2, 101, 0));
-			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
-			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE);
-			context.waitTicks(30);
-			r("Unfriended web at feet=" + at(2, 101, 0));
-			off(mm.autoWeb, mm.friends);
-			cmd("setblock 2 101 0 air");
+		test("clutch", () -> {
+			for (int height : new int[] { 12, 25, 45, 80 }) {
+				cmd("gamemode survival " + me);
+				cmd("clear " + me);
+				cmd("effect give " + me + " instant_health 1 10 true");
+				cmd("fill -3 101 -3 3 103 3 air");
+				cmd("give " + me + " water_bucket");
+				context.runOnClient(c -> {
+					c.player.getInventory().setSelectedSlot(4);
+					for (Setting<?> st : mm.nofall.getSettings())
+						if (st.ID.equals("nofall_mode"))
+							setMode(st, "Bucket");
+				});
+				on(mm.nofall);
+				cmd("tp " + me + " 0.5 " + (101 + height) + " 0.5 -90 10");
+				context.waitTicks(100);
+				r("Clutch height=" + height + " health=" + hp() + " buckets=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.WATER_BUCKET))
+						+ " water left=" + at(0, 101, 0) + " " + slotAndPitch());
+				off(mm.nofall);
+			}
 		});
-		test("eating", () -> {
-			placeDummy(3.5, 0.5);
-			on(mm.popCounter);
-			cmd("item replace entity Dummy weapon.mainhand with golden_apple 4");
+		test("mend", () -> {
+			cmd("clear " + me);
+			cmd("item replace entity " + me + " armor.chest with diamond_chestplate[enchantments={mending:1},damage=60]");
+			cmd("give " + me + " experience_bottle 64");
 			context.waitTicks(10);
-			srv.runOnServer(server -> dummy.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND));
-			for (int i = 0; i < 50; i++) {
-				srv.runOnServer(server -> dummy.doTick());
+			on(mm.expthrower);
+			context.waitTicks(200);
+			r("Mend damage=" + context.computeOnClient(c -> c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getDamageValue())
+					+ " bottles=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.EXPERIENCE_BOTTLE)));
+			context.waitTicks(40);
+			r("Mend later bottles=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.EXPERIENCE_BOTTLE)));
+			off(mm.expthrower);
+		});
+		test("mace", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " diamond_sword");
+			cmd("give " + me + " mace");
+			cmd("effect give " + me + " resistance 60 4 true");
+			for (boolean module : new boolean[] { false, true }) {
+				placeDummy(2.5, 0.5);
+				if (module)
+					on(mm.autoMace);
+				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+				cmd("tp " + me + " 0.5 108 0.5 -90 35");
+				for (int i = 0; i < 40; i++) {
+					boolean done = context.computeOnClient(c -> {
+						var target = c.level.players().stream().filter(x -> x != c.player).findFirst().orElse(null);
+						if (target == null || c.player.getY() > 103.0)
+							return false;
+						net.aoba.utils.player.InteractionUtils.attack(target);
+						return true;
+					});
+					if (done)
+						break;
+					context.waitTicks(1);
+				}
+				context.waitTicks(20);
+				r("Mace module=" + module + " damage=" + (1000 - dummyHp()) + " " + slotAndPitch());
+				off(mm.autoMace);
+				context.waitTicks(20);
+			}
+		});
+		test("spear", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " diamond_spear");
+			cmd("fill -12 100 -4 60 100 4 stone");
+			for (boolean module : new boolean[] { false, true }) {
+				placeDummy(24.5, 2.5);
+				cmd("tp " + me + " 0.5 101 0.5 -90 5");
+				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+				context.waitTicks(20);
+				if (module)
+					on(mm.spearAssist);
+				boolean charged = false;
+				keys(true, "w");
+				context.runOnClient(c -> c.options.keySprint.setDown(true));
+				for (int i = 0; i < 110; i++) {
+					context.waitTicks(1);
+					charged |= context.computeOnClient(c -> c.player.isUsingItem());
+				}
+				keys(false, "w");
+				context.runOnClient(c -> c.options.keySprint.setDown(false));
+				context.waitTicks(10);
+				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - dummyHp()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
+				off(mm.spearAssist);
+			}
+		});
+		// A dummy that keeps moving, with every placing and hand-using module on at once.
+		test("together", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " diamond_sword");
+			cmd("give " + me + " obsidian 64");
+			cmd("give " + me + " cobweb 64");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strong_healing'}]");
+			cmd("give " + me + " splash_potion[potion_contents={potion:'minecraft:strength'}]");
+			cmd("give " + me + " iron_helmet");
+			cmd("effect give " + me + " resistance 60 4 true");
+			context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+			placeDummy(3.5, -3.5);
+			context.waitTicks(10);
+			srv.runOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
+					.forEach(x -> x.setHealth(6)));
+			on(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
+			int webbed = 0;
+			for (int i = 0; i < 40; i++) {
+				double z = -3.5 + i * 0.22;
+				cmd("tp Dummy 3.5 101 " + z);
 				context.waitTicks(1);
 			}
-			context.waitTicks(20);
-			shot("audit_eating");
-			off(mm.popCounter);
+			context.waitTicks(100);
+			int webs = 0, obsidian = 0;
+			for (int x = 0; x <= 7; x++)
+				for (int y = 101; y <= 103; y++)
+					for (int z = -6; z <= 8; z++) {
+						String b = at(x, y, z);
+						webs += b.equals("cobweb") ? 1 : 0;
+						obsidian += b.equals("obsidian") ? 1 : 0;
+					}
+			int end = (int) Math.floor(-3.5 + 39 * 0.22);
+			r("Together webs=" + webs + " obsidian=" + obsidian + " around final=" + at(2, 101, end) + "," + at(4, 101, end)
+					+ "," + at(3, 101, end + 1) + "," + at(3, 101, end - 1) + " roof=" + at(3, 103, end));
+			r("Together health=" + hp() + " helmet=" + context.computeOnClient(c -> String.valueOf(c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()))
+					+ " " + slotAndPitch());
+			off(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
 		});
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private static void setMode(Setting<?> setting, String name) {
+		Enum current = (Enum) setting.getValue();
+		((Setting) setting).setValue(Enum.valueOf(current.getDeclaringClass(), name));
 	}
 
 	private void logouts() {
