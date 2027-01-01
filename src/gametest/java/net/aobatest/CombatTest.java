@@ -615,12 +615,12 @@ public class CombatTest implements FabricClientGameTest {
 				+ " slot=" + context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()));
 	}
 
-	private float hp() {
+	private float myHp() {
 		return srv.computeOnServer(server -> server.getPlayerList().getPlayers().stream().filter(x -> x != dummy)
 				.map(net.minecraft.server.level.ServerPlayer::getHealth).findFirst().orElse(-1f));
 	}
 
-	private float dummyHp() {
+	private float dummyLife() {
 		return srv.computeOnServer(server -> dummy.getHealth());
 	}
 
@@ -647,7 +647,7 @@ public class CombatTest implements FabricClientGameTest {
 				on(mm.nofall);
 				cmd("tp " + me + " 0.5 " + (101 + height) + " 0.5 -90 10");
 				context.waitTicks(100);
-				r("Clutch height=" + height + " health=" + hp() + " buckets=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.WATER_BUCKET))
+				r("Clutch height=" + height + " health=" + myHp() + " buckets=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.WATER_BUCKET))
 						+ " water left=" + at(0, 101, 0) + " " + slotAndPitch());
 				off(mm.nofall);
 			}
@@ -689,7 +689,7 @@ public class CombatTest implements FabricClientGameTest {
 					context.waitTicks(1);
 				}
 				context.waitTicks(20);
-				r("Mace module=" + module + " damage=" + (1000 - dummyHp()) + " " + slotAndPitch());
+				r("Mace module=" + module + " damage=" + (1000 - dummyLife()) + " " + slotAndPitch());
 				off(mm.autoMace);
 				context.waitTicks(20);
 			}
@@ -715,7 +715,7 @@ public class CombatTest implements FabricClientGameTest {
 				keys(false, "w");
 				context.runOnClient(c -> c.options.keySprint.setDown(false));
 				context.waitTicks(10);
-				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - dummyHp()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
+				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - dummyLife()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
 				off(mm.spearAssist);
 			}
 		});
@@ -754,7 +754,7 @@ public class CombatTest implements FabricClientGameTest {
 			int end = (int) Math.floor(-3.5 + 39 * 0.22);
 			r("Together webs=" + webs + " obsidian=" + obsidian + " around final=" + at(2, 101, end) + "," + at(4, 101, end)
 					+ "," + at(3, 101, end + 1) + "," + at(3, 101, end - 1) + " roof=" + at(3, 103, end));
-			r("Together health=" + hp() + " helmet=" + context.computeOnClient(c -> String.valueOf(c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()))
+			r("Together health=" + myHp() + " helmet=" + context.computeOnClient(c -> String.valueOf(c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()))
 					+ " " + slotAndPitch());
 			off(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
 		});
@@ -941,7 +941,7 @@ public class CombatTest implements FabricClientGameTest {
 		context.waitTicks(2);
 	}
 
-	private String dummyHp() {
+	private String dummyLife() {
 		return srv.computeOnServer(server -> String.valueOf(dummy.getHealth()));
 	}
 
