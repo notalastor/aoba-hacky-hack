@@ -2,6 +2,7 @@ package net.aoba.module.modules.combat;
 
 import net.aoba.module.TickModule;
 import net.aoba.settings.types.FloatSetting;
+import net.aoba.utils.entity.DamageUtils;
 import net.aoba.utils.player.CombatHand;
 import net.aoba.utils.player.InteractionUtils;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -72,6 +73,13 @@ public class AutoCart extends TickModule {
 				return;
 			}
 			rail = target.blockPosition();
+			// The cart blows up about as hard as a crystal.
+			float self = DamageUtils.crystalDamage(MC.player, Vec3.atBottomCenterOf(rail).add(0, 0.4, 0));
+			if (self >= MC.player.getHealth() + MC.player.getAbsorptionAmount()
+					&& !MC.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
+				finish("that blast would kill you. Wear armor, hold a totem or get cover.");
+				return;
+			}
 			previous = MC.player.getInventory().getSelectedSlot();
 			CombatHand.giveBack();
 			swap(rails, false);

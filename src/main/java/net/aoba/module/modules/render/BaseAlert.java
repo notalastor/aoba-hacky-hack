@@ -66,26 +66,24 @@ public class BaseAlert extends TickModule {
 
 	private void look() {
 		int[] count = { 0 };
-		boolean[] owned = { false };
-		BlockPos[] first = { null };
+		BlockPos[] owned = { null };
 		ModuleUtils.getTileEntities().forEach(entity -> {
 			String name = BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock()).getPath();
 			if (!counts(name))
 				return;
 			count[0]++;
 			// Things the world never builds by itself; a mineshaft or trial chamber has none.
-			owned[0] |= name.contains("shulker_box") || name.equals("ender_chest") || name.equals("beacon")
-					|| name.equals("enchanting_table");
-			if (first[0] == null)
-				first[0] = entity.getBlockPos();
+			if (name.contains("shulker_box") || name.equals("ender_chest") || name.equals("beacon")
+					|| name.equals("enchanting_table"))
+				owned[0] = entity.getBlockPos();
 		});
-		if (!owned[0] || count[0] < enough.getValue())
+		if (owned[0] == null || count[0] < enough.getValue())
 			return;
 		for (BlockPos old : told)
-			if (old.closerThan(first[0], 200))
+			if (old.closerThan(owned[0], 200))
 				return;
-		told.add(first[0]);
-		sendChatMessage("BaseAlert: " + count[0] + " player blocks near " + Privacy.coords(first[0]) + ".");
+		told.add(owned[0]);
+		sendChatMessage("BaseAlert: " + count[0] + " player blocks near " + Privacy.coords(owned[0]) + ".");
 		MC.player.playSound(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, 1f, 1f);
 		if (roll.getValue()) {
 			roll.setValue(false);

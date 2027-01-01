@@ -59,7 +59,7 @@ public class HotbarKit extends TickModule {
 				if (from == slot || !id(stack).equals(wanted[slot])
 						|| from < wanted.length && wanted[from].equals(wanted[slot]))
 					continue;
-				MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, from, slot, ContainerInput.SWAP,
+				MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, from < 9 ? 36 + from : from, slot, ContainerInput.SWAP,
 						MC.player);
 				wait = 4;
 				return;
