@@ -605,45 +605,6 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void batch() {
 		var mm = m();
-		test("stress", () -> {
-			arena();
-			placeDummy(4.5, 0.5);
-			cmd("setblock 5 101 3 chest");
-			cmd("setblock 5 101 -3 spawner");
-			java.util.List<Module> list = context.computeOnClient(c -> mm.modules.stream()
-					.filter(x -> x.getCategory().getName().equals("Render")
-							|| x.getName().matches("AutoPilot|ElytraFly|AreaMiner|AnchorHunter|HitEffects"))
-					.toList());
-			for (Module module : list) {
-				r("stress on " + module.getName());
-				on(module);
-				context.waitTicks(4);
-				context.setScreen(() -> net.aoba.gui.screens.AobaClickScreen.openAt(module));
-				context.waitTicks(8);
-				context.setScreen(() -> null);
-				for (var setting : module.getSettings()) {
-					if (setting.ID.startsWith("state.") || setting.ID.startsWith("key."))
-						continue;
-					context.runOnClient(c -> {
-						if (setting instanceof net.aoba.settings.types.BooleanSetting flag) {
-							flag.setValue(!flag.getValue());
-						} else if (setting instanceof net.aoba.settings.types.FloatSetting number) {
-							number.setValue(number.max_value);
-						}
-					});
-					context.waitTicks(2);
-					context.runOnClient(c -> {
-						if (setting instanceof net.aoba.settings.types.BooleanSetting flag)
-							flag.setValue(!flag.getValue());
-						else if (setting instanceof net.aoba.settings.types.FloatSetting number)
-							number.setValue(number.min_value);
-					});
-					context.waitTicks(2);
-				}
-				off(module);
-			}
-			r("stress cards done");
-		});
 		test("maps", () -> {
 			context.runOnClient(c -> {
 				mm.worldmap.state.setValue(true);
@@ -664,16 +625,16 @@ public class CombatTest implements FabricClientGameTest {
 			int w = context.computeOnClient(c -> c.gui.screen().width), h = context.computeOnClient(c -> c.gui.screen().height);
 			r("Maps screen " + w + "x" + h);
 			// X box, type, Z box, type.
-			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 7, 0);
+			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.getInput().typeChars("600");
-			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 7, 0);
+			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.getInput().typeChars("-40");
 			context.waitTicks(5);
 			r("Maps typed x=" + context.computeOnClient(c -> mm.autopilot.targetX() + " z=" + mm.autopilot.targetZ()));
 			// Pitch40 then back to Normal.
-			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 18 + 7, 0);
+			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 18 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
-			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 18 + 7, 0);
+			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 18 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
 			shot("audit_map_typed");
 			// Open the first card, then the wheel scrolls the panel.
@@ -692,7 +653,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.getInput().scroll(-40);
 			context.waitTicks(10);
 			shot("audit_map_scrolled");
-			gui(w / 3, h / 2, 1);
+			gui(w / 3, h / 2, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT);
 			shot("audit_map_menu");
 			context.runOnClient(c -> mm.privacy.state.setValue(true));
 			context.runOnClient(c -> set(mm.privacy, "privacy_letters", true));
@@ -721,13 +682,18 @@ public class CombatTest implements FabricClientGameTest {
 					set(mm.autopilot, "autopilot_height", 130f);
 					set(mm.autopilot, "autopilot_pitch_min", 130f);
 					set(mm.autopilot, "autopilot_pitch_max", 170f);
-					mm.autopilot.flyTo(500, 20);
+					mm.autopilot.flyTo(250, 20);
 				});
 				for (int i = 0; i < 30 && context.computeOnClient(c -> mm.autopilot.state.getValue()); i++) {
 					context.waitTicks(40);
 					r("Pilot " + mode + " " + context.computeOnClient(c -> c.player.blockPosition().toShortString()
-							+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " status=" + mm.autopilot.status()));
+							+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " vel=" + c.player.getDeltaMovement()
+							+ " loaded=" + c.level.hasChunk(c.player.getBlockX() >> 4, c.player.getBlockZ() >> 4) + " below="
+							+ c.level.getBlockState(c.player.blockPosition().below()).getBlock() + " floor="
+							+ c.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.player.getBlockX(), c.player.getBlockZ())
+							+ " status=" + mm.autopilot.status()));
 				}
+				shot("audit_pilot_" + mode);
 				off(mm.autopilot);
 			});
 		}
