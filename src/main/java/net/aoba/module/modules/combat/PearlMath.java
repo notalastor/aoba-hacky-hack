@@ -29,7 +29,7 @@ final class PearlMath {
 	}
 
 	/** Positions of a pearl on each tick after it was thrown. */
-	private static Vec3[] path(Vec3 from, Vec3 velocity) {
+	static Vec3[] path(Vec3 from, Vec3 velocity) {
 		Vec3[] path = new Vec3[FLIGHT + 1];
 		path[0] = from;
 		for (int tick = 1; tick <= FLIGHT; tick++) {
@@ -37,6 +37,15 @@ final class PearlMath {
 			path[tick] = path[tick - 1].add(velocity);
 		}
 		return path;
+	}
+
+	/** Where a pearl flying like this comes down, or null if it flies on out of sight. */
+	static Vec3 landing(Vec3 from, Vec3 velocity) {
+		Vec3[] path = path(from, velocity);
+		for (int hit = 1; hit <= FLIGHT; hit++)
+			if (blocked(path[hit - 1], path[hit]))
+				return path[hit - 1];
+		return null;
 	}
 
 	private static boolean blocked(Vec3 from, Vec3 to) {

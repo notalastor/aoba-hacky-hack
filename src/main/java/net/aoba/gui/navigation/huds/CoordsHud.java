@@ -30,8 +30,8 @@ public class CoordsHud extends HudWindow {
 		boolean isVisible = getProperty(UIElement.IsVisibleProperty);
 		if (isVisible) {
 			Rectangle pos = position.getValue();
-			String coordsText = String.format("X: %.1f, Y: %.1f, Z: %.1f", MC.player.getX(), MC.player.getY(),
-					MC.player.getZ());
+			String coordsText = String.format("X: %.1f, Y: %.1f, Z: %.1f", net.aoba.module.modules.render.Privacy.x(MC.player.getX()), MC.player.getY(),
+					net.aoba.module.modules.render.Privacy.z(MC.player.getZ()));
 			Theme.hudText(renderer, coordsText, pos.x(), pos.y(), GuiManager.fontSetting.getValue().getRenderer());
 		}
 

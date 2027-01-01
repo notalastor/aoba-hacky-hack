@@ -26,7 +26,6 @@ import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.KeybindSetting;
 import net.aoba.utils.FindItemResult;
 import net.aoba.utils.input.Keybind;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
@@ -477,8 +476,9 @@ public abstract class Module {
 	public static void sendChatMessage(String message) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gui != null) {
-			mc.gui.hud.getChat().addClientSystemMessage(Component.nullToEmpty(ChatFormatting.DARK_PURPLE + "[" + ChatFormatting.LIGHT_PURPLE + "Client"
-					+ ChatFormatting.DARK_PURPLE + "] " + ChatFormatting.RESET + message));
+			mc.gui.hud.getChat().addClientSystemMessage(Component.literal("")
+					.append(Component.literal("[Client] ").withColor(net.aoba.gui.theme.Theme.hud(0) & 0xFFFFFF))
+					.append(Component.literal(message)));
 		}
 	}
 }

@@ -87,4 +87,13 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode {
 			}
 		}
 	}
+
+	@Inject(method = "attack", at = @At("TAIL"))
+	private void onAttackCrystal(net.minecraft.world.entity.player.Player player,
+			net.minecraft.world.entity.Entity target, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (Aoba.getInstance() != null && Aoba.getInstance().moduleManager.crystaloptimizer.state.getValue()
+				&& target.getType() == net.minecraft.world.entity.EntityTypes.END_CRYSTAL
+				&& !player.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS))
+			target.discard();
+	}
 }

@@ -346,7 +346,8 @@ public class MinimapHud extends HudWindow {
 	private void drawInfo(Renderer2D renderer, WorldMap module, float cx, float y) {
 		List<String> lines = new ArrayList<>();
 		if (module.coords.getValue())
-			lines.add(MC.player.getBlockX() + ", " + MC.player.getBlockY() + ", " + MC.player.getBlockZ());
+			lines.add((int) net.aoba.module.modules.render.Privacy.x(MC.player.getBlockX()) + ", " + MC.player.getBlockY() + ", "
+					+ (int) net.aoba.module.modules.render.Privacy.z(MC.player.getBlockZ()));
 		if (module.biome.getValue())
 			lines.add(MC.level.getBiome(MC.player.blockPosition()).unwrapKey()
 					.map(key -> title(key.identifier().getPath())).orElse(""));
