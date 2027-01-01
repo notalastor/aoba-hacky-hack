@@ -1,0 +1,17 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyLife() is already defined in class CombatTest
+	private String dummyLife() {
+	               ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyLife() is already defined in class CombatTest
+  	private String dummyLife() {
+  	               ^
+  1 error
+
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyLife() is already defined in class CombatTest
+	private String dummyLife() {
+	               ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
