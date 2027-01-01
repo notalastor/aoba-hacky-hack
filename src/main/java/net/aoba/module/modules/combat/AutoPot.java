@@ -138,6 +138,7 @@ public class AutoPot extends Module implements TickListener {
 			MC.player.setXRot(pitch);
 			slot = -1;
 			cooldown = Math.round(delay.getValue());
+			CombatHand.release(this);
 			return;
 		}
 		if (cooldown > 0) {

@@ -100,8 +100,8 @@ abstract class PlacingModule extends Module implements TickListener {
 					break;
 			}
 		}
-		if (placed == 0)
-			CombatHand.release(this);
+		// A placement is over at once, so another module may have the hotbar straight away.
+		CombatHand.release(this);
 	}
 
 	@Override
