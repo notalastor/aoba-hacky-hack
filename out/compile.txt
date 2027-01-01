@@ -1,0 +1,17 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1053: error: method shot(String) is already defined in class CombatTest
+	private void shot(String name) {
+	             ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1053: error: method shot(String) is already defined in class CombatTest
+  	private void shot(String name) {
+  	             ^
+  1 error
+
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:1053: error: method shot(String) is already defined in class CombatTest
+	private void shot(String name) {
+	             ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
