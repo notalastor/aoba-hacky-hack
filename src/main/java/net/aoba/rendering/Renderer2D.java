@@ -676,7 +676,9 @@ public class Renderer2D extends AbstractRenderer {
 				pass.setVertexBuffer(0, draw.vertexBuffer.slice());
 
 				if (draw.scissor != null) {
-					enableScissor(draw.scissor, pass, window);
+					// Nothing of it is on screen, and the GPU refuses an empty clip box.
+					if (!enableScissor(draw.scissor, pass, window))
+						continue;
 				} else {
 					pass.disableScissor();
 				}
@@ -708,7 +710,7 @@ public class Renderer2D extends AbstractRenderer {
 		}
 	}
 
-	private void enableScissor(ScreenRectangle rect, RenderPass pass, Window window) {
+	private boolean enableScissor(ScreenRectangle rect, RenderPass pass, Window window) {
 		int ss = msaaHandler.renderScale();
 		int scale = window.getGuiScale() * ss;
 		int width = window.getWidth() * ss;
@@ -718,7 +720,10 @@ public class Renderer2D extends AbstractRenderer {
 		int y0 = Math.max(0, (int) (height - rect.bottom() * scale));
 		int x1 = Math.min(width, (int) (rect.right() * scale));
 		int y1 = Math.min(height, (int) (height - rect.top() * scale));
-		pass.enableScissor(x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0));
+		if (x1 <= x0 || y1 <= y0)
+			return false;
+		pass.enableScissor(x0, y0, x1 - x0, y1 - y0);
+		return true;
 	}
 
 	private void ensureGameSnapshot(int width, int height) {

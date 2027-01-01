@@ -1,9 +1,7 @@
 package net.aoba.module.modules.movement;
 
-import net.aoba.module.TickModule;
-import net.aoba.settings.types.FloatSetting;
-import net.aoba.settings.types.StringSetting;
 import net.aoba.utils.path.LandingSpots;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -13,100 +11,62 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Flies an elytra to coordinates in any dimension without Baritone: holds a height, saves
- * rockets by gliding, climbs over what is in the way, and lands on safe ground.
+ * Flies an elytra to coordinates without Baritone: holds a height, saves rockets by gliding, climbs over what is in
+ * the way, and lands on safe ground. Driven by AutoPilot.
  */
-public class ElytraPilot extends TickModule {
-	private final StringSetting x = text("x", "X", "");
-	private final StringSetting z = text("z", "Z", "");
-	private final FloatSetting height = number("height", "Cruise Height", 200f, 70f, 320f, 10f);
-	private Integer goalX, goalZ;
+final class CruiseFlight {
+	private static final Minecraft MC = Minecraft.getInstance();
+
+	private final AutoPilot pilot;
+	private int goalX, goalZ;
 	private BlockPos spot;
-	private int rocketWait, takeoff;
+	private int takeoff;
 	private boolean flown;
 
-	public ElytraPilot() {
-		super("ElytraPilot", "Movement", "Flies your elytra to X Z and lands. Needs an elytra and rockets.");
+	CruiseFlight(AutoPilot pilot) {
+		this.pilot = pilot;
 	}
 
-	/** Where to fly next, set by another module. */
-	public void flyTo(int toX, int toZ) {
-		goalX = toX;
-		goalZ = toZ;
+	void begin(int x, int z) {
+		goalX = x;
+		goalZ = z;
 		spot = null;
-	}
-
-	@Override
-	protected void start() {
-		spot = null;
-		rocketWait = takeoff = 0;
+		takeoff = 0;
 		flown = false;
-		if (goalX == null) {
-			try {
-				goalX = Integer.parseInt(x.getValue().trim());
-				goalZ = Integer.parseInt(z.getValue().trim());
-			} catch (NumberFormatException e) {
-				goalX = goalZ = null;
-			}
-		}
 	}
 
-	@Override
-	protected void stop() {
-		goalX = goalZ = null;
+	/** Where to fly next, without starting over. */
+	void goal(int x, int z) {
+		goalX = x;
+		goalZ = z;
+		spot = null;
+	}
+
+	void end() {
 		if (MC.player != null)
 			MC.options.keyJump.setDown(false);
 	}
 
-	private void rocket() {
-		if (rocketWait > 0)
-			return;
-		int slot = hotbar(s -> s.is(Items.FIREWORK_ROCKET));
-		if (slot < 0) {
-			slot = find(s -> s.is(Items.FIREWORK_ROCKET)).found() ? -2 : -1;
-			if (slot == -1)
-				return;
-			// Bring a stack down from the inventory.
-			MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId,
-					find(s -> s.is(Items.FIREWORK_ROCKET)).slot(), 8,
-					net.minecraft.world.inventory.ContainerInput.SWAP, MC.player);
-			rocketWait = 5;
-			return;
-		}
-		int before = MC.player.getInventory().getSelectedSlot();
-		swap(slot, false);
-		useHeld();
-		swap(before, false);
-		rocketWait = 30;
-	}
-
-	@Override
-	protected void tick() {
-		if (goalX == null) {
-			finish("type X and Z in its settings first.");
-			return;
-		}
-		if (rocketWait > 0)
-			rocketWait--;
+	void tick() {
 		double dx = goalX + 0.5 - MC.player.getX(), dz = goalZ + 0.5 - MC.player.getZ();
 		double far = Math.hypot(dx, dz);
 
 		if (!MC.player.isFallFlying()) {
 			if (flown && MC.player.onGround()) {
-				finish(far < 64 ? "arrived." : "on the ground, " + (int) far + " blocks short.");
+				pilot.done(far < 64 ? "arrived." : "on the ground, " + (int) far + " blocks short.");
 				return;
 			}
 			if (!MC.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) {
-				finish("put your elytra on first.");
+				pilot.done("put your elytra on first.");
 				return;
 			}
 			if (MC.player.onGround()) {
 				if (far < 16) {
-					finish("already there.");
+					pilot.done("already there.");
 					return;
 				}
 				if (takeoff++ > 100) {
-					finish("could not take off.");
+					pilot.done("could not take off.");
 					return;
 				}
 				if (takeoff % 10 == 1)
@@ -126,15 +86,15 @@ public class ElytraPilot extends TickModule {
 		float pitch;
 
 		if (far > 80) {
-			double below = height.getValue() - MC.player.getY();
+			double below = pilot.cruiseHeight() - MC.player.getY();
 			if (below > 10) {
 				pitch = -30;
 				if (speed < 1.1)
-					rocket();
+					pilot.rocket();
 			} else {
 				pitch = below < -10 ? 12 : 2;
 				if (speed < 0.7)
-					rocket();
+					pilot.rocket();
 			}
 		} else {
 			// Approach: circle down onto a safe spot.
@@ -156,7 +116,7 @@ public class ElytraPilot extends TickModule {
 			} else {
 				pitch = (float) Math.clamp(Math.toDegrees(Math.atan2(drop, off)), -5, 30);
 				if (speed < 0.5 && drop < off / 4)
-					rocket();
+					pilot.rocket();
 			}
 		}
 		Vec3 eye = MC.player.getEyePosition();
@@ -164,7 +124,7 @@ public class ElytraPilot extends TickModule {
 		if (far > 80 && MC.level.clip(new ClipContext(eye, ahead, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
 				MC.player)).getType() != HitResult.Type.MISS) {
 			pitch = -55;
-			rocket();
+			pilot.rocket();
 		}
 		MC.player.setYRot(yaw);
 		MC.player.setXRot(MC.player.getXRot() + Math.clamp(pitch - MC.player.getXRot(), -8, 8));

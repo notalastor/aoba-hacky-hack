@@ -351,7 +351,7 @@ public class WorldMap extends Module implements ChunkListener, ReceivePacketList
 			return false;
 		}
 		MapSfx.GO.play();
-		sendChatMessage("Heading to " + x + ", " + z + ". Type #stop to cancel.");
+		sendChatMessage("Heading to " + Privacy.blockX(x) + ", " + Privacy.blockZ(z) + ". Type #stop to cancel.");
 		return true;
 	}
 

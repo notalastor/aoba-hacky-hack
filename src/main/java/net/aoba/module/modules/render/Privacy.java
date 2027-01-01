@@ -26,6 +26,9 @@ public class Privacy extends Module {
 			.defaultValue(true).build();
 	private final BooleanSetting fakeCoords = BooleanSetting.builder().id("privacy_coords")
 			.displayName("Fake Coordinates").defaultValue(true).build();
+	private final BooleanSetting letters = BooleanSetting.builder().id("privacy_letters")
+			.displayName("Random Letters").description("Shows letters instead of X and Z. Needs Fake Coordinates.")
+			.defaultValue(false).build();
 	private final FloatSetting offsetX = FloatSetting.builder().id("privacy_offset_x").displayName("X Shift")
 			.defaultValue(12000f).minValue(-100000f).maxValue(100000f).step(1000f).build();
 	private final FloatSetting offsetZ = FloatSetting.builder().id("privacy_offset_z").displayName("Z Shift")
@@ -41,7 +44,7 @@ public class Privacy extends Module {
 		super("Privacy");
 		setCategory(Category.of("Render"));
 		setDescription("Hides your name, skin, coordinates and block rotations on your screen.");
-		addSettings(hideName, alias, hideSkin, fakeCoords, offsetX, offsetZ, noRotation);
+		addSettings(hideName, alias, hideSkin, fakeCoords, letters, offsetX, offsetZ, noRotation);
 	}
 
 	@Override
@@ -94,7 +97,42 @@ public class Privacy extends Module {
 	}
 
 	public static String coords(BlockPos pos) {
-		return (int) x(pos.getX()) + " " + pos.getY() + " " + (int) z(pos.getZ());
+		return blockX(pos.getX()) + " " + pos.getY() + " " + blockZ(pos.getZ());
+	}
+
+	/** A block X ready to be written: as it is, shifted, or letters. */
+	public static String blockX(int x) {
+		return scrambles() ? letters(x, 'x') : Integer.toString((int) x(x));
+	}
+
+	public static String blockZ(int z) {
+		return scrambles() ? letters(z, 'z') : Integer.toString((int) z(z));
+	}
+
+	/** The same with one decimal. */
+	public static String exactX(double x) {
+		return scrambles() ? letters((int) Math.floor(x), 'x') : String.format("%.1f", x(x));
+	}
+
+	public static String exactZ(double z) {
+		return scrambles() ? letters((int) Math.floor(z), 'z') : String.format("%.1f", z(z));
+	}
+
+	private static boolean scrambles() {
+		Privacy p = active();
+		return p != null && p.fakeCoords.getValue() && p.letters.getValue();
+	}
+
+	/** New every launch, so letters cannot be matched to numbers from another session. */
+	private static final long SALT = new java.security.SecureRandom().nextLong();
+
+	/** Random capitals, the same for the same value so the text does not flicker. */
+	private static String letters(int value, char axis) {
+		java.util.Random random = new java.util.Random(SALT ^ ((long) value * 0x9E3779B97F4A7C15L + axis));
+		StringBuilder out = new StringBuilder();
+		for (int i = 0; i < 5; i++)
+			out.append((char) ('A' + random.nextInt(26)));
+		return out.toString();
 	}
 
 	/** Every piece of text drawn passes through here. */
@@ -124,7 +162,9 @@ public class Privacy extends Module {
 		while (matcher.find()) {
 			out.append(rest, last, matcher.start());
 			String number = matcher.group();
-			if (index == 0 || index == 2) {
+			if ((index == 0 || index == 2) && scrambles()) {
+				number = letters((int) Math.floor(Double.parseDouble(number)), index == 0 ? 'x' : 'z');
+			} else if (index == 0 || index == 2) {
 				Privacy p = active();
 				double add = (index == 0 ? p.offsetX : p.offsetZ).getValue().intValue() / scale;
 				double value = Double.parseDouble(number) + add;

@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -13,6 +14,17 @@ import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
+import net.aoba.gui.theme.Theme;
+import net.aoba.gui.types.Rectangle;
+import net.aoba.module.Module;
+import net.aoba.module.modules.movement.AutoPilot;
+import net.aoba.module.modules.render.Privacy;
+import net.aoba.settings.Setting;
+import net.aoba.settings.types.BooleanSetting;
+import net.aoba.settings.types.EnumSetting;
+import net.aoba.settings.types.FloatSetting;
+import net.aoba.settings.types.IntegerSetting;
+import net.aoba.settings.types.StringSetting;
 import net.aoba.map.MapData;
 import net.aoba.map.MapRenderer;
 import net.aoba.map.MapSfx;
@@ -23,13 +35,15 @@ import net.aoba.rendering.shaders.Shader;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /**
  * Drag or WASD to pan, scroll to zoom at the cursor, Space to return to the
- * player, right-click for the waypoint menu.
+ * player, right-click to fly, walk or mark a waypoint. The Tools panel holds the
+ * autopilot, chunk trails and finders.
  */
 public class WorldMapScreen extends Screen {
 	private static final int REGION = 512;
@@ -38,13 +52,10 @@ public class WorldMapScreen extends Screen {
 	private static final int RIGHT = InputConstants.KEY_RIGHT, LEFT = InputConstants.KEY_LEFT,
 			DOWN = InputConstants.KEY_DOWN, UP = InputConstants.KEY_UP;
 	private static final Shader MAP = Shader.image(new Color(255, 255, 255));
-	private static final Shader BACK = Shader.solid(new Color(18, 5, 8));
-	private static final Shader BAR = Shader.solid(new Color(58, 13, 20, 235));
-	private static final Shader MENU = Shader.solid(new Color(18, 5, 8, 245));
-	private static final Shader HOVER = Shader.solid(new Color(193, 18, 31));
-	private static final Shader GOLD = Shader.solid(new Color(230, 180, 34));
-	private static final Shader PINK = Shader.solid(new Color(255, 45, 117));
-	private static final Shader BONE = Shader.solid(new Color(244, 233, 220));
+	private static final float PANEL = 176, ROW = 15;
+	/** Remembered between openings. */
+	private static boolean panelOpen = true;
+	private static final Set<String> expanded = new HashSet<>();
 
 	private record Region(MapRenderer texture, int revision, int step) {
 	}
@@ -55,11 +66,27 @@ public class WorldMapScreen extends Screen {
 	private record Hit(float x, float y, float w, float h, Runnable action) {
 	}
 
+	private record Slide(float x, float y, float w, float h, float min, float max, float step, Consumer<Float> set) {
+		void to(double mouseX) {
+			float at = (float) Math.clamp((mouseX - x) / w, 0, 1);
+			float value = min + (max - min) * at;
+			if (step > 0)
+				value = Math.round(value / step) * step;
+			set.accept(Math.clamp(value, min, max));
+		}
+	}
+
 	private final WorldMap module;
 	private final Map<Long, Region> regions = new HashMap<>();
 	private final Set<Integer> held = new HashSet<>();
 	private final List<Item> menu = new ArrayList<>();
 	private final List<Hit> hits = new ArrayList<>();
+	/** Controls of the tool panel that follow the mouse while held. */
+	private final List<Slide> slides = new ArrayList<>();
+	private Slide sliding;
+	private String focus, focusText = "";
+	private Consumer<String> focusSet;
+	private float panelScroll, panelHeight;
 	private MapData shown;
 	private double centerX, centerZ;
 	/** Blocks per second left over from a drag. */
@@ -118,7 +145,7 @@ public class WorldMapScreen extends Screen {
 
 		Renderer2D renderer = Aoba.getInstance().render2D;
 		renderer.beginFrame(graphics, minecraft.getDeltaTracker());
-		renderer.drawBox(0, 0, width, height, BACK);
+		renderer.drawBox(0, 0, width, height, solid(Theme.shade(0xFF0E0708, true)));
 		drawTiles(renderer, data);
 
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
@@ -130,21 +157,77 @@ public class WorldMapScreen extends Screen {
 			WaypointRenderer.icon(renderer, point, px, py, hover ? 14 : 11);
 			if (animate && point == module.pinged)
 				WaypointRenderer.ping(renderer, point, px, py, module.pingedAt);
-			renderer.drawStringWithScale(point.name, px - font.width(point.name) / 2f, py + 9, BONE, 1f, font);
+			pill(renderer, px - font.width(point.name) / 2f - 3, py + 8, font.width(point.name) + 6, 11);
+			renderer.drawStringWithScale(point.name, px - font.width(point.name) / 2f, py + 10, solid(BONE), 1f, font);
 		}
 
 		float px = screenX(minecraft.player.getX()), py = screenY(minecraft.player.getZ());
 		double yaw = Math.toRadians(minecraft.player.getYRot());
-		renderer.drawLine(px, py, px - (float) Math.sin(yaw) * 10, py + (float) Math.cos(yaw) * 10, 2, PINK);
-		renderer.drawEllipse(px, py, 4, PINK);
+		arrow(renderer, px, py, yaw, 9, solid(0xE0000000));
+		arrow(renderer, px, py, yaw, 7, solid(Theme.client(0)));
 
 		// Fade in from dark when the map opens.
 		if (intro < 0.99f)
-			renderer.drawBox(0, 0, width, height, Shader.solid(new Color(18, 5, 8, (int) (255 * (1 - intro)))));
+			renderer.drawBox(0, 0, width, height, solid((int) (255 * (1 - intro)) << 24 | 0x0E0708));
 
 		hits.clear();
+		slides.clear();
 		drawBars(renderer, font, data, mouseX, mouseY);
+		if (panelOpen)
+			drawPanel(renderer, font, mouseX, mouseY);
 		drawMenu(renderer, font, mouseX, mouseY);
+	}
+
+	private static void arrow(Renderer2D renderer, float x, float y, double yaw, float size, Shader shader) {
+		// Same convention as yaw: 0 points down the screen.
+		float fx = -(float) Math.sin(yaw), fy = (float) Math.cos(yaw), rx = -fy, ry = fx;
+		float[] xs = { x + fx * size, x - fx * size * 0.8f + rx * size * 0.7f, x - fx * size * 0.3f,
+				x - fx * size * 0.8f - rx * size * 0.7f };
+		float[] ys = { y + fy * size, y - fy * size * 0.8f + ry * size * 0.7f, y - fy * size * 0.3f,
+				y - fy * size * 0.8f - ry * size * 0.7f };
+		float left = x - size * 2, top = y - size * 2, w = size * 4;
+		int[] order = { 0, 1, 2, 0, 2, 3 };
+		float[] tris = new float[12];
+		for (int i = 0; i < order.length; i++) {
+			tris[i * 2] = (xs[order[i]] - left) / w;
+			tris[i * 2 + 1] = (ys[order[i]] - top) / w;
+		}
+		renderer.drawPolygon(left, top, w, w, tris, shader);
+	}
+
+	// ---- look
+
+	private static final int BONE = 0xFFF4EDE9, FADED = 0xFFA89A98;
+
+	private static Shader solid(int argb) {
+		return Theme.solid(argb);
+	}
+
+	private static int panelColor() {
+		return Theme.shade(0xEC170A0D, true);
+	}
+
+	private static int rowColor() {
+		return Theme.shade(0xFF2E1219, true);
+	}
+
+	private static void pill(Renderer2D renderer, float x, float y, float w, float h) {
+		renderer.drawRoundedBox(x, y, w, h, Math.min(5, h / 2), solid(panelColor()));
+	}
+
+	private boolean over(double mouseX, double mouseY, float x, float y, float w, float h) {
+		return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+	}
+
+	/** True over the tool panel, which takes the mouse from the map. */
+	private boolean onPanel(double mouseX, double mouseY) {
+		return panelOpen && over(mouseX, mouseY, width - PANEL - 6, 28, PANEL, height - 34);
+	}
+
+	private static String dimensionName() {
+		String path = net.aoba.AobaClient.MC.level.dimension().identifier().getPath();
+		return path.equals("the_nether") ? "Nether" : path.equals("the_end") ? "End"
+				: path.equals("overworld") ? "Overworld" : path;
 	}
 
 	/** Keyboard panning, drag momentum, flying back to the player and zoom. */
@@ -239,63 +322,261 @@ public class WorldMapScreen extends Screen {
 		float slide = (1 - intro) * -26;
 		int bx = blockX(mouseX), bz = blockZ(mouseY);
 		MapData.Tile tile = data.tiles(layer).get(MapData.key(bx >> 4, bz >> 4));
-		String info = bx + ", " + (tile == null ? "?" : tile.heights[(bz & 15) * 16 + (bx & 15)]) + ", " + bz;
-		renderer.drawBox(0, slide, width, 22, BAR);
-		renderer.drawBox(0, slide + 22, width, 1, GOLD);
-		if (layer != MapData.SURFACE)
-			info += "   Cave view";
-		renderer.drawStringWithScale(info, 8, slide + 7, GOLD, 1f, font);
+		String at = Privacy.blockX(bx) + ", " + (tile == null ? "?" : tile.heights[(bz & 15) * 16 + (bx & 15)]) + ", "
+				+ Privacy.blockZ(bz);
+		String where = dimensionName() + (layer != MapData.SURFACE ? " - Cave" : "");
+		float w = font.width(at) + font.width(where) + 24;
+		pill(renderer, 6, slide + 6, w, 18);
+		renderer.drawRoundedBox(9, slide + 9, 2, 12, 1, solid(Theme.client(0)));
+		renderer.drawStringWithScale(at, 15, slide + 11, solid(BONE), 1f, font);
+		renderer.drawStringWithScale(where, 21 + font.width(at), slide + 11, solid(FADED), 1f, font);
 
 		float x = width - 6;
-		x = button(renderer, font, "Effects: " + onOff(module.animations.getValue()), x, slide + 4, mouseX, mouseY,
-				() -> module.animations.setValue(!module.animations.getValue()));
-		x = button(renderer, font, "Sounds: " + onOff(module.sounds.getValue()), x, slide + 4, mouseX, mouseY,
-				() -> module.sounds.setValue(!module.sounds.getValue()));
-		x = button(renderer, font, "Waypoints", x, slide + 4, mouseX, mouseY,
+		x = button(renderer, font, "Tools", x, slide + 8, mouseX, mouseY, panelOpen, () -> panelOpen = !panelOpen);
+		x = button(renderer, font, "Waypoints", x, slide + 8, mouseX, mouseY, false,
 				() -> minecraft.gui.setScreen(WaypointScreen.list(module)));
-		x = button(renderer, font, "Set: " + data.currentSet, x, slide + 4, mouseX, mouseY, () -> data.cycleSet(1));
-		x = button(renderer, font, "Centre", x, slide + 4, mouseX, mouseY, () -> recentering = true);
+		x = button(renderer, font, "Set: " + data.currentSet, x, slide + 8, mouseX, mouseY, false,
+				() -> data.cycleSet(1));
+		x = button(renderer, font, "Centre", x, slide + 8, mouseX, mouseY, false, () -> recentering = true);
 		if (module.inCave())
-			button(renderer, font, showCave ? "View: Cave" : "View: Surface", x, slide + 4, mouseX, mouseY,
+			button(renderer, font, showCave ? "Cave" : "Surface", x, slide + 8, mouseX, mouseY, showCave,
 					() -> showCave = !showCave);
 
-		String help = "Drag or WASD: move   Scroll: zoom   Space: centre   Right-click: menu";
-		renderer.drawStringWithScale(help, (width - font.width(help)) / 2f, height - 12 - slide, BONE, 1f, font);
-	}
-
-	private static String onOff(boolean on) {
-		return on ? "On" : "Off";
+		String help = "Drag: move   Scroll: zoom   Space: centre   Right-click: fly, walk, waypoint";
+		float room = width - (panelOpen ? PANEL + 12 : 0);
+		if (font.width(help) + 12 < room) {
+			pill(renderer, (room - font.width(help)) / 2f - 6, height - 18 - slide, font.width(help) + 12, 14);
+			renderer.drawStringWithScale(help, (room - font.width(help)) / 2f, height - 15 - slide, solid(FADED), 1f,
+					font);
+		}
 	}
 
 	/** Draws a button ending at right and returns where the next one ends. */
 	private float button(Renderer2D renderer, Font font, String label, float right, float y, int mouseX, int mouseY,
-			Runnable action) {
-		float w = font.width(label) + 10, x = right - w;
-		boolean hover = mouseX >= x && mouseX <= right && mouseY >= y && mouseY <= y + 14;
-		renderer.drawRoundedBox(x, y, w, 14, 4, hover ? HOVER : MENU);
-		renderer.drawStringWithScale(label, x + 5, y + 3, hover ? GOLD : BONE, 1f, font);
-		hits.add(new Hit(x, y, w, 14, action));
-		return x - 4;
+			boolean lit, Runnable action) {
+		float w = font.width(label) + 12, x = right - w;
+		boolean hover = over(mouseX, mouseY, x, y, w, 15);
+		renderer.drawRoundedBox(x, y, w, 15, 5, solid(hover ? rowColor() : panelColor()));
+		if (lit)
+			renderer.drawRoundedBox(x + 5, y + 13, w - 10, 1.5f, 0.5f, solid(Theme.client(x)));
+		renderer.drawStringWithScale(label, x + 6, y + 3.5f, solid(lit || hover ? BONE : FADED), 1f, font);
+		hits.add(new Hit(x, y, w, 15, action));
+		return x - 3;
 	}
 
 	private void drawMenu(Renderer2D renderer, Font font, int mouseX, int mouseY) {
 		if (menu.isEmpty())
 			return;
-		float w = 92, h = menu.size() * 16 + 6;
+		float w = 104, h = menu.size() * 16 + 6;
 		float shownH = h * menuOpen;
-		renderer.drawRoundedBox(menuX - 1, menuY - 1, w + 2, shownH + 2, 6, GOLD);
-		renderer.drawRoundedBox(menuX, menuY, w, shownH, 5, MENU);
+		renderer.drawRoundedBox(menuX, menuY, w, shownH, 5, solid(panelColor()));
+		renderer.drawRoundedBoxOutline(menuX, menuY, w, shownH, 5, 1, solid(Theme.client(0)));
 		for (int i = 0; i < menu.size(); i++) {
 			Item item = menu.get(i);
 			float y = menuY + 3 + i * 16;
 			if (y + 14 > menuY + shownH)
 				break;
-			boolean hover = mouseX >= menuX && mouseX <= menuX + w && mouseY >= y && mouseY < y + 16;
+			boolean hover = over(mouseX, mouseY, menuX, y, w, 16);
 			if (hover)
-				renderer.drawRoundedBox(menuX + 3, y, w - 6, 15, 3, HOVER);
-			renderer.drawStringWithScale(item.label, menuX + (hover ? 11 : 8), y + 4, hover ? GOLD : BONE, 1f,
-					font);
+				renderer.drawRoundedBox(menuX + 3, y, w - 6, 15, 3, solid(rowColor()));
+			renderer.drawStringWithScale(item.label, menuX + 8, y + 4, solid(hover ? BONE : FADED), 1f, font);
 		}
+	}
+
+	// ---- tool panel: flying, chunk trails and finders
+
+	private static AutoPilot pilot() {
+		return Aoba.getInstance().moduleManager.autopilot;
+	}
+
+	private static Integer number(String text) {
+		try {
+			return (int) Math.floor(Double.parseDouble(text.trim().replace(",", "")));
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
+
+	private static List<Module> tools() {
+		var all = Aoba.getInstance().moduleManager;
+		return List.of(all.autopilot, all.elytraFly, all.chunktrails, all.basealert, all.chestesp, all.logoutspots,
+				all.anchorhunter, all.privacy, all.worldmap);
+	}
+
+	private void drawPanel(Renderer2D renderer, Font font, int mouseX, int mouseY) {
+		float px = width - PANEL - 6 + (1 - intro) * (PANEL + 6), py = 28, ph = height - 34;
+		renderer.drawRoundedBox(px, py, PANEL, ph, 7, solid(panelColor()));
+		renderer.drawRoundedBox(px + 8, py + 1, PANEL - 16, 1.5f, 0.5f, solid(Theme.client(0)));
+		panelScroll = Math.clamp(panelScroll, 0, Math.max(0, panelHeight - ph + 8));
+		renderer.beginClip(new Rectangle(px, py + 5, PANEL, ph - 10));
+		float x = px + 8, w = PANEL - 16, start = py + 7 - panelScroll, y = start;
+		AutoPilot pilot = pilot();
+
+		y = heading(renderer, font, "FLY TO", x, y);
+		float half = (w - 4) / 2;
+		// Typed numbers are masked like every other coordinate once the box is left.
+		Integer tx = number(pilot.targetX()), tz = number(pilot.targetZ());
+		field(renderer, font, "to.x", "X", pilot.targetX(), tx == null ? pilot.targetX() : Privacy.blockX(tx), x, y,
+				half, mouseX, mouseY, pilot::setTargetX);
+		field(renderer, font, "to.z", "Z", pilot.targetZ(), tz == null ? pilot.targetZ() : Privacy.blockZ(tz),
+				x + half + 4, y, half, mouseX, mouseY, pilot::setTargetZ);
+		y += 18;
+		for (AutoPilot.FlightMode mode : AutoPilot.FlightMode.values())
+			choice(renderer, font, mode == AutoPilot.FlightMode.Normal ? "Normal" : "Pitch 40",
+					x + mode.ordinal() * (half + 4), y, half, pilot.mode() == mode, mouseX, mouseY,
+					() -> pilot.setMode(mode));
+		y += 18;
+		boolean flying = pilot.state.getValue();
+		choice(renderer, font, flying ? "Stop" : "Fly there", x, y, half, true, mouseX, mouseY, () -> {
+			pilot.state.setValue(!flying);
+			if (!flying)
+				onClose();
+		});
+		choice(renderer, font, "Walk there", x + half + 4, y, half, false, mouseX, mouseY, () -> {
+			Integer gx = number(pilot.targetX()), gz = number(pilot.targetZ());
+			if (gx != null && gz != null)
+				go(gx, null, gz);
+		});
+		y += 18;
+		for (var line : font.getSplitter().splitLines(pilot.status(), (int) w, net.minecraft.network.chat.Style.EMPTY)) {
+			renderer.drawStringWithScale(line.getString(), x, y, solid(FADED), 1f, font);
+			y += 10;
+		}
+		y += 4;
+
+		y = heading(renderer, font, "FLIGHT, TRAILS AND FINDERS", x, y);
+		for (Module tool : tools())
+			y = card(renderer, font, tool, x, y, w, mouseX, mouseY);
+		panelHeight = y - start;
+		renderer.endClip();
+	}
+
+	private float heading(Renderer2D renderer, Font font, String text, float x, float y) {
+		renderer.drawStringWithScale(text, x, y + 1, solid(Theme.client(x)), 1f, font);
+		return y + 13;
+	}
+
+	/** Only what is inside the panel can be clicked. */
+	private void hit(float x, float y, float w, float h, Runnable action) {
+		if (y + h > 33 && y < height - 11)
+			hits.add(new Hit(x, Math.max(y, 33), w, Math.min(y + h, height - 11) - Math.max(y, 33), action));
+	}
+
+	private void choice(Renderer2D renderer, Font font, String label, float x, float y, float w, boolean lit,
+			int mouseX, int mouseY, Runnable action) {
+		boolean hover = over(mouseX, mouseY, x, y, w, ROW);
+		renderer.drawRoundedBox(x, y, w, ROW, 4, solid(lit ? Theme.clientFill(x) : hover ? rowColor() : 0x30FFFFFF));
+		renderer.drawStringWithScale(label, x + (w - font.width(label)) / 2f, y + 3.5f,
+				solid(lit || hover ? BONE : FADED), 1f, font);
+		hit(x, y, w, ROW, action);
+	}
+
+	private void field(Renderer2D renderer, Font font, String id, String label, String value, String masked, float x,
+			float y, float w, int mouseX, int mouseY, Consumer<String> set) {
+		boolean on = id.equals(focus);
+		renderer.drawRoundedBox(x, y, w, ROW, 4, solid(0x70000000));
+		if (on || over(mouseX, mouseY, x, y, w, ROW))
+			renderer.drawRoundedBoxOutline(x, y, w, ROW, 4, 1, solid(Theme.client(x)));
+		renderer.drawStringWithScale(label, x + 4, y + 3.5f, solid(FADED), 1f, font);
+		float left = x + 8 + font.width(label), room = w - (left - x) - 6;
+		String shown = on ? focusText + "_" : masked;
+		while (shown.length() > 1 && font.width(shown) > room)
+			shown = shown.substring(1);
+		renderer.drawStringWithScale(shown, left, y + 3.5f, solid(BONE), 1f, font);
+		hit(x, y, w, ROW, () -> {
+			focus = id;
+			focusText = value;
+			focusSet = set;
+		});
+	}
+
+	private void toggle(Renderer2D renderer, float x, float y, boolean on) {
+		renderer.drawRoundedBox(x, y, 18, 9, 4.5f, solid(on ? Theme.client(x) : 0x50FFFFFF));
+		renderer.drawEllipse(x + (on ? 13.5f : 4.5f), y + 4.5f, 3.5f, solid(on ? BONE : FADED));
+	}
+
+	/** A module: its switch, and its settings when opened. */
+	private float card(Renderer2D renderer, Font font, Module tool, float x, float y, float w, int mouseX,
+			int mouseY) {
+		boolean open = expanded.contains(tool.getName()), on = tool.state.getValue();
+		String name = tool == module ? "Map" : tool.getName();
+		renderer.drawRoundedBox(x, y, w, ROW + 1, 4,
+				solid(over(mouseX, mouseY, x, y, w, ROW) ? rowColor() : 0x28FFFFFF));
+		renderer.drawStringWithScale((open ? "- " : "+ ") + name, x + 5, y + 4, solid(on ? BONE : FADED), 1f, font);
+		toggle(renderer, x + w - 22, y + 3.5f, on);
+		hit(x + w - 26, y, 26, ROW, tool::toggle);
+		hit(x, y, w - 26, ROW, () -> {
+			if (!expanded.remove(tool.getName()))
+				expanded.add(tool.getName());
+		});
+		y += ROW + 3;
+		if (!open)
+			return y;
+		for (Setting<?> setting : tool.getSettings()) {
+			// The destination and mode have their own controls above.
+			if (setting == tool.state || setting.ID.equals("autopilot_x") || setting.ID.equals("autopilot_z")
+					|| setting.ID.equals("autopilot_mode"))
+				continue;
+			y = setting(renderer, font, setting, x + 4, y, w - 4, mouseX, mouseY);
+		}
+		choice(renderer, font, "All settings", x + 4, y, w - 4, false, mouseX, mouseY,
+				() -> minecraft.gui.setScreen(AobaClickScreen.openAt(tool)));
+		return y + ROW + 5;
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private float setting(Renderer2D renderer, Font font, Setting<?> setting, float x, float y, float w, int mouseX,
+			int mouseY) {
+		String name = setting.displayName;
+		if (setting instanceof BooleanSetting flag) {
+			renderer.drawStringWithScale(fit(font, name, w - 26), x, y + 2, solid(FADED), 1f, font);
+			toggle(renderer, x + w - 20, y + 1, flag.getValue());
+			hit(x, y, w, 12, () -> flag.setValue(!flag.getValue()));
+			return y + 14;
+		}
+		if (setting instanceof FloatSetting f)
+			return slider(renderer, font, name, f.min_value, f.max_value, f.step, f.getValue(), f::setValue, x, y, w);
+		if (setting instanceof IntegerSetting i)
+			return slider(renderer, font, name, i.min_value, i.max_value, 1, i.getValue(),
+					v -> i.setValue(Math.round(v)), x, y, w);
+		if (setting instanceof EnumSetting choice) {
+			choice(renderer, font, fit(font, name + ": " + choice.getValue(), w - 6), x, y, w, false, mouseX, mouseY,
+					() -> {
+						Enum current = (Enum) choice.getValue();
+						Object[] all = current.getDeclaringClass().getEnumConstants();
+						choice.setValue(all[(current.ordinal() + 1) % all.length]);
+					});
+			return y + ROW + 3;
+		}
+		if (setting instanceof StringSetting string) {
+			renderer.drawStringWithScale(fit(font, name, w), x, y + 1, solid(FADED), 1f, font);
+			field(renderer, font, setting.ID, "", string.getValue(), string.getValue(), x, y + 11, w, mouseX, mouseY,
+					string::setValue);
+			return y + 29;
+		}
+		return y;
+	}
+
+	private float slider(Renderer2D renderer, Font font, String name, float min, float max, float step, float value,
+			Consumer<Float> set, float x, float y, float w) {
+		String shown = step >= 1 ? Integer.toString(Math.round(value)) : String.format("%.2f", value);
+		renderer.drawStringWithScale(fit(font, name, w - font.width(shown) - 6), x, y + 1, solid(FADED), 1f, font);
+		renderer.drawStringWithScale(shown, x + w - font.width(shown), y + 1, solid(BONE), 1f, font);
+		float at = max > min ? Math.clamp((value - min) / (max - min), 0, 1) : 0;
+		renderer.drawRoundedBox(x, y + 12, w, 3, 1.5f, solid(0x50FFFFFF));
+		renderer.drawRoundedBox(x, y + 12, Math.max(3, w * at), 3, 1.5f, solid(Theme.client(x)));
+		renderer.drawEllipse(x + w * at, y + 13.5f, 3.5f, solid(BONE));
+		if (y + 17 > 33 && y + 9 < height - 11)
+			slides.add(new Slide(x, y + 8, w, 10, min, max, step, set));
+		return y + 20;
+	}
+
+	private static String fit(Font font, String text, float w) {
+		if (font.width(text) <= w)
+			return text;
+		while (text.length() > 1 && font.width(text + "..") > w)
+			text = text.substring(0, text.length() - 1);
+		return text + "..";
 	}
 
 	private void openMenu(MapData data, double mouseX, double mouseY) {
@@ -318,11 +599,16 @@ public class WorldMapScreen extends Screen {
 			int bx = blockX(mouseX), bz = blockZ(mouseY);
 			MapData.Tile tile = data.tiles(layer).get(MapData.key(bx >> 4, bz >> 4));
 			int by = tile == null ? minecraft.player.getBlockY() : tile.heights[(bz & 15) * 16 + (bx & 15)] + 1;
-			menu.add(new Item("Go here", () -> go(bx, null, bz)));
+			menu.add(new Item("Fly here", () -> {
+				pilot().flyTo(bx, bz);
+				onClose();
+			}));
+			menu.add(new Item("Walk here", () -> go(bx, null, bz)));
+			menu.add(new Item("Set destination", () -> pilot().setTarget(bx, bz)));
 			menu.add(new Item("New waypoint",
 					() -> minecraft.gui.setScreen(WaypointScreen.create(module, bx, by, bz))));
 		}
-		menuX = (float) Math.min(mouseX, width - 96);
+		menuX = (float) Math.min(mouseX, width - 108);
 		menuY = (float) Math.min(mouseY, height - menu.size() * 16 - 10);
 		menuOpen = 0;
 		MapSfx.CLICK.play();
@@ -366,6 +652,13 @@ public class WorldMapScreen extends Screen {
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		if (event.button() != MouseButton.LEFT)
 			return false;
+		if (sliding != null) {
+			sliding.to(event.x());
+			return true;
+		}
+		// A press that began on the panel never drags the map.
+		if (onPanel(event.x() - dx, event.y() - dy) && !dragging)
+			return true;
 		long now = System.nanoTime();
 		double seconds = Math.max(0.004, Math.min(0.1, (now - lastDrag) / 1_000_000_000.0));
 		lastDrag = now;
@@ -382,6 +675,7 @@ public class WorldMapScreen extends Screen {
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
 		dragging = false;
+		sliding = null;
 		// No fling if the mouse had stopped before letting go.
 		if (System.nanoTime() - lastDrag > 80_000_000L)
 			velocityX = velocityZ = 0;
@@ -390,6 +684,10 @@ public class WorldMapScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		if (onPanel(mouseX, mouseY)) {
+			panelScroll -= (float) scrollY * 24;
+			return true;
+		}
 		zoomedAtCursor = true;
 		zoomX = mouseX;
 		zoomY = mouseY;
@@ -407,14 +705,17 @@ public class WorldMapScreen extends Screen {
 		if (data == null)
 			return super.mouseClicked(event, doubleClick);
 		velocityX = velocityZ = 0;
+		focus = null;
 		if (event.button() == MouseButton.RIGHT) {
+			if (onPanel(event.x(), event.y()))
+				return true;
 			openMenu(data, event.x(), event.y());
 			return true;
 		}
 		if (event.button() == MouseButton.LEFT) {
 			if (!menu.isEmpty()) {
 				int index = (int) Math.floor((event.y() - menuY - 3) / 16);
-				Item item = event.x() >= menuX && event.x() <= menuX + 92 && index >= 0 && index < menu.size()
+				Item item = event.x() >= menuX && event.x() <= menuX + 104 && index >= 0 && index < menu.size()
 						? menu.get(index)
 						: null;
 				menu.clear();
@@ -424,21 +725,50 @@ public class WorldMapScreen extends Screen {
 				}
 				return true;
 			}
+			for (Slide slide : slides) {
+				if (over(event.x(), event.y(), slide.x - 3, slide.y, slide.w + 6, slide.h)) {
+					sliding = slide;
+					slide.to(event.x());
+					return true;
+				}
+			}
 			for (Hit hit : hits) {
-				if (event.x() >= hit.x && event.x() <= hit.x + hit.w && event.y() >= hit.y
-						&& event.y() <= hit.y + hit.h) {
+				if (over(event.x(), event.y(), hit.x, hit.y, hit.w, hit.h)) {
 					hit.action.run();
 					MapSfx.CLICK.play();
 					return true;
 				}
 			}
+			if (onPanel(event.x(), event.y()))
+				return true;
 		}
 		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
+	public boolean charTyped(CharacterEvent event) {
+		if (focus == null)
+			return false;
+		if (focusText.length() < 64) {
+			focusText += event.codepointAsString();
+			focusSet.accept(focusText);
+		}
+		return true;
+	}
+
+	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int key = event.key();
+		if (focus != null) {
+			if (key == InputConstants.KEY_BACKSPACE && !focusText.isEmpty()) {
+				focusText = focusText.substring(0, focusText.length() - 1);
+				focusSet.accept(focusText);
+			} else if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_ESCAPE
+					|| key == InputConstants.KEY_TAB) {
+				focus = null;
+			}
+			return true;
+		}
 		if (key == KEY_SPACE) {
 			recentering = true;
 			velocityX = velocityZ = 0;

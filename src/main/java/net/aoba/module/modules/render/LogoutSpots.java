@@ -111,8 +111,8 @@ public class LogoutSpots extends Module implements TickListener, Render3DListene
 						System.currentTimeMillis()));
 				if (message.getValue()) {
 					Vec3 at = last.box().getCenter();
-					sendChatMessage(last.name() + " logged out at " + (int) Math.floor(at.x) + ", "
-							+ (int) Math.floor(last.box().minY) + ", " + (int) Math.floor(at.z) + ".");
+					sendChatMessage(last.name() + " logged out at " + Privacy.coords(
+							net.minecraft.core.BlockPos.containing(at.x, last.box().minY, at.z)) + ".");
 				}
 				entries.remove();
 			}
