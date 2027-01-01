@@ -1,0 +1,80 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:220: error: cannot find symbol
+		test("specials", () -> {
+		^
+  symbol:   method test(String,()->{ cont[...]"); })
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:221: error: cannot find symbol
+			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("parts.litematic"), parts, 7, 1, 8));
+			                         ^
+  symbol:   method writeHouse(Path,Map<BlockPos,String>,int,int,int)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:227: error: cannot find symbol
+				give(i, items[i]);
+				^
+  symbol:   method give(int,String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:231: error: cannot find symbol
+			tp(-1.5, 101, 2.5, -90, 30);
+			^
+  symbol:   method tp(double,int,double,int,int)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:242: error: method field in class CombatTest cannot be applied to given types;
+				r("Specials at " + stop[0] + "," + stop[1] + " left=" + context.computeOnClient(c -> ((java.util.List<?>) field(mm.autobuild, "todo")).size())
+				                                                                                                          ^
+  required: Object,Class<?>,String
+  found:    AutoBuild,String
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:243: error: method field in class CombatTest cannot be applied to given types;
+						+ " on=" + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status"));
+						                                                        ^
+  required: Object,Class<?>,String
+  found:    AutoBuild,String
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:245: error: cannot find symbol
+			r("Specials report " + srv.computeOnServer(server -> {
+			^
+  symbol:   method r(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:265: error: cannot find symbol
+			shot("audit_specials");
+			^
+  symbol:   method shot(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:292: error: cannot find symbol
+		test("trails", () -> {
+		^
+  symbol:   method test(String,()->{ cmd([...]s); })
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:309: error: cannot find symbol
+				r("Trails " + dim + " revisited (want old) " + leftovers());
+				^
+  symbol:   method r(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:313: error: cannot find symbol
+				r("Trails " + dim + " beyond (want new) " + leftovers());
+				^
+  symbol:   method r(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:318: error: cannot find symbol
+			shot("audit_trails_edge");
+			^
+  symbol:   method shot(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:321: error: method field in class CombatTest cannot be applied to given types;
+			r("Trails follow yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " following=" + ((net.aoba.settings.Setting<?>) field(mm.chunktrails, "follow")).getValue());
+			                                                                                                                            ^
+  required: Object,Class<?>,String
+  found:    ChunkTrails,String
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:321: error: cannot find symbol
+			r("Trails follow yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " following=" + ((net.aoba.settings.Setting<?>) field(mm.chunktrails, "follow")).getValue());
+			^
+  symbol:   method r(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:322: error: cannot find symbol
+			shot("audit_trails_follow");
+			^
+  symbol:   method shot(String)
+  location: class CombatTest
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:361: error: method field in class CombatTest cannot be applied to given types;
+					+ " rockets=" + net.aobatest.CombatTest.rockets(c) + " status=" + field(mm.nethertravel, "status")));
