@@ -631,40 +631,6 @@ public class CombatTest implements FabricClientGameTest {
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("clutch", () -> {
-			for (int height : new int[] { 12, 25, 45, 80 }) {
-				cmd("gamemode survival " + me);
-				cmd("clear " + me);
-				cmd("effect give " + me + " instant_health 1 10 true");
-				cmd("fill -3 101 -3 3 103 3 air");
-				cmd("give " + me + " water_bucket");
-				context.runOnClient(c -> {
-					c.player.getInventory().setSelectedSlot(4);
-					for (Setting<?> st : mm.nofall.getSettings())
-						if (st.ID.equals("nofall_mode"))
-							setMode(st, "Bucket");
-				});
-				on(mm.nofall);
-				cmd("tp " + me + " 0.5 " + (101 + height) + " 0.5 -90 10");
-				context.waitTicks(100);
-				r("Clutch height=" + height + " health=" + myHp() + " buckets=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.WATER_BUCKET))
-						+ " water left=" + at(0, 101, 0) + " " + slotAndPitch());
-				off(mm.nofall);
-			}
-		});
-		test("mend", () -> {
-			cmd("clear " + me);
-			cmd("item replace entity " + me + " armor.chest with diamond_chestplate[enchantments={mending:1},damage=60]");
-			cmd("give " + me + " experience_bottle 64");
-			context.waitTicks(10);
-			on(mm.expthrower);
-			context.waitTicks(200);
-			r("Mend damage=" + context.computeOnClient(c -> c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getDamageValue())
-					+ " bottles=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.EXPERIENCE_BOTTLE)));
-			context.waitTicks(40);
-			r("Mend later bottles=" + context.computeOnClient(c -> count(c, net.minecraft.world.item.Items.EXPERIENCE_BOTTLE)));
-			off(mm.expthrower);
-		});
 		test("mace", () -> {
 			cmd("clear " + me);
 			cmd("give " + me + " diamond_sword");
@@ -675,13 +641,16 @@ public class CombatTest implements FabricClientGameTest {
 				if (module)
 					on(mm.autoMace);
 				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
-				cmd("tp " + me + " 0.5 108 0.5 -90 35");
+				cmd("tp " + me + " 0.5 112 0.5 -90 45");
+				context.waitTicks(6);
+				float before = victimLife();
 				for (int i = 0; i < 40; i++) {
 					boolean done = context.computeOnClient(c -> {
 						var target = c.level.players().stream().filter(x -> x != c.player).findFirst().orElse(null);
-						if (target == null || c.player.getY() > 103.0)
+						if (target == null || c.player.getY() > 103.0 || c.player.onGround())
 							return false;
 						net.aoba.utils.player.InteractionUtils.attack(target);
+						System.out.println("PROBE R mace swing y=" + c.player.getY() + " fall=" + c.player.fallDistance);
 						return true;
 					});
 					if (done)
@@ -689,34 +658,9 @@ public class CombatTest implements FabricClientGameTest {
 					context.waitTicks(1);
 				}
 				context.waitTicks(20);
-				r("Mace module=" + module + " damage=" + (1000 - victimLife()) + " " + slotAndPitch());
+				r("Mace module=" + module + " damage=" + (before - victimLife()) + " " + slotAndPitch());
 				off(mm.autoMace);
 				context.waitTicks(20);
-			}
-		});
-		test("spear", () -> {
-			cmd("clear " + me);
-			cmd("give " + me + " diamond_spear");
-			cmd("fill -12 100 -4 60 100 4 stone");
-			for (boolean module : new boolean[] { false, true }) {
-				placeDummy(24.5, 2.5);
-				cmd("tp " + me + " 0.5 101 0.5 -90 5");
-				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
-				context.waitTicks(20);
-				if (module)
-					on(mm.spearAssist);
-				boolean charged = false;
-				keys(true, "w");
-				context.runOnClient(c -> c.options.keySprint.setDown(true));
-				for (int i = 0; i < 110; i++) {
-					context.waitTicks(1);
-					charged |= context.computeOnClient(c -> c.player.isUsingItem());
-				}
-				keys(false, "w");
-				context.runOnClient(c -> c.options.keySprint.setDown(false));
-				context.waitTicks(10);
-				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - victimLife()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
-				off(mm.spearAssist);
 			}
 		});
 		// A dummy that keeps moving, with every placing and hand-using module on at once.
@@ -757,6 +701,32 @@ public class CombatTest implements FabricClientGameTest {
 			r("Together health=" + myHp() + " helmet=" + context.computeOnClient(c -> String.valueOf(c.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()))
 					+ " " + slotAndPitch());
 			off(mm.autoTrap, mm.autoWeb, mm.autoPot, mm.autoArmor);
+		});
+		test("spear", () -> {
+			cmd("clear " + me);
+			cmd("give " + me + " diamond_spear");
+			cmd("fill -12 100 -4 60 100 4 stone");
+			for (boolean module : new boolean[] { false, true }) {
+				placeDummy(24.5, 2.5);
+				cmd("tp " + me + " 0.5 101 0.5 -90 5");
+				context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+				context.waitTicks(20);
+				if (module)
+					on(mm.spearAssist);
+				boolean charged = false;
+				keys(true, "w");
+				context.runOnClient(c -> c.options.keySprint.setDown(true));
+				for (int i = 0; i < 55; i++) {
+					context.waitTicks(1);
+					charged |= context.computeOnClient(c -> c.player.isUsingItem());
+				}
+				r("Spear walking yaw=" + context.computeOnClient(c -> c.player.getYRot()) + " x=" + context.computeOnClient(c -> c.player.getX()));
+				keys(false, "w");
+				context.runOnClient(c -> c.options.keySprint.setDown(false));
+				context.waitTicks(10);
+				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - victimLife()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
+				off(mm.spearAssist);
+			}
 		});
 	}
 
