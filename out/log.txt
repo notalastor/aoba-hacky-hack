@@ -1,0 +1,400 @@
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Game rule advance_time is now set to false
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Game rule spawn_mobs is now set to false
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:56:37] [Server thread/INFO] (Minecraft) System chat: Successfully filled 9 block(s)
+[11:56:41] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[11:56:41] [Server thread/INFO] (Minecraft) Dummy[embedded] logged in with entity id 255 at (0.0, 0.0, 0.0)
+[11:56:41] [Server thread/INFO] (Minecraft) System chat: Dummy joined the game
+[11:56:41] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[11:56:41] [Render thread/INFO] (Minecraft) [System] [CHAT] Dummy joined the game
+[11:56:47] [Server thread/INFO] (Minecraft) System chat: The base value for attribute Max Health for entity Dummy set to 1000.0
+[11:56:50] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4946ms or 98 ticks behind
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[11:56:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START cart
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Killed 280 entities
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Successfully filled 7093 block(s)
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Successfully filled 30 block(s)
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:56:51] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Killed 330 entities
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Bow] to Player0
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Gave 16 [Rail] to Player0
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Minecart with TNT] to Player0
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Gave 16 [Arrow] to Player0
+[11:56:52] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Totem of Undying] to Player0
+[11:56:52] [Render thread/INFO] (Minecraft) Loaded 6 advancements
+[11:56:53] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Totem of Undying]
+[11:56:53] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.500000, 101.000000, 0.500000
+[11:56:55] [Render thread/INFO] (Minecraft) Loaded 9 advancements
+[11:56:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R cart dummyDamage=94.25903 carts=0 rail=air me=5.0
+[11:56:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START cartsafe
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Killed 9 entities
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Successfully filled 15 block(s)
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Removed 32 item(s) from player Player0
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Removed every effect from Player0
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:56:56] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:56:58] [pool-4-thread-2/INFO] (Minecraft) [STDOUT]: Saving region -1,0 to disk /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/baritone/localhost:25565/minecraft/overworld_384/cache
+[11:56:58] [ForkJoinPool.commonPool-worker-2/INFO] (Minecraft) [STDOUT]: Saving region 0,0 to disk /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/baritone/localhost:25565/minecraft/overworld_384/cache
+[11:56:58] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) [STDOUT]: Saving region 0,-1 to disk /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/baritone/localhost:25565/minecraft/overworld_384/cache
+[11:56:58] [ForkJoinPool.commonPool-worker-3/INFO] (Minecraft) [STDOUT]: Saving region -1,-1 to disk /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/run/clientGameTest/baritone/localhost:25565/minecraft/overworld_384/cache
+[11:56:58] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) [STDOUT]: Saved region successfully
+[11:56:58] [ForkJoinPool.commonPool-worker-3/INFO] (Minecraft) [STDOUT]: Saved region successfully
+[11:56:58] [ForkJoinPool.commonPool-worker-2/INFO] (Minecraft) [STDOUT]: Saved region successfully
+[11:56:58] [pool-4-thread-2/INFO] (Minecraft) [STDOUT]: Saved region successfully
+[11:56:58] [pool-4-thread-2/INFO] (Minecraft) [STDOUT]: World save took 45ms
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Bow] to Player0
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Gave 16 [Rail] to Player0
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Minecart with TNT] to Player0
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Gave 16 [Arrow] to Player0
+[11:56:58] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 4.500000, 101.000000, 0.500000
+[11:56:59] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoCart: that blast would kill you. Wear armor, hold a totem or get cover.
+[11:57:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R cart dummyDamage=0.0 carts=0 rail=air me=20.0
+[11:57:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START kit
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Removed 34 item(s) from player Player0
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:57:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: Gave 64 [Cobblestone] to Player0
+[11:57:03] [Server thread/INFO] (Minecraft) System chat: Gave 10 [Golden Apple] to Player0
+[11:57:03] [Render thread/INFO] (Minecraft) Loaded 28 advancements
+[11:57:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R kit slot0=10 minecraft:golden_apple slot1=64 minecraft:cobblestone
+[11:57:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START pearlcatch
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Removed 74 item(s) from player Player0
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:57:05] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:06] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:06] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:06] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:06] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:07] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:07] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:57:07] [Server thread/INFO] (Minecraft) System chat: Gave 4 [Ender Pearl] to Player0
+[11:57:07] [Server thread/INFO] (Minecraft) System chat: Gave 8 [Wind Charge] to Player0
+[11:57:07] [Server thread/INFO] (Minecraft) System chat: Applied effect Resistance to Player0
+[11:57:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 0 P (2.918067828552357, 104.13824720093214, 0.5264083004400483) 
+[11:57:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 1 P (4.108996629088216, 104.8907789096667, 0.5394147203575929) 
+[11:57:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 2 P (5.288016152976297, 105.6060853082045, 0.552291076200001) 
+[11:57:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 3 P (6.455245492869505, 106.28453864929251, 0.5650386686067834) W (1.851290006564827, 103.24080909080428, 0.5122121086816614) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 4 P (7.610802550495347, 106.92650746315378, 0.5776587852110686) W (3.202580013129654, 103.86161817684018, 0.5244242173633229) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 5 P (8.75480404856518, 107.53235659471262, 0.5901527007696658) W (4.553870019694481, 104.48242726287609, 0.5366363260449843) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 6 P (9.887365542564364, 108.1024472404476, 0.6025216772918282) W (5.905160026259308, 105.10323634891199, 0.5488484347266458) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 7 P (11.008601432424504, 108.63713698487594, 0.6147669641667287) W (7.2564500328241355, 105.7240454349479, 0.5610605434083072) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 8 P (12.118624974078982, 109.13677983667309, 0.6268897982896604) W (8.607740039388963, 106.3448545209838, 0.5732726520899687) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 9 W (9.95903004595379, 106.9656636070197, 0.5854847607716301) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 10 W (11.310320052518618, 107.58647269305561, 0.5976968694532916) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 11 W (12.661610059083445, 108.20728177909152, 0.609908978134953) 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 12 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 13 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 14 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 15 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 16 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 17 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 18 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 19 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 20 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 21 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 22 
+[11:57:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 23 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 24 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 25 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 26 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 27 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 28 
+[11:57:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearl 29 
+[11:57:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R pearlcatch early client=10.39,106.30,0.67 server=10.43,107.03,0.66 late client=10.13,101.00,0.67 server=10.13,101.00,0.67 pearls=3 charges=7
+[11:57:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START miner
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Removed 10 item(s) from player Player0
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Removed every effect from Player0
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:57:19] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:57:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to -10.000000, 101.000000, -10.000000
+[11:57:21] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[11:57:21] [Server thread/INFO] (Minecraft) System chat: Gave 1 [Diamond Pickaxe] to Player0
+[11:57:21] [Server thread/INFO] (Minecraft) System chat: Gave 64 [Cobblestone] to Player0
+[11:57:22] [Server thread/INFO] (Minecraft) System chat: Successfully filled 27 block(s)
+[11:57:22] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 108, 4
+[11:57:22] [Server thread/INFO] (Minecraft) System chat: Successfully filled 20 block(s)
+[11:57:22] [Server thread/INFO] (Minecraft) System chat: Changed the block at -8, 101, 0
+[11:57:27] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=100 client=2.51,101.00,1.50 server=2.44,101.00,1.50 gold=air emerald=emerald_block stone=stone
+[11:57:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=200 client=4.58,101.00,0.51 server=4.58,101.00,0.51 gold=air emerald=emerald_block stone=air
+[11:57:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=300 client=5.43,101.00,0.50 server=5.43,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:57:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=400 client=4.58,101.00,0.50 server=4.58,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:57:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=500 client=5.37,101.00,0.50 server=5.31,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:57:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=600 client=-3.41,101.00,0.50 server=-3.41,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:57:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=700 client=-3.41,101.00,0.50 server=-3.41,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:58:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=800 client=-3.41,101.00,0.50 server=-3.41,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:58:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=900 client=-3.41,101.00,0.50 server=-3.41,101.00,0.50 gold=air emerald=emerald_block stone=air
+[11:58:10] [Render thread/INFO] (Minecraft) Loaded 35 advancements
+[11:58:12] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AreaMiner: done, 30 blocks mined.
+[11:58:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R miner t=1000 client=-3.41,101.00,0.50 server=-3.41,101.00,0.50 gold=air emerald=air stone=air
+[11:58:13] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[11:58:13] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[11:58:13] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[11:58:13] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[11:58:13] [Server thread/INFO] (Minecraft) Stopping server
+[11:58:13] [Server thread/INFO] (Minecraft) Saving players
+[11:58:13] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
+[11:58:13] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
+[11:58:13] [Server thread/INFO] (Minecraft) Saving worlds
+[11:58:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11:58:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11:58:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11:58:19] [Worker-Main-3/INFO] (Minecraft) Loaded 1866 advancements
+[11:58:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[11:58:24] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
+
+java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:58:24] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
+
+net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:519)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:58:24] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[11:58:24] [Thread-1/INFO] (SettingManager) Saving global config.
+2027-01-01T11:58:24.956893682Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[11:58:24] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
+
+> Task :runClientGameTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+> Process 'command 'xvfb-run'' finished with non-zero exit value 1
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
+	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
+	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
+	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
+	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
+	at net.fabricmc.loom.task.AbstractRunTask.execWithXvfb(AbstractRunTask.java:305)
+	at net.fabricmc.loom.task.AbstractRunTask.execInternal(AbstractRunTask.java:281)
+	at net.fabricmc.loom.task.AbstractRunTask.exec(AbstractRunTask.java:254)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 2s
+10 actionable tasks: 9 executed, 1 up-to-date
