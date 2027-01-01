@@ -326,52 +326,6 @@ public class CombatTest implements FabricClientGameTest {
 
 	private Runnable relog;
 
-	private void flight(String label, boolean kick) {
-		var mm = m();
-		// The flight before may still be steering, or have ended in a death.
-		context.runOnClient(c -> {
-			net.aoba.map.Pathing.command("stop");
-			if (c.player.isDeadOrDying()) {
-				c.player.respawn();
-				c.gui.setScreen(null);
-			}
-		});
-		context.waitTicks(40);
-		on(mm.worldmap);
-		// Spectator while the platform is built, so nobody falls into the lava meanwhile.
-		cmd("gamemode spectator @a[name=!Dummy]");
-		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
-		context.waitTicks(200);
-		cmd("execute in minecraft:the_nether run fill -3 79 -3 3 79 3 netherrack");
-		cmd("execute in minecraft:the_nether run fill -3 80 -3 3 87 3 air");
-		cmd("execute in minecraft:the_nether run tp @a[name=!Dummy] 0.5 80 0.5 -90 0");
-		cmd("clear @a[name=!Dummy]");
-		cmd("gamemode survival @a[name=!Dummy]");
-		cmd("effect give @a[name=!Dummy] instant_health 1 10");
-		cmd("item replace entity @a[name=!Dummy] inventory.0 with elytra");
-		// A few weak rockets ready, the good ones buried in the inventory.
-		cmd("item replace entity @a[name=!Dummy] hotbar.0 with firework_rocket 3");
-		cmd("item replace entity @a[name=!Dummy] inventory.5 with firework_rocket[fireworks={flight_duration:3}] 64");
-		context.waitTicks(20);
-		on(mm.nethertravel);
-		for (int i = 1; i <= 36; i++) {
-			context.waitTicks(100);
-			r("Travel " + label + " t=" + i * 5 + "s " + context.computeOnClient(c -> "pos=" + c.player.blockPosition().toShortString()
-					+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " on=" + mm.nethertravel.state.getValue()
-					+ " rockets=" + net.aobatest.CombatTest.rockets(c) + " status=" + field(mm.nethertravel, "status")));
-			if (kick && i == 2) {
-				relog.run();
-				context.waitTicks(20);
-				r("Travel " + label + " rejoined " + context.computeOnClient(c -> "pos=" + c.player.blockPosition().toShortString()
-						+ " flying=" + c.player.isFallFlying() + " on=" + mm.nethertravel.state.getValue() + " status=" + field(mm.nethertravel, "status")));
-			}
-			if (!mm.nethertravel.state.getValue())
-				break;
-		}
-		r("Travel " + label + " map regions in memory=" + context.computeOnClient(c -> mm.worldmap.getData().loadedRegions()));
-		off(mm.nethertravel);
-		context.waitTicks(100);
-	}
 
 	public static String rockets(Minecraft client) {
 		int hotbar = 0, all = 0;
@@ -386,23 +340,6 @@ public class CombatTest implements FabricClientGameTest {
 		return hotbar + "/" + all;
 	}
 
-	private void travel() {
-		var mm = m();
-		test("travel", () -> {
-			cmd("gamemode creative @a[name=!Dummy]");
-			context.runOnClient(c -> {
-				net.aoba.module.modules.world.oresim.OreSeeds.shared().type("1234567");
-				set(mm.nethertravel, "nethertravel_x", "4800");
-				set(mm.nethertravel, "nethertravel_z", "800");
-				set(mm.nethertravel, "nethertravel_overworld", true);
-			});
-			// Control: does this harness manage a plain rejoin at all?
-			relog.run();
-			r("Travel control rejoin ok=" + context.computeOnClient(c -> c.player != null));
-			context.runOnClient(c -> set(mm.nethertravel, "nethertravel_saving", net.aoba.module.modules.movement.NetherTravel.Saving.BALANCED));
-			flight("KICK", true);
-		});
-	}
 
 	private String mapCount(int cx, int cz) {
 		return context.computeOnClient(c -> {
@@ -658,6 +595,14 @@ public class CombatTest implements FabricClientGameTest {
 		return best;
 	}
 
+	private void gui(double x, double y, int button) {
+		double g = context.computeOnClient(c -> (double) c.getWindow().getGuiScale());
+		context.getInput().setCursorPos(x * g, y * g);
+		context.waitTicks(2);
+		context.getInput().pressMouse(button);
+		context.waitTicks(8);
+	}
+
 	private void batch() {
 		var mm = m();
 		test("stress", () -> {
@@ -667,19 +612,18 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("setblock 5 101 -3 spawner");
 			java.util.List<Module> list = context.computeOnClient(c -> mm.modules.stream()
 					.filter(x -> x.getCategory().getName().equals("Render")
-							|| x.getName().matches("LandingSpot|AreaMiner|AnchorHunter|ElytraFinder|HitEffects"))
+							|| x.getName().matches("AutoPilot|ElytraFly|AreaMiner|AnchorHunter|HitEffects"))
 					.toList());
 			for (Module module : list) {
 				r("stress on " + module.getName());
 				on(module);
-				context.waitTicks(8);
+				context.waitTicks(4);
 				context.setScreen(() -> net.aoba.gui.screens.AobaClickScreen.openAt(module));
 				context.waitTicks(8);
 				context.setScreen(() -> null);
 				for (var setting : module.getSettings()) {
 					if (setting.ID.startsWith("state.") || setting.ID.startsWith("key."))
 						continue;
-					r("stress set " + setting.ID);
 					context.runOnClient(c -> {
 						if (setting instanceof net.aoba.settings.types.BooleanSetting flag) {
 							flag.setValue(!flag.getValue());
@@ -687,41 +631,107 @@ public class CombatTest implements FabricClientGameTest {
 							number.setValue(number.max_value);
 						}
 					});
-					context.waitTicks(4);
+					context.waitTicks(2);
 					context.runOnClient(c -> {
 						if (setting instanceof net.aoba.settings.types.BooleanSetting flag)
 							flag.setValue(!flag.getValue());
 						else if (setting instanceof net.aoba.settings.types.FloatSetting number)
 							number.setValue(number.min_value);
 					});
-					context.waitTicks(4);
+					context.waitTicks(2);
 				}
+				off(module);
 			}
-			r("stress all-on");
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
-			context.waitTicks(20);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
-			r("stress hud");
+			r("stress cards done");
+		});
+		test("maps", () -> {
 			context.runOnClient(c -> {
+				mm.worldmap.state.setValue(true);
+				mm.privacy.state.setValue(false);
 				var gui = net.aoba.Aoba.getInstance().guiManager;
-				for (var hud : new net.aoba.gui.navigation.HudWindow[] { gui.armorHud, gui.timeHud, gui.dayHud, gui.moduleArrayListHud,
-						gui.watermarkHud, gui.coordsHud, gui.netherCoordsHud, gui.fpsHud, gui.pingHud, gui.speedHud, gui.inputHud, gui.minimapHud })
-					hud.activated.setValue(true);
+				gui.minimapHud.activated.setValue(true);
+				gui.inputHud.activated.setValue(true);
+				gui.coordsHud.activated.setValue(true);
 			});
+			context.waitTicks(60);
+			shot("audit_minimap");
+			context.runOnClient(c -> mm.worldmap.round.setValue(false));
 			context.waitTicks(20);
-			context.setScreen(() -> new net.aoba.gui.screens.HudMoveScreen(null));
-			context.waitTicks(20);
-			context.setScreen(() -> null);
-			r("stress map");
-			context.runOnClient(c -> mm.worldmap.state.setValue(true));
-			context.waitTicks(20);
+			shot("audit_minimap_square");
 			context.runOnClient(c -> c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap)));
 			context.waitTicks(40);
-			shot("audit_oldmap");
+			shot("audit_map");
+			int w = context.computeOnClient(c -> c.gui.screen().width), h = context.computeOnClient(c -> c.gui.screen().height);
+			r("Maps screen " + w + "x" + h);
+			// X box, type, Z box, type.
+			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 7, 0);
+			context.getInput().typeChars("600");
+			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 7, 0);
+			context.getInput().typeChars("-40");
+			context.waitTicks(5);
+			r("Maps typed x=" + context.computeOnClient(c -> mm.autopilot.targetX() + " z=" + mm.autopilot.targetZ()));
+			// Pitch40 then back to Normal.
+			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 18 + 7, 0);
+			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
+			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 18 + 7, 0);
+			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
+			shot("audit_map_typed");
+			// Open the first card, then the wheel scrolls the panel.
+			context.getInput().setCursorPos(10, 10);
+			context.runOnClient(c -> {
+				Object screen = c.gui.screen();
+				@SuppressWarnings("unchecked")
+				java.util.Set<String> open = (java.util.Set<String>) field(screen, "expanded");
+				open.add("AutoPilot");
+				open.add("ChunkTrails");
+			});
+			context.waitTicks(10);
+			shot("audit_map_cards");
+			double g = context.computeOnClient(c -> (double) c.getWindow().getGuiScale());
+			context.getInput().setCursorPos((w - 90) * g, h / 2 * g);
+			context.getInput().scroll(-40);
+			context.waitTicks(10);
+			shot("audit_map_scrolled");
+			gui(w / 3, h / 2, 1);
+			shot("audit_map_menu");
+			context.runOnClient(c -> mm.privacy.state.setValue(true));
+			context.runOnClient(c -> set(mm.privacy, "privacy_letters", true));
+			context.waitTicks(20);
+			shot("audit_map_letters");
 			context.setScreen(() -> null);
 			context.waitTicks(10);
-			shot("audit_allon");
-			r("stress save-load");
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
+			context.waitTicks(20);
+			shot("audit_letters_f3");
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
+			r("Letters coords=" + context.computeOnClient(c -> net.aoba.module.modules.render.Privacy.coords(c.player.blockPosition())));
+			context.runOnClient(c -> mm.privacy.state.setValue(false));
+		});
+		for (String mode : new String[] { "Normal", "Pitch40" }) {
+			test("pilot " + mode, () -> {
+				cmd("gamemode survival @a[name=!Dummy]");
+				cmd("clear @a[name=!Dummy]");
+				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
+				cmd("give @a[name=!Dummy] firework_rocket[fireworks={flight_duration:2}] 64");
+				cmd("effect give @a[name=!Dummy] resistance 200 4 true");
+				cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 0");
+				context.waitTicks(20);
+				context.runOnClient(c -> {
+					set(mm.autopilot, "autopilot_mode", net.aoba.module.modules.movement.AutoPilot.FlightMode.valueOf(mode));
+					set(mm.autopilot, "autopilot_height", 130f);
+					set(mm.autopilot, "autopilot_pitch_min", 130f);
+					set(mm.autopilot, "autopilot_pitch_max", 170f);
+					mm.autopilot.flyTo(500, 20);
+				});
+				for (int i = 0; i < 30 && context.computeOnClient(c -> mm.autopilot.state.getValue()); i++) {
+					context.waitTicks(40);
+					r("Pilot " + mode + " " + context.computeOnClient(c -> c.player.blockPosition().toShortString()
+							+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " status=" + mm.autopilot.status()));
+				}
+				off(mm.autopilot);
+			});
+		}
+		test("reload", () -> {
 			context.runOnClient(c -> {
 				try {
 					net.aoba.managers.SettingManager.saveSettings();
@@ -731,12 +741,12 @@ public class CombatTest implements FabricClientGameTest {
 				net.aoba.managers.SettingManager.loadSettings();
 			});
 			context.waitTicks(20);
-			r("stress relog");
 			relog.run();
 			context.waitTicks(100);
-			r("stress done");
-			list.forEach(this::off);
+			r("reload done");
 		});
+	}
+
 	}
 
 	private void newCombat() {
