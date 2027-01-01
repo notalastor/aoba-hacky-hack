@@ -1,0 +1,47 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:667: error: cannot find symbol
+			on(mm.logoutSpots);
+			     ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:675: error: cannot find symbol
+			r("boxes spots=" + context.computeOnClient(c -> mm.logoutSpots.count()));
+			                                                  ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:676: error: cannot find symbol
+			off(mm.logoutSpots);
+			      ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:667: error: cannot find symbol
+  			on(mm.logoutSpots);
+  			     ^
+    symbol:   variable logoutSpots
+    location: variable mm of type ModuleManager
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:675: error: cannot find symbol
+  			r("boxes spots=" + context.computeOnClient(c -> mm.logoutSpots.count()));
+  			                                                  ^
+    symbol:   variable logoutSpots
+    location: variable mm of type ModuleManager
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:676: error: cannot find symbol
+  			off(mm.logoutSpots);
+  			      ^
+    symbol:   variable logoutSpots
+    location: variable mm of type ModuleManager
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:667: error: cannot find symbol
+			on(mm.logoutSpots);
+			     ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:675: error: cannot find symbol
+			r("boxes spots=" + context.computeOnClient(c -> mm.logoutSpots.count()));
+			                                                  ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:676: error: cannot find symbol
+			off(mm.logoutSpots);
+			      ^
+  symbol:   variable logoutSpots
+  location: variable mm of type ModuleManager
