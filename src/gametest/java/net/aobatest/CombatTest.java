@@ -667,7 +667,11 @@ public class CombatTest implements FabricClientGameTest {
 			placeDummy(4.5, 0.5);
 			float before = victimLife();
 			on(mm.autocart);
-			context.waitTicks(40);
+			for (int i = 0; i < 25; i++) {
+				context.waitTicks(1);
+				r("cartstep " + i + " " + hands() + " arrows=" + entities(EntityTypes.ARROW));
+			}
+			context.waitTicks(20);
 			r("cart dummyDamage=" + (before - victimLife()) + " carts=" + entities(EntityTypes.TNT_MINECART) + " rail=" + at(4, 101, 0) + " me=" + myHp());
 		});
 		test("windjump", () -> {
@@ -685,9 +689,19 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("effect give " + me + " resistance 30 4 true");
 			context.waitTicks(3);
 			on(mm.pearlcatch);
-			context.waitTicks(12);
-			String early = at();
-			context.waitTicks(60);
+			String early = "";
+			for (int i = 0; i < 12; i++) {
+				context.waitTicks(1);
+				r("pearl " + i + " " + srv.computeOnServer(server -> {
+					StringBuilder b = new StringBuilder();
+					for (var e : server.overworld().getAllEntities())
+						if (e.getType() == EntityTypes.ENDER_PEARL || e.getType() == EntityTypes.WIND_CHARGE)
+							b.append(e.getType() == EntityTypes.ENDER_PEARL ? "P " : "W ").append(e.position()).append(' ');
+					return b.toString();
+				}));
+			}
+			early = at();
+			context.waitTicks(200);
 			r("pearlcatch early " + early + " late " + at() + " pearls=" + context.computeOnClient(c -> count(c, Items.ENDER_PEARL)) + " charges=" + context.computeOnClient(c -> count(c, Items.WIND_CHARGE)));
 		});
 		test("chase", () -> {
@@ -701,7 +715,7 @@ public class CombatTest implements FabricClientGameTest {
 			srv.runOnServer(server -> {
 				var pearl = new net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl(server.overworld(), dummy, new ItemStack(Items.ENDER_PEARL));
 				pearl.setPos(dummy.getX(), dummy.getEyeY(), dummy.getZ());
-				pearl.shoot(-1, 0.4, 0, 1.5f, 0);
+				pearl.shoot(-1, 0.4, 0, 0.8f, 0);
 				server.overworld().addFreshEntity(pearl);
 			});
 			context.waitTicks(80);
@@ -721,7 +735,6 @@ public class CombatTest implements FabricClientGameTest {
 			arena();
 			placeDummy(-10, -10);
 			kit("obsidian 16");
-			cmd("effect give " + me + " resistance 30 4 true");
 			on(mm.crystaldodge);
 			cmd("setblock 3 100 0 obsidian");
 			cmd("summon end_crystal 3.5 101 0.5");
@@ -751,7 +764,7 @@ public class CombatTest implements FabricClientGameTest {
 				r("miner t=" + ticks + " " + at() + " gold=" + at(3, 108, 4) + " emerald=" + at(-8, 101, 0) + " stone=" + at(7, 103, -1));
 			}
 			off(mm.areaminer);
-			shot("miner");
+			shot("audit_miner");
 		});
 		test("anchorhunt", () -> {
 			arena();
@@ -836,13 +849,13 @@ public class CombatTest implements FabricClientGameTest {
 			context.runOnClient(c -> c.player.setXRot(15));
 			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
 			context.waitTicks(20);
-			shot("privacy_f3");
+			shot("audit_privacy_f3");
 			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
 			keys(true, "jump");
 			context.waitTicks(5);
 			keys(false, "jump");
 			context.runOnClient(c -> c.player.setXRot(40));
-			shot("effects");
+			shot("audit_effects");
 			r("looks chat=" + context.computeOnClient(c -> String.valueOf(net.aoba.module.modules.render.Privacy.filter("XYZ: 1.000 / 64.00000 / 2.000"))));
 			off(mm.crosshair, mm.hiteffects, mm.privacy, mm.antivanish, mm.basealert);
 		});
@@ -851,6 +864,7 @@ public class CombatTest implements FabricClientGameTest {
 			placeDummy(-10, -10);
 			kit("firework_rocket 64");
 			cmd("item replace entity " + me + " armor.chest with elytra");
+			context.waitTicks(20);
 			context.runOnClient(c -> {
 				set(mm.elytrapilot, "elytrapilot_x", "250");
 				set(mm.elytrapilot, "elytrapilot_z", "60");
