@@ -37,7 +37,7 @@ public final class Walker {
 	}
 
 	private final List<BlockPos> path = new ArrayList<>();
-	private BlockPos target, breaking;
+	private BlockPos target, breaking, start;
 	private int index, stuck, replans;
 	private boolean keys;
 
@@ -111,7 +111,7 @@ public final class Walker {
 	private void plan() {
 		path.clear();
 		index = stuck = 0;
-		BlockPos start = MC.player.blockPosition();
+		start = MC.player.blockPosition();
 		boolean blocks = buildingSlot() >= 0;
 		PriorityQueue<Node> queue = new PriorityQueue<>((a, b) -> Double.compare(a.score, b.score));
 		Map<BlockPos, Double> best = new HashMap<>();
@@ -171,7 +171,10 @@ public final class Walker {
 		if (old != null && old <= cost)
 			return;
 		best.put(to, cost);
-		double left = Math.max(0, Math.sqrt(to.distSqr(target)) - 3);
+		// Height costs far more than distance, so a high block pulls towards building up.
+		double flat = Math.hypot(to.getX() - target.getX(), to.getZ() - target.getZ());
+		double left = Math.max(0, flat - 3) + Math.max(0, target.getY() - to.getY() - 4) * 6
+				+ Math.max(0, to.getY() - target.getY() - 2) * 2;
 		queue.add(new Node(to, from, cost, cost + left * 1.2));
 	}
 
@@ -257,11 +260,13 @@ public final class Walker {
 
 		BlockPos next = path.get(index);
 		BlockPos feet = MC.player.blockPosition();
-		boolean rising = next.getY() > feet.getY();
+		// Measured from the step before, which stays true while we are in the air.
+		BlockPos previous = index == 0 ? start : path.get(index - 1);
+		boolean rising = next.getY() > previous.getY();
 		// Clear the way first, top down, so nothing falls on the spot just cleared.
 		List<BlockPos> room = new ArrayList<>();
 		if (rising)
-			room.add(feet.above(2));
+			room.add(previous.above(2));
 		if (next.getY() < feet.getY())
 			room.add(new BlockPos(next.getX(), feet.getY() + 1, next.getZ()));
 		room.add(next.above());
@@ -279,7 +284,7 @@ public final class Walker {
 				return Status.WORKING;
 			}
 
-		boolean pillar = next.getX() == feet.getX() && next.getZ() == feet.getZ() && rising;
+		boolean pillar = next.getX() == previous.getX() && next.getZ() == previous.getZ() && rising;
 		double dx = next.getX() + 0.5 - MC.player.getX(), dz = next.getZ() + 0.5 - MC.player.getZ();
 		double flat = Math.hypot(dx, dz);
 		if (pillar) {
@@ -296,7 +301,8 @@ public final class Walker {
 			}
 			MC.player.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
 			MC.player.setXRot(20);
-			press(flat > 0.15, rising && MC.player.onGround() && flat < 1.4 || MC.player.isInWater());
+			press(flat > 0.15,
+					next.getY() > feet.getY() && MC.player.onGround() && flat < 1.4 || MC.player.isInWater());
 		}
 		if (flat < 0.35 && Math.abs(MC.player.getY() - next.getY()) < 0.7 && (MC.player.onGround() || MC.player.isInWater())) {
 			index++;
