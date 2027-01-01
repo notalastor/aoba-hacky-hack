@@ -649,10 +649,6 @@ public class CombatTest implements FabricClientGameTest {
 		context.waitTicks(5);
 	}
 
-	private void shot(String name) {
-		context.takeScreenshot(TestScreenshotOptions.of("audit_" + name).disableCounterPrefix());
-	}
-
 	private double top(int ticks) {
 		double best = pos()[1];
 		for (int i = 0; i < ticks; i++) {
