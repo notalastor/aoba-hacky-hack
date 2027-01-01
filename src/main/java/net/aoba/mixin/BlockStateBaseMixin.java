@@ -31,6 +31,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 @Mixin(BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
 
+	// The same seed everywhere means no random texture rotations to read a position from.
+	@Inject(method = "getSeed", at = @At("HEAD"), cancellable = true)
+	private void onGetSeed(BlockPos pos, CallbackInfoReturnable<Long> cir) {
+		if (net.aoba.module.modules.render.Privacy.hidesRotations())
+			cir.setReturnValue(0L);
+	}
+
 	@Inject(at = @At("TAIL"), method = {
 			"getShadeBrightness(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F" }, cancellable = true)
 	private void onGetAmbientOcclusionLightLevel(BlockGetter blockView, BlockPos blockPos,

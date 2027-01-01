@@ -12,7 +12,11 @@ import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.settings.types.BooleanSetting;
 
-public class NoRender extends Module {
+public class NoRender extends Module implements net.aoba.event.listeners.ParticleListener {
+
+	private final BooleanSetting noExplosions = BooleanSetting.builder().id("norender_explosions")
+			.displayName("Explosions").description("Does not render explosion particles.").defaultValue(true).build();
+
 
 	private final BooleanSetting noEatParticles = BooleanSetting.builder().id("norender_eat_particles")
 			.displayName("Eating Particles").description("Does not render eating particles.").defaultValue(false)
@@ -61,16 +65,25 @@ public class NoRender extends Module {
 		addSetting(noPowderSnowOverlay);
 		addSetting(noLiquidOverlay);
 		addSetting(noCrosshair);
+		addSetting(noExplosions);
 	}
 
 	@Override
 	public void onDisable() {
-
+		net.aoba.Aoba.getInstance().eventManager.RemoveListener(net.aoba.event.listeners.ParticleListener.class, this);
 	}
 
 	@Override
 	public void onEnable() {
+		net.aoba.Aoba.getInstance().eventManager.AddListener(net.aoba.event.listeners.ParticleListener.class, this);
+	}
 
+	@Override
+	public void onParticle(net.aoba.event.events.ParticleEvent event) {
+		var type = event.getParticleEffect().getType();
+		if (noExplosions.getValue() && (type == net.minecraft.core.particles.ParticleTypes.EXPLOSION
+				|| type == net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER))
+			event.cancel();
 	}
 
 	@Override

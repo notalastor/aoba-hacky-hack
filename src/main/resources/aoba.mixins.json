@@ -24,6 +24,8 @@
     "AbstractSignEditScreenMixin",
     "BlockMixin",
     "CactusBlockMixin",
+    "StringDecomposerMixin",
+    "PlayerSkinMixin",
     "CameraMixin",
     "CommandSuggestionsMixin",
     "ChatScreenMixin",

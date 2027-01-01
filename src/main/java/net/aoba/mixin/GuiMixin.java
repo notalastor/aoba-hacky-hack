@@ -89,7 +89,8 @@ public class GuiMixin {
 			return;
 		}
 		NoRender norender = Aoba.getInstance().moduleManager.norender;
-		if (norender.state.getValue() && norender.getNoCrosshair())
+		if (norender.state.getValue() && norender.getNoCrosshair()
+				|| Aoba.getInstance().moduleManager.crosshair.state.getValue())
 			ci.cancel();
 	}
 }
