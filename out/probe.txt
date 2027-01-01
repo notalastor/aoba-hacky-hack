@@ -1,0 +1,16 @@
+[06:27:52] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[06:28:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START clutch
+[06:28:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Clutch height=12 health=20.0 buckets=1 water left=air slot=4 pitch=10.0
+[06:28:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Clutch height=25 health=20.0 buckets=1 water left=air slot=4 pitch=10.0
+[06:28:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Clutch height=45 health=20.0 buckets=1 water left=air slot=4 pitch=10.0
+[06:28:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Clutch height=80 health=20.0 buckets=1 water left=air slot=4 pitch=10.0
+[06:28:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START mend
+[06:28:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mend damage=0 bottles=40
+[06:28:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mend later bottles=40
+[06:28:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START mace
+[06:28:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mace module=false damage=0.0 slot=0 pitch=35.0
+[06:28:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mace module=true damage=0.0 slot=0 pitch=35.0
+[06:28:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START spear
+[06:28:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Spear module=false charged=false damage=0.0 using after=false
+[06:29:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE ERR spear java.lang.NullPointerException: Cannot invoke "net.minecraft.client.player.LocalPlayer.isUsingItem()" because "c.player" is null
+[06:29:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START together
