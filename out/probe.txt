@@ -1,0 +1,15 @@
+[06:31:52] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[06:32:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START mace
+[06:32:06] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE R mace swing y=102.33293275542411 fall=9.667067229747772
+[06:32:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mace module=false damage=10.5 slot=0 pitch=45.0
+[06:32:10] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE R mace swing y=102.33293275542411 fall=9.667067229747772
+[06:32:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Mace module=true damage=46.00061 slot=0 pitch=45.0
+[06:32:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START together
+[06:32:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Together webs=0 obsidian=12 around final=air,air,air,air roof=air
+[06:32:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Together health=20.0 helmet=minecraft:iron_helmet slot=0 pitch=0.0
+[06:32:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START spear
+[06:32:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Spear walking yaw=-90.0 x=15.596442391469814
+[06:32:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Spear module=false charged=false damage=0.0 using after=false
+[06:32:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Spear walking yaw=-80.0099 x=15.55955300969697
+[06:32:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Spear module=true charged=true damage=0.0 using after=false
+[06:32:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
