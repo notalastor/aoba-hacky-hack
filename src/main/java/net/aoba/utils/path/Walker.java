@@ -52,6 +52,7 @@ public final class Walker {
 		if (keys && MC.options != null) {
 			MC.options.keyUp.setDown(false);
 			MC.options.keyJump.setDown(false);
+			MC.options.keyShift.setDown(false);
 		}
 		keys = false;
 		if (breaking != null && MC.gameMode != null)
@@ -219,6 +220,8 @@ public final class Walker {
 	private void press(boolean forward, boolean jump) {
 		MC.options.keyUp.setDown(forward);
 		MC.options.keyJump.setDown(jump);
+		if (!forward)
+			MC.options.keyShift.setDown(false);
 		keys = forward || jump;
 	}
 
@@ -288,6 +291,14 @@ public final class Walker {
 		double dx = next.getX() + 0.5 - MC.player.getX(), dz = next.getZ() + 0.5 - MC.player.getZ();
 		double flat = Math.hypot(dx, dz);
 		if (pillar) {
+			// Get to the middle of the block first, or we stand on the edge of the one beside it.
+			if (flat > 0.25 && MC.player.onGround()) {
+				MC.player.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+				MC.options.keyShift.setDown(true);
+				press(true, false);
+				return Status.WORKING;
+			}
+			MC.options.keyShift.setDown(false);
 			press(false, true);
 			MC.player.setXRot(90);
 			if (MC.player.getY() > next.getY() - 1 + 1.05 && open(next.below()))
@@ -304,7 +315,7 @@ public final class Walker {
 			press(flat > 0.15,
 					next.getY() > feet.getY() && MC.player.onGround() && flat < 1.4 || MC.player.isInWater());
 		}
-		if (flat < 0.35 && Math.abs(MC.player.getY() - next.getY()) < 0.7 && (MC.player.onGround() || MC.player.isInWater())) {
+		if (flat < (pillar ? 0.8 : 0.35) && Math.abs(MC.player.getY() - next.getY()) < 0.7 && (MC.player.onGround() || MC.player.isInWater())) {
 			index++;
 			stuck = 0;
 			if (index >= path.size())
