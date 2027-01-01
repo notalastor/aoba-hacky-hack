@@ -747,8 +747,6 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
-	}
-
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
