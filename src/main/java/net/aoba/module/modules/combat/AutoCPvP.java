@@ -155,7 +155,7 @@ public class AutoCPvP extends Module implements TickListener, KeyDownListener {
 		Player best = null;
 		double bestAngle = aimCone.getValue();
 		for (Player player : MC.level.players()) {
-			if (player == MC.player || !player.isAlive() || player.isSpectator() || player.isCreative()
+			if (player == MC.player || Friends.is(player) || !player.isAlive() || player.isSpectator() || player.isCreative()
 					|| player.distanceTo(MC.player) > lockRange.getValue())
 				continue;
 			Vec3 to = player.getBoundingBox().getCenter().subtract(MC.player.getEyePosition()).normalize();

@@ -336,7 +336,8 @@ public class AutoAnchor extends Module implements TickListener, Render3DListener
 
 			// Conditionally skip players.
 			if (living instanceof Player playerEntity) {
-				if (!targetPlayers.getValue() || playerEntity.isSpectator() || playerEntity.isCreative()) {
+				if (!targetPlayers.getValue() || playerEntity.isSpectator() || playerEntity.isCreative()
+						|| Friends.is(playerEntity)) {
 					continue;
 				}
 			} else {

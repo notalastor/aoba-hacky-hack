@@ -150,7 +150,7 @@ public class ElytraTarget extends Module implements SubtickListener, TickListene
 			float radiusSqr = radius.getValueSqr();
 
 			for (AbstractClientPlayer entity : MC.level.players()) {
-				if (entity == MC.player)
+				if (entity == MC.player || Friends.is(entity))
 					continue;
 
 				double entityDistanceToPlayer = entity.getPosition(partialTick).distanceToSqr(playerPos);

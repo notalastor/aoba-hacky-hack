@@ -186,7 +186,7 @@ public class Aimbot extends Module implements SubtickListener, Render3DListener 
 				if (entity.getPosition(partialTick).distanceToSqr(playerPos) >= radiusSqr)
 					continue;
 
-				if (!shouldTarget(living, partialTick))
+				if (Friends.is(living) || !shouldTarget(living, partialTick))
 					continue;
 
 				hitList.add(living);

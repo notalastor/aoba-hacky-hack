@@ -207,7 +207,7 @@ public class SwordPvP extends Module implements TickListener {
 
 	private boolean nearEnemy() {
 		for (AbstractClientPlayer other : MC.level.players()) {
-			if (other == MC.player || other.isSpectator())
+			if (other == MC.player || Friends.is(other) || other.isSpectator())
 				continue;
 			if (other.distanceTo(MC.player) <= range.getValue() + 3.0f)
 				return true;
@@ -253,7 +253,7 @@ public class SwordPvP extends Module implements TickListener {
 		LivingEntity found = null;
 		float maxRange = range.getValue() + 3.0f;
 		for (AbstractClientPlayer other : MC.level.players()) {
-			if (other == MC.player || other.isSpectator() || !other.isAlive())
+			if (other == MC.player || Friends.is(other) || other.isSpectator() || !other.isAlive())
 				continue;
 			Vec3 to = aimPoint(other).subtract(eye);
 			double len = to.length();

@@ -226,7 +226,7 @@ public class AutoElytraMace extends Module implements TickListener, KeyDownListe
 		double bestAngle = aimCone.getValue();
 		LivingEntity best = null;
 		for (AbstractClientPlayer other : MC.level.players()) {
-			if (other == MC.player || other.isSpectator())
+			if (other == MC.player || Friends.is(other) || other.isSpectator())
 				continue;
 			Vec3 to = other.getBoundingBox().getCenter().subtract(eye);
 			if (to.length() > lockRange.getValue() || to.length() < 0.5)

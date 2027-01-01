@@ -557,7 +557,7 @@ public class AutoCrystal extends Module implements TickListener, Render3DListene
 		LivingEntity locked = Aoba.getInstance().moduleManager.autocpvp.target();
 		if (locked != null && player != locked)
 			return false;
-		return player != MC.player && player.isAlive() && !player.isSpectator() && !player.isCreative()
+		return player != MC.player && !Friends.is(player) && player.isAlive() && !player.isSpectator() && !player.isCreative()
 				&& MC.player.distanceToSqr(player) <= enemyRange.getValueSqr();
 	}
 
