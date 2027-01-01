@@ -661,83 +661,48 @@ public class CombatTest implements FabricClientGameTest {
 	private void batch() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
-		test("cart", () -> {
+		test("boxes", () -> {
 			arena();
-			kit("bow[enchantments={flame:1}]", "rail 16", "tnt_minecart", "arrow 16", "totem_of_undying");
-			cmd("item replace entity " + me + " weapon.offhand with totem_of_undying");
-			placeDummy(4.5, 0.5);
-			float before = victimLife();
-			on(mm.autocart);
-			context.waitTicks(25);
-			context.waitTicks(20);
-			r("cart dummyDamage=" + (before - victimLife()) + " carts=" + entities(EntityTypes.TNT_MINECART) + " rail=" + at(4, 101, 0) + " me=" + myHp());
-		});
-		test("cartsafe", () -> {
-			arena();
-			kit("bow[enchantments={flame:1}]", "rail 16", "tnt_minecart", "arrow 16");
-			placeDummy(4.5, 0.5);
-			float before = victimLife();
-			on(mm.autocart);
-			context.waitTicks(25);
-			context.waitTicks(20);
-			r("cart dummyDamage=" + (before - victimLife()) + " carts=" + entities(EntityTypes.TNT_MINECART) + " rail=" + at(4, 101, 0) + " me=" + myHp());
-		});
-		test("kit", () -> {
-			arena();
-			kit("cobblestone 64", "golden_apple 10");
-			context.runOnClient(c -> set(mm.hotbarkit, "hotbarkit_layout", "golden_apple,cobblestone,-,-,-,-,-,-,-"));
-			on(mm.hotbarkit);
+			placeDummy(4.5, -1.5);
+			on(mm.logoutSpots);
 			context.waitTicks(30);
-			r("kit slot0=" + context.computeOnClient(c -> c.player.getInventory().getItem(0).toString()) + " slot1=" + context.computeOnClient(c -> c.player.getInventory().getItem(1).toString()));
-			off(mm.hotbarkit);
+			srv.runOnServer(server -> server.getPlayerList().remove(dummy));
+			context.waitTicks(20);
+			context.runOnClient(c -> { c.player.setYRot(-90); c.player.setXRot(12); });
+			cmd("fill 7 101 -6 7 104 4 bricks");
+			context.waitTicks(20);
+			shot("audit_logout");
+			r("boxes spots=" + context.computeOnClient(c -> mm.logoutSpots.count()));
+			off(mm.logoutSpots);
+			spawnDummy();
+			placeDummy(4.5, 1.5);
+			cmd("effect give Dummy invisibility 60 0 true");
+			on(mm.antivanish);
+			context.waitTicks(40);
+			context.runOnClient(c -> { c.player.setYRot(-90); c.player.setXRot(12); });
+			shot("audit_vanish");
+			off(mm.antivanish);
 		});
-		test("pearlcatch", () -> {
+		test("tabs", () -> {
 			arena();
-			kit("ender_pearl 4", "wind_charge 8");
-			context.runOnClient(c -> c.player.setXRot(-35));
-			cmd("effect give " + me + " resistance 30 4 true");
-			context.waitTicks(3);
-			on(mm.pearlcatch);
-			String early = "";
-			for (int i = 0; i < 30; i++) {
-				context.waitTicks(1);
-				r("pearl " + i + " " + srv.computeOnServer(server -> {
-					StringBuilder b = new StringBuilder();
-					for (var e : server.overworld().getAllEntities())
-						if (e.getType() == EntityTypes.ENDER_PEARL || e.getType() == EntityTypes.WIND_CHARGE)
-							b.append(e.getType() == EntityTypes.ENDER_PEARL ? "P " : "W ").append(e.position()).append(' ');
-					return b.toString();
-				}));
+			for (String tab : new String[] { "Combat", "Movement", "Render", "World", "Misc" }) {
+				context.runOnClient(c -> {
+					var screen = new net.aoba.gui.screens.AobaClickScreen();
+					try {
+						var field = screen.getClass().getDeclaredField("page");
+						field.setAccessible(true);
+						field.set(screen, tab);
+					} catch (ReflectiveOperationException e) {
+						throw new RuntimeException(e);
+					}
+					c.gui.setScreen(screen);
+				});
+				context.waitTicks(30);
+				shot("audit_tab_" + tab);
+				context.runOnClient(c -> c.gui.setScreen(null));
+				context.waitTicks(5);
 			}
-			early = at();
-			context.waitTicks(200);
-			r("pearlcatch early " + early + " late " + at() + " pearls=" + context.computeOnClient(c -> count(c, Items.ENDER_PEARL)) + " charges=" + context.computeOnClient(c -> count(c, Items.WIND_CHARGE)));
 		});
-		test("miner", () -> {
-			arena();
-			placeDummy(-10, -10);
-			kit("diamond_pickaxe", "cobblestone 64");
-			cmd("fill 6 101 -2 8 103 0 stone");
-			cmd("setblock 3 108 4 gold_block");
-			cmd("fill -6 101 -2 -6 104 2 obsidian");
-			cmd("setblock -8 101 0 emerald_block");
-			context.waitTicks(5);
-			context.runOnClient(c -> {
-				set(mm.areaminer, "areaminer_corner1", "-9 101 -3");
-				set(mm.areaminer, "areaminer_corner2", "9 109 5");
-				set(mm.areaminer, "areaminer_only", "stone,gold_block,emerald_block");
-			});
-			on(mm.areaminer);
-			int ticks = 0;
-			while (ticks < 1500 && context.computeOnClient(c -> mm.areaminer.state.getValue())) {
-				context.waitTicks(100);
-				ticks += 100;
-				r("miner t=" + ticks + " " + at() + " gold=" + at(3, 108, 4) + " emerald=" + at(-8, 101, 0) + " stone=" + at(7, 103, -1));
-			}
-			off(mm.areaminer);
-			shot("audit_miner");
-		});
-
 	}
 
 	private void newCombat() {
