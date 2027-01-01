@@ -622,7 +622,8 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("gamemode survival Dummy");
 			context.runOnClient(c -> {
 				for (Setting<?> st : mm.friends.getSettings())
-					((Setting<String>) st).setValue("");
+					if (st.ID.equals("friends_names"))
+						((Setting<String>) st).setValue("");
 			});
 			cmd("clear " + me);
 			cmd("give " + me + " cobweb 8");

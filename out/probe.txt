@@ -1,5 +1,0 @@
-[05:54:16] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[05:54:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START friends
-[05:54:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE ERR friends java.lang.ClassCastException: class java.lang.String cannot be cast to class net.aoba.utils.input.Keybind (java.lang.String is in module java.base of loader 'bootstrap'; net.aoba.utils.input.Keybind is in unnamed module of loader 'knot' @4fe3c938)
-[05:54:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START eating
-[05:54:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
