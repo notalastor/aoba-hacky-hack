@@ -10,6 +10,13 @@ package net.aoba.module.modules.movement;
 
 import net.aoba.Aoba;
 import net.aoba.event.events.ReceivePacketEvent;
+import net.aoba.event.events.Render3DEvent;
+import net.aoba.event.listeners.Render3DListener;
+import net.aoba.gui.theme.Theme;
+import net.aoba.rendering.MarkerStyle;
+import net.aoba.utils.path.LandingSpots;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.ReceivePacketListener;
 import net.aoba.event.listeners.TickListener;
@@ -37,7 +44,7 @@ import net.minecraft.world.phys.Vec3;
  *
  * Both modes back off for a few ticks whenever the server rubberbands you.
  */
-public class ElytraFly extends Module implements TickListener, ReceivePacketListener {
+public class ElytraFly extends Module implements TickListener, ReceivePacketListener, Render3DListener {
 
 	public enum ElytraFlyMode {
 		Bounce, Control
@@ -80,6 +87,12 @@ public class ElytraFly extends Module implements TickListener, ReceivePacketList
 			.displayName("Notify Setbacks").description("Print a chat message when you get rubberbanded.")
 			.defaultValue(false).build();
 
+	private final BooleanSetting landing = BooleanSetting.builder().id("elytrafly_landing")
+			.displayName("Show Landing Spot").description("While you glide, marks safe ground ahead of you.")
+			.defaultValue(true).build();
+	private MarkerStyle style;
+	private BlockPos spot;
+
 	private int pauseTicks = 0;
 	private int openCooldown = 0;
 
@@ -97,6 +110,8 @@ public class ElytraFly extends Module implements TickListener, ReceivePacketList
 		addSetting(autoOpen);
 		addSetting(rubberbandPause);
 		addSetting(rubberbandNotify);
+		addSetting(landing);
+		style = new MarkerStyle(this);
 	}
 
 	@Override
@@ -104,12 +119,15 @@ public class ElytraFly extends Module implements TickListener, ReceivePacketList
 		resetState();
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.AddListener(ReceivePacketListener.class, this);
+		Aoba.getInstance().eventManager.AddListener(Render3DListener.class, this);
 	}
 
 	@Override
 	public void onDisable() {
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(ReceivePacketListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
+		spot = null;
 		resetState();
 	}
 
@@ -142,6 +160,13 @@ public class ElytraFly extends Module implements TickListener, ReceivePacketList
 
 		if (openCooldown > 0)
 			openCooldown--;
+
+		if (!landing.getValue() || !player.isFallFlying())
+			spot = null;
+		else if (player.tickCount % 10 == 0) {
+			Vec3 ahead = player.position().add(player.getDeltaMovement().multiply(30, 0, 30));
+			spot = LandingSpots.find((int) ahead.x, (int) ahead.z, player.getBlockY(), 24);
+		}
 
 		if (!hasElytra(player))
 			return;
@@ -207,6 +232,15 @@ public class ElytraFly extends Module implements TickListener, ReceivePacketList
 			y = -verticalSpeed.getValue();
 
 		player.setDeltaMovement(horizontal.x, y, horizontal.z);
+	}
+
+	@Override
+	public void onRender(Render3DEvent event) {
+		if (spot != null) {
+			style.draw(event.getRenderer(), new AABB(spot).inflate(1, 0, 1).setMaxY(spot.getY() + 0.1));
+			Vec3 top = Vec3.atBottomCenterOf(spot);
+			event.getRenderer().drawLine(top, top.add(0, 20, 0), Theme.solid(Theme.hud(0.5f)), 2f);
+		}
 	}
 
 	@Override

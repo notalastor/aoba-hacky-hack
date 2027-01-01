@@ -35,11 +35,13 @@ public class MinimapHud extends HudWindow {
 		return Theme.solid(Theme.hud(position));
 	}
 
-	private static final Shader CRIMSON = Shader.solid(new Color(193, 18, 31));
-	private static final Shader WINE = Shader.solid(new Color(58, 13, 20));
-	private static final Shader PINK = Shader.solid(new Color(255, 45, 117));
-	private static final Shader BONE = Shader.solid(new Color(244, 233, 220));
-	private static final Shader VOID = Shader.solid(new Color(18, 5, 8, 235));
+	private static final Shader BONE = Shader.solid(new Color(244, 237, 233));
+	private static final Shader MUTED = Shader.solid(new Color(178, 164, 162));
+	private static final Shader EDGE = Shader.solid(new Color(0, 0, 0, 170));
+
+	private static Shader card() {
+		return Theme.solid(Theme.shade(0xE6170A0D, false));
+	}
 	private static final Shader PASSIVE = Shader.solid(new Color(60, 200, 120));
 	private static final Shader HOSTILE = Shader.solid(new Color(255, 40, 50));
 	private static final Shader LOW = Shader.solid(new Color(120, 110, 105));
@@ -200,26 +202,30 @@ public class MinimapHud extends HudWindow {
 		return points;
 	}
 
-	/** Gold rim, wine band and crimson inner line, with a gold stud on each diagonal. */
+	/** A thin ring running through the HUD colours, inside a soft dark edge. */
 	private static void drawFrame(Renderer2D renderer, float cx, float cy, float r, boolean round) {
-		Shader[] layers = { VOID, rim(0), rim(90), WINE, CRIMSON };
-		float[] grow = { 9, 8, 6, 5, 2 };
-		float rim = r + grow[1];
-		Theme.glow(renderer, cx - rim - 1, cy - rim - 1, rim * 2 + 2, rim * 2 + 2, round ? rim + 1 : 6, Theme.hud(0));
-		for (int i = 0; i < layers.length; i++) {
-			float g = r + grow[i];
-			// A fully rounded box is a circle with enough segments for large radii.
-			renderer.drawRoundedBox(cx - g, cy - g, g * 2, g * 2, round ? g : 2 + grow[i] / 2, layers[i]);
+		float outer = r + 6;
+		Theme.glow(renderer, cx - outer, cy - outer, outer * 2, outer * 2, round ? outer : 10, Theme.hud(0));
+		renderer.drawRoundedBox(cx - outer, cy - outer, outer * 2, outer * 2, round ? outer : 10, card());
+		float g = r + 1.5f;
+		if (round) {
+			int steps = 72;
+			for (int i = 0; i < steps; i++) {
+				double a = Math.PI * 2 * i / steps, b = Math.PI * 2 * (i + 1.3) / steps;
+				float x = cx + (float) Math.cos(a) * g, y = cy + (float) Math.sin(a) * g;
+				renderer.drawLine(x, y, cx + (float) Math.cos(b) * g, cy + (float) Math.sin(b) * g, 3,
+						rim((float) (x + y * 0.8f)));
+			}
+		} else {
+			float part = g * 2 / 16;
+			for (int i = 0; i < 16; i++) {
+				float at = -g + i * part;
+				renderer.drawBox(cx + at, cy - g - 1.5f, part, 3, rim(cx + at + (cy - g) * 0.8f));
+				renderer.drawBox(cx + at, cy + g - 1.5f, part, 3, rim(cx + at + (cy + g) * 0.8f));
+				renderer.drawBox(cx - g - 1.5f, cy + at, 3, part, rim(cx - g + (cy + at) * 0.8f));
+				renderer.drawBox(cx + g - 1.5f, cy + at, 3, part, rim(cx + g + (cy + at) * 0.8f));
+			}
 		}
-		float d = (r + 5) * (round ? 0.7071f : 1f);
-		for (int sx = -1; sx <= 1; sx += 2)
-			for (int sy = -1; sy <= 1; sy += 2)
-				diamond(renderer, cx + sx * d, cy + sy * d, 5, rim(0));
-	}
-
-	private static void diamond(Renderer2D renderer, float x, float y, float r, Shader shader) {
-		renderer.drawPolygon(x - r, y - r, r * 2, r * 2,
-				new float[] { 0.5f, 0, 1, 0.5f, 0.5f, 1, 0.5f, 0, 0.5f, 1, 0, 0.5f }, shader);
 	}
 
 	private void drawEntities(Renderer2D renderer, WorldMap module, float cx, float cy, float radius, boolean round,
@@ -274,7 +280,7 @@ public class MinimapHud extends HudWindow {
 			Identifier skin = player.getSkin().body().texturePath();
 			renderer.drawSprite(skin, 8 / 64f, 8 / 64f, 16 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
 			renderer.drawSprite(skin, 40 / 64f, 8 / 64f, 48 / 64f, 16 / 64f, hx - 8, hy - 8, 16, 16, MAP);
-			drawLook(renderer, hx, hy, Math.toRadians(player.getYHeadRot()) + angle, 11, PINK);
+			drawLook(renderer, hx, hy, Math.toRadians(player.getYHeadRot()) + angle, 11, rim(hx));
 			int dy = (int) (player.getY() - MC.player.getY());
 			String name = player.getName().getString() + (Math.abs(dy) > 3 ? (dy > 0 ? " +" : " ") + dy : "");
 			renderer.drawStringWithScale(name, hx - font.width(name) * 0.75f, hy + 12, BONE, 1.5f, font);
@@ -306,8 +312,9 @@ public class MinimapHud extends HudWindow {
 	private static void drawArrow(Renderer2D renderer, float cx, float cy, double facing) {
 		// facing is measured like Minecraft yaw: 0 points down the screen.
 		float fx = -(float) Math.sin(facing), fy = (float) Math.cos(facing);
-		arrow(renderer, cx, cy, fx, fy, 14, VOID);
-		arrow(renderer, cx, cy, fx, fy, 11, PINK);
+		arrow(renderer, cx, cy, fx, fy, 14, EDGE);
+		arrow(renderer, cx, cy, fx, fy, 11, BONE);
+		arrow(renderer, cx, cy, fx, fy, 6, rim(cx));
 	}
 
 	private static void arrow(Renderer2D renderer, float cx, float cy, float fx, float fy, float s, Shader shader) {
@@ -337,17 +344,23 @@ public class MinimapHud extends HudWindow {
 			float reach = radius + 3;
 			double edge = round ? 1 : Math.max(Math.abs(dx), Math.abs(dy));
 			float x = cx + (float) (dx * reach / edge), y = cy + (float) (dy * reach / edge);
-			renderer.drawEllipse(x, y, 12, i == 0 ? rim(0) : rim(90));
-			renderer.drawEllipse(x, y, 11, i == 0 ? CRIMSON : VOID);
-			renderer.drawStringWithScale(letters[i], x - font.width(letters[i]), y - 8, BONE, 2f, font);
+			// Only north gets a badge; the rest stay out of the way.
+			if (i == 0) {
+				renderer.drawEllipse(x, y, 11, EDGE);
+				renderer.drawEllipse(x, y, 10, rim(x + y * 0.8f));
+			} else {
+				renderer.drawEllipse(x, y, 8, card());
+			}
+			renderer.drawStringWithScale(letters[i], x - font.width(letters[i]), y - 8, i == 0 ? EDGE : MUTED, 2f,
+					font);
 		}
 	}
 
 	private void drawInfo(Renderer2D renderer, WorldMap module, float cx, float y) {
 		List<String> lines = new ArrayList<>();
 		if (module.coords.getValue())
-			lines.add((int) net.aoba.module.modules.render.Privacy.x(MC.player.getBlockX()) + ", " + MC.player.getBlockY() + ", "
-					+ (int) net.aoba.module.modules.render.Privacy.z(MC.player.getBlockZ()));
+			lines.add(net.aoba.module.modules.render.Privacy.blockX(MC.player.getBlockX()) + ", " + MC.player.getBlockY() + ", "
+					+ net.aoba.module.modules.render.Privacy.blockZ(MC.player.getBlockZ()));
 		if (module.biome.getValue())
 			lines.add(MC.level.getBiome(MC.player.blockPosition()).unwrapKey()
 					.map(key -> title(key.identifier().getPath())).orElse(""));
@@ -358,12 +371,23 @@ public class MinimapHud extends HudWindow {
 		Font font = GuiManager.fontSetting.getValue().getRenderer();
 		// One step under the game's own text size, so it follows the GUI Scale option.
 		float scale = Math.max(2, MC.getWindow().getGuiScale() - 1);
-		for (String line : lines) {
-			float w = font.width(line) * scale;
-			renderer.drawShadowString(line, cx - w / 2, y + 3, BONE, VOID, scale, font);
-			y += 10 * scale + 3;
-		}
 		infoBottom = y;
+		if (lines.isEmpty())
+			return;
+		float widest = 0;
+		for (String line : lines)
+			widest = Math.max(widest, font.width(line) * scale);
+		float step = 10 * scale + 2, height = lines.size() * step + 8;
+		renderer.drawRoundedBox(cx - widest / 2 - 10, y + 4, widest + 20, height, 8, card());
+		renderer.drawRoundedBox(cx - widest / 2, y + 4, widest, 2, 1, rim(cx));
+		float at = y + 10;
+		for (int i = 0; i < lines.size(); i++) {
+			String line = lines.get(i);
+			renderer.drawStringWithScale(line, cx - font.width(line) * scale / 2, at, i == 0 ? BONE : MUTED, scale,
+					font);
+			at += step;
+		}
+		infoBottom = y + 4 + height;
 	}
 
 	private static String title(String id) {

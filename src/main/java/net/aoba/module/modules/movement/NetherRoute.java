@@ -6,21 +6,13 @@ import java.nio.file.Path;
 
 import com.google.gson.Gson;
 
-import net.aoba.Aoba;
-import net.aoba.event.events.TickEvent;
-import net.aoba.event.listeners.TickListener;
-import net.aoba.gui.screens.ModulePanel;
+import net.aoba.managers.CommandManager;
 import net.aoba.map.Pathing;
-import net.aoba.module.Category;
-import net.aoba.module.Module;
 import net.aoba.module.modules.world.oresim.OreSeeds;
-import net.aoba.settings.types.BooleanSetting;
-import net.aoba.settings.types.EnumSetting;
-import net.aoba.settings.types.StringSetting;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
@@ -29,24 +21,14 @@ import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.Level;
 
 /**
- * Flies to typed coordinates with Baritone's elytra pathfinder, which predicts Nether terrain from the world seed.
- * This module sets Baritone up, converts coordinates, takes off and watches for the landing.
+ * Nether flight with Baritone's elytra pathfinder, which predicts the terrain from the world seed. Sets Baritone up,
+ * takes off and watches for the landing. Driven by AutoPilot.
  */
-public class NetherTravel extends Module implements TickListener, ModulePanel {
-
+final class NetherRoute {
+	private static final Minecraft MC = Minecraft.getInstance();
 	private static final int MIN_FIREWORKS = 6, ARRIVED = 128;
 
-	private final StringSetting targetX = StringSetting.builder().id("nethertravel_x").displayName("X")
-			.defaultValue("").build();
-	private final StringSetting targetZ = StringSetting.builder().id("nethertravel_z").displayName("Z")
-			.defaultValue("").build();
-	private final BooleanSetting overworldCoords = BooleanSetting.builder().id("nethertravel_overworld")
-			.displayName("Overworld Coords")
-			.description("X and Z are Overworld coordinates. In the Nether they are divided by 8.")
-			.defaultValue(false).build();
-	private final BooleanSetting takeOff = BooleanSetting.builder().id("nethertravel_takeoff").displayName("Take Off")
-			.description("Jumps and opens the elytra for you. Needs a few blocks of room overhead.")
-			.defaultValue(true).build();
+	private final AutoPilot pilot;
 
 	/** How hard to save rockets: the speed (blocks per tick) Baritone lets the glide drop to before firing one. */
 	public enum Saving {
@@ -67,70 +49,57 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 	private record Trip(String server, String dimension, int x, int z) {
 	}
 
-	private final EnumSetting<Saving> saving = EnumSetting.<Saving>builder().id("nethertravel_saving")
-			.displayName("Rocket Saving").description("Glides longer between rockets. Slower the more it saves.")
-			.defaultValue(Saving.BALANCED).build();
 	private final Path tripFile = FabricLoader.getInstance().getConfigDir().resolve("aoba-nether-travel.json");
 
 	private ClientLevel level;
-	private boolean resuming, resumeAsked;
+	private boolean resuming;
 	private int rocketsAtStart, waited, circling, spots;
 	private int x, z, ticks, grounded, tries;
 	private boolean started, flown, finished;
-	private String status = "Type where to go, then turn on.";
+	String status = "";
 
-	public NetherTravel() {
-		super("NetherTravel");
-		setCategory(Category.of("Movement"));
-		setDescription("Flies to coordinates by elytra, using Baritone and the world seed.");
-		addSettings(targetX, targetZ, overworldCoords, takeOff, saving);
+	NetherRoute(AutoPilot pilot) {
+		this.pilot = pilot;
 	}
 
-	@Override
-	public void onEnable() {
-		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
+	/** Toward x z; with resume, the saved trip is picked up once back in its world. */
+	void begin(int toX, int toZ, boolean resume) {
+		x = toX;
+		z = toZ;
 		started = flown = finished = false;
 		ticks = grounded = tries = waited = circling = spots = 0;
-		resuming = resumeAsked;
-		resumeAsked = false;
-		// Still on from the last session: carry on with the unfinished trip once in its world.
-		if (MC.player == null) {
-			if (trip() == null)
-				state.setValue(false);
-			else
-				resuming = true;
-		}
+		resuming = resume;
+		status = "";
 	}
 
-	@Override
-	public void onDisable() {
-		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
+	void end() {
 		if (!started || MC.player == null)
 			return;
+		started = false;
 		MC.options.keyJump.setDown(false);
 		if (MC.player.isFallFlying() && !finished) {
 			// Just stopping would leave the player gliding with nobody steering.
 			Pathing.command("goal " + MC.player.getBlockX() + " " + MC.player.getBlockZ());
 			Pathing.command("elytra");
-			status = "Stopping: landing here.";
-			sendChatMessage("NetherTravel: landing here. Type #stop to take over instead.");
+			say("landing here. Type #stop to take over instead.");
 		} else {
 			Pathing.command("stop");
 		}
 	}
 
-	@Override
-	public void onToggle() {
+	private static void say(String message) {
+		CommandManager.sendChatMessage("AutoPilot: " + message);
 	}
 
-	/** The typed number in this dimension's coordinates. */
-	private int convert(String text) {
-		double value = Double.parseDouble(text.trim().replace(",", ""));
-		if (MC.level.dimension() == Level.NETHER && overworldCoords.getValue())
-			value /= 8;
-		else if (MC.level.dimension() == Level.OVERWORLD && !overworldCoords.getValue())
-			value *= 8;
-		return Mth.floor(value);
+	/** The unfinished trip kept on disk, as "x z", or null. */
+	String unfinished() {
+		Trip trip = trip();
+		return trip == null ? null : trip.x() + " " + trip.z();
+	}
+
+	int[] unfinishedTarget() {
+		Trip trip = trip();
+		return trip == null ? null : new int[] { trip.x(), trip.z() };
 	}
 
 	private Trip trip() {
@@ -244,19 +213,6 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 					ContainerInput.SWAP, MC.player);
 	}
 
-	/** Only the firework boost may move the player: anything else gets people kicked. */
-	private void keepVanilla() {
-		var all = Aoba.getInstance().moduleManager;
-		for (Module other : new Module[] { all.elytraFly, all.elytraTarget, all.pitch40, all.fly, all.glide, all.jetpack,
-				all.speed, all.strafe, all.spider, all.higherjump, all.timer, all.nofall, all.noslowdown, all.antihunger,
-				all.clickTP, all.autowalk }) {
-			if (other.state.getValue()) {
-				other.state.setValue(false);
-				sendChatMessage("NetherTravel: turned " + other.getName() + " off for the flight.");
-			}
-		}
-	}
-
 	private int fireworks() {
 		int count = 0;
 		for (int i = 0; i < 36; i++)
@@ -284,23 +240,13 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 
 	private void stop(String why) {
 		status = why;
-		sendChatMessage("NetherTravel: " + why);
-		state.setValue(false);
+		pilot.done(why);
 	}
 
 	private void start() {
 		if (!Pathing.isAvailable()) {
 			stop("needs Baritone (standalone), which isn't installed. Nothing was sent.");
 			return;
-		}
-		if (!resuming) {
-			try {
-				x = convert(targetX.getValue());
-				z = convert(targetZ.getValue());
-			} catch (NumberFormatException e) {
-				stop("type a number for X and Z first.");
-				return;
-			}
 		}
 		// Already in the air, Baritone has to be given the path whatever is left.
 		if (fireworks() < MIN_FIREWORKS && (MC.player.onGround() || !resuming)) {
@@ -311,13 +257,12 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			stop("needs an elytra that isn't about to break.");
 			return;
 		}
-		keepVanilla();
 		stockHotbar();
 		save(new Trip(server(), dimension(), x, z));
 		level = MC.level;
 		rocketsAtStart = fireworks();
-		Pathing.command("set elytraFireworkSpeed " + saving.getValue().speed);
-		Pathing.command("set elytraConserveFireworks " + saving.getValue().conserve);
+		Pathing.command("set elytraFireworkSpeed " + pilot.rocketSaving().speed);
+		Pathing.command("set elytraConserveFireworks " + pilot.rocketSaving().conserve);
 
 		boolean nether = MC.level.dimension() == Level.NETHER;
 		Long seed = OreSeeds.shared().current();
@@ -331,8 +276,9 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		Pathing.command("goal " + x + " " + z);
 		Pathing.command("elytra");
 		started = true;
-		status = (resuming ? "Carrying on to " : "Going to ") + x + ", " + z + (predict ? " using the seed." : ".");
-		sendChatMessage("NetherTravel: " + status
+		status = (resuming ? "Carrying on to " : "Going to ") + net.aoba.module.modules.render.Privacy.blockX(x) + ", "
+				+ net.aoba.module.modules.render.Privacy.blockZ(z) + (predict ? " using the seed." : ".");
+		say(status
 				+ (nether && seed == null ? " No seed for this server, so expect backtracking." : ""));
 	}
 
@@ -351,18 +297,17 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		circling = 0;
 		if (spots >= 4) {
 			if (spots++ == 4)
-				sendChatMessage("NetherTravel: no safe landing spot here. Type #stop and land yourself.");
+				say("no safe landing spot here. Type #stop and land yourself.");
 			return;
 		}
 		int[][] around = { { 72, 0 }, { 0, 72 }, { -72, 0 }, { 0, -72 } };
 		int[] step = around[spots++];
 		Pathing.command("goal " + (x + step[0]) + " " + (z + step[1]));
 		Pathing.command("elytra");
-		sendChatMessage("NetherTravel: nowhere to land, trying a spot nearby.");
+		say("nowhere to land, trying a spot nearby.");
 	}
 
-	@Override
-	public void onTick(TickEvent.Pre event) {
+	void tick() {
 		if (MC.player == null || MC.level == null) {
 			lost();
 			return;
@@ -382,7 +327,6 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 			return;
 		}
 		double far = Math.hypot(x - MC.player.getX(), z - MC.player.getZ());
-		keepVanilla();
 		if (ticks % 10 == 0)
 			stockHotbar();
 		if (MC.player.isFallFlying()) {
@@ -410,7 +354,7 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		}
 
 		// A kick in mid-air must reopen the elytra whatever the Take Off setting says.
-		if (!takeOff.getValue() && !(resuming && !MC.player.onGround())) {
+		if (!pilot.takesOff() && !(resuming && !MC.player.onGround())) {
 			status = "Jump and open your elytra to start.";
 			return;
 		}
@@ -430,33 +374,4 @@ public class NetherTravel extends Module implements TickListener, ModulePanel {
 		}
 	}
 
-	@Override
-	public void onTick(TickEvent.Post event) {
-	}
-
-	@Override
-	public void buildPanel(Ui ui) {
-		ui.note(status);
-		ui.field("x", "Destination X", targetX.getValue(), targetX::setValue);
-		ui.field("z", "Destination Z", targetZ.getValue(), targetZ::setValue);
-		if (MC.getSingleplayerServer() != null)
-			ui.note("World seed: automatic in singleplayer.");
-		else
-			ui.field("seed", "World seed of this server", OreSeeds.shared().typed(), OreSeeds.shared()::type);
-		for (Saving option : Saving.values())
-			ui.choice("saving:" + option.name(), "Rocket saving: " + option.label, saving.getValue() == option,
-					() -> saving.setValue(option));
-		Trip trip = trip();
-		if (!state.getValue() && trip != null)
-			ui.button("resume", "Resume trip to " + trip.x() + ", " + trip.z(), () -> {
-				resumeAsked = true;
-				ui.closeMenu();
-				state.setValue(true);
-			});
-		ui.button("fly", state.getValue() ? "Stop and land" : "Fly there", () -> {
-			if (!state.getValue())
-				ui.closeMenu();
-			state.setValue(!state.getValue());
-		});
-	}
 }
