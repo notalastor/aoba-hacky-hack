@@ -5,22 +5,25 @@ import java.util.Locale;
 import java.util.Set;
 
 import net.aoba.Aoba;
-import net.aoba.event.events.TickEvent;
-import net.aoba.event.listeners.TickListener;
+import net.aoba.event.events.MouseClickEvent;
+import net.aoba.event.listeners.MouseClickListener;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
 import net.aoba.settings.types.StringSetting;
+import net.aoba.utils.player.InteractionUtils;
+import net.aoba.utils.types.MouseAction;
+import net.aoba.utils.types.MouseButton;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.EntityHitResult;
 
 /**
  * Players the combat modules leave alone. The list always counts; switching the module on
  * lets you add or remove the player you are looking at with the middle mouse button.
  */
-public class Friends extends Module implements TickListener {
+public class Friends extends Module implements MouseClickListener {
 	private final StringSetting names = StringSetting.builder().id("friends_names").displayName("Names")
 			.description("Player names, separated by commas.").defaultValue("").build();
-	private boolean held;
 
 	public Friends() {
 		super("Friends");
@@ -45,13 +48,12 @@ public class Friends extends Module implements TickListener {
 
 	@Override
 	public void onEnable() {
-		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
-		held = true;
+		Aoba.getInstance().eventManager.AddListener(MouseClickListener.class, this);
 	}
 
 	@Override
 	public void onDisable() {
-		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
+		Aoba.getInstance().eventManager.RemoveListener(MouseClickListener.class, this);
 	}
 
 	@Override
@@ -59,22 +61,20 @@ public class Friends extends Module implements TickListener {
 	}
 
 	@Override
-	public void onTick(TickEvent.Pre event) {
-		boolean down = MC.options.keyPickItem.isDown();
-		if (down && !held && MC.player != null && MC.gui.screen() == null
-				&& MC.crosshairPickEntity instanceof Player player) {
-			Set<String> list = list();
-			String name = player.getName().getString();
-			boolean added = list.add(name.toLowerCase(Locale.ROOT));
-			if (!added)
-				list.remove(name.toLowerCase(Locale.ROOT));
-			names.setValue(String.join(", ", list));
-			sendChatMessage(name + (added ? " is now a friend." : " is no longer a friend."));
-		}
-		held = down;
-	}
-
-	@Override
-	public void onTick(TickEvent.Post event) {
+	public void onMouseClick(MouseClickEvent event) {
+		if (event.button != MouseButton.MIDDLE || event.action != MouseAction.DOWN || MC.player == null
+				|| MC.level == null || MC.gui.screen() != null)
+			return;
+		// Further than hitting range, so a friend can be marked before they are close.
+		EntityHitResult hit = InteractionUtils.raycastEntity(e -> e instanceof Player && e != MC.player, 32);
+		if (hit == null)
+			return;
+		Set<String> list = list();
+		String name = hit.getEntity().getName().getString();
+		boolean added = list.add(name.toLowerCase(Locale.ROOT));
+		if (!added)
+			list.remove(name.toLowerCase(Locale.ROOT));
+		names.setValue(String.join(", ", list));
+		sendChatMessage(name + (added ? " is now a friend." : " is no longer a friend."));
 	}
 }
