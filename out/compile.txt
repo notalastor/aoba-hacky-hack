@@ -1,0 +1,26 @@
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:618: error: method hp() is already defined in class CombatTest
+	private float hp() {
+	              ^
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyHp() is already defined in class CombatTest
+	private String dummyHp() {
+	               ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+--
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:618: error: method hp() is already defined in class CombatTest
+  	private float hp() {
+  	              ^
+  /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyHp() is already defined in class CombatTest
+  	private String dummyHp() {
+  	               ^
+  2 errors
+
+--
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:618: error: method hp() is already defined in class CombatTest
+	private float hp() {
+	              ^
+/home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java:944: error: method dummyHp() is already defined in class CombatTest
+	private String dummyHp() {
+	               ^
+Note: /home/runner/work/aoba-hacky-hack/aoba-hacky-hack/src/gametest/java/net/aobatest/CombatTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
