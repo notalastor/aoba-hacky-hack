@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 /** Rail, TNT minecart, then a flaming arrow into it. One key press, one cart. */
 public class AutoCart extends TickModule {
 	private final FloatSetting range = number("range", "Target Range", 4.5f, 3f, 5f, 0.5f);
-	private final FloatSetting draw = number("draw", "Draw Ticks", 6f, 3f, 20f, 1f);
+	private final FloatSetting draw = number("draw", "Draw Ticks", 14f, 5f, 20f, 1f);
 	private int step, ticks, previous;
 	private BlockPos rail;
 
@@ -44,6 +44,14 @@ public class AutoCart extends TickModule {
 	private static boolean flameBow(ItemStack stack) {
 		return stack.is(Items.BOW)
 				&& stack.getEnchantments().keySet().stream().anyMatch(e -> e.is(Enchantments.FLAME));
+	}
+
+	/** At the cart, a little high to make up for the arrow's drop. */
+	private void aim() {
+		Vec3 cart = Vec3.atBottomCenterOf(rail).add(0, 0.4, 0);
+		double power = Math.min(1, (Math.pow(draw.getValue() / 20, 2) + draw.getValue() / 10) / 3);
+		double time = cart.distanceTo(MC.player.getEyePosition()) / (power * 3);
+		Aiming.at(cart.add(0, 0.025 * time * time, 0));
 	}
 
 	@Override
@@ -92,12 +100,12 @@ public class AutoCart extends TickModule {
 				return;
 			}
 			swap(bow, false);
-			Aiming.at(Vec3.atBottomCenterOf(rail).add(0, 0.45, 0));
+			aim();
 			MC.options.keyUse.setDown(true);
 			if (++ticks >= draw.getValue())
 				step = 4;
 		} else if (step == 4) {
-			Aiming.at(Vec3.atBottomCenterOf(rail).add(0, 0.45, 0));
+			aim();
 			MC.options.keyUse.setDown(false);
 			step = 5;
 		} else {

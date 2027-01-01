@@ -53,9 +53,11 @@ public class HotbarKit extends TickModule {
 			boolean right = id(held).equals(wanted[slot]);
 			if (right && (held.getCount() >= low.getValue() || held.getMaxStackSize() == 1))
 				continue;
-			for (int from = 9; from < 36; from++) {
+			for (int from = 0; from < 36; from++) {
 				ItemStack stack = inventory.getItem(from);
-				if (!id(stack).equals(wanted[slot]))
+				// Never take from a hotbar slot that already has what it should.
+				if (from == slot || !id(stack).equals(wanted[slot])
+						|| from < wanted.length && wanted[from].equals(wanted[slot]))
 					continue;
 				MC.gameMode.handleContainerInput(MC.player.inventoryMenu.containerId, from, slot, ContainerInput.SWAP,
 						MC.player);
