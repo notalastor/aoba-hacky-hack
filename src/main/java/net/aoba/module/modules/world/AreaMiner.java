@@ -36,6 +36,7 @@ public class AreaMiner extends TickModule implements Render3DListener {
 
 	private final Walker walker = new Walker();
 	private final Set<BlockPos> skipped = new HashSet<>();
+	private final net.aoba.rendering.MarkerStyle style = new net.aoba.rendering.MarkerStyle(this);
 	private BlockPos min, max, target;
 	private boolean retried;
 	private float health;
@@ -161,9 +162,10 @@ public class AreaMiner extends TickModule implements Render3DListener {
 	@Override
 	public void onRender(Render3DEvent event) {
 		if (min != null)
+			// Outline only: a filled area would hide what is being mined.
 			event.getRenderer().drawBox(new AABB(min.getX(), min.getY(), min.getZ(), max.getX() + 1, max.getY() + 1,
-					max.getZ() + 1), Theme.solid(Theme.hud(0)), 1.5f);
+					max.getZ() + 1), Theme.solid(0), Theme.solid(Theme.hud(0)), 1.5f);
 		if (target != null)
-			event.getRenderer().drawBox(new AABB(target), Theme.solid(Theme.hud(0.5f)), 2f);
+			style.draw(event.getRenderer(), new AABB(target));
 	}
 }

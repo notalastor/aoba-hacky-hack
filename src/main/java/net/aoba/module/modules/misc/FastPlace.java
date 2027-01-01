@@ -26,7 +26,7 @@ public class FastPlace extends Module implements TickListener {
 	public FastPlace() {
 		super("FastPlace");
 
-		setCategory(Category.of("Misc"));
+		setCategory(Category.of("World"));
 		setDescription("Places blocks exceptionally fast");
 
 		addSetting(speed);

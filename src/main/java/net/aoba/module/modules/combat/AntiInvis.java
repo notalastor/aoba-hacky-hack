@@ -15,7 +15,7 @@ public class AntiInvis extends Module {
 
     public AntiInvis() {
     	super("AntiInvis");
-        setCategory(Category.of("Combat"));
+        setCategory(Category.of("Render"));
         setDescription("Reveals players who are invisible.");
     }
 

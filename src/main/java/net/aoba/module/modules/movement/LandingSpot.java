@@ -12,6 +12,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** While you glide, marks safe ground ahead of you. */
 public class LandingSpot extends TickModule implements Render3DListener {
+	private final net.aoba.rendering.MarkerStyle style = new net.aoba.rendering.MarkerStyle(this);
 	private BlockPos spot;
 
 	public LandingSpot() {
@@ -44,8 +45,7 @@ public class LandingSpot extends TickModule implements Render3DListener {
 	@Override
 	public void onRender(Render3DEvent event) {
 		if (spot != null) {
-			event.getRenderer().drawBox(new AABB(spot).inflate(1, 0, 1).setMaxY(spot.getY() + 0.1),
-					Theme.solid(Theme.hud(0)), 2.5f);
+			style.draw(event.getRenderer(), new AABB(spot).inflate(1, 0, 1).setMaxY(spot.getY() + 0.1));
 			Vec3 top = Vec3.atBottomCenterOf(spot);
 			event.getRenderer().drawLine(top, top.add(0, 20, 0), Theme.solid(Theme.hud(0.5f)), 2f);
 		}

@@ -7,7 +7,6 @@ import java.util.List;
 import net.aoba.Aoba;
 import net.aoba.event.events.Render3DEvent;
 import net.aoba.event.listeners.Render3DListener;
-import net.aoba.gui.theme.Theme;
 import net.aoba.module.TickModule;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.utils.path.BlockScan;
@@ -23,6 +22,7 @@ public class AnchorHunter extends TickModule implements Render3DListener {
 	private final BlockScan scan = new BlockScan(state -> state.is(Blocks.RESPAWN_ANCHOR), 6);
 	private final List<BlockPos> told = new ArrayList<>();
 	private final List<BlockPos> skipped = new ArrayList<>();
+	private final net.aoba.rendering.MarkerStyle style = new net.aoba.rendering.MarkerStyle(this);
 	private BlockPos target;
 
 	public AnchorHunter() {
@@ -77,6 +77,6 @@ public class AnchorHunter extends TickModule implements Render3DListener {
 	@Override
 	public void onRender(Render3DEvent event) {
 		for (BlockPos pos : scan.found())
-			event.getRenderer().drawBox(new AABB(pos), Theme.solid(Theme.hud(0)), 2f);
+			style.draw(event.getRenderer(), new AABB(pos));
 	}
 }

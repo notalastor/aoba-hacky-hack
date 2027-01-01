@@ -27,7 +27,7 @@ public class FastBreak extends Module {
 	public FastBreak() {
 		super("FastBreak");
 
-		setCategory(Category.of("Misc"));
+		setCategory(Category.of("World"));
 		setDescription("Breaks blocks quicker based on a multiplier.");
 
 		addSetting(multiplier);

@@ -42,7 +42,7 @@ public class Nametags extends Module {
     public Nametags() {
     	super("Nametags");
 
-        setCategory(Category.of("Combat"));
+        setCategory(Category.of("Render"));
         setDescription("Scales the nametags to be larger.");
         
         addSetting(scale);

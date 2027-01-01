@@ -11,11 +11,10 @@ import net.aoba.event.events.TickEvent;
 import net.aoba.event.listeners.Render2DListener;
 import net.aoba.event.listeners.Render3DListener;
 import net.aoba.event.listeners.TickListener;
-import net.aoba.gui.colors.Color;
 import net.aoba.map.WaypointRenderer;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
-import net.aoba.rendering.shaders.Shader;
+import net.aoba.rendering.MarkerStyle;
 import net.aoba.settings.types.BooleanSetting;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
@@ -41,7 +40,7 @@ public class LogoutSpots extends Module implements TickListener, Render3DListene
 
 	private final Map<UUID, Seen> seen = new HashMap<>();
 	private final Map<UUID, Spot> spots = new HashMap<>();
-	private final Shader color = Shader.solid(new Color(255, 45, 117));
+	private final MarkerStyle style;
 	private Object level;
 	private long tick;
 
@@ -50,6 +49,7 @@ public class LogoutSpots extends Module implements TickListener, Render3DListene
 		setCategory(Category.of("Render"));
 		setDescription("Highlights where players logged out near you.");
 		addSettings(message);
+		style = new MarkerStyle(this);
 	}
 
 	@Override
@@ -126,7 +126,7 @@ public class LogoutSpots extends Module implements TickListener, Render3DListene
 		String here = where();
 		for (Spot spot : spots.values())
 			if (spot.where().equals(here))
-				event.getRenderer().drawBox(spot.box(), color, 2.0f);
+				style.draw(event.getRenderer(), spot.box());
 	}
 
 	@Override
