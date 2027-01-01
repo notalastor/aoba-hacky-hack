@@ -137,6 +137,8 @@ public class ModuleManager implements KeyDownListener, KeyUpListener {
 	public net.aoba.module.modules.combat.KeyPearl keyPearl = new net.aoba.module.modules.combat.KeyPearl();
 	public net.aoba.module.modules.combat.PopCounter popCounter = new net.aoba.module.modules.combat.PopCounter();
 	public net.aoba.module.modules.combat.Friends friends = new net.aoba.module.modules.combat.Friends();
+	public net.aoba.module.modules.combat.AutoMace autoMace = new net.aoba.module.modules.combat.AutoMace();
+	public net.aoba.module.modules.combat.SpearAssist spearAssist = new net.aoba.module.modules.combat.SpearAssist();
 	public AutoTotem autoTotem = new AutoTotem();
 	public net.aoba.module.modules.world.AutoBuild autobuild = new net.aoba.module.modules.world.AutoBuild();
 	public net.aoba.module.modules.world.AutoMine automine = new net.aoba.module.modules.world.AutoMine();

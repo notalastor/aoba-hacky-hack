@@ -27,6 +27,9 @@ import net.aoba.utils.FindItemResult;
 import net.aoba.utils.types.Range;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.SwingAnimation;
 
@@ -39,6 +42,11 @@ public class EXPThrower extends Module implements TickListener {
 
 	private final BooleanSetting autoSwapSetting = BooleanSetting.builder().id("expthrower_auto_swap")
 			.displayName("Auto Swap").description("Automatically swap to XP bottles if not in hand.").defaultValue(true)
+			.build();
+
+	private final BooleanSetting onlyDamaged = BooleanSetting.builder().id("expthrower_only_damaged")
+			.displayName("Only When Damaged")
+			.description("Throw only while something you wear or hold with Mending needs repair.").defaultValue(true)
 			.build();
 
 	private final RangeSetting throwDelaySetting = RangeSetting.builder().id("expthrower_throw_delay")
@@ -74,6 +82,7 @@ public class EXPThrower extends Module implements TickListener {
 
 		addSetting(pitchSetting);
 		addSetting(autoSwapSetting);
+		addSetting(onlyDamaged);
 		addSetting(throwDelaySetting);
 		addSetting(rotationMode);
 		addSetting(maxRotation);
@@ -116,6 +125,17 @@ public class EXPThrower extends Module implements TickListener {
 
 	}
 
+	/** Whether any armor or held item with Mending is worn down. */
+	private boolean needsMending() {
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			ItemStack stack = MC.player.getItemBySlot(slot);
+			if (stack.isDamaged() && stack.getEnchantments().entrySet().stream()
+					.anyMatch(entry -> entry.getKey().is(Enchantments.MENDING)))
+				return true;
+		}
+		return false;
+	}
+
 	@Override
 	public void onTick(Pre event) {
 
@@ -126,6 +146,15 @@ public class EXPThrower extends Module implements TickListener {
 		FindItemResult exp = findInHotbar(Items.EXPERIENCE_BOTTLE);
 
 		timeSinceThrow++;
+
+		if (onlyDamaged.getValue() && !needsMending()) {
+			if (previousInventorySlot >= 0) {
+				swap(previousInventorySlot, false);
+				previousInventorySlot = -1;
+			}
+			RotateBack();
+			return;
+		}
 
 		// Swap back
 		if (!exp.found() && previousInventorySlot >= 0) {
