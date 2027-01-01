@@ -620,7 +620,7 @@ public class CombatTest implements FabricClientGameTest {
 				.map(net.minecraft.server.level.ServerPlayer::getHealth).findFirst().orElse(-1f));
 	}
 
-	private float dummyLife() {
+	private float victimLife() {
 		return srv.computeOnServer(server -> dummy.getHealth());
 	}
 
@@ -689,7 +689,7 @@ public class CombatTest implements FabricClientGameTest {
 					context.waitTicks(1);
 				}
 				context.waitTicks(20);
-				r("Mace module=" + module + " damage=" + (1000 - dummyLife()) + " " + slotAndPitch());
+				r("Mace module=" + module + " damage=" + (1000 - victimLife()) + " " + slotAndPitch());
 				off(mm.autoMace);
 				context.waitTicks(20);
 			}
@@ -715,7 +715,7 @@ public class CombatTest implements FabricClientGameTest {
 				keys(false, "w");
 				context.runOnClient(c -> c.options.keySprint.setDown(false));
 				context.waitTicks(10);
-				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - dummyLife()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
+				r("Spear module=" + module + " charged=" + charged + " damage=" + (1000 - victimLife()) + " using after=" + context.computeOnClient(c -> c.player.isUsingItem()));
 				off(mm.spearAssist);
 			}
 		});
