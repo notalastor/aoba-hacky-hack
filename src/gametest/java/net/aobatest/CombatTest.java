@@ -628,6 +628,247 @@ public class CombatTest implements FabricClientGameTest {
 		return context.computeOnClient(c -> "slot=" + c.player.getInventory().getSelectedSlot() + " pitch=" + c.player.getXRot());
 	}
 
+	private void arena() {
+		cmd("fill -12 101 -12 12 112 12 air");
+		cmd("fill -12 100 -12 12 100 12 stone");
+		cmd("kill @e[type=!player]");
+		context.waitTicks(2);
+		cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 0");
+		srv.runOnServer(server -> {
+			for (ServerPlayer p : server.getPlayerList().getPlayers())
+				p.setHealth(p == dummy ? 1000 : 20);
+		});
+		context.waitTicks(5);
+	}
+
+	private void kit(String... items) {
+		cmd("clear @a[name=!Dummy]");
+		for (String i : items)
+			cmd("give @a[name=!Dummy] " + i);
+		context.runOnClient(c -> c.player.getInventory().setSelectedSlot(0));
+		context.waitTicks(5);
+	}
+
+	private void shot(String name) {
+		context.takeScreenshot(TestScreenshotOptions.of("audit_" + name).disableCounterPrefix());
+	}
+
+	private double top(int ticks) {
+		double best = pos()[1];
+		for (int i = 0; i < ticks; i++) {
+			context.waitTicks(1);
+			best = Math.max(best, pos()[1]);
+		}
+		return best;
+	}
+
+	private void batch() {
+		var mm = m();
+		String me = "@a[name=!Dummy]";
+		test("cart", () -> {
+			arena();
+			kit("bow[enchantments={flame:1}]", "rail 16", "tnt_minecart", "arrow 16");
+			placeDummy(4.5, 0.5);
+			float before = victimLife();
+			on(mm.autocart);
+			context.waitTicks(40);
+			r("cart dummyDamage=" + (before - victimLife()) + " carts=" + entities(EntityTypes.TNT_MINECART) + " rail=" + at(4, 101, 0) + " me=" + myHp());
+		});
+		test("windjump", () -> {
+			arena();
+			placeDummy(-10, -10);
+			kit("wind_charge 8");
+			on(mm.windjump);
+			r("windjump rose=" + (top(25) - 101) + " hp=" + myHp());
+			context.waitTicks(40);
+		});
+		test("pearlcatch", () -> {
+			arena();
+			kit("ender_pearl 4", "wind_charge 8");
+			context.runOnClient(c -> c.player.setXRot(-35));
+			cmd("effect give " + me + " resistance 30 4 true");
+			context.waitTicks(3);
+			on(mm.pearlcatch);
+			context.waitTicks(12);
+			String early = at();
+			context.waitTicks(60);
+			r("pearlcatch early " + early + " late " + at() + " pearls=" + context.computeOnClient(c -> count(c, Items.ENDER_PEARL)) + " charges=" + context.computeOnClient(c -> count(c, Items.WIND_CHARGE)));
+		});
+		test("chase", () -> {
+			arena();
+			kit("ender_pearl 4");
+			cmd("effect give " + me + " resistance 30 4 true");
+			cmd("fill -40 100 -12 12 100 12 stone");
+			placeDummy(-3.5, 0.5);
+			on(mm.autochase);
+			context.waitTicks(5);
+			srv.runOnServer(server -> {
+				var pearl = new net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl(server.overworld(), dummy, new ItemStack(Items.ENDER_PEARL));
+				pearl.setPos(dummy.getX(), dummy.getEyeY(), dummy.getZ());
+				pearl.shoot(-1, 0.4, 0, 1.5f, 0);
+				server.overworld().addFreshEntity(pearl);
+			});
+			context.waitTicks(80);
+			r("chase " + at() + " pearls=" + context.computeOnClient(c -> count(c, Items.ENDER_PEARL)));
+			off(mm.autochase);
+		});
+		test("macebomber", () -> {
+			arena();
+			kit("wind_charge 8", "mace");
+			placeDummy(4.5, 0.5);
+			float before = victimLife();
+			on(mm.macebomber);
+			context.waitTicks(70);
+			r("macebomber damage=" + (before - victimLife()) + " hp=" + myHp());
+		});
+		test("dodge", () -> {
+			arena();
+			placeDummy(-10, -10);
+			kit("obsidian 16");
+			cmd("effect give " + me + " resistance 30 4 true");
+			on(mm.crystaldodge);
+			cmd("setblock 3 100 0 obsidian");
+			cmd("summon end_crystal 3.5 101 0.5");
+			context.waitTicks(20);
+			r("dodge cover=" + at(1, 101, 0) + " " + at());
+			off(mm.crystaldodge);
+		});
+		test("miner", () -> {
+			arena();
+			placeDummy(-10, -10);
+			kit("diamond_pickaxe", "cobblestone 64");
+			cmd("fill 6 101 -2 8 103 0 stone");
+			cmd("setblock 3 108 4 gold_block");
+			cmd("fill -6 101 -2 -6 104 2 obsidian");
+			cmd("setblock -8 101 0 emerald_block");
+			context.waitTicks(5);
+			context.runOnClient(c -> {
+				set(mm.areaminer, "areaminer_corner1", "-9 101 -3");
+				set(mm.areaminer, "areaminer_corner2", "9 109 5");
+				set(mm.areaminer, "areaminer_only", "stone,gold_block,emerald_block");
+			});
+			on(mm.areaminer);
+			int ticks = 0;
+			while (ticks < 2400 && context.computeOnClient(c -> mm.areaminer.state.getValue())) {
+				context.waitTicks(100);
+				ticks += 100;
+				r("miner t=" + ticks + " " + at() + " gold=" + at(3, 108, 4) + " emerald=" + at(-8, 101, 0) + " stone=" + at(7, 103, -1));
+			}
+			off(mm.areaminer);
+			shot("miner");
+		});
+		test("anchorhunt", () -> {
+			arena();
+			placeDummy(-10, -10);
+			kit("diamond_pickaxe");
+			cmd("setblock 8 101 6 respawn_anchor");
+			context.runOnClient(c -> set(mm.anchorhunter, "anchorhunter_mine", true));
+			on(mm.anchorhunter);
+			context.waitTicks(400);
+			r("anchorhunt block=" + at(8, 101, 6) + " " + at());
+			off(mm.anchorhunter);
+		});
+		test("stash", () -> {
+			arena();
+			kit("ender_chest", "diamond_block 12", "netherite_ingot 3", "bread 5");
+			on(mm.enderstash);
+			context.waitTicks(60);
+			r("stash diamondBlocks=" + context.computeOnClient(c -> count(c, Items.DIAMOND_BLOCK)) + " bread=" + context.computeOnClient(c -> count(c, Items.BREAD))
+					+ " inChest=" + srv.computeOnServer(server -> player(server).getEnderChestInventory().countItem(Items.DIAMOND_BLOCK)));
+		});
+		test("kit", () -> {
+			arena();
+			kit("cobblestone 64", "golden_apple 10");
+			context.runOnClient(c -> set(mm.hotbarkit, "hotbarkit_layout", "golden_apple,cobblestone,-,-,-,-,-,-,-"));
+			on(mm.hotbarkit);
+			context.waitTicks(30);
+			r("kit slot0=" + context.computeOnClient(c -> c.player.getInventory().getItem(0).toString()) + " slot1=" + context.computeOnClient(c -> c.player.getInventory().getItem(1).toString()));
+			off(mm.hotbarkit);
+		});
+		test("cleaner", () -> {
+			arena();
+			kit("stone 1", "stone 1");
+			cmd("item replace entity " + me + " inventory.0 with rotten_flesh 20");
+			cmd("item replace entity " + me + " inventory.1 with bread 2");
+			on(mm.inventorycleaner);
+			context.waitTicks(30);
+			r("cleaner flesh=" + context.computeOnClient(c -> count(c, Items.ROTTEN_FLESH)) + " bread=" + context.computeOnClient(c -> count(c, Items.BREAD)));
+			off(mm.inventorycleaner);
+		});
+		test("fluid", () -> {
+			arena();
+			kit("cobblestone 16", "water_bucket");
+			cmd("setblock 2 101 0 stone");
+			cmd("setblock 1 101 0 lava");
+			on(mm.fluidsafety);
+			context.waitTicks(20);
+			r("fluid lava->" + at(1, 101, 0) + " hp=" + myHp());
+			cmd("damage " + me + " 1 minecraft:in_fire");
+			srv.runOnServer(server -> player(server).setRemainingFireTicks(200));
+			context.waitTicks(40);
+			r("fluid onFire=" + context.computeOnClient(c -> c.player.isOnFire()) + " buckets=" + context.computeOnClient(c -> count(c, Items.WATER_BUCKET)));
+			off(mm.fluidsafety);
+		});
+		test("optimizer", () -> {
+			arena();
+			kit("diamond_sword");
+			on(mm.crystaloptimizer);
+			cmd("setblock 2 100 0 obsidian");
+			cmd("summon end_crystal 2.5 101 0.5");
+			cmd("effect give " + me + " resistance 30 4 true");
+			context.waitTicks(10);
+			r("optimizer left=" + context.computeOnClient(c -> {
+				for (var e : c.level.entitiesForRendering())
+					if (e.getType() == EntityTypes.END_CRYSTAL) {
+						c.gameMode.attack(c.player, e);
+						return "removedAtOnce=" + e.isRemoved();
+					}
+				return "none";
+			}));
+			off(mm.crystaloptimizer);
+		});
+		test("looks", () -> {
+			arena();
+			kit("diamond_sword", "bread 3");
+			placeDummy(3.5, 0.5);
+			cmd("setblock 5 101 3 chest");
+			cmd("effect give Dummy invisibility 60 0 true");
+			context.runOnClient(c -> set(mm.basealert, "basealert_score", 2f));
+			cmd("setblock 5 101 -3 ender_chest");
+			on(mm.crosshair, mm.hiteffects, mm.privacy, mm.antivanish, mm.basealert);
+			context.waitTicks(100);
+			context.runOnClient(c -> c.player.setXRot(15));
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
+			context.waitTicks(20);
+			shot("privacy_f3");
+			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
+			keys(true, "jump");
+			context.waitTicks(5);
+			keys(false, "jump");
+			context.runOnClient(c -> c.player.setXRot(40));
+			shot("effects");
+			r("looks chat=" + context.computeOnClient(c -> String.valueOf(net.aoba.module.modules.render.Privacy.filter("XYZ: 1.000 / 64.00000 / 2.000"))));
+			off(mm.crosshair, mm.hiteffects, mm.privacy, mm.antivanish, mm.basealert);
+		});
+		test("pilot", () -> {
+			arena();
+			placeDummy(-10, -10);
+			kit("firework_rocket 64");
+			cmd("item replace entity " + me + " armor.chest with elytra");
+			context.runOnClient(c -> {
+				set(mm.elytrapilot, "elytrapilot_x", "250");
+				set(mm.elytrapilot, "elytrapilot_z", "60");
+				set(mm.elytrapilot, "elytrapilot_height", 150f);
+			});
+			on(mm.elytrapilot);
+			for (int i = 0; i < 12 && context.computeOnClient(c -> mm.elytrapilot.state.getValue()); i++) {
+				context.waitTicks(100);
+				r("pilot " + at() + " hp=" + myHp() + " rockets=" + context.computeOnClient(c -> count(c, Items.FIREWORK_ROCKET)));
+			}
+			off(mm.elytrapilot);
+		});
+	}
+
 	private void newCombat() {
 		var mm = m();
 		String me = "@a[name=!Dummy]";
@@ -1262,7 +1503,7 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(60);
 			cmd("time set midnight");
 			
-			newCombat();
+			batch();
 		}
 		context.waitTicks(60);
 		shot("audit_title");

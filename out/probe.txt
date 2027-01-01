@@ -1,5 +1,0 @@
-[06:35:45] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[06:35:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START together
-[06:36:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Together webs=5 obsidian=23 around final=obsidian,obsidian,obsidian,cobweb roof=obsidian feet=cobweb
-[06:36:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R Together health=20.0 helmet=minecraft:iron_helmet slot=0 pitch=0.0
-[06:36:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
