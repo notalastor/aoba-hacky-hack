@@ -80,8 +80,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			.maxValue(180f).step(5f).build();
 	private final BooleanSetting preview = BooleanSetting.builder().id("autobuild_preview").displayName("Preview")
 			.description("Outlines what is left to build, and wrong blocks in red.").defaultValue(true).build();
-	private final BooleanSetting layers = BooleanSetting.builder().id("autobuild_layers").displayName("Layer By Layer")
-			.description("Finishes the lowest layer before starting the next one.").defaultValue(false).build();
+	private final BooleanSetting layers = BooleanSetting.builder().id("autobuild_layers_v2").displayName("Layer By Layer")
+			.description("Finishes the lowest layer before starting the next one.").defaultValue(true).build();
 	private final BooleanSetting walk = BooleanSetting.builder().id("autobuild_walk").displayName("Walk To Next")
 			.description("Walks around the build to the next block out of reach, without breaking anything.")
 			.defaultValue(true).build();
@@ -237,7 +237,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		if (!walk.getValue() || !MC.player.onGround())
 			return false;
 		Vec3 eye = MC.player.getEyePosition();
-		int lowest = layers.getValue() ? todo.stream().mapToInt(BlockPos::getY).min().orElse(0) : Integer.MAX_VALUE;
+		int lowest = lowestLayer();
 		BlockPos best = todo.stream().filter(p -> !skipped.contains(p) && p.getY() <= lowest).filter(p -> {
 			BlockState goal = goals.get(p);
 			if (goal == null)
@@ -612,6 +612,13 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		return false;
 	}
 
+	/** The highest layer to build on yet. Blocks given up on don't hold the rest back. */
+	private int lowestLayer() {
+		if (!layers.getValue())
+			return Integer.MAX_VALUE;
+		return todo.stream().filter(p -> !skipped.contains(p)).mapToInt(BlockPos::getY).min().orElse(Integer.MAX_VALUE);
+	}
+
 	/** Looks for the next block, a slice of the list per tick so big builds stay smooth. */
 	private Click next() {
 		if (cursor == 0)
@@ -623,10 +630,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			if (Vec3.atCenterOf(pos).distanceToSqr(eye) <= range * range)
 				near.add(pos);
 		// Lowest layer first, then the closest block on it.
-		if (layers.getValue()) {
-			int lowest = todo.stream().mapToInt(BlockPos::getY).min().orElse(0);
-			near.removeIf(p -> p.getY() != lowest);
-		}
+		int lowest = lowestLayer();
+		near.removeIf(p -> p.getY() > lowest);
 		near.sort(Comparator.comparingInt((BlockPos p) -> p.getY())
 				.thenComparingInt(p -> order(goals.get(p)))
 				.thenComparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
