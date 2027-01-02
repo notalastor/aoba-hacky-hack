@@ -45,10 +45,13 @@ public final class Walker {
 	private boolean keys;
 	/** Only walk: break, bridge and pillar nothing. */
 	private boolean gentle;
+	/** When only walking: the side of the target to end up on, or null for any. */
+	private Direction side;
 
 	/** Walks to where pos is in reach, changing nothing in the world. DONE once there. */
-	public void approach(BlockPos pos) {
+	public void approach(BlockPos pos, Direction from) {
 		stop();
+		side = from;
 		gentle = true;
 		reach = CLOSE;
 		target = pos.immutable();
@@ -124,7 +127,15 @@ public final class Walker {
 	private boolean reaches(BlockPos feet) {
 		Vec3 eye = Vec3.atBottomCenterOf(feet).add(0, 1.62, 0);
 		return eye.distanceTo(Vec3.atCenterOf(target)) <= reach && !feet.below().equals(target)
-				&& (!gentle || !feet.equals(target) && !feet.above().equals(target) && inView(eye));
+				&& (!gentle || !feet.equals(target) && !feet.above().equals(target) && onSide(feet) && inView(eye));
+	}
+
+	private boolean onSide(BlockPos feet) {
+		if (side == null)
+			return true;
+		int x = feet.getX() - target.getX(), z = feet.getZ() - target.getZ();
+		int along = x * side.getStepX() + z * side.getStepZ();
+		return along > 0 && along >= Math.abs(x * side.getStepZ() + z * side.getStepX());
 	}
 
 	/** Whether anything that could be clicked to work on the target shows from these eyes. */
