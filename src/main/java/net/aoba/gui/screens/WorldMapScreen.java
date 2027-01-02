@@ -10,6 +10,8 @@ import java.util.Set;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.aoba.Aoba;
+import net.aoba.gui.GuiSfx;
+import net.aoba.rendering.Renderer2D;
 import net.aoba.gui.colors.Color;
 import net.aoba.gui.theme.Theme;
 import net.aoba.map.MapData;
@@ -348,56 +350,6 @@ public class WorldMapScreen extends AobaClickScreen {
 
 	private boolean held(int letter, int arrow) {
 		return held.contains(letter) || held.contains(arrow);
-	}
-
-	private int viewed() {
-		return showCave ? module.layer : MapData.SURFACE;
-	}
-
-	private void drawTiles(Renderer2D renderer, MapData data) {
-		// One texture per visible region, coarser the further out, built for a few milliseconds a frame.
-		int step = scale >= 0.75f ? 1 : scale >= 0.375f ? 2 : scale >= 0.1875f ? 4 : 8;
-		long end = System.nanoTime() + 8_000_000L;
-		boolean built = false;
-		Set<Long> visible = new HashSet<>();
-		int x0 = (int) Math.floor((centerX - MAP_W / 2.0 / scale) / REGION);
-		int x1 = (int) Math.floor((centerX + MAP_W / 2.0 / scale) / REGION);
-		int z0 = (int) Math.floor((centerZ - MAP_H / 2.0 / scale) / REGION);
-		int z1 = (int) Math.floor((centerZ + MAP_H / 2.0 / scale) / REGION);
-		for (int rz = z0; rz <= z1; rz++) {
-			for (int rx = x0; rx <= x1; rx++) {
-				long key = MapData.key(rx, rz);
-				Integer revision = data.regions(layer).get(key);
-				if (revision == null)
-					continue;
-				visible.add(key);
-				Region region = regions.get(key);
-				boolean stale = region == null || region.revision != revision || region.step != step;
-				if (stale && (!built || System.nanoTime() < end)) {
-					built = true;
-					MapRenderer texture = region != null && region.step == step ? region.texture : null;
-					if (texture == null) {
-						if (region != null)
-							region.texture.close();
-						texture = new MapRenderer(REGION, step);
-					}
-					texture.compose(data.tiles(layer), data.tiles, rx * REGION, rz * REGION, trails, grid);
-					region = new Region(texture, revision, step);
-					regions.put(key, region);
-				}
-				if (region != null)
-					renderer.drawTexturedQuad(region.texture.id, screenX(rx * (double) REGION),
-							screenY(rz * (double) REGION), REGION * scale, REGION * scale, MAP);
-			}
-		}
-		// Full detail textures are a megabyte each, so drop what has scrolled out of sight.
-		if (regions.size() > visible.size() + 64)
-			regions.entrySet().removeIf(entry -> {
-				if (visible.contains(entry.getKey()))
-					return false;
-				entry.getValue().texture.close();
-				return true;
-			});
 	}
 
 	private int viewed() {
