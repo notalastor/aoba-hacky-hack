@@ -101,8 +101,10 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private String status = "Load a blueprint in Litematica.";
 	private final Walker walker = new Walker();
 	/** Where the walker is heading, and places it could not get to or work on from there. */
-	private BlockPos walkingTo, arrived;
+	private BlockPos walkingTo;
 	private final java.util.Set<BlockPos> skipped = new java.util.HashSet<>();
+	/** Walked up to since the last block went down, so not worth walking to again yet. */
+	private final java.util.Set<BlockPos> tried = new java.util.HashSet<>();
 	/** The pass now collecting the blueprint, a slice per tick. */
 	private final List<Map.Entry<BlockPos, BlockState>> found = new ArrayList<>();
 	private List<Litematica.Area> areas = List.of();
@@ -133,8 +135,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 
 	private void clearBlueprint() {
 		walker.stop();
-		walkingTo = arrived = null;
+		walkingTo = null;
 		skipped.clear();
+		tried.clear();
 		wanted.clear();
 		goals.clear();
 		todo.clear();
@@ -238,7 +241,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			return false;
 		Vec3 eye = MC.player.getEyePosition();
 		int lowest = lowestLayer();
-		BlockPos best = todo.stream().filter(p -> !skipped.contains(p) && p.getY() <= lowest).filter(p -> {
+		BlockPos best = todo.stream().filter(p -> !skipped.contains(p) && !tried.contains(p) && p.getY() <= lowest).filter(p -> {
 			BlockState goal = goals.get(p);
 			if (goal == null)
 				return false;
@@ -251,12 +254,6 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 				.orElse(null);
 		if (best == null)
 			return false;
-		// Arrived there before and still found nothing to click: leave it for later.
-		if (best.equals(arrived)) {
-			skipped.add(best);
-			arrived = null;
-			return true;
-		}
 		walkingTo = best;
 		walker.approach(best);
 		status = "Walking to the next block. " + todo.size() + " left.";
@@ -616,7 +613,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private int lowestLayer() {
 		if (!layers.getValue())
 			return Integer.MAX_VALUE;
-		return todo.stream().filter(p -> !skipped.contains(p)).mapToInt(BlockPos::getY).min().orElse(Integer.MAX_VALUE);
+		return todo.stream().filter(p -> !skipped.contains(p) && !tried.contains(p)).mapToInt(BlockPos::getY).min().orElse(Integer.MAX_VALUE);
 	}
 
 	/** Looks for the next block, a slice of the list per tick so big builds stay smooth. */
@@ -635,7 +632,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		near.sort(Comparator.comparingInt((BlockPos p) -> p.getY())
 				.thenComparingInt(p -> order(goals.get(p)))
 				.thenComparingDouble(p -> Vec3.atCenterOf(p).distanceToSqr(eye)));
-		int tried = 0;
+		int planned = 0;
 		for (int i = cursor; i < near.size(); i++) {
 			BlockPos pos = near.get(i);
 			BlockState goal = goals.get(pos);
@@ -647,7 +644,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 				missing.merge(new ItemStack(item).getHoverName().getString(), 1, Integer::sum);
 				continue;
 			}
-			if (tried++ >= SEARCH_PER_TICK) {
+			if (planned++ >= SEARCH_PER_TICK) {
 				cursor = i;
 				return null;
 			}
@@ -690,6 +687,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			sincScan = 10;
 			scan();
 			if (todo.isEmpty()) {
+				status = "Finished.";
 				sendChatMessage(wrong.isEmpty() ? "AutoBuild: finished." :
 						"AutoBuild: nothing left to place. " + wrong.size() + " blocks are wrong (shown red).");
 				state.setValue(false);
@@ -710,7 +708,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			if (result == Walker.Status.FAILED)
 				skipped.add(walkingTo);
 			else
-				arrived = walkingTo;
+				tried.add(walkingTo);
 			walkingTo = null;
 			return;
 		}
@@ -767,7 +765,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		if (good && InteractionUtils.interactBlock(hit, InteractionHand.MAIN_HAND)) {
 			wait = delay.getValue().intValue();
 			status = todo.size() + " left.";
-			arrived = null;
+			tried.clear();
 			sincScan = Math.min(sincScan, 2);
 		}
 		target = null;

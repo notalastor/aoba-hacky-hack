@@ -124,7 +124,30 @@ public final class Walker {
 	private boolean reaches(BlockPos feet) {
 		Vec3 eye = Vec3.atBottomCenterOf(feet).add(0, 1.62, 0);
 		return eye.distanceTo(Vec3.atCenterOf(target)) <= reach && !feet.below().equals(target)
-				&& (!gentle || !feet.equals(target) && !feet.above().equals(target));
+				&& (!gentle || !feet.equals(target) && !feet.above().equals(target) && inView(eye));
+	}
+
+	/** Whether anything that could be clicked to work on the target shows from these eyes. */
+	private boolean inView(Vec3 eye) {
+		if (!at(target).canBeReplaced() && sees(eye, Vec3.atCenterOf(target), target))
+			return true;
+		for (Direction side : Direction.values()) {
+			BlockPos next = target.relative(side);
+			if (at(next).canBeReplaced())
+				continue;
+			// The face of that neighbour turned toward the target, seen from its front.
+			Vec3 face = Vec3.atCenterOf(target).add(side.getStepX() * 0.5, side.getStepY() * 0.5, side.getStepZ() * 0.5);
+			Vec3 off = eye.subtract(face);
+			if (off.x * side.getStepX() + off.y * side.getStepY() + off.z * side.getStepZ() < 0 && sees(eye, face, next))
+				return true;
+		}
+		return false;
+	}
+
+	private static boolean sees(Vec3 eye, Vec3 point, BlockPos block) {
+		BlockHitResult ray = MC.level.clip(new ClipContext(eye, eye.add(point.subtract(eye).scale(1.02)),
+				ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, MC.player));
+		return ray.getType() == HitResult.Type.BLOCK && ray.getBlockPos().equals(block);
 	}
 
 	private void plan() {
