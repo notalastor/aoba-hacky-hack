@@ -40,9 +40,21 @@ public final class Walker {
 	private BlockPos target, breaking, start;
 	private int index, stuck, replans;
 	private boolean keys;
+	/** Only walk: break, bridge and pillar nothing. */
+	private boolean gentle;
+
+	/** Walks to where pos is in reach, changing nothing in the world. DONE once there. */
+	public void approach(BlockPos pos) {
+		stop();
+		gentle = true;
+		target = pos.immutable();
+		replans = 0;
+		plan();
+	}
 
 	public void mine(BlockPos pos) {
 		stop();
+		gentle = false;
 		target = pos.immutable();
 		replans = 0;
 		plan();
@@ -87,10 +99,10 @@ public final class Walker {
 	}
 
 	/** The cost of making this spot empty: 0 if it is, -1 if it cannot be. */
-	private static double clear(BlockPos pos) {
+	private double clear(BlockPos pos) {
 		if (open(pos))
 			return 0;
-		return diggable(pos) ? 2 + Math.min(20, at(pos).getDestroySpeed(MC.level, pos)) : -1;
+		return !gentle && diggable(pos) ? 2 + Math.min(20, at(pos).getDestroySpeed(MC.level, pos)) : -1;
 	}
 
 	public static int buildingSlot() {
@@ -106,14 +118,15 @@ public final class Walker {
 	/** Near enough to work on the target from standing here. */
 	private boolean reaches(BlockPos feet) {
 		Vec3 eye = Vec3.atBottomCenterOf(feet).add(0, 1.62, 0);
-		return eye.distanceTo(Vec3.atCenterOf(target)) <= REACH && !feet.below().equals(target);
+		return eye.distanceTo(Vec3.atCenterOf(target)) <= REACH && !feet.below().equals(target)
+				&& (!gentle || !feet.equals(target) && !feet.above().equals(target));
 	}
 
 	private void plan() {
 		path.clear();
 		index = stuck = 0;
 		start = MC.player.blockPosition();
-		boolean blocks = buildingSlot() >= 0;
+		boolean blocks = !gentle && buildingSlot() >= 0;
 		PriorityQueue<Node> queue = new PriorityQueue<>((a, b) -> Double.compare(a.score, b.score));
 		Map<BlockPos, Double> best = new HashMap<>();
 		queue.add(new Node(start, null, 0, 0));
@@ -230,7 +243,7 @@ public final class Walker {
 			return Status.DONE;
 		if (breaking != null && open(breaking))
 			breaking = null;
-		if (at(target).isAir()) {
+		if (!gentle && at(target).isAir()) {
 			stop();
 			return Status.DONE;
 		}
@@ -252,6 +265,10 @@ public final class Walker {
 				}
 				plan();
 				return Status.WORKING;
+			}
+			if (gentle) {
+				stop();
+				return Status.DONE;
 			}
 			BlockHitResult ray = MC.level.clip(new ClipContext(MC.player.getEyePosition(), Vec3.atCenterOf(target),
 					ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, MC.player));
@@ -278,7 +295,7 @@ public final class Walker {
 		room.add(next);
 		for (BlockPos pos : room)
 			if (!open(pos)) {
-				if (!diggable(pos)) {
+				if (gentle || !diggable(pos)) {
 					stuck = STUCK + 1;
 					return Status.WORKING;
 				}
@@ -304,7 +321,7 @@ public final class Walker {
 			if (MC.player.getY() > next.getY() - 1 + 1.05 && open(next.below()))
 				place(next.below());
 		} else {
-			if (!floor(next.below()) && next.getY() == feet.getY() && open(next.below()) && buildingSlot() >= 0
+			if (!floor(next.below()) && next.getY() == feet.getY() && open(next.below()) && buildingSlot() >= 0 && !gentle
 					&& floor(feet.below())) {
 				press(false, false);
 				place(next.below());

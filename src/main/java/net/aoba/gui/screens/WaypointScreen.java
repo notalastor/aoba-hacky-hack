@@ -9,6 +9,7 @@ import net.aoba.utils.types.MouseButton;
 import net.aoba.Aoba;
 import net.aoba.gui.GuiManager;
 import net.aoba.gui.colors.Color;
+import net.aoba.gui.theme.Theme;
 import net.aoba.map.MapData;
 import net.aoba.map.MapSfx;
 import net.aoba.map.WaypointRenderer;
@@ -28,14 +29,14 @@ public class WaypointScreen extends Screen {
 	private static final int ENTER = InputConstants.KEY_RETURN, NUMPAD_ENTER = InputConstants.KEY_NUMPADENTER,
 			BACKSPACE = InputConstants.KEY_BACKSPACE, TAB = InputConstants.KEY_TAB;
 	private static final int PANEL = 300, ROW = 20, ROWS = 8;
-	private static final Shader DIM = Shader.solid(new Color(10, 2, 4, 170));
-	private static final Shader BACK = Shader.solid(new Color(18, 5, 8, 245));
-	private static final Shader ROW_BACK = Shader.solid(new Color(58, 13, 20, 200));
-	private static final Shader GOLD = Shader.solid(new Color(230, 180, 34));
-	private static final Shader CRIMSON = Shader.solid(new Color(193, 18, 31));
-	private static final Shader PINK = Shader.solid(new Color(255, 45, 117));
-	private static final Shader BONE = Shader.solid(new Color(244, 233, 220));
-	private static final Shader FADED = Shader.solid(new Color(150, 120, 115));
+	private final Shader DIM = Theme.solid(0xAA0A0506);
+	private final Shader BACK = Theme.solid(Theme.shade(0xF5170A0D, true));
+	private final Shader ROW_BACK = Theme.solid(Theme.shade(0xC82E1219, true));
+	private final Shader GOLD = Theme.solid(Theme.client(0));
+	private final Shader CRIMSON = Theme.solid(Theme.clientFill(0));
+	private final Shader PINK = Theme.solid(Theme.client(120));
+	private final Shader BONE = Theme.solid(0xFFF4EDE9);
+	private final Shader FADED = Theme.solid(0xFFA89A98);
 
 	private record Hit(float x, float y, float w, float h, Runnable action) {
 	}

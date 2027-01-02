@@ -51,6 +51,14 @@ final class CruiseFlight {
 		double dx = goalX + 0.5 - MC.player.getX(), dz = goalZ + 0.5 - MC.player.getZ();
 		double far = Math.hypot(dx, dz);
 
+		if (flown && MC.player.isInWater()) {
+			// No safe ground was in reach: get back to the surface before handing over.
+			MC.options.keyJump.setDown(true);
+			if (!MC.player.isUnderWater())
+				pilot.done("no safe ground, came down in water.");
+			return;
+		}
+
 		if (!MC.player.isFallFlying()) {
 			if (flown && MC.player.onGround()) {
 				pilot.done(far < 64 ? "arrived." : "on the ground, " + (int) far + " blocks short.");
@@ -99,7 +107,10 @@ final class CruiseFlight {
 		} else {
 			// Approach: circle down onto a safe spot.
 			if (spot == null || MC.player.tickCount % 40 == 0) {
-				BlockPos found = LandingSpots.find(goalX, goalZ, Math.max(MC.player.getBlockY(), 100), 40);
+				int top = Math.max(MC.player.getBlockY(), 100);
+				BlockPos found = LandingSpots.find(goalX, goalZ, top, 40);
+				if (found == null && spot == null)
+					found = LandingSpots.find(goalX, goalZ, top, 96);
 				if (found != null)
 					spot = found;
 			}
