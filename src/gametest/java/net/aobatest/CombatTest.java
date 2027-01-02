@@ -700,6 +700,18 @@ public class CombatTest implements FabricClientGameTest {
 					return new int[] { a, b };
 				});
 				log("printer " + t * 5 + "s stone " + count[0] + "/42 planks " + count[1] + "/42 at " + java.util.Arrays.toString(pos()));
+				log("printer state " + context.computeOnClient(c -> {
+					try {
+						Object ghost = Class.forName("fi.dy.masa.litematica.world.SchematicWorldHandler").getMethod("getSchematicWorld").invoke(null);
+						var lm = net.aoba.module.modules.world.printer.Litematica.areas();
+						return mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status") + " areas=" + lm
+								+ " ghost=" + ((net.minecraft.world.level.Level) ghost).getBlockState(new net.minecraft.core.BlockPos(2, 101, 0))
+								+ " wanted=" + ((java.util.List<?>) field(mm.autobuild, "wanted")).size()
+								+ " todo=" + ((java.util.Collection<?>) field(mm.autobuild, "todo")).size();
+					} catch (Exception e) {
+						return e + " " + e.getCause();
+					}
+				}));
 				if (t == 1)
 					shot("audit_printer");
 			}
