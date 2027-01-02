@@ -218,7 +218,7 @@ public class CombatTest implements FabricClientGameTest {
 		parts.put(new net.minecraft.core.BlockPos(4, 0, 6), "minecraft:chest[facing=south,type=left]");
 		parts.put(new net.minecraft.core.BlockPos(3, 0, 6), "minecraft:chest[facing=south,type=right]");
 		test("specials", () -> {
-			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("parts.litematic"), parts, 7, 1, 8));
+			context.runOnClient(c -> writeHouse(java.nio.file.Path.of("x").resolve("parts.litematic"), parts, 7, 1, 8));
 			cmd("fill -10 101 -10 14 110 14 air");
 			cmd("fill -10 100 -10 14 100 14 stone");
 			String[] items = { "candle 8", "sea_pickle 4", "snow 8", "flower_pot 1", "poppy 1", "dirt 4", "iron_hoe 1",
@@ -1090,7 +1090,7 @@ public class CombatTest implements FabricClientGameTest {
 		house.put(new net.minecraft.core.BlockPos(0, 1, 2), "minecraft:oak_door[facing=east,half=lower,hinge=left]");
 		house.put(new net.minecraft.core.BlockPos(0, 2, 2), "minecraft:oak_door[facing=east,half=upper,hinge=left]");
 		test("printer", () -> {
-			context.runOnClient(c -> writeHouse(net.aoba.module.modules.world.AutoBuild.folder().resolve("house.litematic"), house, 5, 3, 5));
+			context.runOnClient(c -> writeHouse(java.nio.file.Path.of("x").resolve("house.litematic"), house, 5, 3, 5));
 			cmd("fill -10 101 -10 14 110 10 air");
 			cmd("fill -10 100 -10 14 100 10 stone");
 			give(0, "cobblestone 64");
