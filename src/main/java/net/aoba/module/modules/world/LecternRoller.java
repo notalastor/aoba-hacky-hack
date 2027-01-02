@@ -50,7 +50,7 @@ public class LecternRoller extends Module implements KeyDownListener, TickListen
 	public LecternRoller() {
 		super("LecternRoller");
 		setCategory(Category.of("World"));
-		setDescription("Rerolls a librarian until your enchanted book shows up, then buys it.");
+		setDescription("Rerolls a librarian until one of your books shows up, buys it and crosses it off.");
 		addSetting(startKey);
 		addSetting(bookKey);
 	}
@@ -96,22 +96,32 @@ public class LecternRoller extends Module implements KeyDownListener, TickListen
 	public void buildPanel(Ui ui) {
 		loadBooks();
 		Config cfg = config();
-		Book target = books.stream().filter(book -> book.id().equals(cfg.enchantment)).findFirst().orElse(null);
-		ui.note("Book: " + (target == null ? cfg.enchantment : target.name()));
+		List<String> picked = cfg.wanted();
+		List<Book> chosen = books.stream().filter(book -> picked.contains(book.id())).toList();
+		ui.note(chosen.isEmpty() ? "Pick the books you want."
+				: "Wanted (" + chosen.size() + "): " + String.join(", ", chosen.stream().map(Book::name).toList()));
 		ui.field("search", "Search books", bookSearch, value -> bookSearch = value);
 		String query = bookSearch.trim().toLowerCase(Locale.ROOT);
-		List<Book> found = books.stream().filter(book -> book.name().toLowerCase(Locale.ROOT).contains(query)).toList();
-		for (Book book : found.subList(0, Math.min(BOOK_ROWS, found.size())))
-			ui.choice(book.id(), book.name(), book.id().equals(cfg.enchantment), () -> {
-				cfg.enchantment = book.id();
-				cfg.minLevel = Math.max(1, Math.min(cfg.minLevel, book.maxLevel()));
+		// Picked books first, so they are always in view to be taken off.
+		List<Book> found = books.stream().filter(book -> book.name().toLowerCase(Locale.ROOT).contains(query))
+				.sorted(Comparator.comparing((Book book) -> !picked.contains(book.id()))).toList();
+		int rows = query.isEmpty() ? Math.max(BOOK_ROWS, chosen.size()) : BOOK_ROWS;
+		for (Book book : found.subList(0, Math.min(rows, found.size())))
+			ui.choice(book.id(), book.name(), picked.contains(book.id()), () -> {
+				if (!picked.remove(book.id()))
+					picked.add(book.id());
 				cfg.save();
 			});
-		if (found.size() > BOOK_ROWS)
-			ui.note((found.size() - BOOK_ROWS) + " more. Type to narrow the list.");
-		int maxLevel = target == null ? 5 : target.maxLevel();
+		if (found.size() > rows)
+			ui.note((found.size() - rows) + " more. Type to narrow the list.");
+		if (!picked.isEmpty())
+			ui.button("clear", "Clear the list", () -> {
+				picked.clear();
+				cfg.save();
+			});
+		int maxLevel = chosen.stream().mapToInt(Book::maxLevel).max().orElse(5);
 		if (maxLevel > 1)
-			ui.slider("level", "Minimum level", 1, maxLevel, 1, cfg.minLevel, value -> {
+			ui.slider("level", "Minimum level", 1, maxLevel, 1, Math.min(cfg.minLevel, maxLevel), value -> {
 				cfg.minLevel = value.intValue();
 				cfg.save();
 			});

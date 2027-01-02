@@ -246,7 +246,9 @@ public final class VanillaSkin {
 					false, alpha);
 			if (path.contains("selected"))
 				block(graphics, x + 4, y + height - 3, width - 8, 2, true, alpha);
-		} else if (path.equals("widget/scroller_background"))
+		} else if (path.equals("recipe_book/button") || path.equals("recipe_book/button_highlighted"))
+			bookButton(graphics, x, y, width, height, lit, alpha);
+		else if (path.equals("widget/scroller_background"))
 			graphics.fill(x, y, x + width, y + height, fade(Theme.shade(0xC8120508, false), alpha));
 		else if (path.endsWith("scroller") || path.endsWith("scroller_disabled"))
 			block(graphics, x, y, width, height, !off, alpha);
@@ -278,6 +280,32 @@ public final class VanillaSkin {
 		else
 			return false;
 		return true;
+	}
+
+	/** The recipe book button: an open book drawn for a 20 by 18 button. */
+	private static void bookButton(GuiGraphicsExtractor graphics, int x, int y, int width, int height, boolean lit,
+			float alpha) {
+		panel(graphics, x, y, width, height, lit, false, false, alpha);
+		int left = x + width / 2 - 7, top = y + height / 2 - 5;
+		int page = fade(lit ? 0xFFFFF4E4 : 0xFFE8DCC8, alpha), ink = fade(Theme.shade(0xFF5A2A34, false), alpha);
+		// Two pages, dipping toward the spine.
+		graphics.fill(left + 1, top, left + 6, top + 8, page);
+		graphics.fill(left + 8, top, left + 13, top + 8, page);
+		graphics.fill(left + 6, top + 1, left + 8, top + 9, page);
+		for (int line = top + 2; line <= top + 6; line += 2) {
+			graphics.fill(left + 2, line, left + 5, line + 1, ink);
+			graphics.fill(left + 9, line, left + 12, line + 1, ink);
+		}
+		// The cover under and beside them, in the gradient.
+		for (int sx = 0; sx < 14; sx += 2) {
+			int color = fade(colour(left + sx, top, 255), alpha);
+			int drop = sx >= 6 && sx < 8 ? 1 : 0;
+			graphics.fill(left + sx, top + 8 + drop, left + sx + 2, top + 10 + drop, color);
+		}
+		graphics.fill(left, top + 1, left + 1, top + 8, fade(colour(left, top, 255), alpha));
+		graphics.fill(left + 13, top + 1, left + 14, top + 8, fade(colour(left + 13, top, 255), alpha));
+		graphics.fill(left + 6, top + 1, left + 8, top + 2, ink);
+		graphics.fill(left + 7, top + 2, left + 8, top + 9, ink);
 	}
 
 	/** Icons keep their shape and shading and take on the theme colour. */
