@@ -12,7 +12,10 @@ import java.nio.file.Path;
 
 /** config/lectern-roller.json, the same file the standalone Lectern Roller mod uses. */
 public final class Config {
+    /** The single book older versions saved; only read to fill {@link #books} the first time. */
     public String enchantment = "minecraft:mending";
+    /** Books still wanted. Each one is taken off once it has been bought. */
+    public java.util.List<String> books;
     public int minLevel = 1;
     public int minPrice = 1;
     public int maxPrice = 10;
@@ -34,7 +37,10 @@ public final class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lectern-roller.json");
 
-    public Target target() { return new Target(enchantment, minLevel, minPrice, maxPrice); }
+    public java.util.List<String> wanted() {
+        if (books == null) books = new java.util.ArrayList<>(java.util.List.of(enchantment));
+        return books;
+    }
 
     public java.util.OptionalLong seedOverride() {
         String s = worldSeed == null ? "" : worldSeed.trim();

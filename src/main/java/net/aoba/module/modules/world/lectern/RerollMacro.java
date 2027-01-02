@@ -46,7 +46,8 @@ import java.util.OptionalLong;
  *
  *  1. SYNC   a few rerolls so the predictor can find where the world's trade sequence is.
  *  2. ASK    once synced: tell the player the exact number of rerolls and ask for approval.
- *  3. ROLL   reroll until the wanted trade shows up, buy it (this locks the villager), stop.
+ *  3. ROLL   reroll until any wanted book shows up, buy it (this locks the villager), take it
+ *            off the list, stop. The next librarian then looks for the ones still left.
  *
  * Every real trade screen is checked, so a wrong prediction can only cost rerolls, never a wrong purchase.
  */
@@ -66,6 +67,12 @@ public final class RerollMacro {
     private boolean asking;               // a confirm screen is up; the macro is paused
 
     private Target goal;
+    /** Display names of the wanted books, and the one being bought. */
+    private final java.util.Map<String, String> names = new java.util.LinkedHashMap<>();
+    private String buying;
+    private int heldBefore;
+    /** Librarians already traded with: their offers can't be rerolled any more. */
+    private final java.util.Set<java.util.UUID> locked = new java.util.HashSet<>();
     private Planner planner;              // null = blind mode
     private boolean syncing;
     private BlockPos lecternPos;
@@ -131,7 +138,9 @@ public final class RerollMacro {
 
     private void begin(Minecraft mc) {
         LocalPlayer p = mc.player;
-        goal = cfg.target();
+        if (cfg.wanted().isEmpty()) { Compat.tell(mc, "Pick at least one book first (" + settingsKeyName.get() + ")."); return; }
+        goal = target(mc);
+        if (goal.books().isEmpty()) { Compat.tell(mc, "None of the picked books exist in this world."); return; }
 
         BlockPos lectern = nearestLectern(mc);
         if (lectern == null) { Compat.tell(mc, "No lectern within reach."); return; }
@@ -151,7 +160,7 @@ public final class RerollMacro {
         else if (seed.isEmpty()) why = "world seed unknown: press " + settingsKeyName.get() + " and type it into the World seed box";
         else planner = new Planner(loaded.model(), seed.getAsLong(), cfg.maxSearch);
 
-        String want = goal.enchantId() + " level " + goal.minLevel() + "+ for " + goal.minPrice() + "-" + goal.maxPrice() + " emeralds";
+        String want = describe();
         String funds = emeralds < goal.maxPrice() ? "\nWarning: you carry " + emeralds + " emeralds, less than your max price." : "";
         String msg;
         int b;
@@ -237,7 +246,9 @@ public final class RerollMacro {
         // 1. Is the wanted trade right here? (checked against the real offers, never the prediction)
         for (int i = 0; i < offers.size(); i++) {
             if (matches(offers.get(i))) {
-                Compat.tell(mc, "Found it after " + rolls + " rerolls. Buying to lock it...");
+                buying = wantedBook(offers.get(i));
+                heldBefore = held(p, buying) + (holds(menu.getCarried(), buying) ? 1 : 0);
+                Compat.tell(mc, "Found " + names.get(buying) + " after " + rolls + " rerolls. Buying to lock it...");
                 buyIndex = i; buyTicks = 0; buyClicked = false;
                 menu.setSelectionHint(i);
                 menu.tryMoveItems(i);
@@ -265,8 +276,7 @@ public final class RerollMacro {
                 p.closeContainer();
                 int need = c.getAsInt();
                 ask(mc, "Synced. Continue?",
-                        "Target: " + goal.enchantId() + " level " + goal.minLevel() + "+ for " + goal.minPrice() + "-"
-                                + goal.maxPrice() + " emeralds\nIt should appear in " + need + " more rerolls (+"
+                        "Target: " + describe() + "\nThe first of them should appear in " + need + " more rerolls (+"
                                 + cfg.predictionMargin + " margin), about " + minutes(need) + " min.\n"
                                 + "It will break and re-place your lectern " + (need + cfg.predictionMargin)
                                 + " more times at most, then buy the trade to lock it.",
@@ -320,39 +330,77 @@ public final class RerollMacro {
                 if (!menu.getSlot(i).hasItem()) { pickUpSlot(mc, menu.containerId, i, p); break; }
         }
         if (buyTicks >= 8) {
-            boolean have = isGoalBook(menu.getCarried()) || hasGoalBook(p);
+            boolean have = held(p, buying) + (holds(menu.getCarried(), buying) ? 1 : 0) > heldBefore;
             p.closeContainer();
-            stop(mc, have ? "Done: bought one book after " + rolls + " rerolls; the villager is locked."
-                          : "Clicked buy but no matching book is in your inventory. Check the villager manually.", false);
+            stop(mc, have ? bought(mc) : "Clicked buy but no matching book is in your inventory. Check the villager manually.",
+                    false);
         }
     }
 
     // ------------------------------------------------------------- matching
 
+    private Target target(Minecraft mc) {
+        var registry = mc.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        java.util.Map<String, Integer> lowest = new java.util.HashMap<>();
+        names.clear();
+        for (String id : cfg.wanted())
+            registry.listElements().filter(ref -> ref.key().identifier().toString().equals(id)).findFirst()
+                    .ifPresent(ref -> {
+                        // One level slider for all of them, so cap it at what each book goes up to.
+                        lowest.put(id, Math.min(cfg.minLevel, ref.value().getMaxLevel()));
+                        names.put(id, ref.value().description().getString());
+                    });
+        return new Target(lowest, cfg.minPrice, cfg.maxPrice);
+    }
+
+    private String describe() {
+        String books = String.join(", ", names.values());
+        return (names.size() > 1 ? "the first of " : "") + books
+                + (cfg.minLevel > 1 ? " (level " + cfg.minLevel + "+)" : "")
+                + " for " + goal.minPrice() + "-" + goal.maxPrice() + " emeralds";
+    }
+
+    /** Takes the bought book off the list and says what is left. */
+    private String bought(Minecraft mc) {
+        cfg.wanted().remove(buying);
+        cfg.save();
+        Villager v = villager(mc);
+        if (v != null) locked.add(v.getUUID());
+        String name = names.remove(buying);
+        String done = "Done: bought " + name + " after " + rolls + " rerolls. ";
+        return done + (cfg.wanted().isEmpty() ? "That was the last book on your list."
+                : "Left: " + String.join(", ", names.values()) + ". Go to the next librarian and press " + keyName.get() + ".");
+    }
+
     private boolean matches(MerchantOffer offer) {
+        return wantedBook(offer) != null;
+    }
+
+    /** The wanted enchantment this offer sells at a good price, or null. */
+    private String wantedBook(MerchantOffer offer) {
         ItemStack result = offer.getResult();
-        if (!result.is(Items.ENCHANTED_BOOK)) return false;
+        if (!result.is(Items.ENCHANTED_BOOK)) return null;
         ItemEnchantments ench = result.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         int price = offer.getBaseCostA().getCount();
         for (var h : ench.keySet()) {
             String id = h.unwrapKey().orElseThrow().identifier().toString();
-            if (goal.matches(id, ench.getLevel(h), price)) return true;
+            if (goal.matches(id, ench.getLevel(h), price)) return id;
         }
-        return false;
+        return null;
     }
 
-    private boolean hasGoalBook(LocalPlayer p) {
+    private static int held(LocalPlayer p, String id) {
+        int n = 0;
         for (int i = 0; i < p.getInventory().getContainerSize(); i++)
-            if (isGoalBook(p.getInventory().getItem(i))) return true;
-        return false;
+            if (holds(p.getInventory().getItem(i), id)) n++;
+        return n;
     }
 
-    private boolean isGoalBook(ItemStack s) {
+    private static boolean holds(ItemStack s, String id) {
         if (!s.is(Items.ENCHANTED_BOOK)) return false;
         ItemEnchantments ench = s.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         for (var h : ench.keySet())
-            if (h.unwrapKey().orElseThrow().identifier().toString().equals(goal.enchantId())
-                    && ench.getLevel(h) >= goal.minLevel()) return true;
+            if (h.unwrapKey().orElseThrow().identifier().toString().equals(id)) return true;
         return false;
     }
 
@@ -455,10 +503,11 @@ public final class RerollMacro {
         mc.player.connection.send(new ServerboundSetCarriedItemPacket(slot));
     }
 
-    private static Villager nearestVillager(Minecraft mc, BlockPos pos) {
+    private Villager nearestVillager(Minecraft mc, BlockPos pos) {
         Vec3 c = Vec3.atCenterOf(pos);
         return mc.level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(VILLAGER_SEARCH_RADIUS))
-                .stream().min(Comparator.comparingDouble(v -> v.distanceToSqr(c))).orElse(null);
+                .stream().filter(v -> !locked.contains(v.getUUID()))
+                .min(Comparator.comparingDouble(v -> v.distanceToSqr(c))).orElse(null);
     }
 
     private static BlockPos nearestLectern(Minecraft mc) {

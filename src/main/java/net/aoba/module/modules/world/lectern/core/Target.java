@@ -1,10 +1,16 @@
 package net.aoba.module.modules.world.lectern.core;
 
-/** What the player wants: an enchantment, a minimum level and a base emerald price range. */
-public record Target(String enchantId, int minLevel, int minPrice, int maxPrice) {
+import java.util.Map;
+
+/**
+ * What the player wants: any one of these enchantments (id to the lowest level that will do)
+ * within a base emerald price range.
+ */
+public record Target(Map<String, Integer> books, int minPrice, int maxPrice) {
     public boolean matches(String id, int level, int price) {
-        return id != null && id.equals(enchantId) && level >= minLevel
-                && price >= minPrice && price <= maxPrice;
+        if (id == null || price < minPrice || price > maxPrice) return false;
+        Integer lowest = books.get(id);
+        return lowest != null && level >= lowest;
     }
 
     public boolean matches(TradeModel.Offer o) {
