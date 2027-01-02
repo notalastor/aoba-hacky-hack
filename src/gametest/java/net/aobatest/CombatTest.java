@@ -795,7 +795,7 @@ public class CombatTest implements FabricClientGameTest {
 				glide(at[2] + at[3] * 9 / 63.0, at[1]);
 				context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
 				rec(3);
-				glide(at[2] + at[3] - 1, at[1]);
+				glide(at[2] + at[3] * 25 / 63.0, at[1]);
 				context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
 				rec(15);
 			}
@@ -809,7 +809,7 @@ public class CombatTest implements FabricClientGameTest {
 
 			boolean started = false;
 			int asked = 0;
-			for (int tick = 0; tick < 6000; tick++) {
+			for (int tick = 0; tick < 20000; tick++) {
 				boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
 				if (asking) {
 					if (++asked > 3) {
@@ -841,7 +841,7 @@ public class CombatTest implements FabricClientGameTest {
 				int rolls = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("rolls"));
 				int budget = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("budget"));
 				// The long middle stretch is the same loop over and over, so it is skimmed.
-				boolean skim = macro("syncing").equals("false") && rolls > 12 && budget - rolls > 6;
+				boolean skim = macro("syncing").equals("false") && rolls > 9 && budget - rolls > 6;
 				if (skim != fast) {
 					fast = skim;
 					nextFrame = videoTick + 2.0 / 3;
