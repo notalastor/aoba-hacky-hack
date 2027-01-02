@@ -103,8 +103,11 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	/** Where the walker is heading, and places it could not get to or work on from there. */
 	private BlockPos walkingTo;
 	private final java.util.Set<BlockPos> skipped = new java.util.HashSet<>();
-	/** Walked up to since the last block went down, so not worth walking to again yet. */
+	/** Walked up to from every side since the last block went down, so not worth another walk yet. */
 	private final java.util.Set<BlockPos> tried = new java.util.HashSet<>();
+	/** How many walks each block has had: one to wherever is closest, then one to each side. */
+	private final Map<BlockPos, Integer> walks = new java.util.HashMap<>();
+	private static final Direction[] SIDES = { null, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST };
 	/** The pass now collecting the blueprint, a slice per tick. */
 	private final List<Map.Entry<BlockPos, BlockState>> found = new ArrayList<>();
 	private List<Litematica.Area> areas = List.of();
@@ -138,6 +141,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		walkingTo = null;
 		skipped.clear();
 		tried.clear();
+		walks.clear();
 		wanted.clear();
 		goals.clear();
 		todo.clear();
@@ -255,7 +259,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		if (best == null)
 			return false;
 		walkingTo = best;
-		walker.approach(best);
+		// Doors, stairs and the like take their direction from where the player stands.
+		int walked = walks.merge(best, 1, Integer::sum);
+		walker.approach(best, SIDES[(walked - 1) % SIDES.length]);
 		status = "Walking to the next block. " + todo.size() + " left.";
 		return true;
 	}
@@ -682,6 +688,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		if (++skipAge > 600) {
 			skipAge = 0;
 			skipped.clear();
+			walks.clear();
 		}
 		if (--sincScan <= 0) {
 			sincScan = 10;
@@ -705,10 +712,8 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			Walker.Status result = walker.tick();
 			if (result == Walker.Status.WORKING)
 				return;
-			if (result == Walker.Status.FAILED)
-				skipped.add(walkingTo);
-			else
-				tried.add(walkingTo);
+			if (walks.getOrDefault(walkingTo, 0) >= SIDES.length)
+				(result == Walker.Status.FAILED ? skipped : tried).add(walkingTo);
 			walkingTo = null;
 			return;
 		}
@@ -766,6 +771,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			wait = delay.getValue().intValue();
 			status = todo.size() + " left.";
 			tried.clear();
+			walks.clear();
 			sincScan = Math.min(sincScan, 2);
 		}
 		target = null;
