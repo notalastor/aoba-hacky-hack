@@ -1,196 +1,165 @@
-[11:48:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Torch]
-[11:48:22] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Oak Door]
-[11:48:22] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -2.500000, 101.000000, 0.500000
-[11:48:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE setup failed java.lang.ClassNotFoundException: fi.dy.masa.malilib.interfaces.IMessageConsumer null
-[11:48:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
-[11:48:23] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 2
-[11:48:23] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 2 Chunks updated.
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
-[11:48:26] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoBuild: Blueprint found: 62 blocks to place.
-[11:48:28] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:28] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:28] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:28] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:30] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:30] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:30] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:31] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
-[11:48:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 5s left=51 status=Walking to the next block. 51 left.
-[11:48:31] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:31] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:33] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:33] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:33] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:33] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:37] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 10s left=34 status=34 left.
-[11:48:37] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:37] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:37] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:37] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
-[11:48:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:37] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
-[11:48:37] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
-[11:48:37] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 47 tasks detected --> checking Thread states
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:37] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:37] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:48:37] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
-[11:48:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:38] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
-[11:48:39] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:48:39] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:48:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 15s left=26 status=Walking to the next block. 26 left.
-[11:48:47] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2003ms or 40 ticks behind
-[11:48:47] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 20s left=26 status=Walking to the next block. 26 left.
-[11:48:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 25s left=26 status=Walking to the next block. 26 left.
-[11:48:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 30s left=26 status=Walking to the next block. 26 left.
-[11:49:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 35s left=26 status=Walking to the next block. 26 left.
-[11:49:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 40s left=26 status=Walking to the next block. 26 left.
-[11:49:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 45s left=26 status=Walking to the next block. 26 left.
-[11:49:16] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2003ms or 40 ticks behind
-[11:49:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 50s left=26 status=Walking to the next block. 26 left.
-[11:49:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 55s left=26 status=Walking to the next block. 26 left.
-[11:49:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 60s left=26 status=Walking to the next block. 26 left.
-[11:49:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House report CLOCKWISE_90 exact=36/63 9, 102, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 5, 103, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 6, 103, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 7, 103, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 8, 103, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 9, 103, -2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 6, 102, -1 want Block{minecraft:oak_log}[axis=x] got Block{minecraft:air} ; 8, 102, -1 want Block{minecraft:oak_stairs}[facing=east,half=bottom,shape=straight,waterlogged=false] got Block{minecraft:air} ; 8, 103, -1 want Block{minecraft:wall_torch}[facing=west] got Block{minecraft:air} ; 9, 103, -1 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 5, 102, 0 want Block{minecraft:oak_door}[facing=east,half=lower,hinge=left,open=false,powered=false] got Block{minecraft:air} ; 6, 102, 0 want Block{minecraft:oak_log}[axis=z] got Block{minecraft:air} ; 8, 102, 0 want Block{minecraft:furnace}[facing=west,lit=false] got Block{minecraft:air} ; 5, 103, 0 want Block{minecraft:oak_door}[facing=east,half=upper,hinge=left,open=false,powered=false] got Block{minecraft:air} ; 9, 103, 0 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 6, 102, 1 want Block{minecraft:oak_log}[axis=y] got Block{minecraft:air} ; 8, 102, 1 want Block{minecraft:repeater}[delay=3,facing=west,locked=false,powered=false] got Block{minecraft:air} ; 9, 103, 1 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 5, 102, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 6, 102, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 7, 102, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 9, 102, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 5, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 6, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 7, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 8, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 9, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 
-[11:49:30] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -4.500000, 105.000000, -5.500000
-[11:49:32] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tint
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Successfully filled 36 block(s)
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Removed 118 item(s) from player Player0
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
-[11:49:32] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
-[11:49:32] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
-[11:49:32] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
-[11:49:33] [Server thread/INFO] (Minecraft) System chat: No entity was found
-[11:49:33] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[11:49:36] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2024ms or 40 ticks behind
-[11:49:39] [Render thread/INFO] (SettingManager) Saving global config.
-[11:49:39] [Render thread/INFO] (SettingManager) Saving config default.
-[11:49:39] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
-[11:49:39] [Render thread/INFO] (litematica) [DEBUG] Removing the schematic world...
-[11:49:39] [Render thread/INFO] (litematica) [DEBUG] DataManager#reset() - log-out
-[11:49:39] [Render thread/INFO] (litematica) [DEBUG] EntityDataManager#reset() - log-out
-[11:49:39] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
-[11:49:39] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
-[11:49:39] [Server thread/INFO] (Minecraft) Stopping server
-[11:49:39] [Server thread/INFO] (Minecraft) Saving players
-[11:49:39] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
-[11:49:39] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
-[11:49:39] [Server thread/INFO] (Minecraft) Saving worlds
-[11:49:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[11:49:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[11:49:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[11:49:44] [Render thread/WARN] (Minecraft) Missing data pack tests
-[11:49:44] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
-[11:49:44] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
-[11:49:44] [Worker-Main-2/INFO] (Minecraft) Loaded 1866 advancements
-[11:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
-[11:49:49] [Render thread/INFO] (litematica) Stopping [2] Placement Manager Daemon threads
-[11:49:49] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:49:49] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
-[11:49:49] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
-[11:49:49] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
+[11:54:18] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:18] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:18] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:19] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[11:54:21] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6291ms or 125 ticks behind
+[11:54:21] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoBuild: Blueprint found: 62 blocks to place.
+[11:54:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:25] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[11:54:25] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[11:54:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:25] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[11:54:25] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[11:54:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:26] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:26] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:26] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[11:54:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 5s left=47 status=47 left.
+[11:54:30] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(2.542032783215916, 102.0, 0.5607559972625318) ground=true to=null skipped=3 idx=3 replans=0 stuck=1 path=[]
+[11:54:32] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[11:54:32] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[11:54:32] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:32] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:32] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[11:54:32] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[11:54:32] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:32] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:54:32] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[11:54:33] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[11:54:34] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:34] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:35] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:35] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:36] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:36] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 10s left=27 status=27 left.
+[11:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.500100442709265, 102.0, -0.40332207114578605) ground=true to=null skipped=3 idx=1 replans=0 stuck=1 path=[]
+[11:54:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:39] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:39] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:41] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:41] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:41] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:41] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:42] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:42] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:44] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 8566ms or 171 ticks behind
+[11:54:44] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:44] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 15s left=16 status=Walking to the next block. 16 left.
+[11:54:45] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(2.494970032790787, 103.0, 0.8433672963298942) ground=true to=BlockPos{x=1, y=102, z=2} skipped=7 idx=0 replans=0 stuck=3 path=[{x=2, y=103, z=1}]
+[11:54:48] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:48] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:48] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:48] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:48] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:48] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:50] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:54:50] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:54:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 20s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:54:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=9 idx=0 replans=0 stuck=1 path=[]
+[11:54:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 25s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:54:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=9 idx=0 replans=0 stuck=1 path=[]
+[11:55:01] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2193ms or 43 ticks behind
+[11:55:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 30s left=2 status=Walking to the next block. 2 left.
+[11:55:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=0 idx=0 replans=0 stuck=1 path=[]
+[11:55:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 35s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:55:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=2 idx=0 replans=0 stuck=1 path=[]
+[11:55:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 40s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:55:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=2 idx=0 replans=0 stuck=1 path=[]
+[11:55:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 45s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:55:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=2 idx=0 replans=0 stuck=1 path=[]
+[11:55:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 50s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:55:24] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=2 idx=0 replans=0 stuck=1 path=[]
+[11:55:28] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2001ms or 40 ticks behind
+[11:55:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 55s left=2 status=2 left. Move closer: the rest is too high or can't be reached.
+[11:55:29] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=null skipped=2 idx=0 replans=0 stuck=1 path=[]
+[11:55:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 60s left=2 status=Walking to the next block. 2 left.
+[11:55:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.7675843800475115, 103.0, 1.478204551936529) ground=true to=BlockPos{x=5, y=103, z=2} skipped=0 idx=0 replans=0 stuck=0 path=[]
+[11:55:34] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House report CLOCKWISE_90 exact=61/63 1, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 5, 103, 2 want Block{minecraft:oak_planks} got Block{minecraft:air} ; 
+[11:55:34] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -4.500000, 105.000000, -5.500000
+[11:55:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tint
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Killed 64 entities
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Successfully filled 58 block(s)
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Removed 94 item(s) from player Player0
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[11:55:36] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[11:55:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[11:55:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[11:55:38] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[11:55:38] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[11:55:48] [Render thread/INFO] (SettingManager) Saving global config.
+[11:55:48] [Render thread/INFO] (SettingManager) Saving config default.
+[11:55:48] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[11:55:48] [Render thread/INFO] (litematica) [DEBUG] Removing the schematic world...
+[11:55:48] [Render thread/INFO] (litematica) [DEBUG] DataManager#reset() - log-out
+[11:55:48] [Render thread/INFO] (litematica) [DEBUG] EntityDataManager#reset() - log-out
+[11:55:48] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[11:55:48] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[11:55:49] [Server thread/INFO] (Minecraft) Stopping server
+[11:55:49] [Server thread/INFO] (Minecraft) Saving players
+[11:55:49] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
+[11:55:49] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
+[11:55:49] [Server thread/INFO] (Minecraft) Saving worlds
+[11:55:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11:55:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11:55:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11:55:55] [Render thread/WARN] (Minecraft) Missing data pack tests
+[11:55:55] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[11:55:55] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[11:55:55] [Worker-Main-3/INFO] (Minecraft) Loaded 1866 advancements
+[11:56:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[11:56:02] [Render thread/INFO] (litematica) Stopping [2] Placement Manager Daemon threads
+[11:56:02] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:56:02] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[11:56:02] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[11:56:02] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
 
 java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
 	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
@@ -204,7 +173,7 @@ java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish
 	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
 	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[11:49:49] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
+[11:56:02] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
 
 net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
 	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
@@ -224,10 +193,10 @@ Caused by: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did
 	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
 	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[11:49:49] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
-[11:49:49] [Thread-1/INFO] (SettingManager) Saving global config.
-[11:49:49] [Thread-1/INFO] (SettingManager) Saving config default.
-2027-01-02T11:49:49.556529326Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[11:56:02] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[11:56:02] [Thread-1/INFO] (SettingManager) Saving global config.
+[11:56:02] [Thread-1/INFO] (SettingManager) Saving config default.
+2027-01-02T11:56:02.900807371Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
 
 > Task :runClientGameTest FAILED
 
@@ -277,6 +246,37 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClie
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$0(DefaultBuildLifecycleController.java:323)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$0(StateTransitionController.java:235)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:235)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
@@ -387,7 +387,7 @@ Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-
 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
+	... 61 more
 
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
@@ -396,5 +396,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 4m 13s
+BUILD FAILED in 5m 26s
 10 actionable tasks: 9 executed, 1 up-to-date
