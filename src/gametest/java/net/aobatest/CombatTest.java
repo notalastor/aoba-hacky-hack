@@ -737,6 +737,8 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("fill 2 101 -1 4 102 -1 bookshelf");
 			cmd("fill 2 101 1 4 102 1 bookshelf");
 			cmd("fill 4 101 0 4 102 0 bookshelf");
+			cmd("setblock 2 102 -1 glass");
+			cmd("setblock 2 102 1 glass");
 			cmd("setblock 3 103 0 oak_slab[type=top]");
 			cmd("setblock 2 103 0 oak_slab[type=top]");
 			cmd("setblock 2 103 -1 lantern");
@@ -797,7 +799,7 @@ public class CombatTest implements FabricClientGameTest {
 				context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
 				rec(15);
 			}
-			at = seek("start");
+			at = seek("LecternRoller/start");
 			if (at != null) {
 				glide(at[0], at[1]);
 				rec(6);
