@@ -651,6 +651,10 @@ public class CombatTest implements FabricClientGameTest {
 				context.waitTicks(20);
 				shot("audit_gradient" + i);
 			}
+			px(724, 560, InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(20);
+			shot("audit_gradient_reset");
+			log("reset " + context.computeOnClient(c -> net.aoba.gui.theme.Theme.clientHueA.getValue() + " linked=" + net.aoba.gui.theme.Theme.linked.getValue()));
 			context.runOnClient(c -> c.gui.setScreen(null));
 		});
 	}
