@@ -1,0 +1,400 @@
+[12:06:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[12:06:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[12:06:23] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 2
+[12:06:23] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 2 Chunks updated.
+[12:06:24] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:24] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:24] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:24] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:24] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:24] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:25] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[12:06:26] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoBuild: Blueprint found: 62 blocks to place.
+[12:06:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:27] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:27] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:30] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2022ms or 40 ticks behind
+[12:06:30] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:30] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:31] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:31] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[12:06:31] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:31] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:31] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:31] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:31] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:31] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:31] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:31] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[12:06:31] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:31] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:31] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:31] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 5s left=45 status=45 left.
+[12:06:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(1.4993961781251381, 102.0, 1.582776302744812) ground=true to=null skipped=0 idx=2 replans=0 stuck=1 path=[]
+[12:06:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:38] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:38] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:38] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:38] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[12:06:38] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[12:06:38] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[12:06:38] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:06:38] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:38] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[12:06:38] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:38] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:39] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[12:06:40] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:40] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:42] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:42] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 10s left=26 status=Walking to the next block. 26 left.
+[12:06:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.256895415177177, 102.0, 1.4999997881150895) ground=true to=BlockPos{x=4, y=102, z=1} skipped=0 idx=0 replans=0 stuck=2 path=[{x=3, y=102, z=1}]
+[12:06:44] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:44] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:44] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:44] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:46] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:46] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:46] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:46] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:47] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:47] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 15s left=16 status=Walking to the next block. 16 left.
+[12:06:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.4845028393203, 101.41999998688698, -2.6619290660528105) ground=false to=BlockPos{x=5, y=102, z=2} skipped=0 idx=0 replans=0 stuck=1 path=[{x=4, y=102, z=-2}, {x=4, y=103, z=-1}, {x=4, y=103, z=0}, {x=4, y=103, z=1}]
+[12:06:51] [Server thread/INFO] (Minecraft) Player Player0 standing on air - force-sending blocks below
+[12:06:51] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6733ms or 134 ticks behind
+[12:06:54] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:54] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 20s left=4 status=Walking to the next block. 4 left.
+[12:06:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(1.883797420738253, 103.0, 1.4995889087869494) ground=true to=BlockPos{x=1, y=103, z=1} skipped=0 idx=0 replans=0 stuck=2 path=[{x=2, y=103, z=1}]
+[12:06:55] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:55] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:56] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:06:56] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:06:57] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoBuild: finished.
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 25s left=0 status=Finished.
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(2.4902670220231826, 103.0, -0.41195968313509296) ground=true to=null skipped=0 idx=2 replans=0 stuck=1 path=[]
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House report CLOCKWISE_90 exact=63/63 
+[12:07:00] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to -4.500000, 105.000000, -5.500000
+[12:07:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tint
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Successfully filled 60 block(s)
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Removed 92 item(s) from player Player0
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[12:07:02] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[12:07:02] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[12:07:02] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[12:07:03] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[12:07:03] [Render thread/WARN] (Sodium-VertexConsumerTracker) Class net.aoba.rendering.QuadCapture does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[12:07:12] [Render thread/INFO] (SettingManager) Saving global config.
+[12:07:12] [Render thread/INFO] (SettingManager) Saving config default.
+[12:07:12] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[12:07:12] [Render thread/INFO] (litematica) [DEBUG] Removing the schematic world...
+[12:07:12] [Render thread/INFO] (litematica) [DEBUG] DataManager#reset() - log-out
+[12:07:12] [Render thread/INFO] (litematica) [DEBUG] EntityDataManager#reset() - log-out
+[12:07:12] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[12:07:12] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[12:07:12] [Server thread/INFO] (Minecraft) Stopping server
+[12:07:12] [Server thread/INFO] (Minecraft) Saving players
+[12:07:12] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
+[12:07:12] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
+[12:07:12] [Server thread/INFO] (Minecraft) Saving worlds
+[12:07:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[12:07:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[12:07:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[12:07:17] [Render thread/WARN] (Minecraft) Missing data pack tests
+[12:07:17] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[12:07:17] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[12:07:18] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
+[12:07:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[12:07:23] [Render thread/INFO] (litematica) Stopping [2] Placement Manager Daemon threads
+[12:07:23] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:07:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[12:07:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:23] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[12:07:24] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
+
+java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:07:24] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
+
+net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:519)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:07:24] [Thread-1/INFO] (AobaClient) [Aoba] Shutting down
+[12:07:24] [Thread-1/INFO] (SettingManager) Saving global config.
+[12:07:24] [Thread-1/INFO] (SettingManager) Saving config default.
+2027-01-02T12:07:24.183986146Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+
+> Task :runClientGameTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+> Process 'command 'xvfb-run'' finished with non-zero exit value 1
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$0(DefaultBuildLifecycleController.java:323)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$0(StateTransitionController.java:235)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:235)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
+	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
+	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
+	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
+	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
+	at net.fabricmc.loom.task.AbstractRunTask.execWithXvfb(AbstractRunTask.java:305)
+	at net.fabricmc.loom.task.AbstractRunTask.execInternal(AbstractRunTask.java:281)
+	at net.fabricmc.loom.task.AbstractRunTask.exec(AbstractRunTask.java:254)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 61 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4m 1s
+10 actionable tasks: 9 executed, 1 up-to-date

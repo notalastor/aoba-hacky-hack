@@ -1,0 +1,29 @@
+[12:05:20] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[12:05:31] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START house NONE
+[12:05:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 5s left=45 status=45 left.
+[12:05:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(1.4993961781251381, 102.0, 1.582776302744812) ground=true to=null skipped=0 idx=2 replans=0 stuck=1 path=[]
+[12:05:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 10s left=26 status=Walking to the next block. 26 left.
+[12:05:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.49995848151596, 102.0, 0.359453201626046) ground=true to=null skipped=0 idx=1 replans=0 stuck=1 path=[]
+[12:06:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 15s left=19 status=Walking to the next block. 19 left.
+[12:06:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(3.5007996674096926, 103.0, -0.2804000213235617) ground=true to=BlockPos{x=2, y=102, z=-1} skipped=0 idx=1 replans=0 stuck=4 path=[{x=3, y=103, z=-1}, {x=3, y=103, z=0}]
+[12:06:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 20s left=15 status=Walking to the next block. 15 left.
+[12:06:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(0.11918377277147152, 101.0, 1.4998552674409138) ground=true to=BlockPos{x=5, y=102, z=2} skipped=0 idx=0 replans=0 stuck=0 path=[{x=1, y=102, z=1}, {x=2, y=103, z=1}, {x=3, y=103, z=1}, {x=4, y=103, z=1}]
+[12:06:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 25s left=3 status=Walking to the next block. 3 left.
+[12:06:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.5013658366175635, 104.02442408821369, 2.0551238652464163) ground=false to=BlockPos{x=5, y=103, z=2} skipped=0 idx=2 replans=0 stuck=8 path=[{x=4, y=103, z=0}, {x=4, y=103, z=1}, {x=4, y=104, z=2}]
+[12:06:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House NONE 30s left=0 status=Finished.
+[12:06:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(5.515918826877684, 104.0, -0.43996033708406135) ground=true to=null skipped=0 idx=6 replans=0 stuck=1 path=[]
+[12:06:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House report NONE exact=63/63 
+[12:06:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START house CLOCKWISE_90
+[12:06:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 5s left=45 status=45 left.
+[12:06:35] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(1.4993961781251381, 102.0, 1.582776302744812) ground=true to=null skipped=0 idx=2 replans=0 stuck=1 path=[]
+[12:06:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 10s left=26 status=Walking to the next block. 26 left.
+[12:06:42] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.256895415177177, 102.0, 1.4999997881150895) ground=true to=BlockPos{x=4, y=102, z=1} skipped=0 idx=0 replans=0 stuck=2 path=[{x=3, y=102, z=1}]
+[12:06:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 15s left=16 status=Walking to the next block. 16 left.
+[12:06:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(4.4845028393203, 101.41999998688698, -2.6619290660528105) ground=false to=BlockPos{x=5, y=102, z=2} skipped=0 idx=0 replans=0 stuck=1 path=[{x=4, y=102, z=-2}, {x=4, y=103, z=-1}, {x=4, y=103, z=0}, {x=4, y=103, z=1}]
+[12:06:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 20s left=4 status=Walking to the next block. 4 left.
+[12:06:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(1.883797420738253, 103.0, 1.4995889087869494) ground=true to=BlockPos{x=1, y=103, z=1} skipped=0 idx=0 replans=0 stuck=2 path=[{x=2, y=103, z=1}]
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House CLOCKWISE_90 25s left=0 status=Finished.
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House dbg pos=(2.4902670220231826, 103.0, -0.41195968313509296) ground=true to=null skipped=0 idx=2 replans=0 stuck=1 path=[]
+[12:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE R House report CLOCKWISE_90 exact=63/63 
+[12:07:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tint
+[12:07:23] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
