@@ -1061,8 +1061,10 @@ public class CombatTest implements FabricClientGameTest {
 								String.class, boolean.class, boolean.class).invoke(null, loaded, origin, "house", true, true);
 						manager.getClass().getMethod("addSchematicPlacement", placementClass, boolean.class).invoke(manager, placement, false);
 						if (!turn.equals("NONE"))
+							rotate(placementClass).invoke(placement, net.minecraft.world.level.block.Rotation.valueOf(turn), null);
+						if (false)
 							placementClass.getMethod("setRotation", net.minecraft.world.level.block.Rotation.class,
-									Class.forName("fi.dy.masa.malilib.interfaces.IMessageConsumer")).invoke(placement,
+									consumer(placementClass)).invoke(placement,
 											net.minecraft.world.level.block.Rotation.valueOf(turn), null);
 					} catch (Exception e) {
 						log("setup failed " + e + " " + e.getCause());
@@ -1074,6 +1076,13 @@ public class CombatTest implements FabricClientGameTest {
 					context.waitTicks(100);
 					r("House " + turn + " " + t * 5 + "s left=" + context.computeOnClient(c -> ((java.util.Collection<?>) field(mm.autobuild, "todo")).size())
 							+ " status=" + field(mm.autobuild, "status"));
+					r("House dbg " + context.computeOnClient(c -> {
+						Object w = field(mm.autobuild, "walker");
+						return "pos=" + c.player.position() + " ground=" + c.player.onGround() + " to=" + field(mm.autobuild, "walkingTo")
+								+ " skipped=" + ((java.util.Collection<?>) field(mm.autobuild, "skipped")).size()
+								+ " idx=" + field(w, "index") + " replans=" + field(w, "replans") + " stuck=" + field(w, "stuck")
+								+ " path=" + field(w, "path").toString().replace("BlockPos", "");
+					}));
 				}
 				r("House report " + turn + " " + context.computeOnClient(c -> {
 					try {
@@ -1103,6 +1112,17 @@ public class CombatTest implements FabricClientGameTest {
 				off(mm.autobuild);
 			});
 		}
+	}
+
+	private static java.lang.reflect.Method rotate(Class<?> placement) {
+		for (var method : placement.getMethods())
+			if (method.getName().equals("setRotation") && method.getParameterCount() == 2)
+				return method;
+		throw new IllegalStateException("no setRotation");
+	}
+
+	private static Class<?> consumer(Class<?> placement) {
+		return rotate(placement).getParameterTypes()[1];
 	}
 
 	private void eat() {
