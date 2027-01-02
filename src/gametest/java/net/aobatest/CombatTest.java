@@ -639,15 +639,17 @@ public class CombatTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			px(700, 123, InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(20);
-			shot("audit_settings");
+			px(744, 218, InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(20);
+			shot("audit_gradient0");
 			for (int i = 1; i <= 3; i++) {
 				context.getInput().setCursorPos(700, 450);
-				for (int k = 0; k < 6; k++) {
+				for (int k = 0; k < 5; k++) {
 					context.getInput().scroll(-1);
 					context.waitTicks(1);
 				}
 				context.waitTicks(20);
-				shot("audit_settings" + i);
+				shot("audit_gradient" + i);
 			}
 			context.runOnClient(c -> c.gui.setScreen(null));
 		});

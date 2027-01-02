@@ -1,5 +1,0 @@
-[07:52:07] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
-[07:52:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START worldmapscreen
-[07:52:36] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE fly [autopilot_mode=Normal, autopilot_x=250, autopilot_z=-40, autopilot_overworld=false, autopilot_height=200.0, autopilot_pitch_min=180.0, autopilot_pitch_max=260.0, autopilot_takeoff=true, autopilot_report=true, autopilot_search=false, autopilot_saving=BALANCED]
-[07:52:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START colors
-[07:53:22] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
