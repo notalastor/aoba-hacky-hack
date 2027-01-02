@@ -605,112 +605,115 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void batch() {
 		var mm = m();
-		test("maps", () -> {
+		test("worldmapscreen", () -> {
+			arena();
 			context.runOnClient(c -> {
 				mm.worldmap.state.setValue(true);
 				mm.privacy.state.setValue(false);
-				var gui = net.aoba.Aoba.getInstance().guiManager;
-				gui.minimapHud.activated.setValue(true);
-				gui.inputHud.activated.setValue(true);
-				gui.coordsHud.activated.setValue(true);
+				c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap));
 			});
 			context.waitTicks(60);
-			shot("audit_minimap");
-			context.runOnClient(c -> mm.worldmap.round.setValue(false));
-			context.waitTicks(20);
-			shot("audit_minimap_square");
-			context.runOnClient(c -> c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap)));
-			context.waitTicks(40);
 			shot("audit_map");
-			int w = context.computeOnClient(c -> c.gui.screen().width), h = context.computeOnClient(c -> c.gui.screen().height);
-			r("Maps screen " + w + "x" + h);
-			// X box, type, Z box, type.
-			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
-			context.getInput().typeChars("600");
-			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
-			context.getInput().typeChars("-40");
+			context.runOnClient(c -> c.gui.setScreen(null));
 			context.waitTicks(5);
-			r("Maps typed x=" + context.computeOnClient(c -> mm.autopilot.targetX() + " z=" + mm.autopilot.targetZ()));
-			// Pitch40 then back to Normal.
-			gui(w - 6 - 176 + 125, 28 + 7 + 13 + 18 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
-			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
-			gui(w - 6 - 176 + 40, 28 + 7 + 13 + 18 + 7, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
-			r("Maps mode=" + context.computeOnClient(c -> mm.autopilot.mode().name()));
-			shot("audit_map_typed");
-			// Open the first card, then the wheel scrolls the panel.
-			context.getInput().setCursorPos(10, 10);
-			context.runOnClient(c -> {
-				Object screen = c.gui.screen();
-				@SuppressWarnings("unchecked")
-				java.util.Set<String> open = (java.util.Set<String>) field(screen, "expanded");
-				open.add("AutoPilot");
-				open.add("ChunkTrails");
-			});
-			context.waitTicks(10);
-			shot("audit_map_cards");
-			double g = context.computeOnClient(c -> (double) c.getWindow().getGuiScale());
-			context.getInput().setCursorPos((w - 90) * g, h / 2 * g);
-			context.getInput().scroll(-40);
-			context.waitTicks(10);
-			shot("audit_map_scrolled");
-			gui(w / 3, h / 2, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT);
-			shot("audit_map_menu");
-			context.runOnClient(c -> mm.privacy.state.setValue(true));
-			context.runOnClient(c -> set(mm.privacy, "privacy_letters", true));
-			context.waitTicks(20);
-			shot("audit_map_letters");
-			context.setScreen(() -> null);
-			context.waitTicks(10);
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
-			context.waitTicks(20);
-			shot("audit_letters_f3");
-			context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F3);
-			r("Letters coords=" + context.computeOnClient(c -> net.aoba.module.modules.render.Privacy.coords(c.player.blockPosition())));
-			context.runOnClient(c -> mm.privacy.state.setValue(false));
 		});
-		for (String mode : new String[] { "Normal", "Pitch40" }) {
-			test("pilot " + mode, () -> {
-				cmd("gamemode survival @a[name=!Dummy]");
-				cmd("clear @a[name=!Dummy]");
-				cmd("item replace entity @a[name=!Dummy] armor.chest with elytra");
-				cmd("give @a[name=!Dummy] firework_rocket[fireworks={flight_duration:2}] 64");
-				cmd("effect give @a[name=!Dummy] resistance 200 4 true");
-				cmd("tp @a[name=!Dummy] 0.5 101 0.5 -90 0");
-				context.waitTicks(20);
-				context.runOnClient(c -> {
-					set(mm.autopilot, "autopilot_mode", net.aoba.module.modules.movement.AutoPilot.FlightMode.valueOf(mode));
-					set(mm.autopilot, "autopilot_height", 130f);
-					set(mm.autopilot, "autopilot_pitch_min", 130f);
-					set(mm.autopilot, "autopilot_pitch_max", 170f);
-					mm.autopilot.flyTo(250, 20);
-				});
-				for (int i = 0; i < 30 && context.computeOnClient(c -> mm.autopilot.state.getValue()); i++) {
-					context.waitTicks(40);
-					r("Pilot " + mode + " " + context.computeOnClient(c -> c.player.blockPosition().toShortString()
-							+ " flying=" + c.player.isFallFlying() + " hp=" + c.player.getHealth() + " vel=" + c.player.getDeltaMovement()
-							+ " loaded=" + c.level.hasChunk(c.player.getBlockX() >> 4, c.player.getBlockZ() >> 4) + " below="
-							+ c.level.getBlockState(c.player.blockPosition().below()).getBlock() + " floor="
-							+ c.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.player.getBlockX(), c.player.getBlockZ())
-							+ " status=" + mm.autopilot.status()));
-				}
-				shot("audit_pilot_" + mode);
-				off(mm.autopilot);
+		test("colors", () -> {
+			context.runOnClient(c -> {
+				net.aoba.gui.theme.Theme.clientHueA.setValue(120f);
+				net.aoba.gui.theme.Theme.linked.setValue(false);
+				c.gui.setScreen(new net.aoba.gui.screens.AobaClickScreen());
 			});
-		}
-		test("reload", () -> {
+			context.waitTicks(40);
+			shot("audit_menu");
+			context.runOnClient(c -> c.gui.setScreen(null));
+		});
+		test("printer", () -> {
+			arena();
+			kit("stone 64", "oak_planks 64");
 			context.runOnClient(c -> {
 				try {
-					net.aoba.managers.SettingManager.saveSettings();
+					java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("lm");
+					var root = new net.minecraft.nbt.CompoundTag();
+					root.putInt("MinecraftDataVersion", net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version());
+					root.putInt("Version", 7);
+					root.putInt("SubVersion", 1);
+					int sx = 14, sy = 2, sz = 3, n = sx * sy * sz;
+					var size = vec(sx, sy, sz);
+					var meta = new net.minecraft.nbt.CompoundTag();
+					meta.putString("Name", "t");
+					meta.put("EnclosingSize", size);
+					meta.putInt("RegionCount", 1);
+					meta.putInt("TotalVolume", n);
+					meta.putInt("TotalBlocks", n);
+					root.put("Metadata", meta);
+					var region = new net.minecraft.nbt.CompoundTag();
+					region.put("Position", vec(0, 0, 0));
+					region.put("Size", vec(sx, sy, sz));
+					var palette = new net.minecraft.nbt.ListTag();
+					for (String name : new String[] { "minecraft:air", "minecraft:stone", "minecraft:oak_planks" }) {
+						var entry = new net.minecraft.nbt.CompoundTag();
+						entry.putString("Name", name);
+						palette.add(entry);
+					}
+					region.put("BlockStatePalette", palette);
+					long[] data = new long[(n * 2 + 63) / 64];
+					for (int k = 0; k < n; k++) {
+						long value = k < sx * sz ? 1 : 2;
+						data[k * 2 / 64] |= value << (k * 2 % 64);
+					}
+					region.putLongArray("BlockStates", data);
+					for (String list : new String[] { "TileEntities", "Entities", "PendingBlockTicks", "PendingFluidTicks" })
+						region.put(list, new net.minecraft.nbt.ListTag());
+					var regions = new net.minecraft.nbt.CompoundTag();
+					regions.put("t", region);
+					root.put("Regions", regions);
+					net.minecraft.nbt.NbtIo.writeCompressed(root, dir.resolve("t.litematic"));
+
+					String base = "fi.dy.masa.litematica.";
+					Class<?> schematic = Class.forName(base + "schematic.LitematicaSchematic");
+					Object loaded = schematic.getMethod("createFromFile", java.nio.file.Path.class, String.class)
+							.invoke(null, dir, "t.litematic");
+					log("schematic " + loaded);
+					Object manager = Class.forName(base + "data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
+					Object placement = Class.forName(base + "schematic.placement.SchematicPlacement")
+							.getMethod("createFor", schematic, net.minecraft.core.BlockPos.class, String.class, boolean.class, boolean.class)
+							.invoke(null, loaded, new net.minecraft.core.BlockPos(2, 101, -1), "t", true, true);
+					manager.getClass().getMethod("addSchematicPlacement", placement.getClass(), boolean.class)
+							.invoke(manager, placement, false);
 				} catch (Exception e) {
-					throw new RuntimeException(e);
+					log("setup failed " + e + " " + e.getCause());
 				}
-				net.aoba.managers.SettingManager.loadSettings();
 			});
-			context.waitTicks(20);
-			relog.run();
-			context.waitTicks(100);
-			r("reload done");
+			context.waitTicks(60);
+			context.runOnClient(c -> mm.autobuild.state.setValue(true));
+			for (int t = 1; t <= 8; t++) {
+				context.waitTicks(100);
+				int[] count = context.computeOnClient(c -> {
+					int a = 0, b = 0;
+					for (int x = 2; x < 16; x++)
+						for (int z = -1; z < 2; z++) {
+							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 101, z)).is(net.minecraft.world.level.block.Blocks.STONE))
+								a++;
+							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 102, z)).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS))
+								b++;
+						}
+					return new int[] { a, b };
+				});
+				log("printer " + t * 5 + "s stone " + count[0] + "/42 planks " + count[1] + "/42 at " + java.util.Arrays.toString(pos()));
+				if (t == 1)
+					shot("audit_printer");
+			}
+			shot("audit_printer_end");
+			context.runOnClient(c -> mm.autobuild.state.setValue(false));
 		});
+	}
+
+	private static net.minecraft.nbt.CompoundTag vec(int x, int y, int z) {
+		var tag = new net.minecraft.nbt.CompoundTag();
+		tag.putInt("x", x);
+		tag.putInt("y", y);
+		tag.putInt("z", z);
+		return tag;
 	}
 
 	private void newCombat() {
