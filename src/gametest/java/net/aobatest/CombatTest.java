@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.aoba.Aoba;
@@ -613,7 +614,19 @@ public class CombatTest implements FabricClientGameTest {
 				c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap));
 			});
 			context.waitTicks(60);
-			shot("audit_map");
+			px(1079, 248, InputConstants.MOUSE_BUTTON_LEFT);
+			context.getInput().typeChars("250");
+			px(1079, 295, InputConstants.MOUSE_BUTTON_LEFT);
+			context.getInput().typeChars("-40");
+			context.waitTicks(10);
+			shot("audit_map_typed");
+			log("fly " + context.computeOnClient(c -> mm.autopilot.getSettings().stream().filter(x -> x.ID.startsWith("autopilot_")).map(x -> x.ID + "=" + x.getValue()).toList().toString()));
+			px(300, 350, InputConstants.MOUSE_BUTTON_RIGHT);
+			shot("audit_map_menu");
+			px(600, 600, InputConstants.MOUSE_BUTTON_LEFT);
+			px(1079, 500, InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(30);
+			shot("audit_map_expand");
 			context.runOnClient(c -> c.gui.setScreen(null));
 			context.waitTicks(5);
 		});
@@ -624,104 +637,27 @@ public class CombatTest implements FabricClientGameTest {
 				c.gui.setScreen(new net.aoba.gui.screens.AobaClickScreen());
 			});
 			context.waitTicks(40);
-			shot("audit_menu");
+			px(700, 123, InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(20);
+			shot("audit_settings");
+			for (int i = 1; i <= 3; i++) {
+				context.getInput().setCursorPos(700, 450);
+				for (int k = 0; k < 6; k++) {
+					context.getInput().scroll(-1);
+					context.waitTicks(1);
+				}
+				context.waitTicks(20);
+				shot("audit_settings" + i);
+			}
 			context.runOnClient(c -> c.gui.setScreen(null));
 		});
-		test("printer", () -> {
-			arena();
-			kit("stone 64", "oak_planks 64");
-			context.runOnClient(c -> {
-				try {
-					java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("lm");
-					var root = new net.minecraft.nbt.CompoundTag();
-					root.putInt("MinecraftDataVersion", net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version());
-					root.putInt("Version", 7);
-					root.putInt("SubVersion", 1);
-					int sx = 14, sy = 2, sz = 3, n = sx * sy * sz;
-					var size = vec(sx, sy, sz);
-					var meta = new net.minecraft.nbt.CompoundTag();
-					meta.putString("Name", "t");
-					meta.put("EnclosingSize", size);
-					meta.putInt("RegionCount", 1);
-					meta.putInt("TotalVolume", n);
-					meta.putInt("TotalBlocks", n);
-					root.put("Metadata", meta);
-					var region = new net.minecraft.nbt.CompoundTag();
-					region.put("Position", vec(0, 0, 0));
-					region.put("Size", vec(sx, sy, sz));
-					var palette = new net.minecraft.nbt.ListTag();
-					for (String name : new String[] { "minecraft:air", "minecraft:stone", "minecraft:oak_planks" }) {
-						var entry = new net.minecraft.nbt.CompoundTag();
-						entry.putString("Name", name);
-						palette.add(entry);
-					}
-					region.put("BlockStatePalette", palette);
-					long[] data = new long[(n * 2 + 63) / 64];
-					for (int k = 0; k < n; k++) {
-						long value = k < sx * sz ? 1 : 2;
-						data[k * 2 / 64] |= value << (k * 2 % 64);
-					}
-					region.putLongArray("BlockStates", data);
-					for (String list : new String[] { "TileEntities", "Entities", "PendingBlockTicks", "PendingFluidTicks" })
-						region.put(list, new net.minecraft.nbt.ListTag());
-					var regions = new net.minecraft.nbt.CompoundTag();
-					regions.put("t", region);
-					root.put("Regions", regions);
-					net.minecraft.nbt.NbtIo.writeCompressed(root, dir.resolve("t.litematic"));
+	}
 
-					String base = "fi.dy.masa.litematica.";
-					Class<?> schematic = Class.forName(base + "schematic.LitematicaSchematic");
-					Object loaded = schematic.getMethod("createFromFile", java.nio.file.Path.class, String.class)
-							.invoke(null, dir, "t.litematic");
-					log("schematic " + loaded);
-					Object manager = Class.forName(base + "data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
-					Object placement = Class.forName(base + "schematic.placement.SchematicPlacement")
-							.getMethod("createFor", schematic, net.minecraft.core.BlockPos.class, String.class, boolean.class, boolean.class)
-							.invoke(null, loaded, new net.minecraft.core.BlockPos(-4, 101, 2), "t", true, true);
-					manager.getClass().getMethod("addSchematicPlacement", placement.getClass(), boolean.class)
-							.invoke(manager, placement, false);
-				} catch (Exception e) {
-					log("setup failed " + e + " " + e.getCause());
-				}
-			});
-			context.waitTicks(60);
-			context.runOnClient(c -> mm.autobuild.state.setValue(true));
-			for (int t = 1; t <= 8; t++) {
-				context.waitTicks(100);
-				int[] count = context.computeOnClient(c -> {
-					int a = 0, b = 0;
-					for (int x = -4; x < 10; x++)
-						for (int z = 2; z < 5; z++) {
-							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 101, z)).is(net.minecraft.world.level.block.Blocks.STONE))
-								a++;
-							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 102, z)).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS))
-								b++;
-						}
-					return new int[] { a, b };
-				});
-				log("printer " + t * 5 + "s stone " + count[0] + "/42 planks " + count[1] + "/42 at " + java.util.Arrays.toString(pos()));
-				log("printer state " + context.computeOnClient(c -> {
-					try {
-						Object ghost = Class.forName("fi.dy.masa.litematica.world.SchematicWorldHandler").getMethod("getSchematicWorld").invoke(null);
-						var lm = net.aoba.module.modules.world.printer.Litematica.areas();
-						Object mgr = Class.forName("fi.dy.masa.litematica.data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
-						return "placements=" + mgr.getClass().getMethod("getAllSchematicsPlacements").invoke(mgr) + " " + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status") + " areas=" + lm
-								+ " ghost=" + ((net.minecraft.world.level.Level) ghost).getBlockState(new net.minecraft.core.BlockPos(2, 101, 0))
-								+ " wanted=" + ((java.util.List<?>) field(mm.autobuild, "wanted")).size()
-								+ " todo=" + ((java.util.Collection<?>) field(mm.autobuild, "todo")).size();
-					} catch (Exception e) {
-						return e + " " + e.getCause();
-					}
-				}));
-				log("printer left " + context.computeOnClient(c -> field(mm.autobuild, "todo").toString().replace("BlockPos", "")
-						+ " skipped=" + field(mm.autobuild, "skipped").toString().replace("BlockPos", "")
-						+ " hotbar=" + c.player.getInventory().getItem(0) + "," + c.player.getInventory().getItem(1)));
-				if (t == 1)
-					shot("audit_printer");
-			}
-			shot("audit_printer_end");
-			context.runOnClient(c -> mm.autobuild.state.setValue(false));
-		});
+	private void px(double x, double y, int button) {
+		context.getInput().setCursorPos(x, y);
+		context.waitTicks(2);
+		context.getInput().pressMouse(button);
+		context.waitTicks(8);
 	}
 
 	private static net.minecraft.nbt.CompoundTag vec(int x, int y, int z) {
