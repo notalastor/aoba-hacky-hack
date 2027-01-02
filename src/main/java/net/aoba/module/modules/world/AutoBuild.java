@@ -1,15 +1,11 @@
 package net.aoba.module.modules.world;
 
 import net.aoba.utils.player.Priority;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.stream.Stream;
 
 import net.aoba.Aoba;
 import net.aoba.event.events.Render3DEvent;
@@ -22,15 +18,15 @@ import net.aoba.gui.screens.ModulePanel;
 import net.aoba.mixin.BlockItemInvoker;
 import net.aoba.module.Category;
 import net.aoba.module.Module;
-import net.aoba.module.modules.world.printer.Schematic;
+import net.aoba.module.modules.world.printer.Litematica;
+import net.aoba.utils.path.Walker;
+import net.minecraft.world.level.Level;
 import net.aoba.rendering.shaders.Shader;
 import net.aoba.settings.types.BooleanSetting;
 import net.aoba.settings.types.FloatSetting;
-import net.aoba.settings.types.StringSetting;
 import net.aoba.utils.player.InteractionUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.BlockItem;
@@ -86,10 +82,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			.description("Outlines what is left to build, and wrong blocks in red.").defaultValue(true).build();
 	private final BooleanSetting layers = BooleanSetting.builder().id("autobuild_layers").displayName("Layer By Layer")
 			.description("Finishes the lowest layer before starting the next one.").defaultValue(false).build();
-	private final StringSetting file = StringSetting.builder().id("autobuild_file").displayName("Schematic")
-			.defaultValue("").build();
-	private final StringSetting placement = StringSetting.builder().id("autobuild_placement").displayName("Placement")
-			.defaultValue("").build();
+	private final BooleanSetting walk = BooleanSetting.builder().id("autobuild_walk").displayName("Walk To Next")
+			.description("Walks around the build to the next block out of reach, without breaking anything.")
+			.defaultValue(true).build();
 
 	private final Shader todoColor = Shader.solid(new Color(0f, 1f, 1f, 1f));
 	private final Shader wrongColor = Shader.solid(new Color(1f, 0f, 0f, 1f));
@@ -103,18 +98,25 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	private final Map<Item, Integer> materials = new java.util.HashMap<>();
 	private Click target;
 	private int wait, aimed, cursor, sincScan;
-	private String status = "Pick a schematic.";
+	private String status = "Load a blueprint in Litematica.";
+	private final Walker walker = new Walker();
+	/** Where the walker is heading, and places it could not get to or work on from there. */
+	private BlockPos walkingTo, arrived;
+	private final java.util.Set<BlockPos> skipped = new java.util.HashSet<>();
+	/** The pass now collecting the blueprint, a slice per tick. */
+	private final List<Map.Entry<BlockPos, BlockState>> found = new ArrayList<>();
+	private List<Litematica.Area> areas = List.of();
+	private java.util.function.Predicate<BlockPos> shownLayers;
+	private int area, passWait, skipAge;
+	private long offset;
+	private static final int COLLECT_PER_TICK = 30000;
 	private boolean sneaking;
 
 	public AutoBuild() {
 		super("AutoBuild");
 		setCategory(Category.of("World"));
-		setDescription("Builds a schematic block by block, placing like a player does.");
-		addSettings(delay, turnSpeed, preview, layers, file, placement);
-	}
-
-	public static Path folder() {
-		return MC.gameDirectory.toPath().resolve("schematics");
+		setDescription("Builds the blueprint Litematica is showing, placing like a player does.");
+		addSettings(delay, turnSpeed, preview, layers, walk);
 	}
 
 	@Override
@@ -123,9 +125,26 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		Aoba.getInstance().eventManager.AddListener(TickListener.class, this);
 		target = null;
 		wait = 0;
-		if (MC.player == null)
-			return;
-		load(false);
+		clearBlueprint();
+		status = Litematica.installed() ? "Looking for a blueprint." : "Litematica is not installed.";
+		if (MC.player != null && !Litematica.installed())
+			sendChatMessage("AutoBuild: " + status + " It reads the blueprint Litematica shows.");
+	}
+
+	private void clearBlueprint() {
+		walker.stop();
+		walkingTo = arrived = null;
+		skipped.clear();
+		wanted.clear();
+		goals.clear();
+		todo.clear();
+		wrong.clear();
+		materials.clear();
+		found.clear();
+		areas = List.of();
+		area = passWait = skipAge = 0;
+		offset = 0;
+		cursor = sincScan = 0;
 	}
 
 	@Override
@@ -133,9 +152,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		Aoba.getInstance().eventManager.RemoveListener(Render3DListener.class, this);
 		Aoba.getInstance().eventManager.RemoveListener(TickListener.class, this);
 		releaseSneak();
-		wanted.clear();
-		todo.clear();
-		wrong.clear();
+		clearBlueprint();
 		target = null;
 	}
 
@@ -143,90 +160,107 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 	public void onToggle() {
 	}
 
-	private static List<String> files() {
+	/** Goes through the shown placements, and swaps in the result once it has seen all of them. */
+	private void collect() {
+		if (!Litematica.installed())
+			return;
 		try {
-			Files.createDirectories(folder());
-			try (Stream<Path> found = Files.walk(folder(), 3)) {
-				return found.filter(Files::isRegularFile).map(p -> folder().relativize(p).toString().replace('\\', '/'))
-						.filter(Schematic::supports).sorted(Comparator.naturalOrder()).toList();
+			Level ghost = Litematica.world();
+			if (ghost == null)
+				return;
+			if (area >= areas.size()) {
+				if (passWait-- > 0)
+					return;
+				areas = Litematica.areas();
+				shownLayers = Litematica.layers();
+				area = 0;
+				offset = 0;
+				found.clear();
+				if (areas.isEmpty()) {
+					adopt();
+					return;
+				}
 			}
-		} catch (IOException e) {
-			return List.of();
+			BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+			for (int budget = COLLECT_PER_TICK; budget > 0 && area < areas.size(); budget--) {
+				Litematica.Area box = areas.get(area);
+				long w = box.max().getX() - box.min().getX() + 1, h = box.max().getY() - box.min().getY() + 1,
+						l = box.max().getZ() - box.min().getZ() + 1;
+				if (offset >= w * h * l) {
+					area++;
+					offset = 0;
+					continue;
+				}
+				at.set(box.min().getX() + (int) (offset % w), box.min().getY() + (int) (offset / (w * l)),
+						box.min().getZ() + (int) (offset / w % l));
+				offset++;
+				if (!MC.level.hasChunkAt(at) || !shownLayers.test(at))
+					continue;
+				BlockState state = ghost.getBlockState(at);
+				if (!state.isAir() && buildable(state))
+					found.add(Map.entry(at.immutable(), state));
+			}
+			if (area >= areas.size())
+				adopt();
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			status = "This Litematica version can't be read.";
+			sendChatMessage("AutoBuild: " + status);
+			com.mojang.logging.LogUtils.getLogger().error("Reading Litematica failed", e);
+			state.setValue(false);
 		}
 	}
 
-	/** Reads the file and lays it out in the world, at the saved spot or in front of the player. */
-	private void load(boolean here) {
+	private void adopt() {
+		boolean first = wanted.isEmpty();
 		wanted.clear();
-		todo.clear();
-		wrong.clear();
-		target = null;
-		String name = file.getValue();
-		if (name.isEmpty()) {
-			status = "Pick a schematic in the menu. Files go in " + folder();
-			sendChatMessage(status);
-			return;
-		}
-		Schematic schematic;
-		try {
-			schematic = Schematic.load(folder().resolve(name), MC.level.holderLookup(Registries.BLOCK));
-		} catch (Exception e) {
-			status = "Can't read " + name + ": " + e.getMessage();
-			sendChatMessage(status);
-			return;
-		}
-
-		BlockPos origin = null;
-		int turns = 0;
-		String[] saved = placement.getValue().split("\\|", 2);
-		if (saved.length == 2 && saved[0].equals(name)) {
-			String[] n = saved[1].split(",");
-			try {
-				turns = Integer.parseInt(n[3]);
-				origin = new BlockPos(Integer.parseInt(n[0]), Integer.parseInt(n[1]), Integer.parseInt(n[2]));
-			} catch (RuntimeException ignored) {
-				// A hand-edited config: place it afresh.
-			}
-		}
-		Rotation rotation = Rotation.values()[Math.floorMod(turns, 4)];
-		if (here || origin == null) {
-			// Just in front of the player, centred sideways.
-			Direction ahead = MC.player.getDirection();
-			boolean swap = turns % 2 != 0;
-			int w = swap ? schematic.sizeZ() : schematic.sizeX(), l = swap ? schematic.sizeX() : schematic.sizeZ();
-			BlockPos feet = MC.player.blockPosition();
-			origin = switch (ahead) {
-			case EAST -> feet.offset(2, 0, -l / 2);
-			case WEST -> feet.offset(-1 - w, 0, -l / 2);
-			case SOUTH -> feet.offset(-w / 2, 0, 2);
-			default -> feet.offset(-w / 2, 0, -1 - l);
-			};
-			placement.setValue(name + "|" + origin.getX() + "," + origin.getY() + "," + origin.getZ() + "," + turns);
-		}
-
-		// Rotating moves blocks to negative coordinates; bring the lowest corner back to the origin.
-		int shiftX = 0, shiftZ = 0;
-		for (BlockPos pos : schematic.blocks().keySet()) {
-			BlockPos turned = pos.rotate(rotation);
-			shiftX = Math.min(shiftX, turned.getX());
-			shiftZ = Math.min(shiftZ, turned.getZ());
-		}
-		for (var entry : schematic.blocks().entrySet()) {
-			BlockPos pos = entry.getKey().rotate(rotation).offset(origin.getX() - shiftX, origin.getY(),
-					origin.getZ() - shiftZ);
-			BlockState state = entry.getValue().rotate(rotation);
-			if (buildable(state))
-				wanted.add(Map.entry(pos, state));
-		}
+		wanted.addAll(found);
+		found.clear();
+		wanted.sort(Comparator.comparingInt((Map.Entry<BlockPos, BlockState> e) -> e.getKey().getY()));
 		goals.clear();
 		for (var entry : wanted)
 			goals.put(entry.getKey(), entry.getValue());
-		wanted.sort(Comparator.comparingInt((Map.Entry<BlockPos, BlockState> e) -> e.getKey().getY()));
-		cursor = 0;
-		sincScan = 0;
-		scan();
-		status = name + " at " + origin.toShortString() + ": " + todo.size() + " blocks to place.";
-		sendChatMessage(status);
+		passWait = 10;
+		if (wanted.isEmpty()) {
+			todo.clear();
+			wrong.clear();
+			materials.clear();
+			status = "No blueprint shown. Load one in Litematica and place it.";
+		} else if (first) {
+			scan();
+			status = "Blueprint found: " + todo.size() + " blocks to place.";
+			sendChatMessage("AutoBuild: " + status);
+		}
+	}
+
+	/** Walks toward the lowest, closest block that can be built with what is carried. */
+	private boolean startWalk() {
+		if (!walk.getValue() || !MC.player.onGround())
+			return false;
+		Vec3 eye = MC.player.getEyePosition();
+		int lowest = layers.getValue() ? todo.stream().mapToInt(BlockPos::getY).min().orElse(0) : Integer.MAX_VALUE;
+		BlockPos best = todo.stream().filter(p -> !skipped.contains(p) && p.getY() <= lowest).filter(p -> {
+			BlockState goal = goals.get(p);
+			if (goal == null)
+				return false;
+			BlockState now = MC.level.getBlockState(p);
+			Fix fix = fix(now, goal);
+			Item item = fix != null ? fix.item()
+					: (moreNeeded(now, goal) > 0 ? goal : first(goal)).getBlock().asItem();
+			return item == null || has(item);
+		}).min(Comparator.comparingDouble((BlockPos p) -> p.getY() * 64.0 + Vec3.atCenterOf(p).distanceTo(eye)))
+				.orElse(null);
+		if (best == null)
+			return false;
+		// Arrived there before and still found nothing to click: leave it for later.
+		if (best.equals(arrived)) {
+			skipped.add(best);
+			arrived = null;
+			return true;
+		}
+		walkingTo = best;
+		walker.approach(best);
+		status = "Walking to the next block. " + todo.size() + " left.";
+		return true;
 	}
 
 	/** Upper halves and bed heads appear by themselves; liquids and portals can't be placed. */
@@ -637,8 +671,16 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 
 	@Override
 	public void onTick(Pre event) {
-		if (MC.player == null || MC.level == null || wanted.isEmpty())
+		if (MC.player == null || MC.level == null)
 			return;
+		collect();
+		if (!state.getValue() || wanted.isEmpty())
+			return;
+		// What could not be reached a while ago may be reachable now.
+		if (++skipAge > 600) {
+			skipAge = 0;
+			skipped.clear();
+		}
 		if (--sincScan <= 0) {
 			sincScan = 10;
 			scan();
@@ -651,7 +693,20 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		}
 		if (Priority.containerOpen() || MC.player.isUsingItem() || Priority.blocked(Priority.WORK)) {
 			releaseSneak();
+			walker.stop();
+			walkingTo = null;
 			target = null;
+			return;
+		}
+		if (walkingTo != null) {
+			Walker.Status result = walker.tick();
+			if (result == Walker.Status.WORKING)
+				return;
+			if (result == Walker.Status.FAILED)
+				skipped.add(walkingTo);
+			else
+				arrived = walkingTo;
+			walkingTo = null;
 			return;
 		}
 		if (wait > 0) {
@@ -664,9 +719,9 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			target = next();
 			aimed = 0;
 			if (target == null) {
-				if (cursor == 0)
+				if (cursor == 0 && !startWalk())
 					status = todo.size() + " left. " + (missing.isEmpty()
-							? "Move closer or to another side."
+							? "Move closer: the rest is too high or can't be reached."
 							: "Missing: " + String.join(", ", missing.entrySet().stream()
 									.map(e -> e.getKey() + " x" + e.getValue()).limit(4).toList()));
 				return;
@@ -707,6 +762,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 		if (good && InteractionUtils.interactBlock(hit, InteractionHand.MAIN_HAND)) {
 			wait = delay.getValue().intValue();
 			status = todo.size() + " left.";
+			arrived = null;
 			sincScan = Math.min(sincScan, 2);
 		}
 		target = null;
@@ -739,30 +795,6 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 					.forEach(e -> ui.note(new ItemStack(e.getKey()).getHoverName().getString() + " " + e.getValue() + " ("
 							+ count(e.getKey()) + ")"));
 		}
-		List<String> found = files();
-		if (found.isEmpty())
-			ui.note("Put .litematic, .schem or .nbt files in " + folder());
-		for (String name : found)
-			ui.choice("schematic:" + name, name, name.equals(file.getValue()), () -> {
-				file.setValue(name);
-				if (state.getValue())
-					load(false);
-				else
-					status = "Stand where the build should start, then turn AutoBuild on.";
-			});
-		ui.button("move", "Move build to me", () -> {
-			if (!state.getValue())
-				state.setValue(true);
-			load(true);
-		});
-		ui.button("rotate", "Rotate 90 degrees", () -> {
-			String[] saved = placement.getValue().split("\\|", 2);
-			String[] n = saved.length == 2 ? saved[1].split(",") : new String[0];
-			if (n.length != 4)
-				return;
-			placement.setValue(saved[0] + "|" + n[0] + "," + n[1] + "," + n[2] + "," + (Integer.parseInt(n[3].trim()) + 1) % 4);
-			if (state.getValue())
-				load(false);
-		});
+		ui.note("Place the blueprint in Litematica; it is picked up by itself.");
 	}
 }
