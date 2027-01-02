@@ -677,7 +677,7 @@ public class CombatTest implements FabricClientGameTest {
 					Object manager = Class.forName(base + "data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
 					Object placement = Class.forName(base + "schematic.placement.SchematicPlacement")
 							.getMethod("createFor", schematic, net.minecraft.core.BlockPos.class, String.class, boolean.class, boolean.class)
-							.invoke(null, loaded, new net.minecraft.core.BlockPos(2, 101, -1), "t", true, true);
+							.invoke(null, loaded, new net.minecraft.core.BlockPos(-4, 101, 2), "t", true, true);
 					manager.getClass().getMethod("addSchematicPlacement", placement.getClass(), boolean.class)
 							.invoke(manager, placement, false);
 				} catch (Exception e) {
@@ -690,8 +690,8 @@ public class CombatTest implements FabricClientGameTest {
 				context.waitTicks(100);
 				int[] count = context.computeOnClient(c -> {
 					int a = 0, b = 0;
-					for (int x = 2; x < 16; x++)
-						for (int z = -1; z < 2; z++) {
+					for (int x = -4; x < 10; x++)
+						for (int z = 2; z < 5; z++) {
 							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 101, z)).is(net.minecraft.world.level.block.Blocks.STONE))
 								a++;
 							if (c.level.getBlockState(new net.minecraft.core.BlockPos(x, 102, z)).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS))
