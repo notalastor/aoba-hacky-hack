@@ -719,162 +719,125 @@ public class CombatTest implements FabricClientGameTest {
 		});
 	}
 
+	private void station(int z) {
+		cmd("fill 5 101 " + (z - 2) + " 5 103 " + (z + 2) + " bookshelf");
+		cmd("fill 2 101 " + (z - 1) + " 4 102 " + (z - 1) + " glass");
+		cmd("fill 2 101 " + (z + 1) + " 4 102 " + (z + 1) + " glass");
+		cmd("fill 4 101 " + z + " 4 102 " + z + " glass");
+		cmd("setblock 2 102 " + z + " barrier");
+		cmd("setblock 3 103 " + z + " oak_slab[type=top]");
+		cmd("setblock 2 101 " + z + " lectern[facing=west]");
+		cmd("summon villager 3.5 101 " + (z + 0.5) + " {PersistenceRequired:1b,Rotation:[90f,0f]}");
+	}
+
+	private net.aoba.module.modules.world.lectern.Config lecternConfig() {
+		try {
+			var method = m().lecternroller.getClass().getDeclaredMethod("config");
+			method.setAccessible(true);
+			return (net.aoba.module.modules.world.lectern.Config) method.invoke(m().lecternroller);
+		} catch (ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private void roll(String name) {
+		context.runOnClient(c -> {
+			try {
+				var method = m().lecternroller.getClass().getDeclaredMethod("macro");
+				method.setAccessible(true);
+				((net.aoba.module.modules.world.lectern.RerollMacro) method.invoke(m().lecternroller)).toggle(c);
+			} catch (ReflectiveOperationException e) {
+				throw new RuntimeException(e);
+			}
+		});
+		int asked = 0;
+		for (int t = 0; t < 900; t++) {
+			context.waitTicks(10);
+			boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
+			if (asking) {
+				if (++asked > 3)
+					break;
+				context.runOnClient(c -> log("ask " + c.gui.screen().getNarrationMessage().getString().replace('\n', ' ')));
+				double[] yes = context.computeOnClient(c -> {
+					double g = c.getWindow().getGuiScale();
+					for (var child : c.gui.screen().children())
+						if (child instanceof net.minecraft.client.gui.components.Button w)
+							return new double[] { (w.getX() + w.getWidth() / 2.0) * g, (w.getY() + w.getHeight() / 2.0) * g };
+					return null;
+				});
+				px(yes[0], yes[1], InputConstants.MOUSE_BUTTON_LEFT);
+				continue;
+			}
+			if (context.computeOnClient(c -> String.valueOf(field(field(m().lecternroller, "macro"), "phase")).equals("IDLE")))
+				break;
+		}
+		log(name + " left=" + context.computeOnClient(c -> lecternConfig().wanted().toString()) + " books="
+				+ context.computeOnClient(c -> {
+					var out = new java.util.ArrayList<String>();
+					for (int i = 0; i < 36; i++) {
+						var stack = c.player.getInventory().getItem(i);
+						if (stack.is(net.minecraft.world.item.Items.ENCHANTED_BOOK))
+							out.add(stack.get(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS).keySet().toString()
+									.replaceAll(".*minecraft:([a-z_]+)\\].*", "$1"));
+					}
+					return out.toString();
+				}));
+		log(name + " planner " + context.computeOnClient(c -> {
+			try {
+				Object planner = field(field(m().lecternroller, "macro"), "planner");
+				var ensure = planner.getClass().getDeclaredMethod("ensure", int.class);
+				ensure.setAccessible(true);
+				ensure.invoke(planner, 30);
+				return field(planner, "state") + " saw=" + field(planner, "window") + " predicts="
+						+ ((java.util.List<?>) field(planner, "prints")).subList(0, 30).stream().map(Object::toString)
+								.collect(java.util.stream.Collectors.joining(" | "));
+			} catch (ReflectiveOperationException e) {
+				return e.toString();
+			}
+		}).replace("minecraft:", ""));
+	}
+
 	private void batch() {
 		var mm = m();
-		for (var method : TestScreenshotOptions.class.getMethods()) {
-			if (method.getParameterCount() == 1 && method.getParameterTypes()[0] == float.class
-					&& method.getReturnType().isAssignableFrom(TestScreenshotOptions.class))
-				partialSetter = method;
-			log("OPT " + method.getName() + java.util.Arrays.toString(method.getParameterTypes()));
-		}
-		test("video", () -> {
-			cmd("kill @e[type=!player]");
+		test("books", () -> {
 			cmd("time set noon");
 			cmd("fill -12 101 -12 14 112 12 air");
-			cmd("fill -6 100 -6 8 100 6 oak_planks");
-			cmd("fill 5 101 -4 5 103 4 bookshelf");
-			cmd("fill 5 104 -4 5 104 4 stripped_oak_log[axis=z]");
-			cmd("fill 2 101 -1 4 102 -1 bookshelf");
-			cmd("fill 2 101 1 4 102 1 bookshelf");
-			cmd("fill 4 101 0 4 102 0 bookshelf");
-			cmd("setblock 2 102 -1 glass");
-			cmd("setblock 2 102 1 glass");
-			cmd("setblock 3 103 0 oak_slab[type=top]");
-			cmd("setblock 2 103 0 oak_slab[type=top]");
-			cmd("setblock 2 103 -1 lantern");
-			cmd("setblock 2 103 1 lantern");
-			cmd("setblock 2 101 0 lectern[facing=west]");
-			// Unseen, and keeps the librarian from stepping out while the lectern is broken.
-			cmd("setblock 2 102 0 barrier");
+			cmd("fill -6 100 -6 8 100 10 oak_planks");
+			station(0);
+			station(6);
 			cmd("tp Dummy 300.5 101 300.5");
-			cmd("summon villager 3.5 101 0.5 {PersistenceRequired:1b,Rotation:[90f,0f]}");
 			cmd("clear @a[name=!Dummy]");
 			give(0, "netherite_axe[enchantments={efficiency:5}]");
 			give(1, "lectern 64");
 			give(2, "emerald 64");
-			give(3, "book 3");
-			give(8, "bread 16");
+			give(3, "book 5");
+			cmd("item replace entity @a[name=!Dummy] inventory.0 with emerald 64");
+			cmd("item replace entity @a[name=!Dummy] inventory.1 with emerald 64");
 			sel(0);
 			tp(1.3, 101, 0.5, -90, 22);
 			context.runOnClient(c -> {
 				mm.lecternroller.state.setValue(true);
-				try {
-					var method = mm.lecternroller.getClass().getDeclaredMethod("config");
-					method.setAccessible(true);
-					var config = (net.aoba.module.modules.world.lectern.Config) method.invoke(mm.lecternroller);
-					config.worldSeed = "1234567";
-					config.maxPrice = 10;
-				} catch (ReflectiveOperationException e) {
-					log("config " + e);
-				}
+				var config = lecternConfig();
+				config.worldSeed = "1234567";
+				config.maxPrice = 64;
+				config.wanted().clear();
+				config.wanted().addAll(java.util.List.of("minecraft:mending", "minecraft:unbreaking", "minecraft:efficiency",
+						"minecraft:sharpness", "minecraft:protection", "minecraft:fortune"));
+				config.save();
 			});
-			// Lets the villager take the lectern and the chat fade away.
-			context.waitTicks(300);
-			log("profession " + srv.computeOnServer(server -> server.overworld()
-					.getEntities(net.minecraft.world.entity.EntityTypes.VILLAGER, v -> true).get(0).getVillagerData().profession().toString()));
-
-			rec(30);
-			context.getInput().pressKey(InputConstants.KEY_K);
-			rec(30);
-			hitList();
-			double[] at = seek("search");
-			if (at != null) {
-				glide(at[0], at[1]);
-				click();
-				for (char ch : "mend".toCharArray()) {
-					context.getInput().typeChars(String.valueOf(ch));
-					rec(3);
-				}
-				rec(10);
-			}
-			at = seek("minecraft:mending");
-			if (at != null) {
-				glide(at[0], at[1]);
-				click();
-				rec(8);
-			}
-			at = seek("maxprice");
-			if (at != null) {
-				glide(at[2] + at[3] * 9 / 63.0, at[1]);
-				context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
-				rec(3);
-				glide(at[2] + at[3] * 33 / 63.0, at[1]);
-				context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
-				rec(15);
-			}
-			at = seek("LecternRoller/start");
-			if (at != null) {
-				glide(at[0], at[1]);
-				rec(6);
-				click();
-			}
-			cursorShown = false;
-
-			boolean started = false;
-			int asked = 0;
-			for (int tick = 0; tick < 20000; tick++) {
-				boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
-				if (asking) {
-					if (++asked > 3) {
-						log("confirm stuck");
-						break;
-					}
-					fast = false;
-					nextFrame = videoTick + 2.0 / 3;
-					rec(70);
-					double[] yes = context.computeOnClient(c -> {
-						double g = c.getWindow().getGuiScale();
-						for (var child : c.gui.screen().children())
-							if (child instanceof net.minecraft.client.gui.components.Button w)
-								return new double[] { (w.getX() + w.getWidth() / 2.0) * g, (w.getY() + w.getHeight() / 2.0) * g };
-						return null;
-					});
-					log("confirm at " + java.util.Arrays.toString(yes));
-					glide(yes[0], yes[1]);
-					rec(6);
-					click();
-					cursorShown = false;
-					continue;
-				}
-				String phase = macro("phase");
-				if (!phase.equals("IDLE"))
-					started = true;
-				else if (started || tick > 100)
-					break;
-				int rolls = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("rolls"));
-				int budget = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("budget"));
-				// The long middle stretch is the same loop over and over, so it is skimmed.
-				boolean skim = macro("syncing").equals("false") && rolls > 9 && budget - rolls > 6;
-				if (skim != fast) {
-					fast = skim;
-					nextFrame = videoTick + 2.0 / 3;
-					log("skim " + skim + " rolls=" + rolls + " budget=" + budget + " frame=" + frames);
-				}
-				if (tick % 100 == 0)
-					log("phase " + phase + " rolls=" + rolls + " budget=" + budget + " frames=" + frames);
-				rec(1);
-			}
-			fast = false;
-			nextFrame = videoTick + 2.0 / 3;
-			rec(70);
+			context.waitTicks(200);
+			roll("first");
+			tp(1.3, 101, 6.5, -90, 22);
+			context.waitTicks(20);
+			roll("second");
+			context.runOnClient(c -> c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.lecternroller)));
+			context.waitTicks(40);
+			shot("audit_books");
+			context.runOnClient(c -> c.gui.setScreen(null));
+			context.waitTicks(100);
 			context.getInput().pressKey(InputConstants.KEY_E);
-			rec(12);
-			double[] book = context.computeOnClient(c -> {
-				if (!(c.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen))
-					return null;
-				double g = c.getWindow().getGuiScale();
-				int left = (Integer) deep(screen, "leftPos"), top = (Integer) deep(screen, "topPos");
-				for (var slot : screen.getMenu().slots)
-					if (slot.getItem().is(net.minecraft.world.item.Items.ENCHANTED_BOOK))
-						return new double[] { (left + slot.x + 8) * g, (top + slot.y + 8) * g };
-				return null;
-			});
-			log("book " + java.util.Arrays.toString(book));
-			if (book != null) {
-				glide(book[0], book[1]);
-				rec(60);
-			}
-			log("DONE frames=" + frames + " partial=" + (partialSetter != null));
+			context.waitTicks(20);
+			shot("audit_inventory");
 		});
 	}
 
