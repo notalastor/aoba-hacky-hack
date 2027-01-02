@@ -1,0 +1,400 @@
+[13:41:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 227 1229 582
+[13:41:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 228 1229 582
+[13:41:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 229 1229 582
+[13:41:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 230 1229 582
+[13:41:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 231 1229 582
+[13:42:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 232 1224 585
+[13:42:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 233 1210 592
+[13:42:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 234 1210 592
+[13:42:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 235 1190 603
+[13:42:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 236 1166 615
+[13:42:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 237 1166 615
+[13:42:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 238 1141 629
+[13:42:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 239 1117 641
+[13:42:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 240 1117 641
+[13:42:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 241 1097 652
+[13:42:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 242 1083 659
+[13:42:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 243 1083 659
+[13:42:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 244 1077 662
+[13:42:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 245 1077 662
+[13:42:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 246 1077 662
+[13:42:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 247 1077 662
+[13:42:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 248 1077 662
+[13:42:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 249 1077 662
+[13:42:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 250 1077 662
+[13:42:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 251 1077 662
+[13:42:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 252 1077 662
+[13:42:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 253 1077 662
+[13:42:12] [Render thread/INFO] (SettingManager) Saving global config.
+[13:42:12] [Render thread/INFO] (SettingManager) Saving config default.
+[13:42:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 254 1077 662
+[13:42:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 255 1077 662
+[13:42:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 256 1077 662
+[13:42:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 257 1077 662
+[13:42:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 258 1077 662
+[13:42:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 259 1077 662
+[13:42:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 260 1077 662
+[13:42:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 261 1077 662
+[13:42:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 43993ms or 879 ticks behind
+[13:43:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE confirm at [408.0, 462.0]
+[13:43:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 367 1054 655
+[13:43:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 368 993 636
+[13:43:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 369 993 636
+[13:43:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 370 904 610
+[13:43:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 371 798 578
+[13:43:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 372 798 578
+[13:43:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 373 687 545
+[13:43:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 374 582 514
+[13:43:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 375 582 514
+[13:43:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 376 492 487
+[13:43:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 377 431 469
+[13:43:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 378 431 469
+[13:43:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 379 408 462
+[13:43:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 380 408 462
+[13:43:14] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 381 408 462
+[13:43:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 382 408 462
+[13:43:15] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 383 408 462
+[13:43:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 384 408 462
+[13:43:16] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 385 408 462
+[13:43:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 386 408 462
+[13:43:17] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 387 408 462
+[13:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 388 408 462
+[13:43:18] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Started. Press R again to stop. You can switch to other windows; it keeps running.
+[13:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 389 408 462
+[13:43:18] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 390 408 462
+[13:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 391 408 462
+[13:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 392 408 462
+[13:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 393 408 462
+[13:43:19] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 394 408 462
+[13:43:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 395 408 462
+[13:43:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 396 408 462
+[13:43:20] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Found it after 1 rerolls. Buying to lock it...
+[13:43:20] [Render thread/INFO] (Minecraft) Loaded 11 advancements
+[13:43:21] [Render thread/INFO] (Minecraft) [System] [CHAT] [Lectern Roller] Done: bought one book after 1 rerolls; the villager is locked.
+[13:43:24] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 34349ms or 686 ticks behind
+[13:43:45] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[13:43:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE book [423.0, 387.0]
+[13:43:49] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10697ms or 213 ticks behind
+[13:43:49] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 524 409 459
+[13:43:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 525 410 453
+[13:43:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 526 410 453
+[13:43:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 527 412 443
+[13:43:50] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 528 414 431
+[13:43:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 529 414 431
+[13:43:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 530 417 418
+[13:43:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 531 419 406
+[13:43:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 532 419 406
+[13:43:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 533 421 396
+[13:43:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 534 422 390
+[13:43:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 535 422 390
+[13:43:52] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 536 423 387
+[13:43:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 537 423 387
+[13:43:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 538 423 387
+[13:43:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 539 423 387
+[13:43:53] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 540 423 387
+[13:43:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 541 423 387
+[13:43:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 542 423 387
+[13:43:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 543 423 387
+[13:43:54] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 544 423 387
+[13:43:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 545 423 387
+[13:43:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 546 423 387
+[13:43:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 547 423 387
+[13:43:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 548 423 387
+[13:43:55] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 549 423 387
+[13:43:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 550 423 387
+[13:43:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 551 423 387
+[13:43:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 552 423 387
+[13:43:56] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 553 423 387
+[13:43:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 554 423 387
+[13:43:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 555 423 387
+[13:43:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 556 423 387
+[13:43:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 557 423 387
+[13:43:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 558 423 387
+[13:43:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 559 423 387
+[13:43:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 560 423 387
+[13:43:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 561 423 387
+[13:43:58] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 562 423 387
+[13:43:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 563 423 387
+[13:43:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 564 423 387
+[13:43:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 565 423 387
+[13:43:59] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 566 423 387
+[13:44:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 567 423 387
+[13:44:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 568 423 387
+[13:44:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 569 423 387
+[13:44:00] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 570 423 387
+[13:44:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 571 423 387
+[13:44:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 572 423 387
+[13:44:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 573 423 387
+[13:44:01] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 574 423 387
+[13:44:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 575 423 387
+[13:44:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 576 423 387
+[13:44:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 577 423 387
+[13:44:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 578 423 387
+[13:44:02] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 579 423 387
+[13:44:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 580 423 387
+[13:44:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 581 423 387
+[13:44:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 582 423 387
+[13:44:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 583 423 387
+[13:44:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 584 423 387
+[13:44:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 585 423 387
+[13:44:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 586 423 387
+[13:44:04] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 587 423 387
+[13:44:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 588 423 387
+[13:44:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 589 423 387
+[13:44:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 590 423 387
+[13:44:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 591 423 387
+[13:44:05] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 592 423 387
+[13:44:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 593 423 387
+[13:44:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 594 423 387
+[13:44:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 595 423 387
+[13:44:06] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 596 423 387
+[13:44:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 597 423 387
+[13:44:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 598 423 387
+[13:44:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 599 423 387
+[13:44:07] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 600 423 387
+[13:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 601 423 387
+[13:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 602 423 387
+[13:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 603 423 387
+[13:44:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 604 423 387
+[13:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 605 423 387
+[13:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 606 423 387
+[13:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 607 423 387
+[13:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 608 423 387
+[13:44:09] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 609 423 387
+[13:44:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 610 423 387
+[13:44:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 611 423 387
+[13:44:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 612 423 387
+[13:44:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 613 423 387
+[13:44:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 614 423 387
+[13:44:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 615 423 387
+[13:44:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 616 423 387
+[13:44:11] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 617 423 387
+[13:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 618 423 387
+[13:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 619 423 387
+[13:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 620 423 387
+[13:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 621 423 387
+[13:44:12] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 622 423 387
+[13:44:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 623 423 387
+[13:44:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 624 423 387
+[13:44:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 625 423 387
+[13:44:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE CUR 626 423 387
+[13:44:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE DONE frames=627 partial=true
+[13:44:14] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[13:44:14] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[13:44:14] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[13:44:14] [Server thread/INFO] (Minecraft) Stopping server
+[13:44:14] [Server thread/INFO] (Minecraft) Saving players
+[13:44:14] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
+[13:44:14] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
+[13:44:14] [Server thread/INFO] (Minecraft) Saving worlds
+[13:44:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[13:44:16] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[13:44:16] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[13:44:21] [Worker-Main-2/INFO] (Minecraft) Loaded 1866 advancements
+[13:44:28] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[13:44:28] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
+
+java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[13:44:28] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
+
+net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:519)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2027-01-02T13:44:28.863014800Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[13:44:28] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
+
+> Task :runClientGameTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+> Process 'command 'xvfb-run'' finished with non-zero exit value 1
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
+	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
+	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
+	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
+	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
+	at net.fabricmc.loom.task.AbstractRunTask.execWithXvfb(AbstractRunTask.java:305)
+	at net.fabricmc.loom.task.AbstractRunTask.execInternal(AbstractRunTask.java:281)
+	at net.fabricmc.loom.task.AbstractRunTask.exec(AbstractRunTask.java:254)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 6m 40s
+10 actionable tasks: 9 executed, 1 up-to-date
