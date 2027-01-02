@@ -1,0 +1,4 @@
+[12:09:40] [Server thread/INFO] (Minecraft) [STDOUT]: PROBE dummy marked loaded via handleAcceptPlayerLoad
+[12:09:48] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START tint
+[12:09:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE tint [chestesp_color default=true]
+[12:10:10] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
