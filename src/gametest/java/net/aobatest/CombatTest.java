@@ -751,8 +751,21 @@ public class CombatTest implements FabricClientGameTest {
 			}
 		});
 		int asked = 0;
-		for (int t = 0; t < 900; t++) {
-			context.waitTicks(10);
+		String last = "";
+		for (int t = 0; t < 2400; t++) {
+			context.waitTicks(2);
+			String seen = context.computeOnClient(c -> {
+				Object macro = field(m().lecternroller, "macro");
+				Object planner = field(macro, "planner");
+				if (planner == null)
+					return "";
+				var window = (java.util.Deque<?>) field(planner, "window");
+				return field(macro, "rolls") + " " + window.peekLast();
+			});
+			if (!seen.equals(last)) {
+				last = seen;
+				log("saw " + seen.replace("minecraft:", ""));
+			}
 			boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
 			if (asking) {
 				if (++asked > 3)
@@ -787,14 +800,23 @@ public class CombatTest implements FabricClientGameTest {
 				Object planner = field(field(m().lecternroller, "macro"), "planner");
 				var ensure = planner.getClass().getDeclaredMethod("ensure", int.class);
 				ensure.setAccessible(true);
-				ensure.invoke(planner, 30);
+				ensure.invoke(planner, 3000);
 				return field(planner, "state") + " saw=" + field(planner, "window") + " predicts="
-						+ ((java.util.List<?>) field(planner, "prints")).subList(0, 30).stream().map(Object::toString)
+						+ ((java.util.List<?>) field(planner, "prints")).subList(0, 3000).stream().map(Object::toString)
 								.collect(java.util.stream.Collectors.joining(" | "));
 			} catch (ReflectiveOperationException e) {
 				return e.toString();
 			}
 		}).replace("minecraft:", ""));
+	}
+
+	private void config() {
+		context.runOnClient(c -> {
+			var config = lecternConfig();
+			config.wanted().clear();
+			// Nothing a novice sells, so it keeps rolling and every round gets recorded.
+			config.wanted().add("minecraft:soul_speed");
+		});
 	}
 
 	private void batch() {
@@ -826,10 +848,8 @@ public class CombatTest implements FabricClientGameTest {
 				config.save();
 			});
 			context.waitTicks(200);
+			config();
 			roll("first");
-			tp(1.3, 101, 6.5, -90, 22);
-			context.waitTicks(20);
-			roll("second");
 			context.runOnClient(c -> c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.lecternroller)));
 			context.waitTicks(40);
 			shot("audit_books");
