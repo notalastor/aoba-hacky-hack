@@ -149,5 +149,5 @@ dependencies {
 // Probe only: the real Litematica, to check the builder against it.
 dependencies {
 	runtimeOnly("maven.modrinth:litematica:ZqV316KY")
-	runtimeOnly("maven.modrinth:malilib:231JjEDd")
+	runtimeOnly("maven.modrinth:malilib:JX9bESec")
 }
