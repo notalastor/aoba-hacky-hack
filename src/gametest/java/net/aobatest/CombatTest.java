@@ -744,6 +744,9 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("setblock 2 103 -1 lantern");
 			cmd("setblock 2 103 1 lantern");
 			cmd("setblock 2 101 0 lectern[facing=west]");
+			// Unseen, and keeps the librarian from stepping out while the lectern is broken.
+			cmd("setblock 2 102 0 barrier");
+			cmd("tp Dummy 300.5 101 300.5");
 			cmd("summon villager 3.5 101 0.5 {PersistenceRequired:1b,Rotation:[90f,0f]}");
 			cmd("clear @a[name=!Dummy]");
 			give(0, "netherite_axe[enchantments={efficiency:5}]");
