@@ -704,7 +704,8 @@ public class CombatTest implements FabricClientGameTest {
 					try {
 						Object ghost = Class.forName("fi.dy.masa.litematica.world.SchematicWorldHandler").getMethod("getSchematicWorld").invoke(null);
 						var lm = net.aoba.module.modules.world.printer.Litematica.areas();
-						return mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status") + " areas=" + lm
+						Object mgr = Class.forName("fi.dy.masa.litematica.data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
+						return "placements=" + mgr.getClass().getMethod("getAllSchematicsPlacements").invoke(mgr) + " " + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status") + " areas=" + lm
 								+ " ghost=" + ((net.minecraft.world.level.Level) ghost).getBlockState(new net.minecraft.core.BlockPos(2, 101, 0))
 								+ " wanted=" + ((java.util.List<?>) field(mm.autobuild, "wanted")).size()
 								+ " todo=" + ((java.util.Collection<?>) field(mm.autobuild, "todo")).size();
