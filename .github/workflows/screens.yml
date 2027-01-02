@@ -16,7 +16,7 @@ jobs:
           distribution: 'microsoft'
           cache: gradle
       - name: display and software graphics
-        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers libopenal1 ffmpeg
       - name: Baritone
         run: |
           mkdir -p libs
@@ -31,6 +31,10 @@ jobs:
           grep -E 'error:|warning: \[removal\]|^e:' -A4 game.log | head -80 > out/compile.txt || true
           cp build/run/clientGameTest/crash-reports/*.txt out/crash.txt || true
           grep PROBE game.log > out/probe.txt || true
+          d=$(dirname "$(find . -name '*_vid.png' | head -1)")
+          ls $d/*_vid.png | sort -V | while read f; do echo "file '$(realpath $f)'"; echo "duration 0.0333333333"; done > frames.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i frames.txt -r 30 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p out/video.mp4 || echo "encode failed" >> out/probe.txt
+          rm -f frames.txt
           git config user.name probe && git config user.email probe@users.noreply.github.com
           find . -name "*audit_*.png" -not -path "./out/*" -exec cp {} out/ \;
           git add -f out && git commit -qm results && git push origin HEAD

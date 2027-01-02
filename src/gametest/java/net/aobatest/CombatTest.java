@@ -604,33 +604,267 @@ public class CombatTest implements FabricClientGameTest {
 		context.waitTicks(8);
 	}
 
+	private double nextFrame, videoTick;
+	private int frames;
+	private double curX = 640, curY = 360;
+	private boolean cursorShown, fast;
+	private java.lang.reflect.Method partialSetter;
+
+	private void frame(float partial) {
+		var options = TestScreenshotOptions.of("vid");
+		if (partialSetter != null) {
+			try {
+				options = (TestScreenshotOptions) partialSetter.invoke(options, partial);
+			} catch (ReflectiveOperationException e) {
+				log("partial failed " + e);
+				partialSetter = null;
+			}
+		}
+		context.takeScreenshot(options);
+		if (cursorShown)
+			log("CUR " + frames + " " + Math.round(curX) + " " + Math.round(curY));
+		if (fast)
+			log("FAST " + frames);
+		frames++;
+	}
+
+	/** Runs the game, taking 30 frames for every 20 ticks, or one every 6 ticks when skimming. */
+	private void rec(int ticks) {
+		for (int i = 0; i < ticks; i++) {
+			context.waitTicks(1);
+			videoTick++;
+			while (nextFrame <= videoTick + 1e-6) {
+				frame((float) Math.max(0, Math.min(1, nextFrame - (videoTick - 1))));
+				nextFrame += fast ? 6 : 2.0 / 3;
+			}
+		}
+	}
+
+	private void glide(double x, double y) {
+		double fromX = curX, fromY = curY;
+		cursorShown = true;
+		for (int i = 1; i <= 9; i++) {
+			double t = i / 9.0, e = t * t * (3 - 2 * t);
+			curX = fromX + (x - fromX) * e;
+			curY = fromY + (y - fromY) * e;
+			context.getInput().setCursorPos(curX, curY);
+			rec(1);
+		}
+	}
+
+	private void click() {
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		rec(5);
+	}
+
+	/** Centre, left and width (window pixels) of a clickable part of the client menu, or null. */
+	private double[] hit(String end) {
+		return context.computeOnClient(c -> {
+			Object screen = c.gui.screen();
+			if (screen == null)
+				return null;
+			float z = (Float) deep(screen, "zoom"), ox = (Float) deep(screen, "originX"), oy = (Float) deep(screen, "originY");
+			double g = c.getWindow().getGuiScale();
+			for (Object h : (java.util.List<?>) deep(screen, "hits")) {
+				String id = (String) deep(h, "id");
+				if (!id.endsWith(end))
+					continue;
+				float x = (Float) deep(h, "x"), y = (Float) deep(h, "y"), w = (Float) deep(h, "w"), ht = (Float) deep(h, "h");
+				if (ht < 10)
+					continue;
+				return new double[] { (ox + (x + w / 2) * z) * g, (oy + (y + ht / 2) * z) * g, (ox + x * z) * g, w * z * g };
+			}
+			return null;
+		});
+	}
+
+	private static Object deep(Object o, String name) {
+		for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass())
+			try {
+				var f = c.getDeclaredField(name);
+				f.setAccessible(true);
+				return f.get(o);
+			} catch (NoSuchFieldException e) {
+				continue;
+			} catch (ReflectiveOperationException e) {
+				throw new RuntimeException(e);
+			}
+		throw new IllegalStateException("no field " + name);
+	}
+
+	private void hitList() {
+		log("HITS " + context.computeOnClient(c -> ((java.util.List<?>) deep(c.gui.screen(), "hits")).stream()
+				.map(h -> (String) deep(h, "id")).toList().toString()));
+	}
+
+	/** Scrolls the menu a notch at a time until the part is on screen. */
+	private double[] seek(String end) {
+		double[] at = hit(end);
+		for (int i = 0; i < 20 && at == null; i++) {
+			context.getInput().scroll(-1);
+			rec(3);
+			at = hit(end);
+		}
+		if (at == null) {
+			log("NOT FOUND " + end);
+			hitList();
+		}
+		return at;
+	}
+
+	private String macro(String field) {
+		return context.computeOnClient(c -> {
+			Object macro = deep(m().lecternroller, "macro");
+			return macro == null ? "IDLE" : String.valueOf(deep(macro, field));
+		});
+	}
+
 	private void batch() {
 		var mm = m();
-		test("tint", () -> {
+		for (var method : TestScreenshotOptions.class.getMethods()) {
+			if (method.getParameterCount() == 1 && method.getParameterTypes()[0] == float.class
+					&& method.getReturnType().isAssignableFrom(TestScreenshotOptions.class))
+				partialSetter = method;
+			log("OPT " + method.getName() + java.util.Arrays.toString(method.getParameterTypes()));
+		}
+		test("video", () -> {
+			cmd("kill @e[type=!player]");
+			cmd("time set noon");
+			cmd("fill -12 101 -12 14 112 12 air");
+			cmd("fill -6 100 -6 8 100 6 oak_planks");
+			cmd("fill 5 101 -4 5 103 4 bookshelf");
+			cmd("fill 5 104 -4 5 104 4 stripped_oak_log[axis=z]");
+			cmd("fill 2 101 -1 4 102 -1 bookshelf");
+			cmd("fill 2 101 1 4 102 1 bookshelf");
+			cmd("fill 4 101 0 4 102 0 bookshelf");
+			cmd("setblock 3 103 0 oak_slab[type=top]");
+			cmd("setblock 2 103 0 oak_slab[type=top]");
+			cmd("setblock 2 103 -1 lantern");
+			cmd("setblock 2 103 1 lantern");
+			cmd("setblock 2 101 0 lectern[facing=west]");
+			cmd("summon villager 3.5 101 0.5 {PersistenceRequired:1b,Rotation:[90f,0f]}");
+			cmd("clear @a[name=!Dummy]");
+			give(0, "netherite_axe[enchantments={efficiency:5}]");
+			give(1, "lectern");
+			give(2, "emerald 64");
+			give(3, "book 3");
+			give(8, "bread 16");
+			sel(0);
+			tp(1.3, 101, 0.5, -90, 22);
 			context.runOnClient(c -> {
-				for (var x : mm.chestesp.getSettings())
-					if (x instanceof net.aoba.settings.types.ShaderSetting sh)
-						sh.setValue(net.aoba.rendering.shaders.Shader.solid(new net.aoba.gui.colors.Color(0, 255, 0)));
-					else if (x instanceof net.aoba.settings.types.ColorSetting co)
-						co.setValue(new net.aoba.gui.colors.Color(0, 255, 0, 255));
-				c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.chestesp));
+				mm.lecternroller.state.setValue(true);
+				try {
+					var method = mm.lecternroller.getClass().getDeclaredMethod("config");
+					method.setAccessible(true);
+					var config = (net.aoba.module.modules.world.lectern.Config) method.invoke(mm.lecternroller);
+					config.worldSeed = "1234567";
+					config.maxPrice = 10;
+				} catch (ReflectiveOperationException e) {
+					log("config " + e);
+				}
 			});
-			context.waitTicks(40);
-			shot("audit_tint0");
-			px(1057, 416, InputConstants.MOUSE_BUTTON_LEFT);
-			context.waitTicks(10);
-			shot("audit_tint_reset");
-			log("tint " + context.computeOnClient(c -> mm.chestesp.getSettings().stream()
-					.filter(x -> x instanceof net.aoba.settings.types.ShaderSetting || x instanceof net.aoba.settings.types.ColorSetting)
-					.map(x -> x.ID + " default=" + (x.getValue() == field2(net.aoba.settings.Setting.class, x, "default_value"))).toList().toString()));
-			context.getInput().setCursorPos(700, 450);
-			for (int k = 0; k < 8; k++) {
-				context.getInput().scroll(-1);
-				context.waitTicks(1);
+			// Lets the villager take the lectern and the chat fade away.
+			context.waitTicks(300);
+			log("profession " + srv.computeOnServer(server -> server.overworld()
+					.getEntities(net.minecraft.world.entity.EntityTypes.VILLAGER, v -> true).get(0).getVillagerData().profession().toString()));
+
+			rec(30);
+			context.getInput().pressKey(InputConstants.KEY_K);
+			rec(30);
+			hitList();
+			double[] at = seek("search");
+			if (at != null) {
+				glide(at[0], at[1]);
+				click();
+				for (char ch : "mend".toCharArray()) {
+					context.getInput().typeChars(String.valueOf(ch));
+					rec(3);
+				}
+				rec(10);
 			}
-			context.waitTicks(20);
-			shot("audit_tint1");
-			context.runOnClient(c -> c.gui.setScreen(null));
+			at = seek("minecraft:mending");
+			if (at != null) {
+				glide(at[0], at[1]);
+				click();
+				rec(8);
+			}
+			at = seek("maxprice");
+			if (at != null) {
+				glide(at[2] + at[3] * 9 / 63.0, at[1]);
+				context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+				rec(3);
+				glide(at[2] + at[3] - 1, at[1]);
+				context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+				rec(15);
+			}
+			at = seek("start");
+			if (at != null) {
+				glide(at[0], at[1]);
+				rec(6);
+				click();
+			}
+			cursorShown = false;
+
+			boolean started = false;
+			for (int tick = 0; tick < 12000; tick++) {
+				boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
+				if (asking) {
+					fast = false;
+					nextFrame = videoTick + 2.0 / 3;
+					rec(70);
+					double[] yes = context.computeOnClient(c -> {
+						double g = c.getWindow().getGuiScale();
+						for (var child : c.gui.screen().children())
+							if (child instanceof net.minecraft.client.gui.components.AbstractWidget w)
+								return new double[] { (w.getX() + w.getWidth() / 2.0) * g, (w.getY() + w.getHeight() / 2.0) * g };
+						return null;
+					});
+					log("confirm at " + java.util.Arrays.toString(yes));
+					glide(yes[0], yes[1]);
+					rec(6);
+					click();
+					cursorShown = false;
+					continue;
+				}
+				String phase = macro("phase");
+				if (!phase.equals("IDLE"))
+					started = true;
+				else if (started || tick > 100)
+					break;
+				int rolls = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("rolls"));
+				int budget = phase.equals("IDLE") ? 0 : Integer.parseInt(macro("budget"));
+				// The long middle stretch is the same loop over and over, so it is skimmed.
+				boolean skim = macro("syncing").equals("false") && rolls > 12 && budget - rolls > 6;
+				if (skim != fast) {
+					fast = skim;
+					nextFrame = videoTick + 2.0 / 3;
+					log("skim " + skim + " rolls=" + rolls + " budget=" + budget + " frame=" + frames);
+				}
+				if (tick % 100 == 0)
+					log("phase " + phase + " rolls=" + rolls + " budget=" + budget + " frames=" + frames);
+				rec(1);
+			}
+			fast = false;
+			nextFrame = videoTick + 2.0 / 3;
+			rec(70);
+			context.getInput().pressKey(InputConstants.KEY_E);
+			rec(12);
+			double[] book = context.computeOnClient(c -> {
+				if (!(c.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen))
+					return null;
+				double g = c.getWindow().getGuiScale();
+				int left = (Integer) deep(screen, "leftPos"), top = (Integer) deep(screen, "topPos");
+				for (var slot : screen.getMenu().slots)
+					if (slot.getItem().is(net.minecraft.world.item.Items.ENCHANTED_BOOK))
+						return new double[] { (left + slot.x + 8) * g, (top + slot.y + 8) * g };
+				return null;
+			});
+			log("book " + java.util.Arrays.toString(book));
+			if (book != null) {
+				glide(book[0], book[1]);
+				rec(60);
+			}
+			log("DONE frames=" + frames + " partial=" + (partialSetter != null));
 		});
 	}
 

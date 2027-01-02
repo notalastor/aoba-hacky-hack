@@ -145,9 +145,3 @@ dependencies {
 		runtimeOnly files('libs/baritone.jar')
 	}
 }
-
-// Probe only: the real Litematica, to check the builder against it.
-dependencies {
-	runtimeOnly("maven.modrinth:litematica:ZqV316KY")
-	runtimeOnly("maven.modrinth:malilib:JX9bESec")
-}
