@@ -606,55 +606,25 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void batch() {
 		var mm = m();
-		test("worldmapscreen", () -> {
-			arena();
+		printer();
+		test("tint", () -> {
 			context.runOnClient(c -> {
-				mm.worldmap.state.setValue(true);
-				mm.privacy.state.setValue(false);
-				c.gui.setScreen(new net.aoba.gui.screens.WorldMapScreen(mm.worldmap));
-			});
-			context.waitTicks(60);
-			px(1079, 248, InputConstants.MOUSE_BUTTON_LEFT);
-			context.getInput().typeChars("250");
-			px(1079, 295, InputConstants.MOUSE_BUTTON_LEFT);
-			context.getInput().typeChars("-40");
-			context.waitTicks(10);
-			shot("audit_map_typed");
-			log("fly " + context.computeOnClient(c -> mm.autopilot.getSettings().stream().filter(x -> x.ID.startsWith("autopilot_")).map(x -> x.ID + "=" + x.getValue()).toList().toString()));
-			px(300, 350, InputConstants.MOUSE_BUTTON_RIGHT);
-			shot("audit_map_menu");
-			px(600, 600, InputConstants.MOUSE_BUTTON_LEFT);
-			px(1079, 500, InputConstants.MOUSE_BUTTON_LEFT);
-			context.waitTicks(30);
-			shot("audit_map_expand");
-			context.runOnClient(c -> c.gui.setScreen(null));
-			context.waitTicks(5);
-		});
-		test("colors", () -> {
-			context.runOnClient(c -> {
-				net.aoba.gui.theme.Theme.clientHueA.setValue(120f);
-				net.aoba.gui.theme.Theme.linked.setValue(false);
-				c.gui.setScreen(new net.aoba.gui.screens.AobaClickScreen());
+				for (var x : mm.chestesp.getSettings())
+					if (x instanceof net.aoba.settings.types.ShaderSetting sh)
+						sh.setValue(net.aoba.rendering.shaders.Shader.solid(new net.aoba.gui.colors.Color(0, 255, 0)));
+					else if (x instanceof net.aoba.settings.types.ColorSetting co)
+						co.setValue(new net.aoba.gui.colors.Color(0, 255, 0, 255));
+				c.gui.setScreen(net.aoba.gui.screens.AobaClickScreen.openAt(mm.chestesp));
 			});
 			context.waitTicks(40);
-			px(700, 123, InputConstants.MOUSE_BUTTON_LEFT);
-			context.waitTicks(20);
-			px(744, 218, InputConstants.MOUSE_BUTTON_LEFT);
-			context.waitTicks(20);
-			shot("audit_gradient0");
-			for (int i = 1; i <= 3; i++) {
-				context.getInput().setCursorPos(700, 450);
-				for (int k = 0; k < 5; k++) {
-					context.getInput().scroll(-1);
-					context.waitTicks(1);
-				}
-				context.waitTicks(20);
-				shot("audit_gradient" + i);
+			shot("audit_tint0");
+			context.getInput().setCursorPos(700, 450);
+			for (int k = 0; k < 8; k++) {
+				context.getInput().scroll(-1);
+				context.waitTicks(1);
 			}
-			px(724, 560, InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(20);
-			shot("audit_gradient_reset");
-			log("reset " + context.computeOnClient(c -> net.aoba.gui.theme.Theme.clientHueA.getValue() + " linked=" + net.aoba.gui.theme.Theme.linked.getValue()));
+			shot("audit_tint1");
 			context.runOnClient(c -> c.gui.setScreen(null));
 		});
 	}
@@ -1047,58 +1017,92 @@ public class CombatTest implements FabricClientGameTest {
 		house.put(new net.minecraft.core.BlockPos(3, 2, 1), "minecraft:wall_torch[facing=west]");
 		house.put(new net.minecraft.core.BlockPos(0, 1, 2), "minecraft:oak_door[facing=east,half=lower,hinge=left]");
 		house.put(new net.minecraft.core.BlockPos(0, 2, 2), "minecraft:oak_door[facing=east,half=upper,hinge=left]");
-		test("printer", () -> {
-			context.runOnClient(c -> writeHouse(java.nio.file.Path.of("x").resolve("house.litematic"), house, 5, 3, 5));
-			cmd("fill -10 101 -10 14 110 10 air");
-			cmd("fill -10 100 -10 14 100 10 stone");
-			give(0, "cobblestone 64");
-			give(1, "oak_planks 64");
-			give(2, "oak_log 8");
-			give(3, "stone_slab 8");
-			give(4, "oak_stairs 4");
-			give(5, "furnace 1");
-			give(6, "repeater 1");
-			give(7, "torch 4");
-			cmd("item replace entity @a[name=!Dummy] inventory.11 with oak_door 1");
-			sel(0);
-			tp(-1.5, 101, 2.5, -90, 30);
-			context.runOnClient(c -> {
-				set(mm.autobuild, "autobuild_file", "house.litematic");
-				set(mm.autobuild, "autobuild_placement", "house.litematic|0,101,0,0");
-			});
-			on(mm.autobuild);
-			// A player walking around it: west (door side), south, north, east, then inside.
-			double[][] stops = { { -1.5, 101, 2.5 }, { 2.5, 101, 6.5 }, { 2.5, 101, -1.5 }, { 6.5, 101, 2.5 }, { -1.5, 101, 2.5 },
-					{ 0.5, 102, 0.5 }, { 2.5, 102, 6.5 }, { 2.5, 102, -1.5 }, { 6.5, 102, 2.5 }, { -1.5, 101, 2.5 },
-					{ 0.5, 104, 2.5 }, { 4.5, 104, 2.5 }, { 2.5, 104, 0.5 }, { 2.5, 104, 4.5 }, { 2.5, 102, 2.5 }, { 3.5, 103, 2.5 } };
-			for (double[] stop : stops) {
-				cmd("tp @a[name=!Dummy] " + stop[0] + " " + stop[1] + " " + stop[2]);
-				context.waitTicks(80);
-				r("Printer at " + stop[0] + "," + stop[2] + " left=" + context.computeOnClient(c -> ((java.util.List<?>) field(mm.autobuild, "todo")).size())
-						+ " on=" + mm.autobuild.state.getValue() + " status=" + field(mm.autobuild, "status"));
-			}
-			r("Printer report " + srv.computeOnServer(server -> {
-				StringBuilder bad = new StringBuilder();
-				int right = 0;
-				for (var e : house.entrySet()) {
-					var at = e.getKey().offset(0, 101, 0);
-					String got = server.overworld().getBlockState(at).toString();
-					String want = e.getValue();
-					boolean ok = got.contains("{" + (want.contains("[") ? want.substring(0, want.indexOf('[')) : want) + "}");
-					if (ok && want.contains("["))
-						for (String kv : want.substring(want.indexOf('[') + 1, want.length() - 1).split(","))
-							ok &= got.matches(".*[\\[,]" + kv + "[,\\]].*");
-					if (ok)
-						right++;
-					else
-						bad.append(e.getKey().toShortString()).append(" want ").append(want).append(" got ").append(got).append(" ; ");
+		for (String turn : new String[] { "NONE", "CLOCKWISE_90" }) {
+			test("house " + turn, () -> {
+				cmd("fill -12 101 -12 12 110 12 air");
+				give(0, "cobblestone 64");
+				give(1, "oak_planks 64");
+				give(2, "oak_log 8");
+				give(3, "stone_slab 8");
+				give(4, "oak_stairs 4");
+				give(5, "furnace 1");
+				give(6, "repeater 1");
+				give(7, "torch 4");
+				cmd("item replace entity @a[name=!Dummy] inventory.11 with oak_door 1");
+				sel(0);
+				tp(-2.5, 101, 0.5, -90, 30);
+				net.minecraft.core.BlockPos origin = turn.equals("NONE") ? new net.minecraft.core.BlockPos(1, 101, -2)
+						: new net.minecraft.core.BlockPos(5, 101, -2);
+				context.runOnClient(c -> {
+					try {
+						String base = "fi.dy.masa.litematica.";
+						java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("lm");
+						writeHouse(dir.resolve("house.litematic"), house, 5, 3, 5);
+						var tag = net.minecraft.nbt.NbtIo.readCompressed(dir.resolve("house.litematic"),
+								net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+						tag.putInt("Version", 7);
+						tag.putInt("SubVersion", 1);
+						tag.putInt("MinecraftDataVersion", net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version());
+						var meta = new net.minecraft.nbt.CompoundTag();
+						meta.putString("Name", "house");
+						meta.put("EnclosingSize", vec(5, 3, 5));
+						meta.putInt("RegionCount", 1);
+						tag.put("Metadata", meta);
+						net.minecraft.nbt.NbtIo.writeCompressed(tag, dir.resolve("house.litematic"));
+						Class<?> schematic = Class.forName(base + "schematic.LitematicaSchematic");
+						Object loaded = schematic.getMethod("createFromFile", java.nio.file.Path.class, String.class)
+								.invoke(null, dir, "house.litematic");
+						Class<?> placementClass = Class.forName(base + "schematic.placement.SchematicPlacement");
+						Object manager = Class.forName(base + "data.DataManager").getMethod("getSchematicPlacementManager").invoke(null);
+						for (Object old : new java.util.ArrayList<Object>((java.util.List<?>) manager.getClass()
+								.getMethod("getAllSchematicsPlacements").invoke(manager)))
+							manager.getClass().getMethod("removeSchematicPlacement", placementClass).invoke(manager, old);
+						Object placement = placementClass.getMethod("createFor", schematic, net.minecraft.core.BlockPos.class,
+								String.class, boolean.class, boolean.class).invoke(null, loaded, origin, "house", true, true);
+						manager.getClass().getMethod("addSchematicPlacement", placementClass, boolean.class).invoke(manager, placement, false);
+						if (!turn.equals("NONE"))
+							placementClass.getMethod("setRotation", net.minecraft.world.level.block.Rotation.class,
+									Class.forName("fi.dy.masa.malilib.interfaces.IMessageConsumer")).invoke(placement,
+											net.minecraft.world.level.block.Rotation.valueOf(turn), null);
+					} catch (Exception e) {
+						log("setup failed " + e + " " + e.getCause());
+					}
+				});
+				context.waitTicks(60);
+				on(mm.autobuild);
+				for (int t = 1; t <= 12 && mm.autobuild.state.getValue(); t++) {
+					context.waitTicks(100);
+					r("House " + turn + " " + t * 5 + "s left=" + context.computeOnClient(c -> ((java.util.Collection<?>) field(mm.autobuild, "todo")).size())
+							+ " status=" + field(mm.autobuild, "status"));
 				}
-				return "right=" + right + "/" + house.size() + " " + bad;
-			}));
-			cmd("tp @a[name=!Dummy] -4.5 105 -3.5 -50 30");
-			context.waitTicks(20);
-			shot("audit_house");
-		});
+				r("House report " + turn + " " + context.computeOnClient(c -> {
+					try {
+						var ghost = net.aoba.module.modules.world.printer.Litematica.world();
+						StringBuilder bad = new StringBuilder();
+						int right = 0, total = 0;
+						for (var area : net.aoba.module.modules.world.printer.Litematica.areas())
+							for (var p : net.minecraft.core.BlockPos.betweenClosed(area.min(), area.max())) {
+								var want = ghost.getBlockState(p);
+								if (want.isAir())
+									continue;
+								total++;
+								var got = c.level.getBlockState(p);
+								if (got == want)
+									right++;
+								else
+									bad.append(p.toShortString()).append(" want ").append(want).append(" got ").append(got).append(" ; ");
+							}
+						return "exact=" + right + "/" + total + " " + bad;
+					} catch (Exception e) {
+						return e.toString();
+					}
+				}));
+				tp(-4.5, 105, -5.5, -45, 30);
+				context.waitTicks(20);
+				shot("audit_house_" + turn.toLowerCase());
+				off(mm.autobuild);
+			});
+		}
 	}
 
 	private void eat() {
