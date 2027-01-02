@@ -690,6 +690,7 @@ public class AutoBuild extends Module implements Render3DListener, TickListener,
 			sincScan = 10;
 			scan();
 			if (todo.isEmpty()) {
+				status = "Finished.";
 				sendChatMessage(wrong.isEmpty() ? "AutoBuild: finished." :
 						"AutoBuild: nothing left to place. " + wrong.size() + " blocks are wrong (shown red).");
 				state.setValue(false);
