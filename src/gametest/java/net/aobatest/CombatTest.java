@@ -750,7 +750,7 @@ public class CombatTest implements FabricClientGameTest {
 			cmd("summon villager 3.5 101 0.5 {PersistenceRequired:1b,Rotation:[90f,0f]}");
 			cmd("clear @a[name=!Dummy]");
 			give(0, "netherite_axe[enchantments={efficiency:5}]");
-			give(1, "lectern");
+			give(1, "lectern 64");
 			give(2, "emerald 64");
 			give(3, "book 3");
 			give(8, "bread 16");
@@ -798,7 +798,7 @@ public class CombatTest implements FabricClientGameTest {
 				glide(at[2] + at[3] * 9 / 63.0, at[1]);
 				context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
 				rec(3);
-				glide(at[2] + at[3] * 25 / 63.0, at[1]);
+				glide(at[2] + at[3] * 33 / 63.0, at[1]);
 				context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
 				rec(15);
 			}
