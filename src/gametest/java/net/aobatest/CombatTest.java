@@ -606,7 +606,6 @@ public class CombatTest implements FabricClientGameTest {
 
 	private void batch() {
 		var mm = m();
-		printer();
 		test("tint", () -> {
 			context.runOnClient(c -> {
 				for (var x : mm.chestesp.getSettings())
@@ -618,6 +617,12 @@ public class CombatTest implements FabricClientGameTest {
 			});
 			context.waitTicks(40);
 			shot("audit_tint0");
+			px(1057, 416, InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(10);
+			shot("audit_tint_reset");
+			log("tint " + context.computeOnClient(c -> mm.chestesp.getSettings().stream()
+					.filter(x -> x instanceof net.aoba.settings.types.ShaderSetting || x instanceof net.aoba.settings.types.ColorSetting)
+					.map(x -> x.ID + " default=" + (x.getValue() == field2(net.aoba.settings.Setting.class, x, "default_value"))).toList().toString()));
 			context.getInput().setCursorPos(700, 450);
 			for (int k = 0; k < 8; k++) {
 				context.getInput().scroll(-1);
