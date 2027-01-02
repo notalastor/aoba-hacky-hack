@@ -808,16 +808,21 @@ public class CombatTest implements FabricClientGameTest {
 			cursorShown = false;
 
 			boolean started = false;
-			for (int tick = 0; tick < 12000; tick++) {
+			int asked = 0;
+			for (int tick = 0; tick < 6000; tick++) {
 				boolean asking = context.computeOnClient(c -> c.gui.screen() instanceof net.minecraft.client.gui.screens.ConfirmScreen);
 				if (asking) {
+					if (++asked > 3) {
+						log("confirm stuck");
+						break;
+					}
 					fast = false;
 					nextFrame = videoTick + 2.0 / 3;
 					rec(70);
 					double[] yes = context.computeOnClient(c -> {
 						double g = c.getWindow().getGuiScale();
 						for (var child : c.gui.screen().children())
-							if (child instanceof net.minecraft.client.gui.components.AbstractWidget w)
+							if (child instanceof net.minecraft.client.gui.components.Button w)
 								return new double[] { (w.getX() + w.getWidth() / 2.0) * g, (w.getY() + w.getHeight() / 2.0) * g };
 						return null;
 					});
