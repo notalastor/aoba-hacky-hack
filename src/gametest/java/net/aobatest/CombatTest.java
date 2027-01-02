@@ -713,6 +713,9 @@ public class CombatTest implements FabricClientGameTest {
 						return e + " " + e.getCause();
 					}
 				}));
+				log("printer left " + context.computeOnClient(c -> field(mm.autobuild, "todo").toString().replace("BlockPos", "")
+						+ " skipped=" + field(mm.autobuild, "skipped").toString().replace("BlockPos", "")
+						+ " hotbar=" + c.player.getInventory().getItem(0) + "," + c.player.getInventory().getItem(1)));
 				if (t == 1)
 					shot("audit_printer");
 			}
