@@ -1,0 +1,400 @@
+[07:44:20] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE START printer
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Killed 14 entities
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Teleported Dummy to 30.500000, 101.000000, 30.500000
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Target has no effects to remove
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Applied effect Saturation to Player0
+[07:44:20] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:44:21] [Server thread/INFO] (Minecraft) System chat: Killed 3 entities
+[07:44:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:44:21] [Server thread/INFO] (Minecraft) System chat: No blocks were filled
+[07:44:21] [Server thread/INFO] (Minecraft) System chat: Killed Falling Gravel
+[07:44:21] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, 101.000000, 0.500000
+[07:44:22] [Server thread/INFO] (Minecraft) System chat: No items were found on player Player0
+[07:44:22] [Server thread/INFO] (Minecraft) System chat: Gave 64 [Stone] to Player0
+[07:44:22] [Server thread/INFO] (Minecraft) System chat: Gave 64 [Oak Planks] to Player0
+[07:44:22] [Render thread/INFO] (Minecraft) Loaded 42 advancements
+[07:44:22] [Render thread/INFO] (Minecraft) [STDOUT]: PROBE schematic LitematicaSchematic[{FileName:"/tmp/lm6469533424485580354/t.litematic",FileType:"LITEMATICA_SCHEMATIC",TotalBlocksRead:0,Regions:{t:{BlockStateContainerSize:[I;14,2,3],SubRegionPositions:[I;0,0,0],SubRegionSizes:[I;14,2,3],TileEntityCount:0,EntityCount:0,PendingBlockTicks:0,PendingFluidTicks:0}},Metadata:{Name:"t",Author:"?",Description:"",RegionCount:1,TotalVolume:84,TotalBlocks:84,EnclosingSize:{x:14,y:2,z:3},FileType:"LITEMATICA_SCHEMATIC",MinecraftDataVersion:5023,SchematicVersion:7,Schema:"MC: 26.3 [Schema: 5023]",IsModified:0b}}]
+[07:44:22] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:22] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:22] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:22] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[07:44:22] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:22] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:22] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:22] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:22] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:22] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:22] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:23] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[07:44:25] [Render thread/INFO] (Minecraft) [System] [CHAT] [Client] AutoBuild: Blueprint found: 84 blocks to place.
+[07:44:25] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[07:44:26] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:26] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:26] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 8200ms or 164 ticks behind
+[07:44:29] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:29] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:29] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:29] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[07:44:29] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:29] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:29] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:29] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:29] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:29] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:29] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:29] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:29] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:29] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[07:44:30] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:30] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:30] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:30] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:30] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:30] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:31] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:31] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 5s stone 17/42 planks 0/42 at [6.46515167674686, 102.0, 0.5]
+[07:44:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=68 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=68
+[07:44:33] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=7, y=101, z=-1}, {x=8, y=101, z=-1}, {x=9, y=101, z=-1}, {x=10, y=101, z=-1}, {x=11, y=101, z=-1}, {x=12, y=101, z=-1}, {x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=8, y=101, z=0}, {x=9, y=101, z=0}, {x=10, y=101, z=0}, {x=11, y=101, z=0}, {x=12, y=101, z=0}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=7, y=101, z=1}, {x=8, y=101, z=1}, {x=9, y=101, z=1}, {x=10, y=101, z=1}, {x=11, y=101, z=1}, {x=12, y=101, z=1}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=2, y=102, z=-1}, {x=3, y=102, z=-1}, {x=4, y=102, z=-1}, {x=5, y=102, z=-1}, {x=6, y=102, z=-1}, {x=7, y=102, z=-1}, {x=8, y=102, z=-1}, {x=9, y=102, z=-1}, {x=10, y=102, z=-1}, {x=11, y=102, z=-1}, {x=12, y=102, z=-1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=2, y=102, z=0}, {x=3, y=102, z=0}, {x=4, y=102, z=0}, {x=5, y=102, z=0}, {x=6, y=102, z=0}, {x=7, y=102, z=0}, {x=8, y=102, z=0}, {x=9, y=102, z=0}, {x=10, y=102, z=0}, {x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=2, y=102, z=1}, {x=3, y=102, z=1}, {x=4, y=102, z=1}, {x=5, y=102, z=1}, {x=6, y=102, z=1}, {x=7, y=102, z=1}, {x=8, y=102, z=1}, {x=9, y=102, z=1}, {x=10, y=102, z=1}, {x=11, y=102, z=1}, {x=12, y=102, z=1}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=3, y=101, z=-1}, {x=3, y=101, z=1}] hotbar=47 minecraft:stone,64 minecraft:oak_planks
+[07:44:33] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[07:44:33] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:33] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:34] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:34] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:34] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:34] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:36] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:36] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:36] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:36] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:36] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:36] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [2] loaded chunks
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] SchematicPlacementManager//FIXER: checking [98] unloaded chunks
+[07:44:36] [Render thread/ERROR] (litematica) addTask: [EMPTY] Waking up threads...
+[07:44:36] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler: 1 tasks detected --> checking Thread states
+[07:44:36] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:44:36] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:36] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Paused; Resuming
+[07:44:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:37] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:37] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:37] [Render thread/INFO] (litematica) [DEBUG] PlacementManagerDaemonHandler:  All tasks complete
+[07:44:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 10s stone 33/42 planks 0/42 at [12.500173172133737, 102.0, -0.7551666177468945]
+[07:44:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=Walking to the next block. 51 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=51
+[07:44:40] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=2, y=102, z=-1}, {x=3, y=102, z=-1}, {x=4, y=102, z=-1}, {x=5, y=102, z=-1}, {x=6, y=102, z=-1}, {x=7, y=102, z=-1}, {x=8, y=102, z=-1}, {x=9, y=102, z=-1}, {x=10, y=102, z=-1}, {x=11, y=102, z=-1}, {x=12, y=102, z=-1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=2, y=102, z=0}, {x=3, y=102, z=0}, {x=4, y=102, z=0}, {x=5, y=102, z=0}, {x=6, y=102, z=0}, {x=7, y=102, z=0}, {x=8, y=102, z=0}, {x=9, y=102, z=0}, {x=10, y=102, z=0}, {x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=2, y=102, z=1}, {x=3, y=102, z=1}, {x=4, y=102, z=1}, {x=5, y=102, z=1}, {x=6, y=102, z=1}, {x=7, y=102, z=1}, {x=8, y=102, z=1}, {x=9, y=102, z=1}, {x=10, y=102, z=1}, {x=11, y=102, z=1}, {x=12, y=102, z=1}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=13, y=101, z=-1}, {x=13, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=3, y=101, z=-1}, {x=3, y=101, z=1}] hotbar=31 minecraft:stone,64 minecraft:oak_planks
+[07:44:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 15s stone 33/42 planks 4/42 at [8.68684412506837, 101.0, 2.5018648562729493]
+[07:44:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=Walking to the next block. 47 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=47
+[07:44:46] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=2, y=102, z=-1}, {x=3, y=102, z=-1}, {x=4, y=102, z=-1}, {x=5, y=102, z=-1}, {x=6, y=102, z=-1}, {x=7, y=102, z=-1}, {x=8, y=102, z=-1}, {x=9, y=102, z=-1}, {x=10, y=102, z=-1}, {x=11, y=102, z=-1}, {x=12, y=102, z=-1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=2, y=102, z=0}, {x=3, y=102, z=0}, {x=4, y=102, z=0}, {x=5, y=102, z=0}, {x=6, y=102, z=0}, {x=7, y=102, z=0}, {x=8, y=102, z=0}, {x=9, y=102, z=0}, {x=10, y=102, z=0}, {x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=2, y=102, z=1}, {x=3, y=102, z=1}, {x=4, y=102, z=1}, {x=5, y=102, z=1}, {x=6, y=102, z=1}, {x=7, y=102, z=1}, {x=8, y=102, z=1}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=101, z=-1}, {x=13, y=102, z=0}, {x=13, y=101, z=0}, {x=14, y=101, z=-1}, {x=13, y=102, z=1}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=15, y=101, z=-1}, {x=14, y=102, z=1}, {x=15, y=101, z=0}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=3, y=101, z=-1}, {x=3, y=101, z=1}] hotbar=31 minecraft:stone,60 minecraft:oak_planks
+[07:44:46] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 5212ms or 104 ticks behind
+[07:44:48] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:48] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:51] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:51] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:51] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:51] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:51] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:51] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:51] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:51] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 20s stone 33/42 planks 12/42 at [10.3982104273919, 103.0, 0.4999828715815646]
+[07:44:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=40 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=39
+[07:44:51] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=2, y=102, z=-1}, {x=3, y=102, z=-1}, {x=4, y=102, z=-1}, {x=5, y=102, z=-1}, {x=6, y=102, z=-1}, {x=7, y=102, z=-1}, {x=8, y=102, z=-1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=2, y=102, z=0}, {x=3, y=102, z=0}, {x=4, y=102, z=0}, {x=5, y=102, z=0}, {x=6, y=102, z=0}, {x=7, y=102, z=0}, {x=8, y=102, z=0}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=2, y=102, z=1}, {x=3, y=102, z=1}, {x=4, y=102, z=1}, {x=5, y=102, z=1}, {x=6, y=102, z=1}, {x=7, y=102, z=1}, {x=8, y=102, z=1}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=10, y=102, z=-1}, {x=11, y=102, z=-1}, {x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=102, z=-1}, {x=13, y=101, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=-1}, {x=13, y=102, z=1}, {x=14, y=102, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=15, y=101, z=-1}, {x=14, y=102, z=1}, {x=15, y=102, z=0}, {x=15, y=101, z=0}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=3, y=101, z=-1}, {x=3, y=101, z=1}] hotbar=31 minecraft:stone,52 minecraft:oak_planks
+[07:44:52] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:52] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:52] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:52] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:54] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:54] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:55] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:55] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:55] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:55] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:56] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:56] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:44:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 25s stone 33/42 planks 31/42 at [3.5047730750508554, 103.0, 0.5000037282752318]
+[07:44:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=21 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=20
+[07:44:57] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=2, y=102, z=-1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=2, y=102, z=1}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=10, y=102, z=-1}, {x=11, y=102, z=-1}, {x=11, y=102, z=0}, {x=12, y=102, z=0}, {x=13, y=102, z=-1}, {x=13, y=101, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=-1}, {x=13, y=102, z=1}, {x=14, y=102, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=15, y=101, z=-1}, {x=14, y=102, z=1}, {x=15, y=102, z=0}, {x=15, y=101, z=0}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=3, y=101, z=-1}, {x=3, y=101, z=1}] hotbar=31 minecraft:stone,33 minecraft:oak_planks
+[07:44:57] [Render thread/WARN] (litematica) [WorldRenderer] setupTerrain / chunksToUpdate: 1
+[07:44:57] [Render thread/INFO] (litematica) [WorldRenderer] updateChunks(): 1 Chunks updated.
+[07:45:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 30s stone 33/42 planks 33/42 at [12.560545291804317, 103.0, 0.5977843808205371]
+[07:45:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=Walking to the next block. 18 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=18
+[07:45:03] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[] hotbar=31 minecraft:stone,31 minecraft:oak_planks
+[07:45:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 35s stone 33/42 planks 33/42 at [1.5155095317341891, 101.0, 0.17765757965014062]
+[07:45:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=Walking to the next block. 18 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=18
+[07:45:08] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=13, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=14, y=101, z=1}, {x=15, y=101, z=1}] hotbar=31 minecraft:stone,31 minecraft:oak_planks
+[07:45:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2009ms or 40 ticks behind
+[07:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer 40s stone 33/42 planks 33/42 at [9.671930377669488, 101.0, -1.499997636350751]
+[07:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer state placements=[fi.dy.masa.litematica.schematic.placement.SchematicPlacement@3615173] true status=Walking to the next block. 18 left. areas=[Area[min=BlockPos{x=2, y=101, z=-1}, max=BlockPos{x=15, y=102, z=1}]] ghost=Block{minecraft:stone} wanted=84 todo=18
+[07:45:13] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE printer left [{x=13, y=101, z=-1}, {x=14, y=101, z=-1}, {x=15, y=101, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=0}, {x=15, y=101, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=1}, {x=15, y=101, z=1}, {x=13, y=102, z=-1}, {x=14, y=102, z=-1}, {x=15, y=102, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=0}, {x=15, y=102, z=0}, {x=13, y=102, z=1}, {x=14, y=102, z=1}, {x=15, y=102, z=1}] skipped=[{x=13, y=102, z=-1}, {x=13, y=101, z=-1}, {x=13, y=102, z=0}, {x=14, y=102, z=-1}, {x=13, y=101, z=0}, {x=14, y=101, z=-1}, {x=14, y=102, z=0}, {x=13, y=101, z=1}, {x=14, y=101, z=0}, {x=15, y=101, z=-1}, {x=14, y=101, z=1}, {x=15, y=101, z=0}, {x=15, y=101, z=1}] hotbar=31 minecraft:stone,31 minecraft:oak_planks
+[07:45:13] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[07:45:13] [Render thread/INFO] (litematica) [DEBUG] Removing the schematic world...
+[07:45:13] [Render thread/INFO] (litematica) [DEBUG] DataManager#reset() - log-out
+[07:45:13] [Render thread/INFO] (litematica) [DEBUG] EntityDataManager#reset() - log-out
+[07:45:13] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[07:45:13] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[07:45:13] [Server thread/INFO] (Minecraft) Stopping server
+[07:45:13] [Server thread/INFO] (Minecraft) Saving players
+[07:45:13] [Server thread/INFO] (Minecraft) Dummy lost connection: Server closed
+[07:45:13] [Server thread/INFO] (Minecraft) System chat: Dummy left the game
+[07:45:13] [Server thread/INFO] (Minecraft) Saving worlds
+[07:45:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[07:45:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[07:45:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[07:45:18] [Render thread/WARN] (Minecraft) Missing data pack tests
+[07:45:18] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[07:45:18] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[07:45:19] [Worker-Main-1/INFO] (Minecraft) Loaded 1866 advancements
+[07:45:25] [Test thread/INFO] (Minecraft) [STDOUT]: PROBE done
+[07:45:25] [Render thread/INFO] (litematica) Stopping [2] Placement Manager Daemon threads
+[07:45:25] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Render thread/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:45:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Interrupt Signal: sleep interrupted
+[07:45:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 1/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Litematica Placement Manager 2/INFO] (litematica) [DEBUG] Executor: Stopping
+[07:45:25] [Test thread/ERROR] (fabric-client-gametest-api-v1) Client gametests failed with an exception
+
+java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[07:45:25] [Render thread/ERROR] (FabricLoader) Minecraft has crashed!
+
+net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:519)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.AssertionError: Client gametest net.aobatest.CombatTest did not finish on the title screen. Current screen net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$setupAndCheckFinalGameTestState$3(FabricClientGameTestRunner.java:118)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at Async Stack Trace..(Unknown Source)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnOtherThread(ThreadingImpl.java:221)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runOnClient(ThreadingImpl.java:198)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.runOnClient(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.setupAndCheckFinalGameTestState(FabricClientGameTestRunner.java:112)
+	at knot//net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner.lambda$start$0(FabricClientGameTestRunner.java:55)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTestThread$0(ThreadingImpl.java:139)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2027-01-02T07:45:25.563936224Z Thread-1 WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[07:45:25] [Thread-1/INFO] (SettingManager) Saving config default.
+[07:45:25] [Thread-1/INFO] (AltManager) [Aoba] Saving Alts
+
+> Task :runClientGameTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/aoba-hacky-hack/aoba-hacky-hack/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+> Process 'command 'xvfb-run'' finished with non-zero exit value 1
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
+	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:460)
+	at org.gradle.process.internal.DefaultExecAction.execute(DefaultExecAction.java:57)
+	at org.gradle.process.internal.DefaultExecActionFactory.exec(DefaultExecActionFactory.java:228)
+	at org.gradle.process.internal.DefaultExecOperations.exec(DefaultExecOperations.java:37)
+	at net.fabricmc.loom.task.AbstractRunTask.execWithXvfb(AbstractRunTask.java:305)
+	at net.fabricmc.loom.task.AbstractRunTask.execInternal(AbstractRunTask.java:281)
+	at net.fabricmc.loom.task.AbstractRunTask.exec(AbstractRunTask.java:254)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m
+10 actionable tasks: 9 executed, 1 up-to-date
