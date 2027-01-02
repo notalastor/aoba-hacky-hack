@@ -32,6 +32,9 @@ public final class Walker {
 	private static final Minecraft MC = Minecraft.getInstance();
 	private static final int LIMIT = 6000, STUCK = 80;
 	private static final double REACH = 4.3;
+	/** When only walking, try to end up this close, so there is a clear view of the spot. */
+	private static final double CLOSE = 2.8;
+	private double reach = REACH;
 
 	private record Node(BlockPos pos, Node from, double cost, double score) {
 	}
@@ -47,6 +50,7 @@ public final class Walker {
 	public void approach(BlockPos pos) {
 		stop();
 		gentle = true;
+		reach = CLOSE;
 		target = pos.immutable();
 		replans = 0;
 		plan();
@@ -55,6 +59,7 @@ public final class Walker {
 	public void mine(BlockPos pos) {
 		stop();
 		gentle = false;
+		reach = REACH;
 		target = pos.immutable();
 		replans = 0;
 		plan();
@@ -118,7 +123,7 @@ public final class Walker {
 	/** Near enough to work on the target from standing here. */
 	private boolean reaches(BlockPos feet) {
 		Vec3 eye = Vec3.atBottomCenterOf(feet).add(0, 1.62, 0);
-		return eye.distanceTo(Vec3.atCenterOf(target)) <= REACH && !feet.below().equals(target)
+		return eye.distanceTo(Vec3.atCenterOf(target)) <= reach && !feet.below().equals(target)
 				&& (!gentle || !feet.equals(target) && !feet.above().equals(target));
 	}
 
@@ -176,6 +181,11 @@ public final class Walker {
 			double up = clear(p.above(2));
 			if (blocks && up >= 0)
 				add(queue, best, node, p.above(), 6 + up);
+		}
+		// Nowhere close by will do, so settle for anywhere in reach.
+		if (gentle && reach < REACH) {
+			reach = REACH;
+			plan();
 		}
 	}
 
